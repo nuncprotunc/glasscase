@@ -17,4 +17,10 @@ This content licence is separate from the code licence. The site's source
 code is licensed under the MIT Licence — see [LICENSE](LICENSE).
 
 **Trade marks.** "GlassCase" and the GlassCase™ mark are trade marks of
-Jayden Spudvilas-Powell. CC BY 4.0 does not grant any trade mark rights.
+Jayden Spudvilas-Powell, the subject of Australian trade mark application
+no. 2622499 (IP Australia, class 41).
+
+- Trade mark record: <https://search.ipaustralia.gov.au/trademarks/search/view/2622499>
+
+CC BY 4.0 does not grant any trade mark rights. Nothing in this licence
+grants any right to use these marks.
