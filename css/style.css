@@ -99,9 +99,9 @@
   --pill-bg: transparent;
   --pill-text: var(--text);
   --pill-border: var(--heavy);
-  --pill-bg-hover: var(--btn-bg);
-  --pill-text-hover: var(--btn-text);
-  --pill-border-hover: var(--btn-bg);
+  --pill-bg-hover: rgba(74, 159, 216, 0.18);
+  --pill-text-hover: var(--text);
+  --pill-border-hover: var(--glass-blue);
 
   --kw-bg: #eef0f3;
   --kw-text: #4a4a5a;
@@ -246,7 +246,9 @@ a {
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
-a:hover { color: inherit; text-decoration-color: var(--gold-accent); }
+/* Hover changes only the underline. A link keeps its own colour, so text
+   set on its own background (the LightKey block) stays readable. */
+a:hover { text-decoration-color: var(--gold-accent); }
 .band a:hover { text-decoration-color: var(--ice); }
 
 .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; }
@@ -768,6 +770,7 @@ footer .site-footer__top .mark { width: 84px; height: 84px; }
   color: var(--lk-ink);
   --focus: var(--lk-ink);
 }
+.sibling--lightkey:hover { color: var(--lk-ink); }
 .sibling__text { flex: 1.4 1 420px; min-width: 0; }
 .sibling__kicker { font-size: 15px; font-weight: 700; color: var(--lk-stone); }
 .sibling__name {
@@ -928,6 +931,11 @@ footer .site-footer__top .mark { width: 84px; height: 84px; }
 .record .record__next { margin-top: 28px; }
 
 /* 7. Inner pages: shared patterns ---------------------------------------- */
+
+/* Older page styles: the article call-to-action button turned navy on navy
+   on hover in light mode. Hover now swaps to the ink colour with the page
+   colour on top, in both themes. */
+:root .cta-box a:hover { background: var(--heavy); color: var(--bg); }
 
 /* Index pages (Tools, Findings, Commentary, Submissions): a page head, then
    one row per item under a heavy rule */
