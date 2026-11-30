@@ -656,6 +656,75 @@
                 flex-direction: column;
             }
         }
+    
+/* ─── Shared design layer (December 2026) ─────────────────────────────
+   Brings this page into the design shared by glasscase.org, lightkey.org
+   and jayspudvilas.com: display type, square panels, heavy rules, pill
+   buttons. Presentation only: no element, script, data or wording on
+   this page changes. Screen only, so printing is exactly as before. */
+@media screen {
+  :root { --font-display: var(--display); }
+  main { max-width: var(--max); padding: 40px var(--gutter) 0; }
+  :root main h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(44px, 6.6vw, 96px);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    color: var(--text);
+    margin-bottom: 18px;
+  }
+  .subtitle { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.45; color: var(--text); max-width: 62ch; }
+  :root main h2 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    margin-top: clamp(48px, 6vw, 72px);
+    padding: 22px 0 0;
+    border-top: 3px solid var(--heavy);
+    border-bottom: 0;
+  }
+  :root main h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; }
+  .thought-piece-cta {
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 20px;
+    border: 2px solid var(--heavy);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text);
+    font: 700 15px/1.2 var(--body);
+    letter-spacing: 0;
+    text-decoration: none;
+  }
+  .thought-piece-cta:hover { background: var(--heavy); border-color: var(--heavy); color: var(--bg); transform: none; }
+  .thought-piece-cta svg { stroke: currentColor; }
+}
+@media screen {
+  .intro, .category-block, .worked-example {
+    border-radius: 0;
+    border: 2px solid var(--heavy);
+    background: var(--card);
+  }
+  .visualiser-frame { border-radius: 0; border: 2px solid var(--heavy); }
+  .table-scroll, .mapping-procedural-summary, .mapping-table code { border-radius: 0; }
+  .where-fits, .pattern-flag, .mapping-note {
+    border-radius: 0;
+    border: 0;
+    border-left: 8px solid var(--callout, var(--glass-blue));
+  }
+  .where-fits { --callout: #22c55e; }
+  .pattern-flag { --callout: #ef4444; }
+  .mapping-note { --callout: var(--glass-blue); }
+  .where-fits-title { font-size: 15px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--text); }
+  /* Category codes sit in square blocks of glass blue */
+  .category-code { border-radius: 0; color: var(--midnight); }
+  .example-table th { text-transform: none; letter-spacing: 0; }
+  .category-title { font-family: var(--display); font-weight: 700; letter-spacing: -0.015em; }
+}
     </style>
 </head>
 <body>

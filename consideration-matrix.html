@@ -999,6 +999,85 @@
             }
             .example-item .quadrant { grid-area: tag; justify-self: flex-start; }
         }
+    
+/* ─── Shared design layer (December 2026) ─────────────────────────────
+   Brings this page into the design shared by glasscase.org, lightkey.org
+   and jayspudvilas.com: display type, square panels, heavy rules, pill
+   buttons. Presentation only: no element, script, data or wording on
+   this page changes. Screen only, so printing is exactly as before. */
+@media screen {
+  :root { --font-display: var(--display); }
+  main { max-width: var(--max); padding: 40px var(--gutter) 0; }
+  :root main h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(44px, 6.6vw, 96px);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    color: var(--text);
+    margin-bottom: 18px;
+  }
+  .subtitle { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.45; color: var(--text); max-width: 62ch; }
+  :root main h2 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    margin-top: clamp(48px, 6vw, 72px);
+    padding: 22px 0 0;
+    border-top: 3px solid var(--heavy);
+    border-bottom: 0;
+  }
+  :root main h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; }
+  .thought-piece-cta {
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 20px;
+    border: 2px solid var(--heavy);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text);
+    font: 700 15px/1.2 var(--body);
+    letter-spacing: 0;
+    text-decoration: none;
+  }
+  .thought-piece-cta:hover { background: var(--heavy); border-color: var(--heavy); color: var(--bg); transform: none; }
+  .thought-piece-cta svg { stroke: currentColor; }
+}
+@media screen {
+  /* Panels: square, with the heavy line */
+  .page-intro, .matrix-shell, .legend-card, .example-card, .limitations, .category-block {
+    border-radius: 0;
+    border: 2px solid var(--heavy);
+    background: var(--card);
+  }
+  /* Pieces inside a panel: square, hairline */
+  .matrix-key, .matrix-container, .legend-header, .legend-content, .example-item,
+  .case-citation, .case-citation-icon, .reasoning-step, .expand-header, .expand-content { border-radius: 0; }
+  /* Callouts: a thick bar in the colour that carries the meaning */
+  .where-fits, .diagnostic-result, .doctrinal-insight, .matrix-takeaway {
+    border-radius: 0;
+    border: 0;
+    border-left: 8px solid var(--callout, var(--glass-blue));
+  }
+  .where-fits, .matrix-takeaway { --callout: #22c55e; }
+  .diagnostic-result { --callout: #ef4444; }
+  .doctrinal-insight { --callout: var(--glass-blue); }
+  .where-fits-title, .diagnostic-result .result-label {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .where-fits-title { color: var(--text); }
+  .example-item .quadrant { border-radius: 999px; }
+  .legend-header h3, .example-card h3, .limitations h4, .example-card h4 { font-family: var(--display); letter-spacing: -0.015em; }
+  /* The axis title is drawn in a fixed pale colour; in light mode it needs the ink colour to be readable */
+  [data-theme="light"] .matrix-container svg text[fill="#e2e8f0"] { fill: var(--text); }
+  [data-theme="light"] .matrix-key-item { color: var(--text-soft); }
+}
     </style>
 </head>
 <body>
