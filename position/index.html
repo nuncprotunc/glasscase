@@ -58,7 +58,7 @@
       "description": "GlassCase maps how Australian law works in practice. This position paper explains what we do, why we exist, and how our tools make the hidden architecture of government decisions visible.",
       "url": "https://glasscase.org/position/",
       "datePublished": "2026-02-28",
-      "dateModified": "2026-02-28",
+      "dateModified": "2026-12-01",
       "inLanguage": "en-AU",
       "identifier": {
         "@type": "PropertyValue",
@@ -149,7 +149,7 @@
     if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
   })();
 </script>
-<link rel="stylesheet" href="/css/style.css?v=2026-11-30">
+<link rel="stylesheet" href="/css/style.css?v=2026-12-01">
 <style>
   :root {
     --gc-deep: var(--bg-secondary);
@@ -921,6 +921,141 @@
   }
   /* Account for sticky nav */
   .hero { padding-top: 5rem; }
+
+  /* ===== Shared design layer (December 2026) =====================================
+     Overprint type and panels in GlassCase colours. Applies on screen and in the PDF. */
+  #main-content { font-family: var(--body); }
+  :root .hero {
+    min-height: 0;
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 40px var(--gutter) 72px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    column-gap: 56px;
+    align-items: start;
+    justify-items: start;
+    text-align: left;
+    overflow: visible;
+  }
+  :root .hero::before { display: none; }
+  :root .hero > * { grid-column: 1; animation: none; opacity: 1; transform: none; }
+  :root .hero .pos-mark { grid-column: 2; grid-row: 1 / span 8; align-self: center; width: 100%; max-width: 460px; height: auto; margin: 0; }
+  :root .hero h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(48px, 7.6vw, 112px);
+    line-height: 0.88;
+    letter-spacing: -0.045em;
+    color: var(--text);
+    margin: 22px 0 0;
+  }
+  :root .hero h1 em { font-style: normal; color: var(--glass-blue); }
+  :root .hero-sub { max-width: 600px; margin: 26px 0 0; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.45; color: var(--text); text-align: left; }
+  :root .keyword-strip { justify-content: flex-start; flex-wrap: wrap; margin: 26px 0 0; gap: 8px; }
+  :root .kw {
+    padding: 4px 13px 5px;
+    border: 0;
+    border-radius: 999px;
+    font: 700 14px/1.3 var(--body);
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--midnight);
+  }
+  :root .kw--b { background: #4A9FD8; }
+  :root .kw--t { background: #3ABEF9; }
+  :root .kw--m { background: #8B9DB8; }
+  :root .kw--a { background: #F4C430; }
+  :root .kw--c { background: #E86880; }
+  :root .pdf-downloads { justify-content: flex-start; margin: 30px 0 0; gap: 10px; }
+  :root .pdf-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 10px 22px;
+    border: 2px solid var(--heavy);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text);
+    font: 700 15px/1.2 var(--body);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  :root .pdf-btn--primary { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-text); }
+  :root .pdf-btn:hover { background: var(--heavy); border-color: var(--heavy); color: var(--bg); }
+  :root .hero-meta { margin: 26px 0 0; font: 600 15px/1.55 var(--body); letter-spacing: 0; text-transform: none; color: var(--text-soft); text-align: left; }
+  :root .hero-doi { margin: 14px 0 0; justify-content: flex-start; }
+  :root .scroll-cue { display: none; }
+  @media (max-width: 860px) {
+    :root .hero { grid-template-columns: minmax(0, 1fr); padding-top: 28px; padding-bottom: 56px; }
+    :root .hero .pos-mark { grid-column: 1; grid-row: auto; order: -1; max-width: 300px; margin: 0 0 10px; }
+    :root .pdf-downloads { display: flex; flex-wrap: wrap; max-width: none; }
+    :root .pdf-btn { width: auto; font-size: 15px; padding: 10px 20px; }
+    :root .hero-meta { font-size: 14.5px; letter-spacing: 0; }
+  }
+
+  /* Sections */
+  :root .s { max-width: 820px; padding: 64px var(--gutter); }
+  :root .s + .s { border-top: 3px solid var(--heavy); }
+  :root .s-label { font: 700 14.5px/1.3 var(--body); letter-spacing: 0; text-transform: none; color: var(--text-soft); margin-bottom: 18px; gap: 10px; }
+  :root .dot { width: 12px; height: 12px; border-radius: 0; }
+  :root .s h2 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(30px, 4.2vw, 46px);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    text-wrap: balance;
+  }
+  :root .s h3 { font-family: var(--display); font-weight: 700; font-size: clamp(20px, 2.2vw, 24px); letter-spacing: -0.015em; color: var(--text); }
+  :root .s p { color: var(--text); font-size: 1.02rem; }
+  :root .s p strong { color: var(--text); font-weight: 700; }
+
+  /* Panels: square, flat, one heavy line on top */
+  :root :is(.fc, .pr, .tc, .eco-item, .obj, .ac) {
+    border: 0;
+    border-top: 3px solid var(--heavy);
+    border-radius: 0;
+    background: var(--card);
+    box-shadow: none;
+  }
+  :root .eco-item--diag { border-top-color: var(--glass-blue); }
+  :root .eco-item--public { border-top-color: var(--gold-accent); }
+  :root .eco-item--principle { border-top-color: var(--text-soft); }
+  :root :is(.diagram, .tl, .ev-box, .b-bar) { border: 0; border-radius: 2px; background: var(--card); box-shadow: none; }
+  :root .call { border: 0; border-left: 6px solid var(--glass-blue); border-radius: 0; background: var(--card); color: var(--text); font-size: 1rem; }
+  :root .d-step { border-radius: 2px; font: 600 13px/1.3 var(--body); background: var(--bg); color: var(--text); box-shadow: none; }
+  :root .d-step.on { color: var(--midnight); background: var(--transparency-cyan); border-color: var(--transparency-cyan); box-shadow: none; }
+  :root .d-step.fail { color: var(--midnight); background: #E86880; border-color: #E86880; box-shadow: none; }
+  :root[data-theme="light"] .diagram .d-step:not(.on):not(.fail),
+  :root[data-theme="light"] .diagram .d-arr,
+  :root[data-theme="light"] .tl-labels,
+  :root[data-theme="light"] .diagram .d-cap { color: var(--text); border-color: var(--rule); }
+  :root .d-cap, :root .tl-labels, :root .tl-fill, :root .b-desc, :root .closing .note { font-family: var(--body); letter-spacing: 0; }
+  :root .d-cap, :root .tl-labels { font-size: 12.5px; font-weight: 600; color: var(--text-soft); }
+  :root .tl-bar { border-radius: 0; background: var(--bg); }
+  :root .tl-fill { font-size: 12.5px; font-weight: 700; }
+  :root .b-lbl { font-weight: 700; color: var(--text); }
+  :root .b-desc { font-size: 13px; color: var(--text-soft); }
+  :root .ev summary { font: 700 14.5px/1.3 var(--body); letter-spacing: 0; color: var(--text); }
+  :root .ev-box, :root .ev-box p { font-size: 14px; color: var(--text); }
+  :root :is(.fc-num, .pr-num) { font-family: var(--display); font-weight: 800; letter-spacing: -0.03em; color: var(--glass-blue); }
+  :root :is(.fc h4, .pr h4, .tc h4, .eco-item h4, .ac h4) { font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: -0.01em; color: var(--text); }
+  :root :is(.fc p, .pr p, .tc p, .eco-item p, .ac p, .obj p) { color: var(--text); font-size: 0.95rem; }
+  :root :is(.tc-tag, .eco-tag, .obj-q) { font: 700 13.5px/1.3 var(--body); letter-spacing: 0; text-transform: none; }
+  :root .obj-q { color: var(--gold-accent); }
+  :root[data-theme="light"] .obj-q { color: #7A5A00; }
+  :root[data-theme="light"] .eco-tag--public, :root[data-theme="light"] .tc-a .tc-tag { color: #7A5A00; }
+  :root .obj-q::before { border-radius: 0; }
+  :root .obj h4 { font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: -0.015em; color: var(--text); }
+  :root .bound-item { color: var(--text); font-size: 0.95rem; border-bottom-color: var(--rule); }
+  :root .closing p { font-family: var(--display); font-weight: 600; font-size: clamp(20px, 2.2vw, 26px); line-height: 1.25; letter-spacing: -0.015em; color: var(--text); }
+  :root .closing .note { font-size: 13.5px; font-weight: 600; color: var(--text-soft); border-top: 3px solid var(--heavy); }
+  :root :is(.s a, .call a, .ev-box a, .closing a, .hero-meta a) { color: inherit; border-bottom: 0; text-decoration: underline; text-decoration-color: var(--link-line); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  :root :is(.s a, .call a, .ev-box a, .closing a, .hero-meta a):hover { text-decoration-color: var(--gold-accent); }
+  :root .pre-footer-meta .meta-text { color: var(--text-soft); }
+  @media (max-width: 600px) { :root .ag, :root .ag[style] { grid-template-columns: minmax(0, 1fr) !important; } }
 </style>
 </head>
 <body>
@@ -941,21 +1076,17 @@
     Government decisions affect millions of Australians. But if you cannot see how those decisions are made, how do you know they were made properly?
   </p>
 
-  <svg viewBox="0 0 220 160" width="200" height="140" style="margin:0 auto 2rem;display:block;opacity:0.85;" aria-label="GlassCase prism — light dispersed into five diagnostic rays">
-    <defs>
-      <linearGradient id="gc-prism" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#E8F4F8" stop-opacity="0.9"/>
-        <stop offset="50%" stop-color="#4A9FD8" stop-opacity="0.7"/>
-        <stop offset="100%" stop-color="#3ABEF9" stop-opacity="0.9"/>
-      </linearGradient>
-    </defs>
-    <line x1="10" y1="80" x2="70" y2="80" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
-    <polygon points="78,30 138,130 18,130" fill="rgba(15,23,48,0.8)" stroke="url(#gc-prism)" stroke-width="1.2"/>
-    <line x1="120" y1="60" x2="210" y2="25" stroke="#4A9FD8" stroke-width="1.5" opacity="0.8"/>
-    <line x1="124" y1="72" x2="210" y2="50" stroke="#3ABEF9" stroke-width="1.5" opacity="0.8"/>
-    <line x1="128" y1="84" x2="210" y2="80" stroke="#8B9DB8" stroke-width="2" opacity="0.8"/>
-    <line x1="130" y1="96" x2="210" y2="110" stroke="#F4C430" stroke-width="1.5" opacity="0.8"/>
-    <line x1="132" y1="108" x2="210" y2="140" stroke="#E86880" stroke-width="1.5" opacity="0.8"/>
+  <svg class="mark pos-mark" viewBox="0 6 144 88" role="img" aria-label="The GlassCase prism, splitting one beam into five diagnostic rays: process, discretion, decision, delay and review">
+    <path class="mark-beam" d="M9 50 H33" fill="none" stroke-width="12" stroke-linecap="round"/>
+    <path class="mark-prism" d="M45 10 L79 50 L45 50 Z"/>
+    <path class="mark-facet" d="M45 50 L79 50 L45 90 Z"/>
+    <g fill="none" stroke-width="8" stroke-linecap="round">
+      <path d="M100.4 32 L123.4 12.7" stroke="#4A9FD8"/>
+      <path d="M105.3 40.4 L133.5 30.2" stroke="#3ABEF9"/>
+      <path d="M107 50 H137" stroke="#8B9DB8"/>
+      <path d="M105.3 59.6 L133.5 69.8" stroke="#F4C430"/>
+      <path d="M100.4 68 L123.4 87.3" stroke="#E86880"/>
+    </g>
   </svg>
 
   <div class="keyword-strip">
@@ -972,8 +1103,8 @@
   </div>
 
   <p class="hero-meta">
-    GlassCase · <a href="https://glasscase.org">glasscase.org</a> · Civic-legal data lab<br>
-    February 2026 · Version 1.0
+    Jay Spudvilas · GlassCase · <a href="https://glasscase.org">glasscase.org</a><br>
+    December 2026 · Version 1.1
   </p>
 
   <div class="hero-doi">
@@ -1534,7 +1665,7 @@
 </section>
 
 <section class="pre-footer-meta" aria-label="Citation and licence">
-  <p class="meta-text"><strong>Cite as:</strong> Jay Spudvilas, &lsquo;Making Integrity Visible: A Position Paper from GlassCase&rsquo;, <em>GlassCase</em> (Web Page, Version 1.0, February 2026) &lt;https://glasscase.org/position/&gt;.</p>
+  <p class="meta-text"><strong>Cite as:</strong> Jay Spudvilas, &lsquo;Making Integrity Visible: A Position Paper from GlassCase&rsquo;, <em>GlassCase</em> (Web Page, Version 1.1, December 2026) &lt;https://glasscase.org/position/&gt;.</p>
   <p class="meta-text"><strong>Licence:</strong> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Not legal advice.</p>
 </section>
 
