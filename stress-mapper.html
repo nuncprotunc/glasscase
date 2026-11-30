@@ -1646,6 +1646,14 @@ main {
     border-bottom: 0;
   }
 }
+    @media screen {
+  /* Light mode: the tool's small buttons were drawn in white or pale blue */
+  [data-theme="light"] .btn { color: var(--text); border-color: var(--heavy); }
+  [data-theme="light"] .btn:hover { background: var(--heavy); border-color: var(--heavy); color: var(--bg); }
+  [data-theme="light"] .btn-accent { color: #1F6FA8; border-color: #1F6FA8; }
+  [data-theme="light"] .btn-accent:hover { background: #1F6FA8; border-color: #1F6FA8; color: #FFFFFF; }
+  [data-theme="light"] .tab-btn .tab-badge-tool { color: #1F6FA8; border-color: #1F6FA8; }
+}
     </style>
 </head>
 <body>
