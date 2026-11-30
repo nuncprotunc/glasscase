@@ -1,38 +1,25 @@
 /**
  * Shared JavaScript for GlassCase.org
- * Handles: Mobile menu, Outbound link behavior
+ * Handles: the small-screen menu, outbound link behaviour
  */
 
 function toggleMobileMenu() {
-    const menu = document.getElementById('mobileMenu');
-    const overlay = document.getElementById('mobileMenuOverlay');
-    const button = document.querySelector('.mobile-menu-button');
-    if (!menu || !overlay || !button) return;
-
-    const isOpen = menu.classList.contains('active');
-    
-    if (isOpen) {
-        closeMobileMenu();
-    } else {
-        menu.classList.add('active');
-        overlay.classList.add('active');
-        button.setAttribute('aria-expanded', 'true');
-        document.body.classList.add('mobile-menu-open');
-        document.body.style.overflow = 'hidden';
-    }
+    const nav = document.getElementById('siteNav');
+    const button = document.querySelector('.menu-button');
+    if (!nav || !button) return;
+    const open = !nav.classList.contains('is-open');
+    nav.classList.toggle('is-open', open);
+    button.setAttribute('aria-expanded', String(open));
+    button.textContent = open ? 'Close' : 'Menu';
 }
 
 function closeMobileMenu() {
-    const menu = document.getElementById('mobileMenu');
-    const overlay = document.getElementById('mobileMenuOverlay');
-    const button = document.querySelector('.mobile-menu-button');
-    if (!menu || !overlay) return;
-    
-    menu.classList.remove('active');
-    overlay.classList.remove('active');
-    if (button) button.setAttribute('aria-expanded', 'false');
-    document.body.classList.remove('mobile-menu-open');
-    document.body.style.overflow = '';
+    const nav = document.getElementById('siteNav');
+    const button = document.querySelector('.menu-button');
+    if (!nav || !button || !nav.classList.contains('is-open')) return;
+    nav.classList.remove('is-open');
+    button.setAttribute('aria-expanded', 'false');
+    button.textContent = 'Menu';
 }
 
 function initOutboundLinks() {

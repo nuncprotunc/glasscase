@@ -1,174 +1,165 @@
 /**
- * Component System for GlassCase.org
- * Ensures Header, Footer, and Mobile Menu are consistent across all pages.
+ * GlassCase — shared component system
  *
- * ── THEME LINTING RULES FOR THIS FILE ────────────────────────────────────
+ * Injects the header and footer into every page. A page only needs:
+ *   <div id="shared-header"></div>
+ *   <footer><div id="shared-footer"></div> ...the page's own legal lines... </footer>
+ *   <script src="/js/components.js"></script>
  *
- * All HTML injected by this file is shared across EVERY page in both
- * dark mode (default) and light mode.  Violating these rules will break
- * the theme on every page simultaneously.
+ * Nav links, footer links and the marks are maintained here, in one place.
+ * Styles are in /css/style.css.
  *
- * 1. NO hardcoded colours in template literals.
- *    WRONG:  style="color:#fff"
- *    WRONG:  style="background:#1A1F2E"
- *    RIGHT:  Use a CSS class defined in style.css with var() properties.
- *
- * 2. NO inline style attributes on any injected element.
- *    Inline styles cannot be overridden by [data-theme="light"] selectors.
- *
- * 3. ALL colours must come from CSS custom properties in style.css.
- *    Dark defaults live in :root {}
- *    Light overrides live in [data-theme="light"] {}
- *
- * 4. When adding new injected elements:
- *    - Add the dark-mode style to :root / the base class in style.css.
- *    - Add a [data-theme="light"] override in style.css if colours differ.
- *    - Never assume "it looks fine in dark mode" means light mode is safe.
- *
- * 5. Theme toggle must call gcInitThemeToggle() after injection.
- *    All elements with [data-theme-toggle] will be wired up automatically.
- *
- * 6. Giscus comments must be theme-synced from site theme via
- *    gcInitGiscusThemeBridge()/gcSyncGiscusTheme().
- *    Light mode uses "light_high_contrast" to keep metadata text readable.
- *
- * ─────────────────────────────────────────────────────────────────────────
+ * Rules for this file
+ * 1. No hard-coded colours on injected elements, apart from the fixed colours
+ *    inside the three marks. Everything else comes from the tokens in style.css.
+ * 2. No inline style attributes.
+ * 3. The theme toggle is wired by gcInitThemeToggle() after injection: every
+ *    element with [data-theme-toggle] is picked up.
+ * 4. Giscus comments follow the site theme (gcSyncGiscusTheme). Light mode uses
+ *    "light_high_contrast" so the metadata text stays readable.
  */
 
+/* The GlassCase mark: one beam of plain light, a prism, three rays.
+   Beam and prism take the page's ink colour; the rays are the brand's blue,
+   cyan and gold. */
+function gcMark(extraClass) {
+  return `<svg class="mark${extraClass ? ' ' + extraClass : ''}" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+    <path class="mark-beam" d="M6 50 H25" fill="none" stroke-width="9" stroke-linecap="round"/>
+    <path class="mark-prism" d="M34 16 L62 50 L34 50 Z"/>
+    <path class="mark-facet" d="M34 50 L62 50 L34 84 Z"/>
+    <path d="M74.4 41.6 L92.7 29.3" fill="none" stroke="#4A9FD8" stroke-width="8" stroke-linecap="round"/>
+    <path d="M77 50 H95" fill="none" stroke="#3ABEF9" stroke-width="8" stroke-linecap="round"/>
+    <path d="M74.4 58.4 L92.7 70.7" fill="none" stroke="#F4C430" stroke-width="8" stroke-linecap="round"/>
+  </svg>`;
+}
+
+/* The three sites as badges, each on its own ground colour */
+const GC_FAMILY = {
+  jay: `<svg viewBox="0 0 60 60" aria-hidden="true" focusable="false">
+    <circle cx="30" cy="30" r="30" fill="#F6F6F2"/>
+    <g transform="translate(30 30) scale(0.98)">
+      <rect x="-5.5" y="-21" width="11" height="42" rx="5.5" fill="#2F5DF5"/>
+      <rect x="-5.5" y="-21" width="11" height="42" rx="5.5" fill="#FFC933" transform="rotate(60)"/>
+      <rect x="-5.5" y="-21" width="11" height="42" rx="5.5" fill="#F9477E" transform="rotate(120)"/>
+      <path d="M11 0 L5.5 3.175 L5.5 -3.175 Z M-11 0 L-5.5 3.175 L-5.5 -3.175 Z" fill="#FF7A2F"/>
+      <path d="M5.5 9.526 L5.5 3.175 L0 6.351 Z M-5.5 -9.526 L-5.5 -3.175 L0 -6.351 Z" fill="#8B3DEB"/>
+      <path d="M-5.5 9.526 L0 6.351 L-5.5 3.175 Z M5.5 -9.526 L0 -6.351 L5.5 -3.175 Z" fill="#1DB86A"/>
+      <path d="M5.5 3.175 L0 6.351 L-5.5 3.175 L-5.5 -3.175 L0 -6.351 L5.5 -3.175 Z" fill="#2E1418"/>
+    </g>
+  </svg>`,
+  glasscase: `<svg viewBox="0 0 60 60" aria-hidden="true" focusable="false">
+    <circle cx="30" cy="30" r="28.5" fill="#0F1730" stroke="#4A9FD8" stroke-width="3"/>
+    <g transform="translate(9 9) scale(0.42)">
+      <path d="M6 50 H25" fill="none" stroke="#E8F4F8" stroke-width="9" stroke-linecap="round"/>
+      <path d="M34 16 L62 50 L34 50 Z" fill="#E8F4F8"/>
+      <path d="M34 50 L62 50 L34 84 Z" fill="#8FB4D6"/>
+      <path d="M74.4 41.6 L92.7 29.3" fill="none" stroke="#4A9FD8" stroke-width="8" stroke-linecap="round"/>
+      <path d="M77 50 H95" fill="none" stroke="#3ABEF9" stroke-width="8" stroke-linecap="round"/>
+      <path d="M74.4 58.4 L92.7 70.7" fill="none" stroke="#F4C430" stroke-width="8" stroke-linecap="round"/>
+    </g>
+  </svg>`,
+  lightkey: `<svg viewBox="0 0 60 60" aria-hidden="true" focusable="false">
+    <circle cx="30" cy="30" r="30" fill="#F5F0E8"/>
+    <g transform="translate(10.5 8.5) scale(0.39)">
+      <path d="M22 86 V50 Q22 20 50 20 Q78 20 78 50 V86" fill="none" stroke="#5C4D3A" stroke-width="9"/>
+      <path d="M39.5 25 L42.5 8 H57.5 L60.5 25 Z" fill="#9A5530"/>
+      <path d="M35 76 H65" fill="none" stroke="#3D7A8A" stroke-width="6" stroke-linecap="round"/>
+      <path d="M12 88 H88" fill="none" stroke="#5C4D3A" stroke-width="7" stroke-linecap="round"/>
+    </g>
+  </svg>`
+};
+
+const GC_EXT_ICON = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 8 L8 2 M3.5 2 H8 V6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+
 const COMPONENTS = {
-  header: `<nav class="gc-header">
-      <div class="nav-inner">
-        <a href="https://glasscase.org/" class="brand" aria-label="GlassCase home">
-          <svg width="32" height="32" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="prismGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#E8F4F8" stop-opacity="0.9" />
-                <stop offset="50%" stop-color="#4A9FD8" stop-opacity="0.7" />
-                <stop offset="100%" stop-color="#3ABEF9" stop-opacity="0.9" />
-              </linearGradient>
-              <linearGradient id="lightBeam" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.8" />
-                <stop offset="100%" stop-color="#4A9FD8" stop-opacity="0.4" />
-              </linearGradient>
-            </defs>
-            <path d="M 28 22 L 42 40 L 28 58 Z" fill="rgba(74, 159, 216, 0.08)" stroke="rgba(74, 159, 216, 0.15)" stroke-width="0.5" opacity="0.4"/>
-            <line x1="8" y1="40" x2="30" y2="40" stroke="url(#lightBeam)" stroke-width="2" opacity="0.6" class="shimmer"/>
-            <path d="M 30 20 L 45 40 L 30 60 Z" fill="url(#prismGrad)" stroke="#4A9FD8" stroke-width="1" class="prism-glow"/>
-            <path d="M 32 28 L 42 40 L 32 52" fill="rgba(255, 255, 255, 0.3)"/>
-            <line x1="45" y1="40" x2="72" y2="28" stroke="#4A9FD8" stroke-width="2" opacity="0.85" class="shimmer"/>
-            <line x1="45" y1="40" x2="72" y2="40" stroke="#3ABEF9" stroke-width="2.5" opacity="0.9" class="shimmer"/>
-            <line x1="45" y1="40" x2="72" y2="52" stroke="#F4C430" stroke-width="2" opacity="0.85" class="shimmer"/>
-          </svg>
-          <p class="brand-name"><span class="glass">Glass</span><span class="divider">/</span><span class="case">Case</span></p>
+  header: `
+    <header class="site-header" id="top">
+      <div class="site-header__inner">
+        <a href="/" class="brand" aria-label="GlassCase home">
+          ${gcMark()}
+          <span class="brand__name">Glass<i>/</i>Case</span>
         </a>
-        <div class="nav-right">
-          <nav class="desktop-nav">
+        <button type="button" class="toggle menu-button" aria-expanded="false" aria-controls="siteNav" onclick="toggleMobileMenu()">Menu</button>
+        <nav class="site-nav" id="siteNav" aria-label="Primary">
+          <a href="/position/" data-nav="position">Position Paper</a>
+          <a href="/tools" data-nav="tools">Tools</a>
+          <a href="/findings" data-nav="findings">Findings</a>
+          <a href="/commentary" data-nav="commentary">Commentary</a>
+          <a href="/submissions" data-nav="submissions">Submissions</a>
+          <span class="site-nav__rule" aria-hidden="true"></span>
+          <a class="ext" href="https://lightkey.org" target="_blank" rel="noopener">LightKey${GC_EXT_ICON}</a>
+          <span class="site-nav__tools">
+            <button type="button" class="toggle" id="gcReadingToggle"
+                    aria-pressed="false"
+                    title="Wider line spacing for easier reading">
+              <b aria-hidden="true">Aa</b> Relaxed reading
+            </button>
+            <button type="button" class="toggle" id="theme-toggle" data-theme-toggle
+                    aria-pressed="false"
+                    title="Switch between the dark and light themes">
+              Light
+            </button>
+          </span>
+        </nav>
+      </div>
+    </header>
+  `,
+
+  footer: `
+    <div class="stripe" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="site-footer__inner" id="contact">
+      <div class="site-footer__top">
+        <div>
+          ${gcMark()}
+          <p class="site-footer__title">Get in touch</p>
+          <a class="site-footer__email" href="mailto:research@glasscase.org">research@glasscase.org</a>
+          <p class="site-footer__tagline">GlassCase®. Making integrity visible.</p>
+        </div>
+        <nav class="site-footer__cols" aria-label="Site and project links">
+          <div class="site-footer__col">
+            <h2>Site</h2>
+            <a href="/">Home</a>
             <a href="/position/">Position Paper</a>
+            <a href="/#problem">Problem</a>
+            <a href="/#available-now">Available Now</a>
+            <a href="/#roadmap">Roadmap</a>
+            <a href="/legal">Use &amp; Privacy</a>
+            <a href="#" onclick="if(typeof resetAnalyticsConsent==='function')resetAnalyticsConsent();return false;">Cookie Settings</a>
+          </div>
+          <div class="site-footer__col">
+            <h2>Projects</h2>
             <a href="/tools">Tools</a>
             <a href="/findings">Findings</a>
             <a href="/commentary">Commentary</a>
             <a href="/submissions">Submissions</a>
-            <a href="/legal">Use &amp; Privacy</a>
-            <a href="https://lightkey.org" target="_blank" rel="noopener">LightKey</a>
-          </nav>
-          <button class="gc-reading-toggle" id="gcReadingToggle"
-                  aria-pressed="false"
-                  aria-label="Toggle relaxed reading spacing"
-                  title="Wider line spacing for easier reading">
-            <span class="toggle-icon" aria-hidden="true">Aa</span>
-            <span>Relaxed reading</span>
-          </button>
-          <button id="theme-toggle" class="gc-theme-toggle" data-theme-toggle aria-label="Switch to light mode" type="button">☼</button>
-          <button class="mobile-menu-button" onclick="toggleMobileMenu()" aria-label="Toggle menu" aria-expanded="false">
-            <span></span><span></span><span></span>
-          </button>
-        </div>
+            <a href="https://lightkey.org">LightKey</a>
+          </div>
+          <div class="site-footer__col">
+            <h2>Elsewhere</h2>
+            <a href="https://linkedin.com/company/glasscase-org">LinkedIn</a>
+            <a href="https://glasscase.substack.com/">Substack</a>
+            <a href="https://bsky.app/profile/glasscase.org">Bluesky</a>
+          </div>
+        </nav>
       </div>
-    </nav>
-  `,
-  mobileMenu: `
-    <div class="mobile-menu" id="mobileMenu">
-      <button class="mobile-menu-close" type="button" onclick="closeMobileMenu()" aria-label="Close menu">×</button>
-      <div class="mobile-menu-header">
-        <a href="/" class="mobile-menu-brand" onclick="closeMobileMenu()" aria-label="GlassCase home">
-          <p class="brand-name"><span class="glass">Glass</span><span class="divider">/</span><span class="case">Case</span></p>
-        </a>
-      </div>
-      <div class="mobile-menu-theme-wrap">
-        <button class="gc-theme-toggle mobile-menu-theme-toggle" data-theme-toggle aria-label="Switch to light mode" type="button">☼</button>
-      </div>
-      <div class="mobile-menu-divider"></div>
-      <nav>
-        <a href="/position/" onclick="closeMobileMenu()" data-nav="position">Position Paper</a>
-        <a href="/tools" onclick="closeMobileMenu()" data-nav="tools">Tools</a>
-        <a href="/findings" onclick="closeMobileMenu()" data-nav="findings">Findings</a>
-        <a href="/commentary" onclick="closeMobileMenu()" data-nav="commentary">Commentary</a>
-        <a href="/submissions" onclick="closeMobileMenu()" data-nav="submissions">Submissions</a>
-        <a href="/legal" onclick="closeMobileMenu()" data-nav="legal">Use &amp; Privacy</a>
-        <a href="https://lightkey.org" onclick="closeMobileMenu()" data-nav="lightkey">LightKey</a>
-      </nav>
-    </div>
-    <div class="mobile-menu-overlay" id="mobileMenuOverlay" onclick="closeMobileMenu()"></div>
-  `,
-  footer: `
-    <div class="footer-top">
-      <div class="footer-brand">
-        <a href="https://glasscase.org/" class="brand" aria-label="GlassCase home">
-          <svg width="32" height="32" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="footerPrismGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#E8F4F8" stop-opacity="0.9" />
-                <stop offset="50%" stop-color="#4A9FD8" stop-opacity="0.7" />
-                <stop offset="100%" stop-color="#3ABEF9" stop-opacity="0.9" />
-              </linearGradient>
-              <linearGradient id="footerLightBeam" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.8" />
-                <stop offset="100%" stop-color="#4A9FD8" stop-opacity="0.4" />
-              </linearGradient>
-            </defs>
-            <path d="M 28 22 L 42 40 L 28 58 Z" fill="rgba(74, 159, 216, 0.08)" stroke="rgba(74, 159, 216, 0.15)" stroke-width="0.5" opacity="0.4"/>
-            <line x1="8" y1="40" x2="30" y2="40" stroke="url(#footerLightBeam)" stroke-width="2" opacity="0.6" class="shimmer"/>
-            <path d="M 30 20 L 45 40 L 30 60 Z" fill="url(#footerPrismGrad)" stroke="#4A9FD8" stroke-width="1" class="prism-glow"/>
-            <path d="M 32 28 L 42 40 L 32 52" fill="rgba(255, 255, 255, 0.3)"/>
-            <line x1="45" y1="40" x2="72" y2="28" stroke="#4A9FD8" stroke-width="2" opacity="0.85" class="shimmer"/>
-            <line x1="45" y1="40" x2="72" y2="40" stroke="#3ABEF9" stroke-width="2.5" opacity="0.9" class="shimmer"/>
-            <line x1="45" y1="40" x2="72" y2="52" stroke="#F4C430" stroke-width="2" opacity="0.85" class="shimmer"/>
-          </svg>
-          <p class="brand-name"><span class="glass">Glass</span><span class="divider">/</span><span class="case">Case</span></p>
-        </a>
-        <p class="footer-tagline">Making Integrity Visible</p>
-        <p class="footer-tagline">Evidence systems across education and civic-tech, designed for fairness.</p>
-      </div>
-      <div class="footer-section">
-        <h4>Site</h4>
-        <div class="footer-links">
-          <a href="https://glasscase.org/">Home</a>
-          <a href="/position/">Position Paper</a>
-          <a href="https://glasscase.org/#problem">Problem</a>
-          <a href="https://glasscase.org/#available-now">Available Now</a>
-          <a href="https://glasscase.org/#roadmap">Roadmap</a>
-          <a href="/legal">Use &amp; Privacy</a>
-          <a href="#" onclick="if(typeof resetAnalyticsConsent==='function')resetAnalyticsConsent();return false;">Cookie Settings</a>
-        </div>
-      </div>
-      <div class="footer-section">
-        <h4>Projects</h4>
-        <div class="footer-links">
-          <a href="/tools">Tools</a>
-          <a href="/findings">Findings</a>
-          <a href="/commentary">Commentary</a>
-          <a href="/submissions">Submissions</a>
-          <a href="https://lightkey.org">LightKey</a>
-        </div>
-      </div>
-      <div class="footer-section">
-        <h4>Join the Community</h4>
-        <p class="footer-community-note">Updates on evidence systems and civic-legal data/tech.</p>
-        <a href="https://linkedin.com/company/glasscase-org" class="footer-cta">Follow on LinkedIn</a>
+      <div class="family">
+        <span class="family__label">The three sites</span>
+        <a href="https://jayspudvilas.com/">${GC_FAMILY.jay}<span>Jay Spudvilas</span></a>
+        <a href="/" aria-current="true">${GC_FAMILY.glasscase}<span>GlassCase</span></a>
+        <a href="https://lightkey.org/">${GC_FAMILY.lightkey}<span>LightKey</span></a>
+        <a class="site-footer__totop" href="#top">Back to top<svg width="11" height="11" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 9 V1.5 M1.5 5 L5 1.5 L8.5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
       </div>
     </div>
   `
 };
+
+function gcStore(key, value) {
+  try {
+    if (value === undefined) return localStorage.getItem(key);
+    localStorage.setItem(key, value);
+  } catch (e) { /* storage blocked: preferences just won't persist */ }
+  return null;
+}
 
 function gcGetGiscusTheme() {
   return document.documentElement.getAttribute('data-theme') === 'light'
@@ -211,34 +202,35 @@ function gcInitGiscusThemeBridge() {
   }, 150);
 }
 
+function gcCurrentSection() {
+  const path = window.location.pathname;
+  if (path.includes('tools') || path.includes('consideration-matrix') || path.includes('redaction-taxonomy') || path.includes('stress-mapper')) return 'tools';
+  if (path.includes('findings') || path.includes('/articles/')) return 'findings';
+  if (path.includes('commentary')) return 'commentary';
+  if (path.includes('submissions')) return 'submissions';
+  if (path.includes('position')) return 'position';
+  return '';
+}
+
 function injectComponents() {
   const headerEl = document.getElementById('shared-header');
   const mobileMenuEl = document.getElementById('shared-mobile-menu');
   const footerEl = document.getElementById('shared-footer');
 
   if (headerEl) headerEl.outerHTML = COMPONENTS.header;
-  if (mobileMenuEl) mobileMenuEl.outerHTML = COMPONENTS.mobileMenu;
+  if (mobileMenuEl) mobileMenuEl.remove();   // the menu now opens inside the header
   if (footerEl) footerEl.outerHTML = COMPONENTS.footer;
 
-  // Initialize outbound links for the newly injected content
+  // Outbound links in the newly injected markup
   if (typeof initOutboundLinks === 'function') {
     initOutboundLinks();
   }
 
-  // Set active state for mobile menu
-  const currentPath = window.location.pathname;
-  let activeNav = '';
-  if (currentPath === '/' || currentPath === '/index.html') activeNav = 'home';
-  else if (currentPath.includes('tools') || currentPath.includes('consideration-matrix') || currentPath.includes('redaction-taxonomy') || currentPath.includes('stress-mapper')) activeNav = 'tools';
-  else if (currentPath.includes('findings')) activeNav = 'findings';
-  else if (currentPath.includes('commentary')) activeNav = 'commentary';
-  else if (currentPath.includes('submissions')) activeNav = 'submissions';
-  else if (currentPath.includes('position')) activeNav = 'position';
-  else if (currentPath.includes('legal')) activeNav = 'legal';
-
-  if (activeNav) {
-    const activeLink = document.querySelector(".mobile-menu [data-nav='" + activeNav + "']");
-    if (activeLink) activeLink.classList.add('active');
+  // Mark the current section in the nav
+  const section = gcCurrentSection();
+  if (section) {
+    const link = document.querySelector(".site-nav [data-nav='" + section + "']");
+    if (link) link.setAttribute('aria-current', 'page');
   }
 
   gcInitThemeToggle();
@@ -261,43 +253,26 @@ function gcInitThemeToggle() {
       root.removeAttribute('data-theme-transitioning');
     }
 
-    if (theme === 'light') {
-      root.setAttribute('data-theme', 'light');
-      btns.forEach(function(btn) {
-        btn.textContent = '☾';
-        btn.setAttribute('aria-label', 'Switch to dark mode');
-      });
-      try {
-        localStorage.setItem('glasscase-theme', 'light');
-      } catch (_) {}
-    } else {
-      root.removeAttribute('data-theme');
-      btns.forEach(function(btn) {
-        btn.textContent = '☼';
-        btn.setAttribute('aria-label', 'Switch to light mode');
-      });
-      try {
-        localStorage.setItem('glasscase-theme', 'dark');
-      } catch (_) {}
-    }
+    const light = theme === 'light';
+    if (light) root.setAttribute('data-theme', 'light');
+    else root.removeAttribute('data-theme');
+
+    btns.forEach(function(btn) {
+      btn.setAttribute('aria-pressed', String(light));
+    });
+    gcStore('glasscase-theme', light ? 'light' : 'dark');
 
     if (animate) {
       transitionTimer = setTimeout(function() {
         root.removeAttribute('data-theme-transitioning');
-      }, 400);
+      }, 300);
     }
 
     gcSyncGiscusTheme();
   }
 
-  let saved = null;
-  try {
-    saved = localStorage.getItem('glasscase-theme');
-  } catch (_) {
-    saved = null;
-  }
-
-  const initial = saved === 'light' || document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  const saved = gcStore('glasscase-theme');
+  const initial = saved === 'light' || (saved === null && document.documentElement.getAttribute('data-theme') === 'light') ? 'light' : 'dark';
   applyTheme(initial, false);
 
   btns.forEach(function(btn) {
@@ -311,11 +286,21 @@ function gcInitThemeToggle() {
 function gcInitReadingToggle() {
   const btn = document.getElementById('gcReadingToggle');
   if (!btn) return;
+
+  function apply(on) {
+    btn.setAttribute('aria-pressed', String(on));
+    document.body.classList.toggle('reading-relaxed', on);
+  }
+
+  apply(gcStore('glasscase-reading') === 'relaxed');
   btn.addEventListener('click', function() {
-    const pressed = btn.getAttribute('aria-pressed') === 'true';
-    btn.setAttribute('aria-pressed', String(!pressed));
-    document.body.classList.toggle('reading-relaxed', !pressed);
+    const on = btn.getAttribute('aria-pressed') !== 'true';
+    apply(on);
+    gcStore('glasscase-reading', on ? 'relaxed' : 'standard');
   });
 }
 
-document.addEventListener('DOMContentLoaded', injectComponents);
+// On most pages this script sits at the end of <body>, so the placeholders
+// already exist: build the header straight away to avoid a layout jump.
+if (document.getElementById('shared-header') || document.readyState !== 'loading') injectComponents();
+else document.addEventListener('DOMContentLoaded', injectComponents);

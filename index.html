@@ -10,6 +10,7 @@
   <meta name="author" content="Jay Spudvilas (Jayden Spudvilas-Powell)">
   <link rel="icon" type="image/svg+xml" href="/favicon-512.svg" />
   <link rel="canonical" href="https://glasscase.org/" />
+  <meta name="theme-color" content="#0F1730" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
   <meta property="og:title" content="GlassCase® | Making Integrity Visible" />
   <meta property="og:description" content="Civic-tech lab building open, interactive tools that map real administrative and legal pathways in Australia. From PDFs to public maps." />
@@ -36,7 +37,8 @@
   <link rel="me" href="https://linkedin.com/in/jayspudvilas" />
   <link rel="me" href="https://bsky.app/profile/glasscase.org" />
   <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/fonts/fonts.css?v=20261130">
+  <link rel="preload" href="/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts/fonts.css?v=20261130b">
   
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -171,934 +173,245 @@
     ]
   }
   </script>
-  <script>
-  (function() {
-    var t = localStorage.getItem('glasscase-theme');
-    if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
-  })();
-</script>
-<link rel="stylesheet" href="/css/style.css?v=2026-03-15">
-  
-  <style>
-    /* Page-specific styles for Index */
-    /* Hero Section */
-    header.hero {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 32px;
-      padding: 64px 0;
-      border-bottom: 1px solid var(--line);
-      align-items: center;
-    }
-    .hero-visual {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 0;
-    }
-    .hero-visual svg {
-      width: 100%;
-      height: auto;
-      max-width: 300px;
-      display: block;
-      margin: 0 auto;
-    }
-    @media (max-width: 768px) {
-      header.hero {
-        grid-template-columns: 1fr;
-        padding: 44px 0 32px;
-        gap: 20px;
-      }
-      .hero-visual {
-        display: flex;
-        justify-content: flex-start;
-        margin-top: 2px;
-        overflow: visible;
-      }
-      .hero-visual svg {
-        width: 100%;
-        max-width: 100%;
-        height: auto;
-        margin: 0;
-      }
-    }
-    
-    .title {
-      font-size: clamp(28px, 6vw, 56px);
-      line-height: 1.1;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      margin-bottom: 16px;
-      overflow-wrap: break-word;
-      text-wrap: balance;
-    }
-    
-    .title i {
-      font-family: 'Spectral', serif;
-      font-style: italic;
-      font-weight: 700;
-      color: var(--transparency-cyan);
-    }
-    
-    .sub {
-      color: var(--slate);
-      font-size: clamp(16px, 3.8vw, 18px);
-      max-width: min(760px, 75ch);
-      line-height: 1.7;
-      margin-top: 0;
-    }
-    .sub + .sub {
-      margin-top: 1em;
-    }
-    
-    .glass-panel {
-      background: radial-gradient(1200px 400px at 0% 0%, rgba(74, 159, 216, 0.15), transparent 60%),
-                  var(--glass-panel-bg);
-      border: 1px solid rgba(74, 159, 216, 0.3);
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-                  0 18px 60px rgba(0, 0, 0, 0.45);
-      border-radius: 16px;
-      padding: 24px;
-      position: relative;
-      overflow: hidden;
-    }
-    
-    .glass-panel::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: linear-gradient(135deg, 
-        rgba(255, 255, 255, 0.08) 0%, 
-        transparent 50%, 
-        rgba(255, 255, 255, 0.04) 100%);
-      pointer-events: none;
-    }
-    
-    .tagline {
-      font-size: 16px;
-      color: var(--transparency-cyan);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 8px;
-      position: relative;
-      z-index: 1;
-    }
-    
-    .glass-panel p {
-      position: relative;
-      z-index: 1;
-    }
-    
-    .mission-panel {
-      margin-top: 16px;
-    }
+  <script>try{if(localStorage.getItem('glasscase-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="/css/style.css?v=2026-11-30">
 
-    .mission-panel .kv {
-      margin-top: 20px;
-    }
-    
-    /* Prism Logo Visualization */
-    .kv {
-      aspect-ratio: 16/9;
-      border-radius: 12px;
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, rgba(74, 159, 216, 0.15), rgba(58, 190, 249, 0.1));
-      border: 1px solid rgba(74, 159, 216, 0.2);
-    }
-    
-    .kv svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-    }
-    
-    @keyframes shimmer {
-      0%, 100% { opacity: 0.6; }
-      50% { opacity: 1; }
-    }
-    
-    @keyframes prismGlow {
-      0%, 100% { filter: drop-shadow(0 0 8px rgba(74, 159, 216, 0.4)); }
-      50% { filter: drop-shadow(0 0 16px rgba(58, 190, 249, 0.8)); }
-    }
-    
-    .shimmer {
-      animation: shimmer 3s ease-in-out infinite;
-    }
-    
-    .prism-glow {
-      animation: prismGlow 4s ease-in-out infinite;
-    }
-    
-    /* Sections */
-    section {
-      padding: 48px 0;
-      border-bottom: 1px solid var(--line);
-    }
-    
-    h2 {
-      font-family: 'Spectral', serif;
-      font-size: 36px;
-      font-weight: 700;
-      color: var(--ice-blue);
-      margin-bottom: 12px;
-      font-style: italic;
-    }
-    
-    p.lead {
-      color: var(--slate);
-      max-width: 880px;
-      font-size: 17px;
-      line-height: 1.7;
-      margin-top: 0;
-    }
-    p.lead + p.lead {
-      margin-top: 1em;
-    }
-
-    .founder-intro {
-      display: flex;
-      gap: 24px;
-      align-items: center;
-      margin-top: 8px;
-      margin-bottom: 32px;
-    }
-
-    .founder-portrait {
-      flex: 0 0 auto;
-      width: clamp(120px, 18vw, 160px);
-      aspect-ratio: 1 / 1;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 1px solid rgba(74, 159, 216, 0.35);
-      background: rgba(26, 31, 46, 0.5);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-    }
-
-    .founder-portrait img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .founder-bio {
-      flex: 1 1 auto;
-      min-width: 0;
-    }
-
-    .gc-reveal {
-      opacity: 0;
-      transform: translateY(10px) scale(0.985);
-      transition: opacity 650ms ease, transform 850ms cubic-bezier(0.2, 0.8, 0.2, 1);
-      will-change: opacity, transform;
-    }
-
-    .founder-portrait.gc-reveal {
-      transform: translateX(-10px) scale(0.96);
-    }
-
-    .gc-reveal.is-visible {
-      opacity: 1;
-      transform: none;
-    }
-
-    @media (max-width: 720px) {
-      .founder-intro {
-        flex-direction: column;
-        gap: 16px;
-        align-items: flex-start;
-      }
-
-      .founder-portrait {
-        width: 156px;
-      }
-    }
-    
-    /* Grid Cards */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-      margin-top: 24px;
-    }
-    
-    .card {
-      background: var(--bg-card);
-      border: 1px solid rgba(74, 159, 216, 0.25);
-      border-radius: 14px;
-      padding: 20px;
-      transition: all 0.3s ease;
-    }
-    
-    .card:hover {
-      border-color: var(--transparency-cyan);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(58, 190, 249, 0.15);
-    }
-    
-    .card h3 {
-      font-size: 18px;
-      margin-bottom: 8px;
-      color: var(--ice-blue);
-      font-weight: 700;
-    }
-    
-    .meta {
-      font-size: 12px;
-      color: var(--slate);
-      margin-bottom: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    
-    .dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--transparency-cyan);
-      margin-right: 8px;
-      animation: shimmer 3s ease-in-out infinite;
-    }
-    
-    /* Tools Grid */
-    .tools {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
-      margin-top: 24px;
-    }
-    
-    .tool {
-      background: var(--bg-card);
-      border: 1px solid rgba(74, 159, 216, 0.25);
-      border-radius: 12px;
-      padding: 18px;
-      transition: all 0.3s ease;
-    }
-    
-    .tool:hover {
-      border-color: var(--glass-blue);
-      background: var(--bg-secondary);
-      transform: translateY(-2px);
-    }
-    
-    .tool h4 {
-      font-size: 16px;
-      margin-bottom: 6px;
-      color: var(--ice-blue);
-      font-weight: 700;
-    }
-    
-    .tool .who {
-      color: var(--transparency-cyan);
-      font-size: 12px;
-      margin: 6px 0;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-    }
-    
-    .tool .value {
-      font-size: 14px;
-      color: var(--text-primary);
-      line-height: 1.6;
-    }
-    
-    /* Roadmap */
-    .road {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      margin-top: 24px;
-    }
-    
-    @media (max-width: 900px) {
-      .road {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-    
-    @media (max-width: 600px) {
-      .road {
-        grid-template-columns: 1fr;
-      }
-    }
-    
-    .step {
-      background: var(--bg-card);
-      border: 1px dashed rgba(74, 159, 216, 0.4);
-      border-radius: 12px;
-      padding: 16px;
-      transition: all 0.3s ease;
-    }
-    
-    .step:hover {
-      border-color: var(--transparency-cyan);
-      border-style: solid;
-    }
-    
-    .step .when {
-      font-size: 12px;
-      color: var(--transparency-cyan);
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 8px;
-    }
-    
-    .step p {
-      font-size: 14px;
-      line-height: 1.6;
-      color: var(--text-primary);
-    }
-
-    .step ul,
-    .step ol {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 14px;
-      line-height: 1.6;
-      color: var(--text-primary);
-    }
-
-    .card ul {
-      padding-left: 24px;
-      margin-top: 12px;
-    }
-
-    .step li,
-    .card li {
-      margin: 10px 0;
-      font-size: 13.5px;
-      line-height: 1.5;
-    }
-    
-    .card li a {
-      white-space: nowrap;
-    }
-    
-    .step b {
-      color: var(--ice-blue);
-    }
-    
-    /* Impact Badges */
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 24px;
-    }
-    
-    .badge {
-      background: var(--bg-card);
-      border: 1px solid rgba(74, 159, 216, 0.3);
-      padding: 14px 16px;
-      border-radius: 10px;
-      min-width: 200px;
-      transition: all 0.3s ease;
-      display: block;
-      text-decoration: none;
-      color: inherit;
-    }
-    
-    .badge:hover,
-    .badge:focus {
-      border-color: var(--glass-blue);
-      transform: translateY(-2px);
-    }
-    
-    .badge b {
-      display: block;
-      color: var(--transparency-cyan);
-      font-size: 24px;
-      margin-bottom: 4px;
-      font-weight: 800;
-    }
-    
-    /* Mobile menu styles - moved inside media query for proper scoping */
-    @media (max-width: 768px) {
-      header.hero {
-        grid-template-columns: 1fr;
-      }
-      
-      .title {
-        font-size: 40px;
-      }
-      
-      .card {
-        grid-column: span 12;
-      }
-      
-      .tools {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* LightKey bridge block */
-    .lk-bridge {
-      border-top: 1px solid rgba(61, 122, 138, 0.25);
-      border-bottom: 1px solid rgba(61, 122, 138, 0.25);
-      padding: 60px 0;
-    }
-    .lk-bridge-inner {
-      max-width: 1100px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 56px;
-      align-items: center;
-    }
-    .lk-bridge-content {
-      min-width: 0;
-    }
-    .lk-bridge-preview {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 10px;
-    }
-    .lk-browser-frame {
-      width: 100%;
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.45), 0 2px 8px rgba(0,0,0,0.3);
-      border: 1px solid rgba(255,255,255,0.07);
-    }
-    .lk-browser-bar {
-      background: var(--bg-tertiary);
-      padding: 8px 12px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .lk-browser-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.15);
-    }
-    .lk-browser-url {
-      flex: 1;
-      background: rgba(255,255,255,0.07);
-      border-radius: 4px;
-      height: 18px;
-      margin-left: 8px;
-      display: flex;
-      align-items: center;
-      padding: 0 8px;
-    }
-    .lk-browser-url span {
-      font-size: 0.65rem;
-      color: rgba(255,255,255,0.35);
-      font-family: monospace;
-      letter-spacing: 0.02em;
-    }
-    .lk-browser-frame img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-    .lk-preview-caption {
-      font-size: 0.75rem;
-      color: var(--slate);
-      opacity: 0.6;
-      font-style: italic;
-    }
-    @media (max-width: 768px) {
-      .lk-bridge-inner {
-        grid-template-columns: 1fr;
-        gap: 0;
-        max-width: 640px;
-      }
-      .lk-bridge-preview {
-        display: none;
-      }
-    }
-    .lk-bridge-heading {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-    .lk-bridge-icon {
-      width: 40px;
-      height: 40px;
-      flex-shrink: 0;
-      opacity: 0.9;
-    }
-    .lk-logo-light { display: none; }
-    .lk-logo-dark  { display: inline; }
-    [data-theme="light"] .lk-logo-light { display: inline; }
-    [data-theme="light"] .lk-logo-dark  { display: none; }
-    
-    [data-theme="light"] .lk-browser-dot {
-      background: rgba(0, 0, 0, 0.15);
-    }
-    
-    [data-theme="light"] .lk-browser-url {
-      background: rgba(0, 0, 0, 0.05);
-    }
-    
-    [data-theme="light"] .lk-browser-url span {
-      color: rgba(0, 0, 0, 0.5);
-    }
-    .lk-bridge-title {
-      font-family: 'Spectral', serif;
-      font-size: 36px;
-      font-weight: 700;
-      font-style: italic;
-      color: var(--ice-blue);
-      margin: 0 0 4px;
-      border: none;
-      padding: 0;
-    }
-    .lk-bridge-badge {
-      font-size: 0.75rem;
-      color: var(--slate);
-      letter-spacing: 0.01em;
-      opacity: 0.75;
-      margin: 0;
-    }
-    .lk-bridge-desc {
-      font-size: 0.95rem;
-      color: var(--text-primary);
-      line-height: 1.7;
-      margin-bottom: 24px;
-      opacity: 0.85;
-    }
-    .lk-bridge-cta {
-      display: inline-block;
-      background: var(--accent-primary);
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-      padding: 10px 22px;
-      border-radius: 6px;
-      letter-spacing: 0.02em;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-    .lk-bridge-cta:hover {
-      background: var(--accent-hover);
-      color: #ffffff;
-    }
-  </style>
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
-  
+
   <div id="shared-header"></div>
-  <div id="shared-mobile-menu"></div>
 
-  <main id="content" class="container">
-    <header class="hero">
-      <div>
-        <h1 class="title">From PDFs to <i>public maps</i></h1>
-        <p class="sub">GlassCase® maps how law operates in practice, identifying discretion, delay and review structure across jurisdictions.</p>
-        <p class="sub">Founded by Jay Spudvilas, GlassCase builds civic-legal tools grounded in administrative practice. Public-facing pathway guides are delivered through <a href="https://lightkey.org">LightKey</a>, a GlassCase initiative.</p>
+  <main id="content">
+
+    <section class="home-hero">
+      <div class="home-hero__text">
+        <h1><span class="visually-hidden">GlassCase</span><span aria-hidden="true">Glass<i>/</i><br>Case</span></h1>
+        <p class="tagline-tags"><span class="t-from">From PDFs</span> <span class="t-to">to public maps</span></p>
+        <p class="home-hero__lede">GlassCase® maps how law operates in practice, identifying discretion, delay and review structure across jurisdictions.</p>
+        <p class="home-hero__note">Founded by Jay Spudvilas, GlassCase builds civic-legal tools grounded in administrative practice. Public-facing pathway guides are delivered through <a href="https://lightkey.org">LightKey</a>, a GlassCase initiative.</p>
+        <div class="home-hero__actions">
+          <a href="/tools" class="btn btn-primary">Explore the tools</a>
+          <a href="/position/" class="btn btn-secondary">Read the position paper</a>
+          <span class="home-hero__links">
+            <a href="https://glasscase.substack.com/">Substack</a>
+            <a href="https://linkedin.com/company/glasscase-org">LinkedIn</a>
+            <a href="https://bsky.app/profile/glasscase.org">Bluesky</a>
+          </span>
+        </div>
       </div>
-      <div class="hero-visual" aria-hidden="true">
-        <svg viewBox="0 0 360 160" width="200" height="140" style="display:block;opacity:0.85;" aria-label="GlassCase prism — light dispersed into five diagnostic rays">
-          <defs>
-            <linearGradient id="gc-prism" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#E8F4F8" stop-opacity="0.9"/>
-              <stop offset="50%" stop-color="#4A9FD8" stop-opacity="0.7"/>
-              <stop offset="100%" stop-color="#3ABEF9" stop-opacity="0.9"/>
-            </linearGradient>
-            <style>
-              @keyframes gc-refract {
-                0%, 6% { stroke-dashoffset: 220; opacity: 0; }
-                22% { opacity: 0.85; }
-                52% { stroke-dashoffset: 0; opacity: 0.85; }
-                84% { stroke-dashoffset: 0; opacity: 0.75; }
-                96%, 100% { stroke-dashoffset: 0; opacity: 0; }
-              }
-              .gc-ray {
-                stroke-dasharray: 220;
-                animation: gc-refract 7s ease-in-out infinite;
-              }
-              .gc-ray-mid {
-                stroke-dasharray: 220;
-                animation: gc-refract 7s ease-in-out infinite;
-              }
+      <svg class="mark" viewBox="0 6 140 88" role="img" aria-label="The GlassCase mark: one beam of plain light enters a prism and leaves as three rays, blue, cyan and gold">
+        <path class="mark-beam" d="M9 50 H33" fill="none" stroke-width="12" stroke-linecap="round"/>
+        <path class="mark-prism" d="M45 10 L79 50 L45 50 Z"/>
+        <path class="mark-facet" d="M45 50 L79 50 L45 90 Z"/>
+        <path d="M96.4 38.3 L125.4 18.7" fill="none" stroke="#4A9FD8" stroke-width="12" stroke-linecap="round"/>
+        <path d="M100 50 H131" fill="none" stroke="#3ABEF9" stroke-width="12" stroke-linecap="round"/>
+        <path d="M96.4 61.7 L125.4 81.3" fill="none" stroke="#F4C430" stroke-width="12" stroke-linecap="round"/>
+      </svg>
+    </section>
 
-              @keyframes gc-dotPulse {
-                0%, 42% { r: 0; opacity: 0; }
-                58% { r: 2.2; opacity: 0.9; }
-                84% { r: 2.2; opacity: 0.75; }
-                96%, 100% { r: 0; opacity: 0; }
-              }
-              .gc-dot {
-                animation: gc-dotPulse 7s ease-in-out infinite;
-              }
+    <section class="band tools-band" id="available-now" aria-labelledby="available-title">
+      <div class="wrap">
+        <div class="tools-band__head">
+          <h2 id="available-title">Available now</h2>
+          <a href="/tools">All tools</a>
+        </div>
+        <ul class="cols">
+          <li>
+            <h3>Consideration Matrix</h3>
+            <span class="chip">v0.3</span>
+            <p>Diagnostic tool for mapping mandatory and discretionary considerations in administrative decisions. Built from Peko-Wallsend and Li.</p>
+            <a href="/consideration-matrix">View tool</a>
+          </li>
+          <li>
+            <h3>Redaction Taxonomy</h3>
+            <span class="chip">v0.3</span>
+            <p>Practical coding scheme for analysing FOI redactions and decision quality. Includes FOI Redaction Logic Visualiser.</p>
+            <a href="/redaction-taxonomy">View tool</a>
+          </li>
+          <li>
+            <h3>Institutional Stress Mapper</h3>
+            <span class="chip">v0.1</span>
+            <p>Diagnostic tool for mapping institutional stress signals over time. Score subsystems, detect patterns, identify where deeper inquiry may be warranted.</p>
+            <a href="/stress-mapper">View tool</a>
+          </li>
+          <li>
+            <h3>Findings</h3>
+            <span class="chip">Essays</span>
+            <p>Essays and analysis on administrative law, transparency, and civic technology.</p>
+            <a href="/findings">Read findings</a>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-              @keyframes gc-labelFade {
-                0%, 45% { opacity: 0; transform: translateX(6px); }
-                62% { opacity: 1; transform: translateX(0); }
-                84% { opacity: 1; transform: translateX(0); }
-                96%, 100% { opacity: 0; transform: translateX(-2px); }
-              }
-              .gc-label {
-                animation: gc-labelFade 7s ease-in-out infinite;
-              }
-            </style>
-          </defs>
-          <g transform="translate(-8 0)">
-            <line x1="10" y1="80" x2="60" y2="80" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
-            <polygon points="68,30 128,130 8,130" fill="rgba(15,23,48,0.8)" stroke="url(#gc-prism)" stroke-width="1.2"/>
+    <section class="section wrap" aria-labelledby="paper-title">
+      <div class="banner">
+        <div class="banner__body">
+          <p class="banner__eyebrow">Position paper</p>
+          <h2 id="paper-title">Making Integrity Visible</h2>
+          <p>Why administrative transparency matters, who it affects, and what GlassCase builds to make the system visible. Built on Lessig, Fung, Herd &amp; Moynihan, and Moore.</p>
+        </div>
+        <a href="/position/" class="btn btn-primary">Read the position paper</a>
+      </div>
+    </section>
 
-            <line class="gc-ray" x1="108" y1="56" x2="282" y2="20" stroke="#4A9FD8" stroke-width="1.5" style="animation-delay: 0s;"/>
-            <line class="gc-ray" x1="112" y1="70" x2="282" y2="50" stroke="#3ABEF9" stroke-width="1.5" style="animation-delay: 0.15s;"/>
-            <line class="gc-ray-mid" x1="116" y1="84" x2="282" y2="80" stroke="#8B9DB8" stroke-width="2" style="animation-delay: 0.3s;"/>
-            <line class="gc-ray" x1="120" y1="98" x2="282" y2="110" stroke="#F4C430" stroke-width="1.5" style="animation-delay: 0.45s;"/>
-            <line class="gc-ray" x1="124" y1="112" x2="282" y2="140" stroke="#e86880" stroke-width="1.5" style="animation-delay: 0.6s;"/>
+    <section class="section wrap" id="problem" aria-labelledby="problem-title">
+      <h2 class="section-title" id="problem-title">Problem</h2>
+      <p class="section-lead">People don't see what happens after lodging a Freedom of Information request or challenging an administrative decision. Policymakers can't visualise where discretion lives or where delays cluster. Legal education often centres doctrine rather than procedural design. The result: low trust and slow reform.</p>
+      <ul class="cols cols--2">
+        <li>
+          <h3>Fragmented systems</h3>
+          <p class="meta">Commonwealth and state frameworks</p>
+          <p>Rules live in Acts, policies, ministerial directions and agency manuals. No shared map, no shared language.</p>
+        </li>
+        <li>
+          <h3>Opaque pathways</h3>
+          <p class="meta">What actually happens after you click submit</p>
+          <p>Process steps, tribunal procedures, review timelines and exemption criteria sit out of view, so outcomes remain unpredictable and system design remains invisible to those affected.</p>
+        </li>
+      </ul>
+    </section>
 
-            <circle class="gc-dot" cx="282" cy="20" fill="#4A9FD8" style="animation-delay: 0s;"/>
-            <circle class="gc-dot" cx="282" cy="50" fill="#3ABEF9" style="animation-delay: 0.15s;"/>
-            <circle class="gc-dot" cx="282" cy="80" fill="#8B9DB8" style="animation-delay: 0.3s;"/>
-            <circle class="gc-dot" cx="282" cy="110" fill="#F4C430" style="animation-delay: 0.45s;"/>
-            <circle class="gc-dot" cx="282" cy="140" fill="#e86880" style="animation-delay: 0.6s;"/>
-
-            <g font-family="'DM Sans',sans-serif" font-size="10" font-weight="500" letter-spacing="0.04em">
-              <text class="gc-label" x="296" y="23" fill="#4A9FD8" style="animation-delay: 0s;">PROCESS</text>
-              <text class="gc-label" x="296" y="53" fill="#3ABEF9" style="animation-delay: 0.15s;">DISCRETION</text>
-              <text class="gc-label" x="296" y="83" fill="#8B9DB8" style="animation-delay: 0.3s;">DECISION</text>
-              <text class="gc-label" x="296" y="113" fill="#F4C430" style="animation-delay: 0.45s;">DELAY</text>
-              <text class="gc-label" x="296" y="143" fill="#e86880" style="animation-delay: 0.6s;">REVIEW</text>
-            </g>
-          </g>
+    <section class="section wrap" id="lightkey" aria-labelledby="lightkey-title">
+      <a class="sibling sibling--lightkey" href="https://lightkey.org">
+        <span class="sibling__text">
+          <span class="sibling__kicker">Public accessibility initiative. A GlassCase initiative.</span>
+          <span class="sibling__name" id="lightkey-title">Light<i>Key</i></span>
+          <span class="sibling__desc">Step-by-step pathway guides and accessible process explainers for people interacting with government systems. Designed with particular attention to neurodivergent people and people with disability.</span>
+          <span class="sibling__go">Visit LightKey<svg width="11" height="11" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 8 L8 2 M3.5 2 H8 V6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+        </span>
+        <svg class="sibling__mark" viewBox="4 2 92 94" aria-hidden="true" focusable="false">
+          <path d="M22 86 V50 Q22 20 50 20 Q78 20 78 50 V86" fill="none" stroke="#8B7355" stroke-width="9"/>
+          <path d="M39.5 25 L42.5 8 H57.5 L60.5 25 Z" fill="#9A5530"/>
+          <circle cx="50" cy="14.4" r="2.5" fill="#F5F0E8"/>
+          <path d="M50 14.4 V20.5" fill="none" stroke="#F5F0E8" stroke-width="2" stroke-linecap="round"/>
+          <path d="M35 76 H65" fill="none" stroke="#3D7A8A" stroke-width="6" stroke-linecap="round"/>
+          <path d="M12 88 H88" fill="none" stroke="#5C4D3A" stroke-width="7" stroke-linecap="round"/>
         </svg>
-      </div>
-    </header>
-
-    <section style="padding: 32px 0; border-bottom: 1px solid var(--line);">
-      <a href="/position/" class="tool" style="text-decoration: none; color: inherit; display: block;">
-        <h4>Position Paper — Making Integrity Visible</h4>
-        <div class="value">Why administrative transparency matters, who it affects, and what GlassCase builds to make the system visible. Built on Lessig, Fung, Herd &amp; Moynihan, and Moore.</div>
-        <span style="color: var(--transparency-cyan); font-size: 14px; font-weight: 600; margin-top: 8px; display: inline-block;">Read the position paper →</span>
       </a>
     </section>
 
-    <section id="problem">
-      <h2>Problem</h2>
-      <p class="lead">People don't see what happens after lodging a Freedom of Information request or challenging an administrative decision. Policymakers can't visualise where discretion lives or where delays cluster. Legal education often centres doctrine rather than procedural design. The result: low trust and slow reform.</p>
-      <div class="grid">
-        <div class="card">
-          <h3><span class="dot"></span>Fragmented systems</h3>
-          <div class="meta">Commonwealth and state frameworks</div>
-          <p>Rules live in Acts, policies, ministerial directions and agency manuals. No shared map, no shared language.</p>
-        </div>
-        <div class="card">
-          <h3><span class="dot"></span>Opaque pathways</h3>
-          <div class="meta">What actually happens after you click submit</div>
-          <p>Process steps, tribunal procedures, review timelines and exemption criteria sit out of view, so outcomes remain unpredictable and system design remains invisible to those affected.</p>
-        </div>
-      </div>
+    <section class="section wrap" id="in-development" aria-labelledby="dev-title">
+      <h2 class="section-title" id="dev-title">In development</h2>
+      <p class="section-lead">Tools we're building next:</p>
+      <ul class="rows">
+        <li>
+          <span><b>FOI Process Visualiser</b><span class="rows__desc">Maps each step and delay point in an FOI request using aggregated timelines drawn from agencies and review bodies.</span></span>
+          <span class="rows__for">For transparency journalists, researchers and oversight bodies</span>
+        </li>
+        <li>
+          <span><b>Policy‑Decision Heatmap</b><span class="rows__desc">Shows where discretion or inconsistency clusters so leaders can target reform and briefing obligations.</span></span>
+          <span class="rows__for">For Commonwealth and state departments</span>
+        </li>
+        <li>
+          <span><b>Procedural Fairness Simulator</b><span class="rows__desc">Models how small rule changes affect outcomes using Australian case exemplars. Teaches fairness as system design.</span></span>
+          <span class="rows__for">For universities and VPS training</span>
+        </li>
+        <li>
+          <span><b>Transparency Impact Tracker</b><span class="rows__desc">Scores draft policies for opacity risk using structured text analysis, producing improvement prompts aligned to Australian Government transparency standards.</span></span>
+          <span class="rows__for">For NGOs and policy units</span>
+        </li>
+        <li>
+          <span><b>Legal Decision Explorer</b><span class="rows__desc">Converts rulings into visual narratives that link doctrine to procedure across High Court, Federal Court and tribunal decisions.</span></span>
+          <span class="rows__for">For students and researchers</span>
+        </li>
+      </ul>
     </section>
 
-    <section id="available-now">
-      <h2>Available Now</h2>
-      <div class="tools">
-        <div class="tool">
-          <h4>Consideration Matrix (v0.3)</h4>
-          <div class="value">Diagnostic tool for mapping mandatory and discretionary considerations in administrative decisions. Built from Peko-Wallsend and Li.</div>
-          <a href="/consideration-matrix">View tool →</a>
-        </div>
-        <div class="tool">
-          <h4>Redaction Taxonomy (v0.3)</h4>
-          <div class="value">Practical coding scheme for analysing FOI redactions and decision quality. Includes FOI Redaction Logic Visualiser.</div>
-          <a href="/redaction-taxonomy">View tool →</a>
-        </div>
-        <div class="tool">
-          <h4>Institutional Stress Mapper (v0.1)</h4>
-          <div class="value">Diagnostic tool for mapping institutional stress signals over time. Score subsystems, detect patterns, identify where deeper inquiry may be warranted.</div>
-          <a href="/stress-mapper">View tool →</a>
-        </div>
-        <div class="tool">
-          <h4>Findings</h4>
-          <div class="value">Essays and analysis on administrative law, transparency, and civic technology.</div>
-          <a href="/findings">Read findings →</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="lightkey" class="lk-bridge">
-      <div class="lk-bridge-inner">
-        <div class="lk-bridge-content">
-          <div class="lk-bridge-heading">
-            <svg class="lk-bridge-icon lk-logo-dark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M6 32 L6 18 Q6 6 18 6 Q30 6 30 18 L30 32" stroke="#9ECFDA" stroke-width="1.5" fill="none"/>
-              <path d="M14 6 L15 2 L21 2 L22 6" stroke="#C4956A" stroke-width="1.5" fill="rgba(196,149,106,0.15)"/>
-              <circle cx="18" cy="3.5" r="0.8" fill="#C4956A"/>
-              <line x1="18" y1="4.3" x2="18" y2="5.5" stroke="#C4956A" stroke-width="0.8"/>
-              <line x1="6" y1="32" x2="30" y2="32" stroke="#9ECFDA" stroke-width="1.5"/>
-              <line x1="10" y1="31" x2="26" y2="31" stroke="#9ECFDA" stroke-width="0.6" opacity="0.6"/>
-            </svg>
-            <svg class="lk-bridge-icon lk-logo-light" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M 10 57 L 10 32 Q 10 10 32 10 Q 54 10 54 32 L 54 57" stroke="#5C4D3A" stroke-width="2.5" fill="none"/>
-              <path d="M 25 10 L 27 3 L 37 3 L 39 10" stroke="#9A5530" stroke-width="2" fill="rgba(154,85,48,0.15)"/>
-              <circle cx="32" cy="5" r="1.5" fill="#9A5530"/>
-              <line x1="32" y1="6.5" x2="32" y2="9" stroke="#9A5530" stroke-width="1.2"/>
-              <line x1="16" y1="18" x2="12" y2="24" stroke="#5C4D3A" stroke-width="0.8" opacity="0.3"/>
-              <line x1="48" y1="18" x2="52" y2="24" stroke="#5C4D3A" stroke-width="0.8" opacity="0.3"/>
-              <line x1="10" y1="57" x2="54" y2="57" stroke="#5C4D3A" stroke-width="2.5"/>
-              <line x1="16" y1="55.5" x2="48" y2="55.5" stroke="#3D7A8A" stroke-width="1" opacity="0.5"/>
-            </svg>
-            <div>
-              <h2 class="lk-bridge-title">LightKey</h2>
-              <p class="lk-bridge-badge">Public accessibility initiative · A GlassCase initiative</p>
-            </div>
-          </div>
-          <p class="lk-bridge-desc">Step-by-step pathway guides and accessible process explainers for people interacting with government systems. Designed with particular attention to neurodivergent people and people with disability.</p>
-          <a href="https://lightkey.org" class="lk-bridge-cta">Visit LightKey →</a>
-        </div>
-        <div class="lk-bridge-preview" aria-hidden="true">
-          <div class="lk-browser-frame">
-            <div class="lk-browser-bar">
-              <div class="lk-browser-dot"></div>
-              <div class="lk-browser-dot"></div>
-              <div class="lk-browser-dot"></div>
-              <div class="lk-browser-url"><span>lightkey.org</span></div>
-            </div>
-            <img src="/lightkey-preview.png" alt="Preview of the LightKey.org pathway guide website in a browser frame" width="1200" height="800" loading="lazy" decoding="async">
-          </div>
-          <p class="lk-preview-caption">lightkey.org — live site</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="in-development">
-      <h2>In Development</h2>
-      <p class="lead">Tools we're building next:</p>
-      <div class="tools">
-        <div class="tool">
-          <h4>FOI Process Visualiser</h4>
-          <div class="who">For transparency journalists, researchers and oversight bodies</div>
-          <div class="value">Maps each step and delay point in an FOI request using aggregated timelines drawn from agencies and review bodies.</div>
-        </div>
-        <div class="tool">
-          <h4>Policy‑Decision Heatmap</h4>
-          <div class="who">For Commonwealth and state departments</div>
-          <div class="value">Shows where discretion or inconsistency clusters so leaders can target reform and briefing obligations.</div>
-        </div>
-        <div class="tool">
-          <h4>Procedural Fairness Simulator</h4>
-          <div class="who">For universities and VPS training</div>
-          <div class="value">Models how small rule changes affect outcomes using Australian case exemplars. Teaches fairness as system design.</div>
-        </div>
-        <div class="tool">
-          <h4>Transparency Impact Tracker</h4>
-          <div class="who">For NGOs and policy units</div>
-          <div class="value">Scores draft policies for opacity risk using structured text analysis, producing improvement prompts aligned to Australian Government transparency standards.</div>
-        </div>
-        <div class="tool">
-          <h4>Legal Decision Explorer</h4>
-          <div class="who">For students and researchers</div>
-          <div class="value">Converts rulings into visual narratives that link doctrine to procedure across High Court, Federal Court and tribunal decisions.</div>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2>Why now</h2>
-      <div class="grid">
-        <div class="card">
+    <section class="section wrap" aria-labelledby="why-title">
+      <h2 class="section-title" id="why-title">Why now</h2>
+      <ul class="cols cols--3">
+        <li>
           <h3>Policy tailwind</h3>
-          <div class="meta">Australian Government Data and Digital Government Strategy</div>
+          <p class="meta">Australian Government Data and Digital Government Strategy</p>
           <p><em>Recent Australian Government data and digital strategy documents recognise the need for transparent, accessible public systems.</em></p>
-        </div>
-        <div class="card">
+        </li>
+        <li>
           <h3>Our edge</h3>
-          <div class="meta">Practitioner experience + instructional design</div>
+          <p class="meta">Practitioner experience + instructional design</p>
           <p>Credibility to build tools that are accurate and publicly valuable across FOI, tribunals and policy systems.</p>
-        </div>
-        <div class="card">
+        </li>
+        <li>
           <h3>Position paper published</h3>
-          <div class="meta">Evidence base</div>
+          <p class="meta">Evidence base</p>
           <p>Our position paper sets out the evidence base — drawing on Lessig, Fung, Herd &amp; Moynihan, and Moore — for why diagnostic visibility in administrative systems is infrastructure, not a bonus.</p>
-          <a href="/position/" style="color: var(--transparency-cyan); font-size: 14px; font-weight: 600;">Read it →</a>
-        </div>
-      </div>
+          <a href="/position/">Read it</a>
+        </li>
+      </ul>
     </section>
 
-    <section>
-      <h2>Model</h2>
-      <p class="lead">Open-access tools supported through research collaborations, education programs and limited commissioned work.</p>
-      <div class="grid">
-        <div class="card">
+    <section class="section wrap" aria-labelledby="model-title">
+      <h2 class="section-title" id="model-title">Model</h2>
+      <p class="section-lead">Open-access tools supported through research collaborations, education programs and limited commissioned work.</p>
+      <ul class="cols cols--2">
+        <li>
           <h3>GlassCase.org</h3>
-          <div class="meta">Open tools</div>
+          <p class="meta">Open tools</p>
           <p>Open diagnostic tools and data visualisations for Australian civic-legal systems.</p>
-        </div>
-        <div class="card">
+        </li>
+        <li>
           <h3>Research Collaborations &amp; Applied Work</h3>
-          <div class="meta">Partnerships</div>
+          <p class="meta">Partnerships</p>
           <p>Co-design pilots, applied research and education partnerships that support GlassCase's open tools.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section wrap" id="roadmap" aria-labelledby="roadmap-title">
+      <h2 class="section-title" id="roadmap-title">Roadmap</h2>
+      <ol class="stages">
+        <li>
+          <p class="stages__when">2025–2026 <span class="stages__done">Done</span></p>
+          <p>Core tools launched: Consideration Matrix, Redaction Taxonomy, Institutional Stress Mapper. Senate submissions on FOI reform and emergency declaration oversight.</p>
+        </li>
+        <li>
+          <p class="stages__when">2026</p>
+          <p><a href="https://lightkey.org">LightKey</a> public launch. FOI Process Visualiser. Procedural Fairness Simulator pilot.</p>
+        </li>
+        <li>
+          <p class="stages__when">2027+</p>
+          <p>University and government partnerships. Non-profit formation. Open APIs and cross-jurisdictional scaling.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="band involved" aria-labelledby="involved-title">
+      <div class="wrap">
+        <h2 id="involved-title">Get involved</h2>
+        <p class="section-lead">Ready to make integrity visible?</p>
+        <div class="ways">
+          <a href="mailto:research@glasscase.org" class="way"><b>Collaborate</b><span>Partner with us on research or policy projects</span><em>research@glasscase.org</em></a>
+          <a href="mailto:research@glasscase.org" class="way"><b>Contribute</b><span>Share data, code or design expertise</span><em>research@glasscase.org</em></a>
+          <a href="mailto:research@glasscase.org" class="way"><b>Pilot</b><span>Explore research partnerships or pilot implementations</span><em>research@glasscase.org</em></a>
         </div>
       </div>
     </section>
 
-    <section id="roadmap">
-      <h2>Roadmap</h2>
-      <div class="road">
-        <div class="step">
-          <div class="when">✓ 2025–2026</div>
-          <ul><li>Core tools launched: Consideration Matrix, Redaction Taxonomy, Institutional Stress Mapper. Senate submissions on FOI reform and emergency declaration oversight.</li></ul>
-        </div>
-        <div class="step">
-          <div class="when">2026</div>
-          <ul><li><a href="https://lightkey.org">LightKey</a> public launch. FOI Process Visualiser. Procedural Fairness Simulator pilot.</li></ul>
-        </div>
-        <div class="step">
-          <div class="when">2027+</div>
-          <ul><li>University and government partnerships. Non-profit formation. Open APIs and cross-jurisdictional scaling.</li></ul>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2>Get involved</h2>
-      <p class="lead" style="margin-bottom: 24px;">Ready to make integrity visible?</p>
-      <div class="badges">
-        <a href="mailto:research@glasscase.org" class="badge"><b>Collaborate</b> Partner with us on research or policy projects</a>
-        <a href="mailto:research@glasscase.org" class="badge"><b>Contribute</b> Share data, code or design expertise</a>
-        <a href="mailto:research@glasscase.org" class="badge"><b>Pilot</b> Explore research partnerships or pilot implementations</a>
-      </div>
-    </section>
-
-    <section style="border-bottom: none;">
-      <h2>Founder</h2>
-      <div class="founder-intro">
-        <div class="founder-portrait gc-reveal">
-          <img src="/portrait.png?v=2026-02-19" alt="Jay Spudvilas (Jayden Spudvilas-Powell), public-sector governance and legal-design practitioner" title="Jay Spudvilas — Governance Practitioner & University of Melbourne JD Candidate" width="320" height="426" loading="lazy" decoding="async" />
-        </div>
-        <div class="founder-bio gc-reveal">
-          <p class="lead">Jay Spudvilas is an education leader and administrative process researcher studying the Juris Doctor at the University of Melbourne (2026–2028).</p>
-          <p class="lead">His work draws on twelve years in public education governance: implementing statutory frameworks (OHS Act 2004 (Vic), Disability Standards for Education 2005 (Cth)), building audit-ready evidence systems, navigating administrative compliance, and designing data systems that withstand external review.
-            <span style="display: block; margin-top: 8px; font-size: 14px; color: var(--slate);">
-              Research identity: <a href="https://orcid.org/0009-0000-0945-0380" target="_blank" rel="noopener">ORCID 0009-0000-0945-0380</a>
-            </span>
+    <section class="section wrap" aria-labelledby="founder-title">
+      <h2 class="section-title" id="founder-title">Founder</h2>
+      <div class="founder">
+        <span class="portrait"><img src="/portrait.png?v=2026-02-19" alt="Jay Spudvilas (Jayden Spudvilas-Powell), public-sector governance and legal-design practitioner" title="Jay Spudvilas — Governance Practitioner &amp; University of Melbourne JD Candidate" width="320" height="426" loading="lazy" decoding="async"></span>
+        <div class="founder__bio">
+          <p>Jay Spudvilas is an education leader and administrative process researcher studying the Juris Doctor at the University of Melbourne (2026–2028).</p>
+          <p>His work draws on twelve years in public education governance: implementing statutory frameworks (OHS Act 2004 (Vic), Disability Standards for Education 2005 (Cth)), building audit-ready evidence systems, navigating administrative compliance, and designing data systems that withstand external review.</p>
+          <p class="founder__links">
+            <a href="https://jayspudvilas.com/">jayspudvilas.com</a>
+            <a href="https://orcid.org/0009-0000-0945-0380" target="_blank" rel="noopener">ORCID 0009-0000-0945-0380</a>
           </p>
         </div>
       </div>
-      <div class="grid">
-        <div class="card">
+      <div class="record">
+        <div>
           <h3>Senate Submissions</h3>
-          <div class="meta">2025–2026</div>
+          <p class="meta">2025–2026</p>
           <ul>
             <li>National Emergency Declaration Act 2020 Review — <a href="/ned-act-2020-review-submission-1.pdf" target="_blank" rel="noopener">Submission 1</a></li>
             <li>Freedom of Information Amendment (Reform) Bill 2025 — <a href="/foi-amendment-bill-2025-submission-38.pdf" target="_blank" rel="noopener">Submission 38</a></li>
+            <li>See <a href="/submissions">all submissions</a>.</li>
           </ul>
-          <p style="margin-top: 12px; font-size: 14px;">See <a href="/submissions">all submissions</a>.</p>
         </div>
-        <div class="card">
+        <div>
           <h3>Zenodo Publications</h3>
           <ul>
             <li>Making Integrity Visible: A Position Paper from GlassCase (v1.0) — <a href="https://doi.org/10.5281/zenodo.18814499" target="_blank" rel="noopener">DOI 10.5281/zenodo.18814499</a></li>
@@ -1108,14 +421,12 @@
             <li>GlassCase Institutional Stress Mapper (v0.1) — <a href="https://doi.org/10.5281/zenodo.18522839" target="_blank" rel="noopener">DOI 10.5281/zenodo.18522839</a></li>
           </ul>
         </div>
-        <div class="card">
+        <div>
           <h3>Juris Doctor</h3>
-          <div class="meta">University of Melbourne · 2026–2028</div>
+          <p class="meta">University of Melbourne · 2026–2028</p>
           <p>Administrative law focus. Building the academic foundation for GlassCase's civic transparency mission.</p>
-        </div>
-        <div class="card">
-          <h3>Master of Instructional Leadership</h3>
-          <div class="meta">University of Melbourne</div>
+          <h3 class="record__next">Master of Instructional Leadership</h3>
+          <p class="meta">University of Melbourne</p>
           <p>Dean's Honours List, #1 cohort ranking. Twelve years implementing statutory compliance systems in Victorian public education.</p>
         </div>
       </div>
@@ -1123,21 +434,20 @@
 
   </main>
 
-    <footer>
-        <div id="shared-footer"></div>
-        <div class="footer-bottom">
-            <div class="footer-legal-row">
-                <span class="footer-copyright">© 2025–2026 Jayden Spudvilas-Powell. GlassCase® is his <a href="https://search.ipaustralia.gov.au/trademarks/search/view/2622499" target="_blank" rel="noopener">registered trade mark</a>.</span>
-            </div>
-            <div class="footer-disclaimer-group">
-                <p class="footer-disclaimer">Led by Jay Spudvilas. Built in Australia.</p>
-                <p class="footer-disclaimer">Information only, not legal advice. See <a href="/legal">Use &amp; Privacy</a>.</p>
-                <p class="footer-disclaimer"><a href="https://lightkey.org">LightKey</a> · Public accessibility initiative · <a href="/findings">Findings</a> · <a href="/submissions">Submissions</a></p>
-            </div>
-        </div>
-    </footer>
+  <footer>
+    <div id="shared-footer"></div>
+    <div class="footer-bottom">
+      <div class="footer-legal-row">
+        <span class="footer-copyright">© 2025–2026 Jayden Spudvilas-Powell. GlassCase® is his <a href="https://search.ipaustralia.gov.au/trademarks/search/view/2622499" target="_blank" rel="noopener">registered trade mark</a>.</span>
+      </div>
+      <div class="footer-disclaimer-group">
+        <p class="footer-disclaimer">Led by Jay Spudvilas. Built in Australia.</p>
+        <p class="footer-disclaimer">Information only, not legal advice. See <a href="/legal">Use &amp; Privacy</a>.</p>
+      </div>
+    </div>
+  </footer>
 
-  <script src="/js/main.js?v=2025-12-31"></script>
-  <script src="/js/components.js?v=2026-03-08"></script>
+  <script src="/js/main.js?v=2026-11-30"></script>
+  <script src="/js/components.js?v=2026-11-30"></script>
 </body>
 </html>

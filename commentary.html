@@ -62,7 +62,7 @@
     
     <link rel="icon" type="image/svg+xml" href="/favicon-512.svg">
     <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/fonts/fonts.css?v=20261130">
+    <link rel="stylesheet" href="/fonts/fonts.css?v=20261130b">
     
     <!-- Shared Styles -->
     <script>
@@ -71,250 +71,86 @@
     if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
   })();
 </script>
-<link rel="stylesheet" href="/css/style.css?v=2026-03-15">
-    
-    <style>
-        /* Page-specific styles */
-        main {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 4rem 2rem;
-        }
-
-        h1 {
-            font-family: 'Manrope', system-ui, -apple-system, sans-serif;
-            font-size: 2.5rem;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-            line-height: 1.1;
-            margin-bottom: 1rem;
-            color: var(--ice-blue);
-        }
-
-        .subtitle {
-            font-size: 1.125rem;
-            color: var(--slate);
-            margin-bottom: 1.25rem;
-            line-height: 1.6;
-        }
-
-        .commentary-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-            margin-top: 2rem;
-        }
-
-        .commentary-card {
-            background: linear-gradient(135deg, rgba(26, 31, 46, 0.6), rgba(26, 31, 46, 0.3));
-            border: 1px solid rgba(74, 159, 216, 0.2);
-            border-radius: 14px;
-            padding: 28px;
-            transition: all 0.3s ease;
-            display: flex;
-            flex-direction: column;
-            text-decoration: none;
-            color: inherit;
-        }
-
-        .commentary-card:hover,
-        .commentary-card:focus {
-            border-color: var(--glass-blue);
-            background: linear-gradient(135deg, rgba(26, 31, 46, 0.8), rgba(26, 31, 46, 0.5));
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(58, 190, 249, 0.1);
-        }
-
-        [data-theme="light"] .commentary-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-primary);
-        }
-
-        [data-theme="light"] .commentary-card:hover,
-        [data-theme="light"] .commentary-card:focus {
-            background: var(--bg-card);
-            border-color: var(--border-primary);
-            box-shadow: none;
-        }
-
-        .commentary-meta-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 10px;
-            flex-wrap: wrap;
-        }
-
-        .commentary-topic {
-            font-family: var(--font-mono);
-            font-size: 0.6rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--transparency-cyan);
-            font-weight: 600;
-        }
-
-        .commentary-card h2 {
-            font-size: 1.25rem;
-            margin: 0 0 6px 0;
-            color: var(--ice-blue);
-            font-weight: 700;
-            line-height: 1.3;
-        }
-
-        [data-theme="light"] .commentary-card h2 {
-            color: var(--text-primary);
-        }
-
-        .commentary-date {
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
-            color: var(--slate);
-            margin-bottom: 12px;
-        }
-
-        [data-theme="light"] .commentary-date {
-            color: var(--text-secondary);
-        }
-
-        .commentary-excerpt {
-            font-size: 0.95rem;
-            color: var(--slate);
-            line-height: 1.7;
-            margin: 0 0 auto 0;
-        }
-
-        [data-theme="light"] .commentary-excerpt {
-            color: var(--text-secondary);
-        }
-
-        .commentary-cta {
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
-            font-weight: 600;
-            letter-spacing: 0.05em;
-            color: var(--transparency-cyan);
-            opacity: 0.6;
-            transition: opacity 0.2s;
-            margin-top: 16px;
-        }
-
-        [data-theme="light"] .commentary-topic,
-        [data-theme="light"] .commentary-cta {
-            color: var(--accent-primary);
-        }
-
-        .commentary-card:hover .commentary-cta {
-            opacity: 1;
-        }
-
-        /* Victorian FOI Special edition modifier */
-        .commentary-card.vic-special {
-            border-top: 2px solid rgba(244, 196, 48, 0.55);
-        }
-
-        [data-theme="light"] .commentary-card.vic-special {
-            border-top: 2px solid rgba(180, 130, 20, 0.65);
-        }
-
-        .pill-vic {
-            display: inline-block;
-            width: fit-content;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.7rem;
-            font-weight: 500;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--gold-accent);
-            border: 1px solid rgba(244, 196, 48, 0.4);
-            background: rgba(244, 196, 48, 0.08);
-            padding: 0.38rem 1rem;
-            border-radius: 2rem;
-            text-decoration: none;
-            line-height: 1;
-        }
-
-        [data-theme="light"] .pill-vic {
-            color: #a67800;
-            border-color: rgba(180, 130, 20, 0.45);
-            background: rgba(244, 196, 48, 0.12);
-        }
-
-        @media (max-width: 768px) {
-            .commentary-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+<link rel="stylesheet" href="/css/style.css?v=2026-11-30">
 </head>
 <body>
     <a class="skip-link" href="#content">Skip to content</a>
 
     <!-- These placeholders are automatically filled by /js/components.js -->
     <div id="shared-header"></div>
-    <div id="shared-mobile-menu"></div>
 
     <main id="content">
-        <h1>Commentary</h1>
-        <p class="subtitle">Short-form analysis of administrative law, transparency systems and institutional design. Each edition examines a single concept, pattern or reform through the lens of how public decision-making is structured.</p>
-        <p class="subtitle" style="margin-top: 0; margin-bottom: 2rem;">For the full evidence base and argument, see the <a href="/position/">position paper</a>. Commentary below addresses individual concepts and developments.</p>
-        
-        <div class="commentary-grid">
-            <a class="commentary-card vic-special" href="/commentary/edition-5-record-vs-decision">
-                <div class="commentary-meta-row">
-                    <span class="pill-primary">Edition 5</span>
-                    <span class="pill-vic">VIC &middot; Special</span>
-                    <span class="commentary-topic">FOI &amp; Transparency</span>
-                </div>
-                <h2>Where Section 39 Stops</h2>
-                <div class="commentary-date">May 2026</div>
-                <p class="commentary-excerpt">A Victorian FOI Special Edition on the <em>Smeaton</em> line of authority. Section 39 of the <em>FOI Act</em> (Vic) can correct a record. It cannot reach the decision that formed around it.</p>
-                <span class="commentary-cta">Read →</span>
-            </a>
+        <header class="page-head">
+            <h1>Commentary</h1>
+            <div class="page-head__side">
+                <p class="page-head__lede">Short-form analysis of administrative law, transparency systems and institutional design. Each edition examines a single concept, pattern or reform through the lens of how public decision-making is structured.</p>
+            </div>
+        </header>
 
-            <a class="commentary-card" href="/commentary/edition-4-design-missing-layer">
-                <div class="commentary-meta-row">
-                    <span class="pill-primary">Edition 4</span>
-                    <span class="commentary-topic">FOI &amp; Transparency</span>
+        <div class="wrap">
+            <p class="page-note">For the full evidence base and argument, see the <a href="/position/">position paper</a>. Commentary below addresses individual concepts and developments.</p>
+            <div class="index">
+            <a class="index__item index__item--special" href="/commentary/edition-5-record-vs-decision">
+                <div class="index__meta">
+                    <div class="index__pills"><span class="pill-primary">Edition 5</span><span class="pill-special">VIC · Special</span></div>
+                    <span class="index__topic">FOI &amp; Transparency</span>
+                    <span class="index__date">May 2026</span>
                 </div>
-                <h2>When Design Is the Missing Layer</h2>
-                <div class="commentary-date">March 2026</div>
-                <p class="commentary-excerpt">The final edition examines whether design can close the gap between legal obligation and institutional behaviour in Commonwealth FOI decision-making.</p>
-                <span class="commentary-cta">Read →</span>
-            </a>
-
-            <a class="commentary-card" href="/commentary/edition-3-when-review-cant-reach">
-                <div class="commentary-meta-row">
-                    <span class="pill-primary">Edition 3</span>
-                    <span class="commentary-topic">FOI &amp; Transparency</span>
+                <div class="index__main">
+                    <h2>Where Section 39 Stops</h2>
+                    <p>A Victorian FOI Special Edition on the <em>Smeaton</em> line of authority. Section 39 of the <em>FOI Act</em> (Vic) can correct a record. It cannot reach the decision that formed around it.</p>
+                    <span class="index__go">Read</span>
                 </div>
-                <h2>When Review Can't Reach</h2>
-                <div class="commentary-date">February 2026</div>
-                <p class="commentary-excerpt">Patrick v Australian Information Commissioner exposed a structural gap between administrative capacity and legal remedy. When IC review can't reach, the accountability chain breaks at the final link.</p>
-                <span class="commentary-cta">Read →</span>
             </a>
-
-            <a class="commentary-card" href="/commentary/edition-2-reasons-decisions">
-                <div class="commentary-meta-row">
-                    <span class="pill-primary">Edition 2</span>
-                    <span class="commentary-topic">FOI &amp; Transparency</span>
+            <a class="index__item" href="/commentary/edition-4-design-missing-layer">
+                <div class="index__meta">
+                    <div class="index__pills"><span class="pill-primary">Edition 4</span></div>
+                    <span class="index__topic">FOI &amp; Transparency</span>
+                    <span class="index__date">March 2026</span>
                 </div>
-                <h2>Reasons for Decisions</h2>
-                <div class="commentary-date">February 2026</div>
-                <p class="commentary-excerpt">When an agency refuses an FOI request under s 47E(d), what does the law actually require them to explain?</p>
-                <span class="commentary-cta">Read →</span>
-            </a>
-            
-            <a class="commentary-card" href="/commentary/edition-1-deemed-refusals">
-                <div class="commentary-meta-row">
-                    <span class="pill-primary">Edition 1</span>
-                    <span class="commentary-topic">FOI &amp; Transparency</span>
+                <div class="index__main">
+                    <h2>When Design Is the Missing Layer</h2>
+                    <p>The final edition examines whether design can close the gap between legal obligation and institutional behaviour in Commonwealth FOI decision-making.</p>
+                    <span class="index__go">Read</span>
                 </div>
-                <h2>Deemed Refusals</h2>
-                <div class="commentary-date">January 2026</div>
-                <p class="commentary-excerpt">Under the FOI Act, if an agency doesn't respond within 30 days, the law treats silence as a refusal.</p>
-                <span class="commentary-cta">Read →</span>
             </a>
+            <a class="index__item" href="/commentary/edition-3-when-review-cant-reach">
+                <div class="index__meta">
+                    <div class="index__pills"><span class="pill-primary">Edition 3</span></div>
+                    <span class="index__topic">FOI &amp; Transparency</span>
+                    <span class="index__date">February 2026</span>
+                </div>
+                <div class="index__main">
+                    <h2>When Review Can't Reach</h2>
+                    <p>Patrick v Australian Information Commissioner exposed a structural gap between administrative capacity and legal remedy. When IC review can't reach, the accountability chain breaks at the final link.</p>
+                    <span class="index__go">Read</span>
+                </div>
+            </a>
+            <a class="index__item" href="/commentary/edition-2-reasons-decisions">
+                <div class="index__meta">
+                    <div class="index__pills"><span class="pill-primary">Edition 2</span></div>
+                    <span class="index__topic">FOI &amp; Transparency</span>
+                    <span class="index__date">February 2026</span>
+                </div>
+                <div class="index__main">
+                    <h2>Reasons for Decisions</h2>
+                    <p>When an agency refuses an FOI request under s 47E(d), what does the law actually require them to explain?</p>
+                    <span class="index__go">Read</span>
+                </div>
+            </a>
+            <a class="index__item" href="/commentary/edition-1-deemed-refusals">
+                <div class="index__meta">
+                    <div class="index__pills"><span class="pill-primary">Edition 1</span></div>
+                    <span class="index__topic">FOI &amp; Transparency</span>
+                    <span class="index__date">January 2026</span>
+                </div>
+                <div class="index__main">
+                    <h2>Deemed Refusals</h2>
+                    <p>Under the FOI Act, if an agency doesn't respond within 30 days, the law treats silence as a refusal.</p>
+                    <span class="index__go">Read</span>
+                </div>
+            </a>
+            </div>
         </div>
     </main>
 
@@ -333,7 +169,7 @@
     </footer>
 
     <!-- Shared Logic -->
-    <script src="/js/main.js?v=2025-12-31"></script>
-    <script src="/js/components.js?v=2026-03-08"></script>
+    <script src="/js/main.js?v=2026-11-30"></script>
+    <script src="/js/components.js?v=2026-11-30"></script>
 </body>
 </html>

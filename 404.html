@@ -23,7 +23,7 @@
 
     <link rel="icon" type="image/svg+xml" href="/favicon-512.svg">
     <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/fonts/fonts.css?v=20261130">
+    <link rel="stylesheet" href="/fonts/fonts.css?v=20261130b">
     
     <!-- Shared Styles -->
     <script>
@@ -32,178 +32,40 @@
     if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
   })();
 </script>
-<link rel="stylesheet" href="/css/style.css?v=2026-03-15">
-    
-    <style>
-        main {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 4rem 2rem;
-            min-height: 70vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-        }
-
-        .error-code {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 8rem;
-            font-weight: 700;
-            color: var(--transparency-cyan);
-            line-height: 1;
-            margin-bottom: 1rem;
-            text-shadow: 0 0 40px rgba(58, 190, 249, 0.3);
-        }
-
-        .error-title {
-            font-family: 'Manrope', system-ui, -apple-system, sans-serif;
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--ice-blue);
-            margin-bottom: 1rem;
-            letter-spacing: -0.5px;
-        }
-
-        .error-message {
-            font-size: 1.125rem;
-            color: var(--slate);
-            margin-bottom: 2.5rem;
-            line-height: 1.6;
-            max-width: 600px;
-        }
-
-        .error-actions {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 0.875rem 1.75rem;
-            font-family: 'Manrope', system-ui, -apple-system, sans-serif;
-            font-size: 1rem;
-            font-weight: 600;
-            text-decoration: none;
-            border-radius: 6px;
-            transition: all 0.2s ease;
-            border: 2px solid transparent;
-        }
-
-        .btn-primary {
-            background: var(--transparency-cyan);
-            color: var(--deep-navy);
-        }
-
-        .btn-primary:hover {
-            background: var(--ice-blue);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(58, 190, 249, 0.3);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--ice-blue);
-            border-color: rgba(58, 190, 249, 0.3);
-        }
-
-        .btn-secondary:hover {
-            border-color: var(--transparency-cyan);
-            background: rgba(58, 190, 249, 0.1);
-        }
-
-        .helpful-links {
-            margin-top: 3rem;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(58, 190, 249, 0.15);
-        }
-
-        .helpful-links h2 {
-            font-family: 'Manrope', system-ui, -apple-system, sans-serif;
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--slate);
-            margin-bottom: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .link-list {
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-            align-items: center;
-        }
-
-        .link-list a {
-            color: var(--transparency-cyan);
-            text-decoration: none;
-            font-size: 1rem;
-            transition: color 0.2s ease;
-        }
-
-        .link-list a:hover {
-            color: var(--ice-blue);
-            text-decoration: underline;
-        }
-
-        @media (max-width: 640px) {
-            .error-code {
-                font-size: 5rem;
-            }
-
-            .error-title {
-                font-size: 1.5rem;
-            }
-
-            .error-message {
-                font-size: 1rem;
-            }
-
-            .error-actions {
-                flex-direction: column;
-                width: 100%;
-            }
-
-            .btn {
-                width: 100%;
-            }
-        }
-    </style>
+<link rel="stylesheet" href="/css/style.css?v=2026-11-30">
 </head>
 <body>
     <a class="skip-link" href="#content">Skip to content</a>
 
     <!-- These placeholders are automatically filled by /js/components.js -->
     <div id="shared-header"></div>
-    <div id="shared-mobile-menu"></div>
 
-    <main id="content">
-        <div class="error-code">404</div>
-        <h1 class="error-title">Page Not Found</h1>
-        <p class="error-message">
-            The page you're looking for doesn't exist. It may have been moved, renamed, or never existed in the first place.
-        </p>
-
-        <div class="error-actions">
-            <a href="https://glasscase.org/" class="btn btn-primary">Go to Homepage</a>
-            <a href="javascript:history.back()" class="btn btn-secondary">Go Back</a>
-        </div>
-
-        <div class="helpful-links">
-            <h2>Explore GlassCase</h2>
-            <div class="link-list">
+    <main id="content" class="nf-main">
+        <div class="nf-card">
+            <p class="nf-label">Error 404</p>
+            <h1 class="nf-title">Page Not Found</h1>
+            <p class="nf-copy">The page you're looking for doesn't exist. It may have been moved, renamed, or never existed in the first place.</p>
+            <div class="nf-links">
+                <a href="/" class="btn btn-primary">Go to Homepage</a>
+                <a href="javascript:history.back()" class="btn btn-secondary">Go Back</a>
+            </div>
+            <nav class="nf-more" aria-label="Explore GlassCase">
                 <a href="/tools">Tools</a>
                 <a href="/findings">Findings</a>
                 <a href="/commentary">Commentary</a>
                 <a href="/submissions">Submissions</a>
                 <a href="/position/">Position Paper</a>
-                <a href="/legal">Use, Privacy & Legal</a>
-            </div>
+                <a href="/legal">Use, Privacy &amp; Legal</a>
+            </nav>
         </div>
+        <svg class="mark" viewBox="0 6 140 88" aria-hidden="true" focusable="false">
+            <path class="mark-beam" d="M9 50 H33" fill="none" stroke-width="12" stroke-linecap="round"/>
+            <path class="mark-prism" d="M45 10 L79 50 L45 50 Z"/>
+            <path class="mark-facet" d="M45 50 L79 50 L45 90 Z"/>
+            <path d="M96.4 38.3 L125.4 18.7" fill="none" stroke="#4A9FD8" stroke-width="12" stroke-linecap="round"/>
+            <path d="M100 50 H131" fill="none" stroke="#3ABEF9" stroke-width="12" stroke-linecap="round"/>
+            <path d="M96.4 61.7 L125.4 81.3" fill="none" stroke="#F4C430" stroke-width="12" stroke-linecap="round"/>
+        </svg>
     </main>
 
     <footer>
@@ -221,7 +83,7 @@
     </footer>
 
     <!-- Shared Logic -->
-    <script src="/js/main.js?v=2025-12-31"></script>
-    <script src="/js/components.js?v=2026-03-08"></script>
+    <script src="/js/main.js?v=2026-11-30"></script>
+    <script src="/js/components.js?v=2026-11-30"></script>
 </body>
 </html>
