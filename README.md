@@ -1,4 +1,4 @@
-# GlassCase™
+# GlassCase®
 
 **Making Integrity Visible.**
 
@@ -28,4 +28,4 @@ Individual tools and papers may carry their own DOIs — cite the specific work 
 
 Jay Spudvilas (Jayden Spudvilas-Powell) — ORCID [0009-0000-0945-0380](https://orcid.org/0009-0000-0945-0380)
 
-GlassCase™ is a trade mark of Jayden Spudvilas-Powell.
+GlassCase® is a registered trade mark of Jayden Spudvilas-Powell (Australian trade mark no. 2622499).
