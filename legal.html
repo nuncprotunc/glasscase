@@ -265,6 +265,53 @@
                 font-size: 2rem;
             }
         }
+        .legal-hero, .legal-body { --lg-text: var(--white); --lg-soft: var(--slate); --lg-line: rgba(74, 159, 216, 0.3); --lg-accent: var(--transparency-cyan); --lg-on-accent: #0b1220; --lg-panel: rgba(26, 31, 46, 0.45); }
+        [data-theme="light"] .legal-hero, [data-theme="light"] .legal-body { --lg-text: var(--text-primary); --lg-soft: var(--text-primary); --lg-line: #c9ced6; --lg-accent: #0a6a9f; --lg-on-accent: #ffffff; --lg-panel: var(--bg-card); }
+
+        /* Navigation aids: notice switcher, at a glance, contents, data table */
+        .notice-switch { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin: 0 0 28px; font-size: 13.5px; font-weight: 600; color: var(--lg-soft); }
+        .notice-switch span { margin-right: 4px; }
+        .notice-switch a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--lg-line); border-radius: 999px; color: var(--lg-text); text-decoration: none; }
+        .notice-switch a:hover { border-color: var(--lg-accent); }
+        .notice-switch a[aria-current] { background: var(--lg-accent); border-color: var(--lg-accent); color: var(--lg-on-accent); }
+        .legal-updated { margin-bottom: 18px; }
+        .legal-glance { margin: 0 0 20px; padding: 1.5rem 1.75rem 0.75rem; border: 1px solid var(--lg-line); border-radius: 14px; background: var(--lg-panel); }
+        .legal-glance h2 { margin: 0 0 0.5rem; font-size: 1.25rem; line-height: 1.3; color: var(--lg-text); }
+        .legal-glance ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); column-gap: 2rem; }
+        .legal-glance li { padding: 0.8rem 0; border-top: 1px solid var(--lg-line); }
+        .legal-glance li p { margin: 0 0 0.2rem; font-size: 15px; line-height: 1.6; color: var(--lg-text); }
+        .legal-glance li a, .legal-toc a { color: var(--lg-accent); font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+        .legal-toc { margin: 0 0 20px; }
+        .legal-toc h2 { margin: 0 0 0.4rem; font-size: 13px; font-weight: 700; color: var(--lg-soft); }
+        .legal-toc ol { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 2px 22px; }
+        .legal-toc a { display: inline-block; padding: 9px 0; }
+        .legal-section h2, .legal-section h3, .legal-table-wrap, .legal-glance { scroll-margin-top: 88px; }
+        .legal-section h3 { margin: 1.5rem 0 0.5rem; font-size: 15.5px; font-weight: 700; line-height: 1.35; color: var(--lg-text); }
+        .legal-section h3 + p { margin-top: 0; }
+        .legal-table-wrap { margin: 1rem 0 0.5rem; }
+        .legal-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.55; color: var(--lg-text); }
+        .legal-table caption { padding-bottom: 8px; text-align: left; font-weight: 700; font-size: 15px; }
+        .legal-table th, .legal-table td { padding: 12px 14px 12px 0; text-align: left; vertical-align: top; border-top: 1px solid var(--lg-line); font-weight: 400; }
+        .legal-table thead th { font-size: 12.5px; font-weight: 700; color: var(--lg-soft); }
+        .legal-table tbody th { width: 42%; }
+        .legal-table tbody th b { display: block; font-size: 15px; font-weight: 700; }
+        .legal-tag { display: inline-block; margin: 5px 0 6px; padding: 2px 10px; border: 1px solid var(--lg-line); border-radius: 999px; font-size: 12px; font-weight: 600; }
+        .legal-tag--always { background: var(--lg-accent); border-color: var(--lg-accent); color: var(--lg-on-accent); }
+        .legal-what { display: block; }
+        .legal-cookie-btn { min-height: 36px; padding: 2px 14px; border: 1px solid var(--lg-accent); border-radius: 999px; background: transparent; color: var(--lg-accent); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+        .legal-cookie-btn:hover { background: var(--lg-accent); color: var(--lg-on-accent); }
+        .notice-switch a:focus-visible, .legal-cookie-btn:focus-visible, .legal-glance a:focus-visible, .legal-toc a:focus-visible { outline: 3px solid var(--lg-accent); outline-offset: 3px; }
+        @media (max-width: 700px) {
+            .legal-glance { padding: 1.25rem 1.25rem 0.5rem; }
+            .legal-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+            .legal-table, .legal-table tbody, .legal-table tr, .legal-table th, .legal-table td { display: block; width: auto; }
+            .legal-table tr { padding: 14px 0; border-top: 1px solid var(--lg-line); }
+            .legal-table th, .legal-table td { padding: 0; border: 0; }
+            .legal-table tbody th { width: auto; }
+            .legal-table caption { display: block; }
+            .legal-table td { margin-top: 8px; }
+            .legal-table td::before { content: attr(data-label); display: block; font-size: 12.5px; font-weight: 700; color: var(--lg-soft); }
+        }
     </style>
 </head>
 <body>
@@ -276,9 +323,33 @@
         <h1>Use, Privacy &amp; Legal</h1>
         <p class="legal-hero-sub">Plain-English notes on how this site works. This page explains what the content is (and isn't), how analytics are used, and the basics on copyright, reuse and governing law.</p>
         <p class="legal-updated">Last updated: 30 November 2026</p>
+  <nav class="notice-switch" aria-label="Legal notices for each site"><span>Legal notices</span><a href="https://jayspudvilas.com/legal/">jayspudvilas.com</a><a href="https://glasscase.org/legal" aria-current="page">GlassCase</a><a href="https://lightkey.org/legal/">LightKey</a></nav>
     </div>
 
     <main class="legal-body" aria-labelledby="legal-title">
+
+<section class="legal-glance" aria-labelledby="glance-title">
+<h2 id="glance-title">At a glance</h2>
+<ul>
+<li><p>Nothing here is legal advice, and that includes the tools.</p><a href="#s1">Section 1</a></li>
+<li><p>Our writing and tools are free to reuse with credit, under CC BY 4.0. The GlassCase&reg; name and logos and other people&rsquo;s material are not included.</p><a href="#s3">Section 3</a></li>
+<li><p>Analytics are off unless you accept them, and you can change your mind at any time.</p><a href="#choice">Your choice</a></li>
+<li><p>Whatever you choose on the banner, GitHub (the host) and Google Fonts receive your IP address when pages load.</p><a href="#hosting">Hosting and fonts</a></li>
+<li><p>No advertising, no selling data, no profiling.</p><a href="#data">What is collected</a></li>
+<li><p>Questions, corrections or complaints go to research@glasscase.org. We reply within 30 days.</p><a href="#rights">Your rights</a></li>
+</ul>
+</section>
+<nav class="legal-toc" aria-labelledby="toc-title">
+<h2 id="toc-title">On this page</h2>
+<ol>
+<li><a href="#s1">Not legal advice</a></li>
+<li><a href="#s2">Accuracy</a></li>
+<li><a href="#s3">Copyright and reuse</a></li>
+<li><a href="#s4">Privacy and cookies</a></li>
+<li><a href="#s5">Accessibility</a></li>
+<li><a href="#s6">Governing law and contact</a></li>
+</ol>
+</nav>
 
         <div class="legal-card">
 
@@ -312,7 +383,7 @@
                     <p>Content on this site is © 2025–2026 Jayden Spudvilas-Powell (GlassCase).</p>
                     <p>Unless otherwise noted, the written content of this site is licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. You may share and adapt it for any purpose, including commercially, if you credit GlassCase (Jayden Spudvilas-Powell), link to the page you used and say if you made changes. The licence does not cover the GlassCase&reg; name and logos, the site&rsquo;s design, or third-party material, which remain subject to their own terms. The site&rsquo;s source code is available under the <a href="https://github.com/nuncprotunc/glasscase/blob/main/LICENSE" target="_blank" rel="noopener">MIT Licence</a>.</p>
                     <p>Where materials are released under open licences (such as the <a href="/consideration-matrix">Consideration Matrix</a>, <a href="/redaction-taxonomy">Redaction Taxonomy</a> and <a href="/stress-mapper">Institutional Stress Mapper</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), those licence terms apply. Code, data and other materials published on platforms such as <a href="https://docs.github.com/en/site-policy/privacy-policies" target="_blank" rel="noopener">GitHub</a> are governed by the licences stated in those repositories.</p>
-                    <p>This site reproduces and analyses legislation, court decisions and government documents. Commonwealth legislation is reproduced from the <a href="https://www.legislation.gov.au/terms-of-use" target="_blank" rel="noopener">Federal Register of Legislation</a>, which licenses its content under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Other Crown copyright and third-party material is used under the fair dealing provisions of the <a href="https://www.legislation.gov.au/Series/C1968A00063"><em>Copyright Act 1968</em> (Cth)</a> for research, study, criticism or review (ss 40–41), with attribution provided where practicable.</p>
+                    <p><strong>Other people&rsquo;s material.</strong> This site reproduces and analyses legislation, court and tribunal decisions and government documents. Commonwealth legislation is reproduced from the <a href="https://www.legislation.gov.au/terms-of-use" target="_blank" rel="noopener">Federal Register of Legislation</a>, which licenses its content under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. These extracts are not authorised versions. Any other third-party material appears on one of two bases: with the owner&rsquo;s permission or under the licence it was published with; or as a fair dealing for criticism or review under <a href="https://www.legislation.gov.au/Series/C1968A00063" target="_blank" rel="noopener">section 41 of the <em>Copyright Act 1968</em> (Cth)</a>, in which case the work and its author are acknowledged, as that section requires. Copyright in that material stays with its owner, and the CC BY 4.0 licence above does not extend to it. If you reuse it, you need your own basis for doing so. Exceptions such as fair dealing for research or study (section 40) depend on your purpose, not ours. If you own material used here and think it should be credited differently or removed, contact <a href="mailto:research@glasscase.org">research@glasscase.org</a>.</p>
                     <p><strong>Trade marks.</strong> "GlassCase" and the GlassCase® mark are trade marks of Jayden Spudvilas-Powell. GlassCase is a registered trade mark in Australia: trade mark no. <a href="https://search.ipaustralia.gov.au/trademarks/search/view/2622499" target="_blank" rel="noopener">2622499</a> (IP Australia, class 41). Nothing on this page, and no open licence referred to above, grants any right to use these marks.</p>
                     <p>For permission to use content beyond the scope described above, contact <a href="mailto:research@glasscase.org" target="_blank" rel="noopener">research@glasscase.org</a>.</p>
             </section>
@@ -320,27 +391,58 @@
             <section class="legal-section" aria-labelledby="s4">
                 <p class="legal-section-num">Section 4</p>
                 <h2 id="s4">Privacy, analytics &amp; cookies</h2>
-                    <p>This site uses two analytics services: Google Analytics 4, provided by Google, and Ahrefs Web Analytics, provided by Ahrefs. We use them to understand aggregate traffic and usage patterns. We do not use these tools for advertising or behavioural profiling.</p>
-                    <p>You can block all analytics through your browser settings or extensions and lose no functionality. Reading the site does not need cookies; the interactive tools need JavaScript to run.</p>
-                    <p>Google Analytics uses cookies to collect information such as pages viewed, referring sites, approximate location, and device and browser details, and processes your IP address to estimate that location. Ahrefs states that Web Analytics uses no cookies and does not store IP addresses with analytics data. Both load only if you accept analytics. We use this information in aggregate to understand how the site is used and to improve the content. We do not sell personal data, combine analytics data with other data to profile named individuals, or attempt to re-identify people from analytics data.</p>
-                    <p>If you contact us, we will take reasonable steps to delete or de-identify any logs we can associate with you, subject to technical limits and legal record-keeping requirements. These providers may process information on servers outside Australia (for example, in the United States or the European Union). You can learn more about these services in their own privacy materials:</p>
-                    <ul>
-                        <li><a href="https://policies.google.com/privacy">Google Privacy Policy</a></li>
-                        <li><a href="https://ahrefs.com/privacy-policy">Ahrefs Privacy Policy</a></li>
-                    </ul>
-                    <p>Analytics data is processed only with your consent, which you give by accepting analytics on the cookie banner (<a href="https://gdpr-info.eu/art-6-gdpr/" target="_blank" rel="noopener">GDPR Article 6(1)(a)</a>). You can withdraw consent at any time, which stops further collection. The data collected does not include special category data, is not used for profiling, and is used in aggregate form only.</p>
-<p>
-The <a href="https://www.legislation.gov.au/C2004A03712" target="_blank" rel="noopener"><em>Privacy Act 1988</em> (Cth)</a> generally does not apply to individuals and small businesses with an annual turnover of $3 million or less (<a href="https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/organisations/small-business" target="_blank" rel="noopener">OAIC: small business</a>), and we expect this project falls within that exemption. We nonetheless aim to handle personal information in line with the Australian Privacy Principles.</p>
-                    <p>Analytics scripts do not load unless you explicitly accept them via the cookie consent banner presented on your first visit. The default state is decline — no analytics data is collected unless you choose to opt in. You can withdraw consent at any time via the "Cookie Settings" link in the footer, or by blocking cookies through your browser settings or extensions such as uBlock Origin or Privacy Badger.</p>
-<p>This site also saves two settings in your browser&rsquo;s local storage: your analytics choice and your light or dark theme. They stay on your device, are not sent to us and contain no personal information. Clearing this site&rsquo;s data in your browser removes them.</p>
-                    <p>This site links to third-party subscription services (LinkedIn, Substack). Email data provided through those services is governed by their respective privacy policies, not by this notice.</p>
-                    <p>We access and use analytics data in aggregate form only. Google Analytics event data is retained for 14 months. Ahrefs keeps its data in line with its own privacy policy (linked above); we only view aggregate reports. Email correspondence is retained for up to 24 months, unless an ongoing professional relationship exists.</p>
-                    <p>Each site we operate (glasscase.org, lightkey.org, jayspudvilas.com) uses its own separate Google Analytics property. There is no cross-domain tracking and no cross-site aggregation of analytics data.</p>
-                    <p>Although the <a href="https://www.oaic.gov.au/privacy/notifiable-data-breaches/about-the-notifiable-data-breaches-scheme" target="_blank" rel="noopener">Notifiable Data Breaches scheme</a> under <a href="https://www.legislation.gov.au/C2004A03712" target="_blank" rel="noopener">Part IIIC of the <em>Privacy Act</em></a> may not apply to this project directly, we voluntarily commit to notifying affected users of any significant data breach that we become aware of and that is likely to affect their personal information.</p>
-                    <p>This site is not directed at children under 16, and we do not knowingly collect personal information from children.</p>
-                    <p>You can contact us to ask what personal information, if any, we hold about you. If you believe any personal information we hold about you is inaccurate, you can contact us to request correction. If you believe we have handled your personal information in a way that breaches your privacy, you can contact us to make a complaint and we will respond within 30 days.</p>
-                    <p>If the GDPR or a similar law applies to you, you also have the right to access, correct or erase your personal data, to restrict or object to its processing, to data portability, and to withdraw consent at any time without affecting earlier processing. You can also complain to the data protection authority where you live. In Australia, if a privacy concern is not resolved with us, you may be able to complain to the <a href="https://www.oaic.gov.au/" target="_blank" rel="noopener">Office of the Australian Information Commissioner</a>.</p>
-                    <p>We take reasonable steps to protect the personal information we hold. The site is served over HTTPS and has no user accounts or passwords. No method of sending information over the internet is completely secure.</p>
+<p>This site collects as little as it can. The table lists everything, and the notes under it explain each row.</p>
+<div class="legal-table-wrap" id="data">
+<table class="legal-table" role="table">
+<caption>What is collected when you visit</caption>
+<thead><tr role="row"><th scope="col" role="columnheader">What</th><th scope="col" role="columnheader">Why</th><th scope="col" role="columnheader">Kept for</th><th scope="col" role="columnheader">Who receives it</th></tr></thead>
+<tbody>
+<tr role="row"><th scope="row" role="rowheader"><b>Google Analytics 4</b><span class="legal-tag">Only if you accept</span><span class="legal-what">Pages viewed, referring site, approximate location, device and browser. It sets cookies and uses your IP address to estimate location.</span></th><td role="cell" data-label="Why">To see which pages are read and improve them</td><td role="cell" data-label="Kept for">14 months</td><td role="cell" data-label="Who receives it">Google. We see aggregate reports</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><b>Ahrefs Web Analytics</b><span class="legal-tag">Only if you accept</span><span class="legal-what">Page views, referring site, country, device and browser. Ahrefs states that it sets no cookies and does not store IP addresses with this data.</span></th><td role="cell" data-label="Why">To see which pages are read and improve them</td><td role="cell" data-label="Kept for">Set by Ahrefs&rsquo;s policy</td><td role="cell" data-label="Who receives it">Ahrefs. We see aggregate reports</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><b>Hosting by GitHub Pages</b><span class="legal-tag legal-tag--always">Whatever you choose</span><span class="legal-what">Your IP address, logged by GitHub when your browser asks for a page.</span></th><td role="cell" data-label="Why">GitHub&rsquo;s own security</td><td role="cell" data-label="Kept for">Set by GitHub</td><td role="cell" data-label="Who receives it">GitHub. We cannot see these logs</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><b>Google Fonts</b><span class="legal-tag legal-tag--always">Whatever you choose</span><span class="legal-what">Your IP address, the font requested and your browser details, sent when a page loads its typefaces. Google states that it sets no cookies for this.</span></th><td role="cell" data-label="Why">To deliver the typefaces</td><td role="cell" data-label="Kept for">Set by Google</td><td role="cell" data-label="Who receives it">Google</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><b>Email you send</b><span class="legal-tag">Only if you write</span><span class="legal-what">Your name, email address and message.</span></th><td role="cell" data-label="Why">To reply to you</td><td role="cell" data-label="Kept for">Up to 24 months, longer if we keep working together</td><td role="cell" data-label="Who receives it">Our email provider and us</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><b>Settings in your browser</b><span class="legal-tag">On your device</span><span class="legal-what">Your analytics choice and theme.</span></th><td role="cell" data-label="Why">So the site remembers them</td><td role="cell" data-label="Kept for">Until you clear them</td><td role="cell" data-label="Who receives it">Nobody. They never leave your device</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="choice">Your choice</h3>
+<p>Analytics are off until you accept them on the banner. If you decline, or leave the banner alone, neither analytics service loads.</p>
+<p>To change or withdraw your choice, use <button type="button" class="legal-cookie-btn" onclick="if(typeof resetAnalyticsConsent==='function')resetAnalyticsConsent();return false;">Cookie Settings</button> here or in the footer of any page. It clears your saved choice and this site&rsquo;s Google Analytics cookies, then asks you again. No analytics load while you decide.</p>
+<p>Browser cookie settings and content blockers can add protection, but they are not the same as withdrawing consent, and what they do varies. Ahrefs sets no cookies, so blocking cookies alone does not stop it. You can read the site with both services blocked. The interactive tools need JavaScript to run.</p>
+
+<h3 id="analytics">Analytics</h3>
+<p>We use Google Analytics 4, provided by Google, and Ahrefs Web Analytics, provided by Ahrefs, to see which pages people read and to improve them. We do not use them for advertising. We do not sell personal data, combine analytics with other data to profile anyone, or try to re-identify people from it. We look at aggregate reports only.</p>
+<p>Google Analytics sets cookies and processes your IP address to estimate your location. Ahrefs states that Web Analytics sets no cookies and does not store IP addresses with its analytics data. Google Analytics event data is kept for 14 months. Ahrefs keeps its data in line with its own policy.</p>
+<p>Each site we run (jayspudvilas.com, glasscase.org and lightkey.org) has its own Google Analytics property. There is no cross-site tracking, and we do not combine their data.</p>
+
+<h3 id="hosting">Hosting and fonts</h3>
+<p>Two things happen whatever you choose on the banner. This site is hosted on GitHub Pages, and GitHub logs each visitor&rsquo;s IP address for security. The site&rsquo;s typefaces load from Google Fonts, so your browser sends Google your IP address, the font requested and your browser details. Google states that it sets no cookies for font requests. We cannot see either set of logs.</p>
+<p>Google, Ahrefs and GitHub may process information outside Australia, including in the United States and the European Union. Their own policies explain what they do with it:</p>
+<ul>
+<li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></li>
+<li><a href="https://developers.google.com/fonts/faq/privacy" target="_blank" rel="noopener">Google Fonts: privacy and data collection</a></li>
+<li><a href="https://ahrefs.com/privacy-policy" target="_blank" rel="noopener">Ahrefs Privacy Policy</a></li>
+<li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub General Privacy Statement</a></li>
+</ul>
+
+<h3 id="storage">Settings saved in your browser</h3>
+<p>This site saves two settings in your browser&rsquo;s local storage: your analytics choice and your light or dark theme. They stay on your device, are not sent to us and contain no personal information. Clearing this site&rsquo;s data in your browser removes them.</p>
+
+<h3 id="email">Email</h3>
+<p>If you email us, we keep the correspondence for up to 24 months, or longer where we have an ongoing professional relationship. If you ask, we will take reasonable steps to delete or de-identify what we hold about you, subject to technical limits and legal record-keeping requirements.</p>
+<p>This site links to third-party subscription services (LinkedIn, Substack). Email data you give those services is governed by their privacy policies, not by this notice.</p>
+
+<h3 id="rights">Your rights and complaints</h3>
+<p>Wherever you live, you can ask us what personal information we hold about you, ask us to correct or delete it, and withdraw analytics consent at any time. If you think we have mishandled your information, you can complain to us at <a href="mailto:research@glasscase.org">research@glasscase.org</a>. We will respond within 30 days.</p>
+<p>We ask every visitor for consent before analytics load. That is a choice about how this site is run. It is not a statement that any particular law requires it.</p>
+<p>The <a href="https://www.legislation.gov.au/C2004A03712" target="_blank" rel="noopener"><em>Privacy Act 1988</em> (Cth)</a> generally does not apply to individuals and small businesses with an annual turnover of $3 million or less (<a href="https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/organisations/small-business" target="_blank" rel="noopener">OAIC: small business</a>), and we expect this project falls within that exemption. We aim to follow the Australian Privacy Principles anyway. If a privacy concern is not resolved with us, you may be able to complain to the <a href="https://www.oaic.gov.au/" target="_blank" rel="noopener">Office of the Australian Information Commissioner</a>.</p>
+<p>Whether the EU or UK GDPR applies to a visit depends on that law&rsquo;s own tests, such as whether a site is established in, offers goods or services to, or monitors people in those places (<a href="https://gdpr-info.eu/art-3-gdpr/" target="_blank" rel="noopener">Article 3</a>). It does not turn only on where a visitor lives, and this notice does not decide the question. Where the GDPR does apply, consent is the legal basis for analytics (<a href="https://gdpr-info.eu/art-6-gdpr/" target="_blank" rel="noopener">Article 6(1)(a)</a>), you have the rights that law gives you, including access, correction, erasure, restriction, objection and portability, and you can complain to the data protection authority where you live.</p>
+<p>Although the <a href="https://www.oaic.gov.au/privacy/notifiable-data-breaches/about-the-notifiable-data-breaches-scheme" target="_blank" rel="noopener">Notifiable Data Breaches scheme</a> under <a href="https://www.legislation.gov.au/C2004A03712" target="_blank" rel="noopener">Part IIIC of the <em>Privacy Act</em></a> may not apply to this project directly, we commit to telling affected people about any significant data breach we become aware of that is likely to affect their personal information.</p>
+<p>This site is not directed at children under 16, and we do not knowingly collect personal information from children.</p>
+<p>We take reasonable steps to protect the personal information we hold. The site is served over HTTPS and has no user accounts or passwords. No method of sending information over the internet is completely secure.</p>
+
             </section>
 
             <section class="legal-section" aria-labelledby="s5">
@@ -364,7 +466,7 @@ The <a href="https://www.legislation.gov.au/C2004A03712" target="_blank" rel="no
                 <p class="legal-section-num">Section 6</p>
                 <h2 id="s6">Governing law &amp; contact</h2>
                     <p>This site is operated from <a href="https://www.vic.gov.au/" target="_blank" rel="noopener">Victoria</a>, Australia. The law of Victoria governs any disputes or issues arising out of or in connection with this site. Any disputes will be subject to the non-exclusive jurisdiction of the courts of Victoria. We encourage informal resolution of any concerns before formal proceedings.</p>
-                    <p>Tools on this site analyse Commonwealth and state legislation (including the <a href="https://www.legislation.gov.au/C2004A02562/latest/text" target="_blank" rel="noopener"><em>Freedom of Information Act 1982</em> (Cth)</a> and related instruments). References to legislation are for educational purposes only and do not constitute official guidance. Always refer to current legislation and authoritative sources such as the OAIC FOI Guidelines.</p>
+                    <p>Tools on this site analyse Commonwealth and state legislation (including the <a href="https://www.legislation.gov.au/C2004A02562/latest/text" target="_blank" rel="noopener"><em>Freedom of Information Act 1982</em> (Cth)</a> and related instruments). Legislation is quoted here to explain and analyse it. These extracts are not authorised versions and are not official guidance. Always check the current authorised version and authoritative sources such as the OAIC FOI Guidelines.</p>
                     <p>If you have questions or concerns about this notice, you can contact us at <a href="mailto:research@glasscase.org">research@glasscase.org</a>.</p>
                     <p>If any provision of this notice is found to be void or unenforceable, that provision will be severed and the remaining provisions will continue in full force and effect.</p>
                     <p>We may update this notice from time to time. The date at the top of this page shows when it last changed.</p>
