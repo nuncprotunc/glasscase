@@ -62,7 +62,7 @@
     
     <link rel="icon" type="image/svg+xml" href="/favicon-512.svg">
     <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/fonts/fonts.css?v=20261130">
+    <link rel="stylesheet" href="/fonts/fonts.css?v=20261130b">
     
     <!-- Shared Styles -->
     <script>
@@ -71,214 +71,62 @@
     if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
   })();
 </script>
-<link rel="stylesheet" href="/css/style.css?v=2026-03-15">
-    
-    <style>
-        /* Page-specific styles */
-        main {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 4rem 2rem;
-        }
-
-        h1 {
-            font-family: 'Manrope', system-ui, -apple-system, sans-serif;
-            font-size: 2.5rem;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-            line-height: 1.1;
-            margin-bottom: 1rem;
-            color: var(--ice-blue);
-        }
-
-        .subtitle {
-            font-size: 1.125rem;
-            color: var(--slate);
-            margin-bottom: 1.5rem;
-            line-height: 1.6;
-        }
-
-        .inline-nav {
-            font-size: 0.9rem;
-            color: var(--slate);
-            margin-bottom: 2.25rem;
-        }
-
-        .inline-nav a {
-            color: var(--transparency-cyan);
-            text-decoration: none;
-            margin-right: 1.25rem;
-        }
-
-        .inline-nav a:hover {
-            text-decoration: underline;
-        }
-
-        .article-list {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            margin-top: 2rem;
-        }
-
-        .article-card {
-            display: grid;
-            grid-template-columns: 1fr auto;
-            grid-template-rows: auto auto auto auto;
-            gap: 0 24px;
-            align-items: start;
-            background: linear-gradient(135deg, rgba(26, 31, 46, 0.6), rgba(26, 31, 46, 0.3));
-            border: 1px solid rgba(74, 159, 216, 0.2);
-            border-radius: 14px;
-            padding: 28px;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            color: inherit;
-        }
-
-        .article-card:hover,
-        .article-card:focus {
-            border-color: var(--glass-blue);
-            background: linear-gradient(135deg, rgba(26, 31, 46, 0.8), rgba(26, 31, 46, 0.5));
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(58, 190, 249, 0.1);
-        }
-
-        [data-theme="light"] .article-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-primary);
-        }
-
-        [data-theme="light"] .article-card:hover,
-        [data-theme="light"] .article-card:focus {
-            background: var(--bg-card);
-            border-color: var(--border-primary);
-            box-shadow: none;
-        }
-
-        .article-meta-row {
-            grid-column: 1;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 8px;
-            flex-wrap: wrap;
-        }
-
-        .article-category {
-            font-family: var(--font-mono);
-            font-size: 0.6rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--transparency-cyan);
-            font-weight: 600;
-        }
-
-        .article-card h2 {
-            grid-column: 1;
-            color: var(--ice-blue);
-            font-size: 1.25rem;
-            font-weight: 700;
-            margin: 0 0 6px 0;
-            line-height: 1.3;
-        }
-
-        [data-theme="light"] .article-card h2 {
-            color: var(--text-primary);
-        }
-
-        .article-meta {
-            grid-column: 1;
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
-            color: var(--slate);
-            margin-bottom: 12px;
-        }
-
-        .article-excerpt {
-            grid-column: 1;
-            font-size: 0.95rem;
-            color: var(--slate);
-            line-height: 1.7;
-            margin: 0;
-        }
-
-        .article-cta {
-            grid-column: 2;
-            grid-row: 1 / -1;
-            align-self: center;
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
-            font-weight: 600;
-            letter-spacing: 0.05em;
-            color: var(--transparency-cyan);
-            white-space: nowrap;
-            opacity: 0.6;
-            transition: opacity 0.2s;
-        }
-
-        .article-card:hover .article-cta {
-            opacity: 1;
-        }
-
-        @media (max-width: 768px) {
-            .article-card {
-                grid-template-columns: 1fr;
-            }
-
-            .article-cta {
-                grid-column: 1;
-                grid-row: auto;
-                margin-top: 12px;
-            }
-        }
-    </style>
+<link rel="stylesheet" href="/css/style.css?v=2026-11-30">
 </head>
 <body>
     <a class="skip-link" href="#content">Skip to content</a>
 
     <!-- These placeholders are automatically filled by /js/components.js -->
     <div id="shared-header"></div>
-    <div id="shared-mobile-menu"></div>
 
     <main id="content">
-        <h1>Findings</h1>
-        <p class="subtitle">Essays and analysis on administrative law, transparency, and civic technology.</p>
-        <p class="subtitle" style="margin-top: 0.5rem;">The arguments and evidence base underpinning GlassCase®'s work are set out in our <a href="/position/">position paper</a>. The findings below apply and extend that framework to specific questions.</p>
-        
-        <div class="article-list">
-            <a class="article-card" href="/articles/stress-mapper-diagnostic.html">
-                <div class="article-meta-row">
-                    <span class="pill-primary">Essay</span>
-                    <span class="article-category">Institutional Diagnostics</span>
-                </div>
-                <h2>When Institutions Are Under Stress, the Signals Are Already There</h2>
-                <div class="article-meta">February 8, 2026 · 4 min read</div>
-                <p class="article-excerpt">Institutional stress leaves observable traces — FOI refusal spikes, leadership churn, workforce instability. A structured triage tool for reading those signals together.</p>
-                <span class="article-cta">Read →</span>
-            </a>
+        <header class="page-head">
+            <h1>Findings</h1>
+            <div class="page-head__side">
+                <p class="page-head__lede">Essays and analysis on administrative law, transparency, and civic technology.</p>
+            </div>
+        </header>
 
-            <a class="article-card" href="/articles/admin-decisions-fail.html">
-                <div class="article-meta-row">
-                    <span class="pill-primary">Essay</span>
-                    <span class="article-category">Administrative Law</span>
+        <div class="wrap">
+            <p class="page-note">The arguments and evidence base underpinning GlassCase®'s work are set out in our <a href="/position/">position paper</a>. The findings below apply and extend that framework to specific questions.</p>
+            <div class="index">
+            <a class="index__item" href="/articles/stress-mapper-diagnostic.html">
+                <div class="index__meta">
+                    <div class="index__pills"><span class="pill-primary">Essay</span></div>
+                    <span class="index__topic">Institutional Diagnostics</span>
+                    <span class="index__date">February 8, 2026 · 4 min read</span>
                 </div>
-                <h2>Why Administrative Decisions Fail When the Logic Was Right There</h2>
-                <div class="article-meta">December 30, 2025 · 5 min read</div>
-                <p class="article-excerpt">Many administrative decisions fail review because a legally required consideration never appears in the reasons. A map of what must be considered.</p>
-                <span class="article-cta">Read →</span>
-            </a>
-
-            <a class="article-card" href="/articles/redactions-chaotic.html">
-                <div class="article-meta-row">
-                    <span class="pill-primary">Essay</span>
-                    <span class="article-category">FOI &amp; Transparency</span>
+                <div class="index__main">
+                    <h2>When Institutions Are Under Stress, the Signals Are Already There</h2>
+                    <p>Institutional stress leaves observable traces — FOI refusal spikes, leadership churn, workforce instability. A structured triage tool for reading those signals together.</p>
+                    <span class="index__go">Read</span>
                 </div>
-                <h2>Why Redactions Look Chaotic When They're Not</h2>
-                <div class="article-meta">December 28, 2025 · 5 min read</div>
-                <p class="article-excerpt">Most FOI decisions look inconsistent because we never see the logic underneath them. A simple map of FOI logic and how the Redaction Taxonomy surfaces hidden decision pathways.</p>
-                <span class="article-cta">Read →</span>
             </a>
+            <a class="index__item" href="/articles/admin-decisions-fail.html">
+                <div class="index__meta">
+                    <div class="index__pills"><span class="pill-primary">Essay</span></div>
+                    <span class="index__topic">Administrative Law</span>
+                    <span class="index__date">December 30, 2025 · 5 min read</span>
+                </div>
+                <div class="index__main">
+                    <h2>Why Administrative Decisions Fail When the Logic Was Right There</h2>
+                    <p>Many administrative decisions fail review because a legally required consideration never appears in the reasons. A map of what must be considered.</p>
+                    <span class="index__go">Read</span>
+                </div>
+            </a>
+            <a class="index__item" href="/articles/redactions-chaotic.html">
+                <div class="index__meta">
+                    <div class="index__pills"><span class="pill-primary">Essay</span></div>
+                    <span class="index__topic">FOI &amp; Transparency</span>
+                    <span class="index__date">December 28, 2025 · 5 min read</span>
+                </div>
+                <div class="index__main">
+                    <h2>Why Redactions Look Chaotic When They're Not</h2>
+                    <p>Most FOI decisions look inconsistent because we never see the logic underneath them. A simple map of FOI logic and how the Redaction Taxonomy surfaces hidden decision pathways.</p>
+                    <span class="index__go">Read</span>
+                </div>
+            </a>
+            </div>
         </div>
     </main>
 
@@ -297,7 +145,7 @@
     </footer>
 
     <!-- Shared Logic -->
-    <script src="/js/main.js?v=2025-12-31"></script>
-    <script src="/js/components.js?v=2026-03-08"></script>
+    <script src="/js/main.js?v=2026-11-30"></script>
+    <script src="/js/components.js?v=2026-11-30"></script>
 </body>
 </html>

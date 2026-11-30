@@ -104,14 +104,14 @@
     
     <link rel="icon" type="image/svg+xml" href="/favicon-512.svg">
     <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/fonts/fonts.css?v=20261130">
+    <link rel="stylesheet" href="/fonts/fonts.css?v=20261130b">
     <script>
   (function() {
     var t = localStorage.getItem('glasscase-theme');
     if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
   })();
 </script>
-<link rel="stylesheet" href="/css/style.css?v=2026-03-15">
+<link rel="stylesheet" href="/css/style.css?v=2026-11-30">
     <style>
 /* ═══ STRESS MAPPER PAGE-SPECIFIC VARIABLES ═══ */
 :root {
@@ -1559,7 +1559,94 @@ main {
     print-color-adjust: exact;
   }
 }
-</style>
+
+/* ─── Shared design layer (December 2026) ─────────────────────────────
+   Brings this page into the design shared by glasscase.org, lightkey.org
+   and jayspudvilas.com: display type, square panels, heavy rules, pill
+   buttons. Presentation only: no element, script, data or wording on
+   this page changes. Screen only, so printing is exactly as before. */
+@media screen {
+  :root { --font-display: var(--display); }
+  main { max-width: var(--max); padding: 40px var(--gutter) 0; }
+  :root main h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(44px, 6.6vw, 96px);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    color: var(--text);
+    margin-bottom: 18px;
+  }
+  .subtitle { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.45; color: var(--text); max-width: 62ch; }
+  :root main h2 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    margin-top: clamp(48px, 6vw, 72px);
+    padding: 22px 0 0;
+    border-top: 3px solid var(--heavy);
+    border-bottom: 0;
+  }
+  :root main h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; }
+  .thought-piece-cta {
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 20px;
+    border: 2px solid var(--heavy);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text);
+    font: 700 15px/1.2 var(--body);
+    letter-spacing: 0;
+    text-decoration: none;
+  }
+  .thought-piece-cta:hover { background: var(--heavy); border-color: var(--heavy); color: var(--bg); transform: none; }
+  .thought-piece-cta svg { stroke: currentColor; }
+}
+@media screen {
+  .app-header .intro { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.45; color: var(--text); max-width: 62ch; }
+  .app-header { border-bottom: 3px solid var(--heavy); }
+  /* Panels: square, with the heavy line */
+  .unit-bar-inner, .scorer-output, .dash-panel, .meta-card, .modal {
+    border-radius: 0;
+    border: 2px solid var(--heavy);
+  }
+  /* Pieces inside a panel: square */
+  .signal-input, .nt-event, .derived-notice, .demo-notice, .note-preview, .note-list-item,
+  .unit-field input, .unit-field select, .grid-controls input, .modal textarea, .grid-cell { border-radius: 0; }
+  .derived-notice, .demo-notice { border: 0; border-left: 6px solid var(--callout, var(--glass-blue)); }
+  .derived-notice { --callout: var(--baseline); }
+  /* Controls: pills */
+  .btn, .period-chip { border-radius: 999px; font-family: var(--body); font-weight: 700; letter-spacing: 0; }
+  .btn { border-width: 2px; }
+  .tab-btn { font-family: var(--body); font-size: 15px; font-weight: 600; letter-spacing: 0; }
+  .tab-btn .tab-badge { border-radius: 999px; font-family: var(--body); font-weight: 700; letter-spacing: 0; text-transform: none; }
+  /* Labels: plain sentence case in the body face; numbers stay in the mono face */
+  .unit-field label, .signal-input .sig-label, .scorer-breakdown h4, .stress-grid th,
+  .dash-panel h4, .note-list-title, .scorer-gauge .gauge-label, .scorer-gauge .gauge-band,
+  .nt-event .ev-date, .dash-index-band, .dash-trend-label {
+    font-family: var(--body);
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .unit-field label, .scorer-breakdown h4, .dash-panel h4, .note-list-title { font-size: 13.5px; }
+  .meta-heading {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    padding-top: 22px;
+    border-top: 3px solid var(--heavy);
+    border-bottom: 0;
+  }
+}
+    </style>
 </head>
 <body>
     <div id="shared-header"></div>
@@ -2396,7 +2483,7 @@ renderScorer();
 renderGrid();
  </script>
 
-<script src="/js/main.js?v=2025-12-31"></script>
-<script src="/js/components.js?v=2026-03-08"></script>
+<script src="/js/main.js?v=2026-11-30"></script>
+<script src="/js/components.js?v=2026-11-30"></script>
 </body>
 </html>
