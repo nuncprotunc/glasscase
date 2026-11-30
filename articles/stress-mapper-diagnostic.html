@@ -248,6 +248,131 @@
         .back-link:hover {
             color: var(--accent-primary);
         }
+    
+/* ===== Shared design layer (December 2026) =====================================
+   Overprint type and panels for essays and editions: Bricolage headings,
+   square panels, sentence-case labels, and a flat edition banner. */
+article h1,
+.article-header h1 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(36px, 5.6vw, 60px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: var(--text);
+  text-wrap: balance;
+  overflow-wrap: normal;
+}
+.article-meta { color: var(--text-soft); font-weight: 600; }
+.article-header .pill-primary { font: 700 13.5px/1.3 var(--body); }
+.article-header-pills { gap: 8px 10px; }
+.pill-vic,
+[data-theme="light"] .pill-vic {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 2px 12px;
+  border: 2px solid var(--gold-accent);
+  border-radius: 999px;
+  background: var(--gold-accent);
+  color: var(--midnight);
+  font: 700 13.5px/1.3 var(--body);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.article-content h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(26px, 3.4vw, 34px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin: 3rem 0 1rem;
+  text-wrap: balance;
+}
+.article-content h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(20px, 2.2vw, 23px);
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+.article-content blockquote {
+  border: 0;
+  border-left: 6px solid var(--glass-blue);
+  border-radius: 0;
+  background: var(--card);
+}
+
+/* Edition banner: one flat band, the edition number as the large element */
+.ed-banner {
+  margin: 2.5rem 0 3rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: end;
+  gap: 8px 26px;
+  padding: 24px 30px 28px 26px;
+  background: var(--glass-blue);
+  color: var(--midnight);
+  border-radius: 2px;
+}
+.ed-banner--special { background: var(--gold-accent); }
+.ed-banner__num {
+  font: 800 clamp(92px, 15vw, 148px)/0.74 var(--display);
+  letter-spacing: -0.06em;
+}
+.ed-banner__text { min-width: 0; }
+.ed-banner__kicker { display: block; margin-bottom: 10px; font: 700 14.5px/1.2 var(--body); }
+.ed-banner__title {
+  display: block;
+  font: 800 clamp(27px, 3.9vw, 40px)/1 var(--display);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.ed-banner__sub { display: block; margin-top: 10px; font: 600 clamp(15px, 1.6vw, 17px)/1.4 var(--body); }
+@media (max-width: 560px) {
+  .ed-banner { grid-template-columns: minmax(0, 1fr); padding: 20px 22px 24px; }
+  .ed-banner__num { font-size: 84px; }
+}
+
+.inline-banner { border-radius: 2px; }
+.infographic { border: 0; border-radius: 2px; box-shadow: none; }
+.infographic img { border-radius: 2px; }
+.infographic figcaption { font: 600 14px/1.5 var(--body); color: var(--text-soft); }
+
+.hero { border: 0; border-radius: 2px; box-shadow: none; background: var(--card); }
+.hero figcaption { border-top: 0; background: var(--card); color: var(--text-soft); font-weight: 600; }
+
+.update-box {
+  border: 3px solid var(--heavy);
+  border-left-width: 3px;
+  border-radius: 2px;
+  background: transparent;
+}
+.update-box-label {
+  font: 700 15px/1.3 var(--body);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+}
+.subscribe-cta {
+  border: 3px solid var(--heavy);
+  border-radius: 2px;
+  background: transparent;
+  font-weight: 600;
+}
+.sources, .comments { border-top: 3px solid var(--heavy); }
+.sources h3,
+.comments h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(22px, 2.6vw, 28px);
+  letter-spacing: -0.02em;
+  text-transform: none;
+  color: var(--text);
+}
+.back-link { font-weight: 700; color: var(--text); }
     </style>
 </head>
 <body>

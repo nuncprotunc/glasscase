@@ -319,6 +319,45 @@
             .legal-table td { margin-top: 8px; }
             .legal-table td::before { content: attr(data-label); display: block; font-size: 12.5px; font-weight: 700; color: var(--lg-soft); }
         }
+
+        /* ===== Shared design layer (December 2026) =====
+           Left-set page head, Bricolage headings, square panels, sentence-case labels. */
+        :root .legal-hero { max-width: var(--max); padding: 40px var(--gutter) 0; text-align: left; }
+        :root .legal-hero .pill-primary { margin: 0 0 20px; }
+        :root .legal-hero h1 {
+            font-family: var(--display);
+            font-weight: 800;
+            font-size: clamp(44px, 7.2vw, 100px);
+            line-height: 0.92;
+            letter-spacing: -0.04em;
+            color: var(--text);
+            margin: 0 0 22px;
+            text-wrap: balance;
+        }
+        :root .legal-hero-sub { max-width: 720px; margin-inline: 0; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.5; color: var(--text); }
+        :root .legal-updated { color: var(--text-soft); font-weight: 600; }
+        :root .notice-switch { justify-content: flex-start; margin: 24px 0 44px; }
+        :root .notice-switch a { border-width: 2px; }
+        :root .legal-body { max-width: var(--max); padding: 0 var(--gutter) 88px; }
+        :root .legal-glance { border: 3px solid var(--heavy); border-radius: 2px; background: transparent; }
+        :root .legal-glance h2 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 2.6vw, 30px); letter-spacing: -0.02em; }
+        :root .legal-card,
+        :root .legal-card:hover { background: transparent; border: 0; border-top: 3px solid var(--heavy); border-radius: 0; box-shadow: none; padding: 2rem 0 0; }
+        :root .legal-section + .legal-section { border-top: 1px solid var(--rule); }
+        :root .legal-section-num { font: 700 14px/1.3 var(--body); text-transform: none; letter-spacing: 0; color: var(--text-soft); }
+        :root .legal-section h2 {
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: clamp(24px, 3vw, 32px);
+            line-height: 1.08;
+            letter-spacing: -0.025em;
+            color: var(--text);
+        }
+        :root .legal-section p, :root .legal-section li, :root .legal-glance li p { max-width: 74ch; }
+        :root .legal-callout { border: 0; border-left: 6px solid var(--glass-blue); border-radius: 0; background: var(--card); }
+        :root .legal-callout p { color: var(--text); }
+        :root .legal-tag, :root .legal-cookie-btn { border-width: 2px; }
+        @media (max-width: 640px) { :root .legal-card { padding: 1.5rem 0 0; } }
     </style>
 </head>
 <body>
