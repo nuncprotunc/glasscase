@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-AU">
 <head>
-<script src="/js/consent-gate.js?v=20261201b" defer></script>
+<script src="/js/consent-gate.js?v=20261201c" defer></script>
 <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Institutional Stress Mapper v0.1 | GlassCase</title>
@@ -1655,6 +1655,8 @@ main {
 /* Panel headings and labels use the body face, not the page's display h3 */
 :root main :is(.dash-h, .breakdown-title, .note-list-title, .sig-label) { font-family: var(--body); letter-spacing: 0; }
 .scorer-help { max-width: 72ch; margin: 0 0 1.25rem; font-size: 0.9rem; line-height: 1.55; color: var(--text-soft); }
+.sm-storage-note { max-width: 75ch; margin: 0.75rem 0 0; font-size: 0.85rem; line-height: 1.55; color: var(--text-soft); }
+.sm-storage-note a { color: var(--text); }
 
 /* Tabs wrap instead of scrolling sideways on narrow screens */
 .tab-nav { flex-wrap: wrap; overflow-x: visible; }
@@ -1810,6 +1812,7 @@ main {
       <button type="button" class="btn btn-small btn-accent" onclick="exportJSON()" title="Export data as JSON">Export <span aria-hidden="true">↓</span></button>
     </div>
   </div>
+  <p class="sm-storage-note">What you enter is saved in this browser only, and it stays after you close the tab. Nothing is sent to GlassCase. On a shared computer, select Reset when you finish. <a href="/legal#storage">Privacy: saved in your browser</a>.</p>
 </section>
 
 <!-- ═══ TABS ═══ -->
