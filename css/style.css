@@ -1146,3 +1146,102 @@ html[data-theme-transitioning] *::after {
 .site-footer__wcag { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin: 14px 0 0; font-size: 14px; }
 .site-footer__wcag a { display: inline-flex; align-items: center; min-height: 44px; }
 .site-footer__wcag img { display: block; width: 88px; height: 31px; }
+
+/* Glossary ---------------------------------------------------------------- */
+/* Each entry is a <div> holding its term and definition, so the search and the A-Z filter
+   (js/glossary.js) can hide it. The tools stay hidden unless the script runs, so without
+   it the page is simply the two lists. */
+:is(.gloss-tools, .gloss-az, .gloss-section, .gloss > div, .gloss-empty)[hidden] { display: none !important; }
+.gloss-tools { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter) 28px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 32px; }
+.gloss-tools__search { flex: 1 1 280px; max-width: 460px; display: flex; flex-direction: column; gap: 6px; }
+.gloss-tools__label { margin: 0; font-size: 14px; font-weight: 700; }
+.gloss-tools__input {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid var(--heavy);
+  border-radius: 0;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.gloss-tools__help { margin: 0; max-width: 52ch; font-size: 14px; line-height: 1.45; color: var(--text-soft); }
+.gloss-tools__count { flex: 1 0 100%; margin: 0; font-size: 14px; color: var(--text-soft); }
+/* One row of letters that sticks to the top, scrolling sideways on a narrow screen */
+.gloss-az { position: sticky; top: 0; z-index: 40; background: var(--bg); border-block: 1px solid var(--rule); }
+.gloss-az__inner {
+  position: relative;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding: 8px var(--gutter) 8px calc(var(--gutter) - 10px);
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: calc(var(--gutter) - 10px) var(--gutter);
+}
+.gloss-az__inner::-webkit-scrollbar { display: none; }
+.gloss-az button {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+.gloss-az button:hover { background: var(--tint); }
+.gloss-az button[aria-pressed="true"] { background: var(--btn-bg); color: var(--btn-text); }
+/* The ring sits inside the button so the scrolling row cannot clip it, and takes the
+   fill's text colour on the selected letter so it stays visible */
+.gloss-az button:focus-visible { outline-width: 4px; outline-offset: -4px; }
+.gloss-az button[aria-pressed="true"]:focus-visible { outline-color: var(--btn-text); }
+/* The page keeps no top padding for scrolling here. With it, a letter inside the sticky row
+   always counted as covered, so each Tab along the row scrolled the page back up. The
+   clearance sits instead on what lies below the row: the definitions that links jump to,
+   and every control that can take focus (2.4.11). */
+:root:has(.gloss-az) { scroll-padding-top: 0; }
+:root:has(.gloss-az) :is([id], a[href], button, input, select, textarea, summary, [tabindex]):not(.gloss-az *) { scroll-margin-top: 100px; }
+@media (max-width: 1100px) {
+  .gloss-az__inner {
+    padding-right: 48px;
+    scroll-padding-inline-end: 48px;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent);
+  }
+}
+.gloss-lists { padding-block: 8px 56px; }
+.gloss-section { margin-top: 40px; padding-top: 18px; border-top: 3px solid var(--heavy); }
+.gloss-section h2 { margin: 0 0 22px; font-size: clamp(28px, 3vw, 36px); line-height: 1.1; }
+.gloss { margin: 0; max-width: 72ch; }
+.gloss > div + div { margin-top: 18px; }
+.gloss dt { margin: 0; font-size: 18px; font-weight: 700; scroll-margin-top: 84px; }
+.gloss dd { margin: 4px 0 0; font-size: 17px; line-height: 1.6; }
+.gloss dt:target { background: var(--tint); box-shadow: 0 0 0 6px var(--tint); }
+.gloss-empty { margin: 28px 0 0; font-size: 18px; font-weight: 600; }
+.gloss-empty__reset {
+  margin-left: 8px;
+  min-height: 44px;
+  padding: 4px 16px;
+  border: 2px solid var(--heavy);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.gloss__missing { margin: 32px 0 0; }
