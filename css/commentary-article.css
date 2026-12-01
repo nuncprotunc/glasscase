@@ -90,7 +90,9 @@ h1 {
 
 .article-content a {
     color: var(--accent-primary);
-    text-decoration: none;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
 }
 
 .article-content a:hover {
@@ -231,7 +233,9 @@ h1 {
 
 .sources li a {
     color: var(--accent-primary);
-    text-decoration: none;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
 }
 
 .sources li a:hover {
@@ -373,7 +377,7 @@ article h1,
 .inline-banner { border-radius: 2px; }
 .infographic { border: 0; border-radius: 2px; box-shadow: none; }
 .infographic img { border-radius: 2px; }
-.infographic figcaption { font: 600 14px/1.5 var(--body); color: var(--text-soft); }
+.infographic figcaption { font: 600 14px/1.5 var(--body); color: var(--text-soft); background: var(--card); border-top: 0; }
 
 .hero { border: 0; border-radius: 2px; box-shadow: none; background: var(--card); }
 .hero figcaption { border-top: 0; background: var(--card); color: var(--text-soft); font-weight: 600; }
