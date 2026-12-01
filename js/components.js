@@ -123,7 +123,7 @@ const COMPONENTS = {
             <a href="/#problem">Problem</a>
             <a href="/#available-now">Available Now</a>
             <a href="/#roadmap">Roadmap</a>
-            <a href="/legal">Use &amp; Privacy</a>
+            <a href="/legal">Use, Privacy &amp; Legal</a>
             <a href="#" onclick="if(typeof resetAnalyticsConsent==='function')resetAnalyticsConsent();return false;">Cookie Settings</a>
           </div>
           <div class="site-footer__col">
