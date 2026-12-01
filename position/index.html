@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-AU">
 <head>
-<script src="/js/consent-gate.js?v=20261201" defer></script>
+<script src="/js/consent-gate.js?v=20261201b" defer></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Position Paper | GlassCase</title>
@@ -149,7 +149,7 @@
     if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
   })();
 </script>
-<link rel="stylesheet" href="/css/style.css?v=20261201w">
+<link rel="stylesheet" href="/css/style.css?v=20261201x">
 <style>
   :root {
     --gc-deep: var(--bg-secondary);
@@ -638,7 +638,7 @@
     margin-bottom: .65rem;
   }
 
-  .fc h4 { font-size: .88rem; font-weight: 600; margin-bottom: .4rem; color: var(--gc-text); }
+  .fc :is(h3, h4) { font-size: .88rem; font-weight: 600; margin-bottom: .4rem; color: var(--gc-text); }
   .fc p { font-size: .8rem; color: var(--gc-muted); line-height: 1.6; margin-bottom: 0; }
 
   /* ══════════ PRINCIPLES ══════════ */
@@ -659,7 +659,7 @@
     margin-bottom: .4rem;
   }
 
-  .pr h4 { font-size: .84rem; font-weight: 600; margin-bottom: .35rem; color: var(--gc-text); }
+  .pr :is(h3, h4) { font-size: .84rem; font-weight: 600; margin-bottom: .35rem; color: var(--gc-text); }
   .pr p { font-size: .78rem; color: var(--gc-muted); line-height: 1.6; margin-bottom: 0; }
 
   @media (max-width: 560px) { .pr-grid { grid-template-columns: 1fr; } }
@@ -674,7 +674,7 @@
     background: var(--gc-surface);
   }
 
-  .tc h4 { font-size: .92rem; font-weight: 600; margin-bottom: .25rem; }
+  .tc :is(h3, h4) { font-size: .92rem; font-weight: 600; margin-bottom: .25rem; }
 
   .tc-tag {
     font-family: 'JetBrains Mono', monospace;
@@ -700,7 +700,7 @@
     background: var(--gc-surface);
   }
 
-  .eco-item h4 { font-size: .92rem; font-weight: 600; margin-bottom: .25rem; }
+  .eco-item :is(h3, h4) { font-size: .92rem; font-weight: 600; margin-bottom: .25rem; }
   .eco-item p { font-size: .83rem; color: var(--gc-muted); margin-bottom: 0; }
 
   .eco-tag {
@@ -747,7 +747,7 @@
     flex-shrink: 0;
   }
 
-  .obj h4 {
+  .obj :is(h3, h4) {
     font-family: 'DM Serif Display', serif;
     font-size: 1.05rem;
     font-weight: 400;
@@ -767,7 +767,7 @@
     border-radius: 10px;
   }
 
-  .ac h4 { font-size: .83rem; font-weight: 600; margin-bottom: .4rem; color: var(--gc-teal); }
+  .ac :is(h3, h4) { font-size: .83rem; font-weight: 600; margin-bottom: .4rem; color: var(--gc-teal); }
   .ac p { font-size: .8rem; color: var(--gc-muted); margin-bottom: 0; line-height: 1.6; }
 
   @media (max-width: 560px) { .ag { grid-template-columns: 1fr; } }
@@ -1056,14 +1056,24 @@
   :root .ev summary { font: 700 14.5px/1.3 var(--body); letter-spacing: 0; color: var(--text); }
   :root .ev-box, :root .ev-box p { font-size: 14px; color: var(--text); }
   :root :is(.fc-num, .pr-num) { font-family: var(--display); font-weight: 800; letter-spacing: -0.03em; color: var(--glass-blue); }
-  :root :is(.fc h4, .pr h4, .tc h4, .eco-item h4, .ac h4) { font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: -0.01em; color: var(--text); }
+  :root :is(.fc :is(h3, h4), .pr :is(h3, h4), .tc :is(h3, h4), .eco-item :is(h3, h4), .ac :is(h3, h4)) { font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: -0.01em; color: var(--text); }
   :root :is(.fc p, .pr p, .tc p, .eco-item p, .ac p, .obj p) { color: var(--text); font-size: 0.95rem; }
   :root :is(.tc-tag, .eco-tag, .obj-q) { font: 700 13.5px/1.3 var(--body); letter-spacing: 0; text-transform: none; }
   :root .obj-q { color: var(--gold-accent); }
+  /* Card headings are h3 (one level under the section h2), styled as before */
+  :root .s :is(.fc, .pr, .tc, .eco-item, .obj, .ac) h3 { margin-top: 0; line-height: 1.2; }
+  /* Measured against the real background (WCAG 1.4.3, 1.4.11): diagram arrows,
+     the break mark, the "Not visible" bar and the big numerals */
+  :root .diagram .d-arr { opacity: 1; color: var(--text-soft); }
+  :root .d-brk { color: #F49AAB; }
+  :root[data-theme="light"] .d-brk { color: #B42345; }
+  :root .tl-hid { opacity: 1; color: #F49AAB; }
+  :root[data-theme="light"] .tl-hid { color: #B42345; }
+  :root[data-theme="light"] :is(.fc-num, .pr-num) { color: #1F6FA8; }
   :root[data-theme="light"] .obj-q { color: #7A5A00; }
   :root[data-theme="light"] .eco-tag--public, :root[data-theme="light"] .tc-a .tc-tag { color: #7A5A00; }
   :root .obj-q::before { border-radius: 0; }
-  :root .obj h4 { font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: -0.015em; color: var(--text); }
+  :root .obj :is(h3, h4) { font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: -0.015em; color: var(--text); }
   :root .bound-item { color: var(--text); font-size: 0.95rem; border-bottom-color: var(--rule); }
   :root .closing p { font-family: var(--display); font-weight: 600; font-size: clamp(20px, 2.2vw, 26px); line-height: 1.25; letter-spacing: -0.015em; color: var(--text); }
   :root .closing .note { font-size: 13.5px; font-weight: 600; color: var(--text-soft); border-top: 3px solid var(--heavy); }
@@ -1313,17 +1323,17 @@
   <div class="fg">
     <div class="fc">
       <div class="fc-num">1</div>
-      <h4>Patterns become visible.</h4>
+      <h3>Patterns become visible.</h3>
       <p>Where do redactions cluster? Which agencies miss deadlines? Where is discretion exercised without legally required considerations? Diagnostic tools turn scattered anecdotes into evidence.</p>
     </div>
     <div class="fc">
       <div class="fc-num">2</div>
-      <h4>Pressure points become clear.</h4>
+      <h3>Pressure points become clear.</h3>
       <p>Reformers, journalists, and oversight bodies can focus on the parts of the system that are actually failing — not just the parts that make headlines.</p>
     </div>
     <div class="fc">
       <div class="fc-num">3</div>
-      <h4>Agencies can improve.</h4>
+      <h3>Agencies can improve.</h3>
       <p>Diagnosis is not punishment. When an agency can see where its own processes are breaking, it can fix them. Visibility serves the system, not just its critics.</p>
     </div>
   </div>
@@ -1380,32 +1390,32 @@
   <div class="pr-grid">
     <div class="pr">
       <div class="pr-num">1</div>
-      <h4>Make what is hidden visible.</h4>
+      <h3>Make what is hidden visible.</h3>
       <p>If a process affects people, they should be able to see how it works — the rules, the timelines, the discretion points, and the review options.</p>
     </div>
     <div class="pr">
       <div class="pr-num">2</div>
-      <h4>Work from real data.</h4>
+      <h3>Work from real data.</h3>
       <p>Every tool is built from legislation, case law, or publicly available administrative data. No tool is released without a traceable evidence base.</p>
     </div>
     <div class="pr">
       <div class="pr-num">3</div>
-      <h4>Open by default.</h4>
+      <h3>Open by default.</h3>
       <p>Tools and frameworks are freely available. Research outputs are published with DOIs through Zenodo. Policy submissions are on the public record.</p>
     </div>
     <div class="pr">
       <div class="pr-num">4</div>
-      <h4>Map the system, not the person.</h4>
+      <h3>Map the system, not the person.</h3>
       <p>GlassCase maps how decisions are structured. It does not profile individuals, track personal data, or predict specific outcomes.</p>
     </div>
     <div class="pr">
       <div class="pr-num">5</div>
-      <h4>Design for the people affected.</h4>
+      <h3>Design for the people affected.</h3>
       <p>If a tool only makes sense to lawyers, it hasn't finished its job. Public translations are delivered through LightKey.</p>
     </div>
     <div class="pr">
       <div class="pr-num">6</div>
-      <h4>Name what you don't know.</h4>
+      <h3>Name what you don't know.</h3>
       <p>Where evidence is limited, we say so. We use version numbers because tools improve. v0.1 means functional but early.</p>
     </div>
   </div>
@@ -1425,22 +1435,22 @@
   <div class="t-stack">
     <div class="tc tc-t">
       <span class="tc-tag">Available now · v0.3</span>
-      <h4>Consideration Matrix</h4>
+      <h3>Consideration Matrix</h3>
       <p>Maps mandatory and discretionary considerations in administrative decisions. Built from <em>Peko-Wallsend</em> and <em>Li</em>. Shows what the statute required against what appeared in reasons.</p>
     </div>
     <div class="tc tc-t">
       <span class="tc-tag">Available now · v0.3</span>
-      <h4>Redaction Taxonomy</h4>
+      <h3>Redaction Taxonomy</h3>
       <p>Structured coding scheme for analysing FOI redactions and decision quality. Includes the FOI Redaction Logic Visualiser for mapping exemption pathways.</p>
     </div>
     <div class="tc tc-t">
       <span class="tc-tag">Available now · v0.1</span>
-      <h4>Institutional Stress Mapper</h4>
+      <h3>Institutional Stress Mapper</h3>
       <p>Maps institutional stress signals over time. Score subsystems, detect patterns, identify where deeper inquiry may be needed — before crisis.</p>
     </div>
     <div class="tc tc-a">
       <span class="tc-tag">In development</span>
-      <h4>FOI Process Visualiser · Policy-Decision Heatmap · Procedural Fairness Simulator</h4>
+      <h3>FOI Process Visualiser · Policy-Decision Heatmap · Procedural Fairness Simulator</h3>
       <p>Next-generation tools: map each delay point in an FOI request, show where discretion clusters across departments, and model how small rule changes affect outcomes.</p>
     </div>
   </div>
@@ -1470,17 +1480,17 @@
   <div class="eco">
     <div class="eco-item eco-item--diag">
       <span class="eco-tag eco-tag--diag">Diagnostic layer</span>
-      <h4><a href="https://glasscase.org">GlassCase.org</a></h4>
+      <h3><a href="https://glasscase.org">GlassCase.org</a></h3>
       <p>Open tools that map how administrative decisions are made — where discretion lives, where delays cluster, where redactions are applied. For researchers, oversight bodies, journalists, and policy designers.</p>
     </div>
     <div class="eco-item eco-item--public">
       <span class="eco-tag eco-tag--public">Public layer</span>
-      <h4><a href="https://lightkey.org">LightKey.org</a></h4>
+      <h3><a href="https://lightkey.org">LightKey.org</a></h3>
       <p>Step-by-step pathway guides for people who deal with government processes. Designed to be clear and navigable, with particular attention to neurodivergent people and people with disability. A GlassCase initiative.</p>
     </div>
     <div class="eco-item eco-item--principle">
       <span class="eco-tag eco-tag--principle">Founding principle</span>
-      <h4><a href="https://jayspudvilas.com">Fairness by Design</a></h4>
+      <h3><a href="https://jayspudvilas.com">Fairness by Design</a></h3>
       <p>How a process is designed shapes whether it is fair. Making a process visible is the first step to making it fair. Making the <em>system</em> visible is the step that makes reform possible.</p>
     </div>
   </div>
@@ -1499,25 +1509,25 @@
 
   <div class="obj">
     <div class="obj-q">Objection</div>
-    <h4>"Isn't this what auditors and ombudsmen already do?"</h4>
+    <h3>"Isn't this what auditors and ombudsmen already do?"</h3>
     <p>Oversight bodies play a critical role. But they work case by case, with limited resources, and often after harm has occurred. GlassCase builds diagnostic infrastructure — tools that make patterns visible across many cases at once, so that oversight bodies, journalists, and researchers have better evidence to work with. It supports oversight. It does not replace it.</p>
   </div>
 
   <div class="obj">
     <div class="obj-q">Objection</div>
-    <h4>"Won't this undermine trust in government?"</h4>
+    <h3>"Won't this undermine trust in government?"</h3>
     <p>This assumes trust is built by keeping problems out of view. It is not. A health system that publishes its error rates and shows how it is reducing them earns more trust than one that claims it makes no errors. The same applies to administrative systems.</p>
   </div>
 
   <div class="obj">
     <div class="obj-q">Objection</div>
-    <h4>"Agencies already publish annual reports and statistics."</h4>
+    <h3>"Agencies already publish annual reports and statistics."</h3>
     <p>They do. But aggregate numbers tell you how many decisions were made — not whether they were made well. An agency can process 95% of FOI requests "on time" while routinely over-redacting, ignoring mandatory considerations, or issuing decisions that cannot withstand review. GlassCase measures decision quality, not just throughput.</p>
   </div>
 
   <div class="obj">
     <div class="obj-q">Objection</div>
-    <h4>"People might misuse diagnostic tools."</h4>
+    <h3>"People might misuse diagnostic tools."</h3>
     <p>This assumes complexity is a useful filter. It is not. Complexity filters out people who do not already know how the system works — not people with weak arguments. If making the system visible increases scrutiny, that tells us the real level of concern was always higher. GlassCase maps the system, not the person.</p>
   </div>
 
@@ -1539,27 +1549,27 @@
 
   <div class="pr-grid">
     <div class="pr">
-      <h4>Researchers &amp; academics</h4>
+      <h3>Researchers &amp; academics</h3>
       <p>Structured diagnostic tools and DOI-registered frameworks for studying administrative decision-making.</p>
     </div>
     <div class="pr">
-      <h4>Oversight bodies</h4>
+      <h3>Oversight bodies</h3>
       <p>Maps of where discretion, delay, and redaction patterns cluster across agencies and jurisdictions.</p>
     </div>
     <div class="pr">
-      <h4>Policy workers</h4>
+      <h3>Policy workers</h3>
       <p>Evidence for reform design. Senate Submission 38 demonstrates applied use in legislative consultation.</p>
     </div>
     <div class="pr">
-      <h4>Legal practitioners</h4>
+      <h3>Legal practitioners</h3>
       <p>Case-law-grounded frameworks that link doctrine to procedure. Built for practice and teaching.</p>
     </div>
     <div class="pr">
-      <h4>Journalists</h4>
+      <h3>Journalists</h3>
       <p>Open tools for investigating how administrative decisions are structured across agencies.</p>
     </div>
     <div class="pr">
-      <h4>General public</h4>
+      <h3>General public</h3>
       <p>Plain-language pathway guides via LightKey that show how government processes work and what your rights are at each step.</p>
     </div>
   </div>
@@ -1574,19 +1584,19 @@
 
   <div class="ag">
     <div class="ac">
-      <h4>Policymakers</h4>
+      <h3>Policymakers</h3>
       <p>Require agencies to publish structured decision data — not just aggregate statistics. Make the reasoning behind decisions reviewable, not just the outcomes.</p>
     </div>
     <div class="ac">
-      <h4>Oversight bodies</h4>
+      <h3>Oversight bodies</h3>
       <p>Adopt diagnostic tools that measure decision quality, not just volume. Use pattern-level evidence to identify systemic failures before they require individual complaints to surface.</p>
     </div>
     <div class="ac">
-      <h4>Researchers</h4>
+      <h3>Researchers</h3>
       <p>Study the link between process design and access to justice. If clearer systems produce more complaints, the real level of concern was always higher.</p>
     </div>
     <div class="ac">
-      <h4>Agencies</h4>
+      <h3>Agencies</h3>
       <p>Treat legibility as part of your public value — not a compliance afterthought. A process citizens cannot follow fails its own purpose, no matter how correctly it is administered.</p>
     </div>
   </div>
@@ -1639,15 +1649,15 @@
 
   <div class="ag" style="grid-template-columns:1fr 1fr 1fr;">
     <div class="ac">
-      <h4>Collaborate</h4>
+      <h3>Collaborate</h3>
       <p>Partner on research or policy projects.</p>
     </div>
     <div class="ac">
-      <h4>Contribute</h4>
+      <h3>Contribute</h3>
       <p>Share data, code, or design expertise.</p>
     </div>
     <div class="ac">
-      <h4>Pilot</h4>
+      <h3>Pilot</h3>
       <p>Explore institutional partnerships.</p>
     </div>
   </div>
@@ -1697,7 +1707,7 @@
   </div>
 </footer>
 
-<script src="/js/main.js?v=2026-11-30"></script>
+<script src="/js/main.js?v=2026-12-01"></script>
 <script src="/js/components.js?v=20261201"></script>
 </body>
 </html>

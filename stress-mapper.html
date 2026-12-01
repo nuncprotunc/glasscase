@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-AU">
 <head>
-<script src="/js/consent-gate.js?v=20261201" defer></script>
+<script src="/js/consent-gate.js?v=20261201b" defer></script>
 <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Institutional Stress Mapper v0.1 | GlassCase</title>
@@ -111,7 +111,7 @@
     if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
   })();
 </script>
-<link rel="stylesheet" href="/css/style.css?v=20261201w">
+<link rel="stylesheet" href="/css/style.css?v=20261201x">
     <style>
 /* ═══ STRESS MAPPER PAGE-SPECIFIC VARIABLES ═══ */
 :root {
@@ -551,7 +551,7 @@ main {
   min-width: 200px;
 }
 
-.scorer-breakdown h4 {
+.scorer-breakdown :is(h3, h4) {
   font-family: var(--font-mono);
   font-size: 0.6rem;
   letter-spacing: 0.1em;
@@ -700,17 +700,14 @@ main {
   color: var(--text-muted) !important;
 }
 
-[data-theme="light"] .stress-grid td:first-child {
+[data-theme="light"] .stress-grid th[scope="row"] {
   color: var(--text-primary) !important;
 }
 
-[data-theme="light"] .stress-grid td:first-child .sub-detail {
+[data-theme="light"] .stress-grid th[scope="row"] .sub-detail {
   color: var(--text-secondary) !important;
 }
 
-[data-theme="light"] .grid-cell {
-  color: var(--text-primary) !important;
-}
 
 [data-theme="light"] .derived-notice {
   color: var(--text-secondary) !important;
@@ -846,13 +843,6 @@ main {
   transition: opacity 0.2s;
 }
 
-.stress-grid th:hover .th-remove {
-  opacity: 0.7;
-}
-
-.stress-grid th .th-remove:hover {
-  opacity: 1;
-}
 
 .stress-grid td {
   padding: 0.4rem;
@@ -860,7 +850,7 @@ main {
   border-bottom: 1px solid rgba(255,255,255,0.04);
 }
 
-.stress-grid td:first-child {
+.stress-grid th[scope="row"] {
   text-align: left;
   font-size: 0.78rem;
   color: var(--white);
@@ -868,7 +858,7 @@ main {
   padding-left: 0.6rem;
 }
 
-.stress-grid td:first-child .sub-detail {
+.stress-grid th[scope="row"] .sub-detail {
   font-size: 0.62rem;
   color: rgba(255,255,255,0.3);
   font-weight: 300;
@@ -886,7 +876,6 @@ main {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 500;
-  color: rgba(255,255,255,0.8);
   position: relative;
   -webkit-user-select: none;
   user-select: none;
@@ -1051,7 +1040,6 @@ main {
   white-space: nowrap;
 }
 
-.heat-cell:hover .h-tip { opacity: 1; }
 
 .heat-legend {
   display: flex;
@@ -1216,7 +1204,7 @@ main {
   border-radius: 12px;
 }
 
-.dash-panel h4 {
+.dash-panel :is(h3, h4) {
   font-family: var(--font-mono);
   font-size: 0.6rem;
   letter-spacing: 0.1em;
@@ -1477,7 +1465,7 @@ main {
 @media print {
   /* Hide everything except dashboard content */
   .disclaimer-banner, .app-header, .unit-bar, .tab-nav,
-  .app-footer, .modal-overlay, .demo-notice,
+  .app-footer, .modal-overlay, #note-modal, .demo-notice,
   #shared-header, #shared-mobile-menu, #shared-footer,
   footer .footer-bottom, nav,
   #panel-scorer, #panel-grid, #panel-heatbar, #panel-narrative { display: none !important; }
@@ -1537,7 +1525,7 @@ main {
     break-inside: avoid;
   }
 
-  .dash-panel h4 {
+  .dash-panel :is(h3, h4) {
     color: #555 !important;
   }
 
@@ -1625,15 +1613,15 @@ main {
   .tab-btn { font-family: var(--body); font-size: 15px; font-weight: 600; letter-spacing: 0; }
   .tab-btn .tab-badge { border-radius: 999px; font-family: var(--body); font-weight: 700; letter-spacing: 0; text-transform: none; }
   /* Labels: plain sentence case in the body face; numbers stay in the mono face */
-  .unit-field label, .signal-input .sig-label, .scorer-breakdown h4, .stress-grid th,
-  .dash-panel h4, .note-list-title, .scorer-gauge .gauge-label, .scorer-gauge .gauge-band,
+  .unit-field label, .signal-input .sig-label, .scorer-breakdown :is(h3, h4), .stress-grid th,
+  .dash-panel :is(h3, h4), .note-list-title, .scorer-gauge .gauge-label, .scorer-gauge .gauge-band,
   .nt-event .ev-date, .dash-index-band, .dash-trend-label {
     font-family: var(--body);
     font-weight: 700;
     letter-spacing: 0;
     text-transform: none;
   }
-  .unit-field label, .scorer-breakdown h4, .dash-panel h4, .note-list-title { font-size: 13.5px; }
+  .unit-field label, .scorer-breakdown :is(h3, h4), .dash-panel :is(h3, h4), .note-list-title { font-size: 13.5px; }
   .meta-heading {
     font-family: var(--display);
     font-weight: 800;
@@ -1654,19 +1642,122 @@ main {
   [data-theme="light"] .btn-accent:hover { background: #1F6FA8; border-color: #1F6FA8; color: #FFFFFF; }
   [data-theme="light"] .tab-btn .tab-badge-tool { color: #1F6FA8; border-color: #1F6FA8; }
 }
+
+/* ─── Accessibility layer (WCAG 2.2 AA, December 2026) ──────────────────
+   Every control on this tool is a real button, so it works from the
+   keyboard; text keeps 4.5:1 in both themes; the light theme gets light
+   panels; nothing needs a mouse hover. */
+
+/* Band inks: text versions of the band colours. Fills keep the band colours. */
+:root { --ink-baseline: #6FBF8F; --ink-elevated: #E0B25A; --ink-acute: #E48A6E; --ink-chronic: #E07A7A; --sm-border: rgba(232, 244, 248, 0.5); }
+[data-theme="light"] { --ink-baseline: #2C6447; --ink-elevated: #7A5200; --ink-acute: #A33A1E; --ink-chronic: #8B2E2E; --sm-border: #7A8698; }
+
+/* Panel headings and labels use the body face, not the page's display h3 */
+:root main :is(.dash-h, .breakdown-title, .note-list-title, .sig-label) { font-family: var(--body); letter-spacing: 0; }
+.scorer-help { max-width: 72ch; margin: 0 0 1.25rem; font-size: 0.9rem; line-height: 1.55; color: var(--text-soft); }
+
+/* Tabs wrap instead of scrolling sideways on narrow screens */
+.tab-nav { flex-wrap: wrap; overflow-x: visible; }
+.tab-panel[hidden] { display: none; }
+.tab-panel:focus-visible { outline-offset: 6px; }
+
+/* Period chips: two buttons in one pill */
+.period-chip { display: inline-flex; align-items: stretch; padding: 0; border-color: var(--sm-border); }
+.period-chip__pick, .chip-remove, .th-remove, .note-preview, .note-list-item {
+  -webkit-appearance: none; appearance: none; margin: 0; font-family: inherit; line-height: inherit; color: inherit; cursor: pointer;
+}
+.period-chip__pick { font-size: inherit; font-weight: inherit; background: transparent; border: 0; border-radius: 999px; padding: 0.45rem 0.25rem 0.45rem 0.85rem; min-height: 32px; }
+.period-chip .chip-remove { opacity: 1; margin: 0; background: transparent; border: 0; border-radius: 999px; min-width: 32px; min-height: 32px; padding: 0 0.6rem 0 0.35rem; display: inline-flex; align-items: center; justify-content: center; color: var(--text-soft); font-size: 1rem; line-height: 1; }
+.period-chip .chip-remove:hover { color: var(--ink-chronic); }
+[data-theme="light"] .period-chip.active { color: #1F6FA8; border-color: #1F6FA8; }
+
+/* Scorer cards */
+.signal-input .sig-label { margin: 0 0 0.2rem; font-size: 0.75rem; line-height: 1.35; }
+.signal-input .sig-weight { color: var(--text-soft); font-weight: 400; }
+.signal-input .sig-sublabel { margin: 0 0 0.6rem; color: var(--text-soft); }
+.score-btn { border-color: var(--sm-border); }
+.score-btn.selected { border-width: 2px; }
+:root:not([data-theme="light"]) .score-btn.selected[data-score="0"] { border-color: var(--ink-baseline); }
+:root:not([data-theme="light"]) .score-btn.selected[data-score="1"] { border-color: var(--ink-elevated); }
+:root:not([data-theme="light"]) .score-btn.selected[data-score="2"] { border-color: var(--ink-acute); }
+:root:not([data-theme="light"]) .score-btn.selected[data-score="3"] { border-color: var(--ink-chronic); }
+[data-theme="light"] .score-btn { background: #FFFFFF; }
+[data-theme="light"] .score-btn.selected[data-score="1"] { border-color: #B45309; }
+.score-labels { font-size: 0.65rem; color: var(--text-soft); }
+[data-theme="light"] .signal-input { background: var(--card); border-color: var(--line); }
+[data-theme="light"] .scorer-output { background: var(--card); }
+.note-add-row { margin-top: 0.6rem; }
+.btn.note-add { font-size: 0.7rem; }
+.note-preview { display: block; width: 100%; text-align: left; border: 0; border-left: 3px solid var(--note-accent, var(--line)); color: var(--text-soft); }
+[data-theme="light"] .note-preview { background: #FFFFFF; }
+
+/* Unit bar and grid fields */
+.unit-field input::placeholder, .grid-controls input::placeholder, .modal textarea::placeholder { color: #8B9DB8; opacity: 1; }
+[data-theme="light"] :is(.unit-field input, .grid-controls input, .modal textarea)::placeholder { color: #5B6577; }
+[data-theme="light"] :is(.grid-controls input, .modal textarea) { background: #FFFFFF; color: var(--text); border-color: var(--sm-border); }
+.grid-controls { align-items: flex-start; }
+.grid-controls .period-add-group { flex-wrap: wrap; gap: 0.5rem; }
+.grid-label { font-size: 13.5px; font-weight: 700; color: var(--text-soft); }
+.grid-hint { flex: 1 1 320px; margin: 0.2rem 0 0 0.5rem; font-size: 0.8rem; line-height: 1.5; color: var(--text-soft); }
+.form-msg { flex-basis: 100%; margin: 0; font-size: 0.85rem; color: var(--text-soft); }
+.form-msg:empty { display: none; }
+.form-msg.is-error { color: var(--ink-chronic); font-weight: 600; }
+
+/* Grid: row headers, cell buttons with readable digits on every band fill */
+.stress-grid th[scope="row"] { font-family: var(--body); text-transform: none; letter-spacing: 0; font-weight: 500; text-align: left; color: var(--text); }
+.stress-grid th[scope="row"] .sub-detail { color: var(--text-soft); font-weight: 400; }
+.grid-cell { border: 0; padding: 0; font-family: var(--font-mono); cursor: pointer; }
+.grid-cell[data-band="0"] { background: #3a7d5c; color: #FFFFFF; }
+.grid-cell[data-band="1"] { background: #c49a3c; color: #0F1730; }
+.grid-cell[data-band="2"] { background: #c45a3c; color: #000000; }
+.grid-cell[data-band="3"] { background: #8b2e2e; color: #FFFFFF; }
+.grid-cell.has-note::after { background: currentColor; opacity: 1; }
+.stress-grid th .th-label { vertical-align: middle; }
+.stress-grid th .th-remove { opacity: 1; margin-left: 0.2rem; min-width: 26px; min-height: 26px; padding: 0; border: 0; border-radius: 999px; background: transparent; display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; font-size: 0.95rem; line-height: 1; color: var(--ink-chronic); }
+
+/* Notes list */
+.note-list { list-style: none; margin: 0; padding: 0; }
+:root main .note-list-title { margin: 0 0 0.8rem; color: var(--text-soft); }
+.note-list-item { display: block; width: 100%; text-align: left; border: 0; border-left: 3px solid var(--note-accent, var(--line)); }
+.note-list-item > span { display: block; }
+.note-list-body { color: var(--text-soft); }
+[data-theme="light"] .note-list-item { background: var(--card); }
+
+/* Note dialog */
+.note-dialog { width: min(480px, calc(100vw - 2rem)); max-width: none; margin: auto; padding: 0; border: 0; background: transparent; color: var(--text); }
+.note-dialog::backdrop { background: rgba(7, 11, 22, 0.72); }
+.note-dialog .modal { max-width: none; background: var(--bg); color: var(--text); border-radius: 0; border: 2px solid var(--heavy); animation: none; }
+.modal h2 { margin: 0 0 0.4rem; font-family: var(--display); font-size: 1.35rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; color: var(--text); }
+.modal .modal-sub { margin: 0 0 1rem; font-size: 0.8rem; color: var(--text-soft); }
+
+/* Heat bar: the value sits above each bar all the time */
+.heat-timeline { list-style: none; margin: 0; height: 200px; padding: 1.9rem 0 2rem; }
+.heat-cell .h-tip { top: auto; bottom: calc(var(--h, 0%) + 0.3rem); opacity: 1; color: var(--text); font-size: 0.7rem; }
+.heat-cell:hover { transform: none; }
+.heat-cell .h-label { color: var(--text-soft); }
+.heat-legend { list-style: none; padding: 0; }
+.heat-legend-item { color: var(--text-soft); }
+
+/* Narrative and dashboard demos */
+.narrative-timeline { list-style: none; margin: 0; }
+.nt-event .ev-subs, .nt-guardrail, .derived-notice, .demo-notice, .dash-index-footnote, .dash-trend-footnote { color: var(--text-soft); }
+.derived-notice strong { color: var(--ink-baseline); }
+.dash-trend-icon { font-size: 2.5rem; line-height: 1; color: var(--text-soft); }
+:root main .dash-h { margin: 0 0 0.8rem; color: var(--text-soft); }
     </style>
 </head>
 <body>
+    <a class="skip-link" href="#content">Skip to content</a>
     <div id="shared-header"></div>
     <div id="shared-mobile-menu"></div>
 
 <!-- ═══ DISCLAIMER BANNER ═══ -->
 <div class="disclaimer-banner" id="disclaimer-banner">
   <span><strong>Diagnostic tool.</strong> Scores reflect user-entered assessments. This tool identifies where deeper inquiry may be warranted. It does not produce evidence, findings or conclusions.</span>
-  <button class="dismiss-btn" onclick="dismissBanner()">Understood</button>
+  <button type="button" class="dismiss-btn" onclick="dismissBanner()">Understood</button>
 </div>
 
-<main>
+<main id="content">
 <!-- ═══ TOOL HEADER ═══ -->
 <header class="app-header">
   <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
@@ -1675,7 +1766,7 @@ main {
       <img src="/badges/doi-18522839.svg" width="194" height="20" alt="DOI: 10.5281/zenodo.18522839" style="display: block; transform: translateY(-8px);">
     </a>
   </div>
-  <h1>Institutional Stress Mapper</h1>
+  <h1 tabindex="-1">Institutional Stress Mapper</h1>
   <p class="intro">Map institutional stress signals over time using observable data. Score subsystems, detect patterns, identify where deeper inquiry may be warranted. Two input tools, one derived view, two reference demonstrations.</p>
   
   <a class="thought-piece-cta" href="/articles/stress-mapper-diagnostic.html">
@@ -1696,12 +1787,12 @@ main {
 <section class="unit-bar">
   <div class="unit-bar-inner">
     <div class="unit-field" style="flex:2">
-      <label>Unit / Organisation Name</label>
+      <label for="unit-name">Unit / Organisation Name</label>
       <input type="text" id="unit-name" placeholder="e.g. Northside Primary School" oninput="onUnitChange()">
     </div>
     <div class="unit-field" style="flex:1">
-      <label>Sector</label>
-      <select id="unit-sector" title="Select sector" onchange="onUnitChange()">
+      <label for="unit-sector">Sector</label>
+      <select id="unit-sector" onchange="onUnitChange()">
         <option value="">Select…</option>
         <option value="education">Education</option>
         <option value="health">Health</option>
@@ -1715,39 +1806,44 @@ main {
       </select>
     </div>
     <div class="unit-actions">
-      <button class="btn btn-small" onclick="resetAll()" title="Clear all data">Reset</button>
-      <button class="btn btn-small btn-accent" onclick="exportJSON()" title="Export data as JSON">Export ↓</button>
+      <button type="button" class="btn btn-small" onclick="resetAll()" title="Clear all data">Reset</button>
+      <button type="button" class="btn btn-small btn-accent" onclick="exportJSON()" title="Export data as JSON">Export <span aria-hidden="true">↓</span></button>
     </div>
   </div>
 </section>
 
 <!-- ═══ TABS ═══ -->
-<nav class="tab-nav">
-  <button class="tab-btn active" onclick="switchTab('scorer')">01 Scorer <span class="tab-badge tab-badge-tool">Tool</span></button>
-  <button class="tab-btn" onclick="switchTab('grid')">02 Stress Grid <span class="tab-badge tab-badge-tool">Tool</span></button>
-  <button class="tab-btn" onclick="switchTab('heatbar')">03 Heat Bar <span class="tab-badge tab-badge-derived">Derived</span></button>
-  <button class="tab-btn" onclick="switchTab('narrative')">04 Narrative <span class="tab-badge tab-badge-demo">Demo</span></button>
-  <button class="tab-btn" onclick="switchTab('dashboard')">05 Dashboard <span class="tab-badge tab-badge-demo">Demo</span></button>
-</nav>
+<div class="tab-nav" role="tablist" aria-label="Stress Mapper views">
+  <button type="button" role="tab" class="tab-btn active" id="tab-scorer" data-tab="scorer" aria-selected="true" aria-controls="panel-scorer">01 Scorer <span class="tab-badge tab-badge-tool">Tool</span></button>
+  <button type="button" role="tab" class="tab-btn" id="tab-grid" data-tab="grid" aria-selected="false" aria-controls="panel-grid" tabindex="-1">02 Stress Grid <span class="tab-badge tab-badge-tool">Tool</span></button>
+  <button type="button" role="tab" class="tab-btn" id="tab-heatbar" data-tab="heatbar" aria-selected="false" aria-controls="panel-heatbar" tabindex="-1">03 Heat Bar <span class="tab-badge tab-badge-derived">Derived</span></button>
+  <button type="button" role="tab" class="tab-btn" id="tab-narrative" data-tab="narrative" aria-selected="false" aria-controls="panel-narrative" tabindex="-1">04 Narrative <span class="tab-badge tab-badge-demo">Demo</span></button>
+  <button type="button" role="tab" class="tab-btn" id="tab-dashboard" data-tab="dashboard" aria-selected="false" aria-controls="panel-dashboard" tabindex="-1">05 Dashboard <span class="tab-badge tab-badge-demo">Demo</span></button>
+</div>
 
 <!-- ═══ TAB PANELS ═══ -->
-<main class="tab-panels">
+<div class="tab-panels">
 
   <!-- ── PANEL 1: SCORER ── -->
-  <section class="tab-panel active" id="panel-scorer">
-    <div class="scorer-periods" id="scorer-periods"></div>
+  <section class="tab-panel active" id="panel-scorer" role="tabpanel" aria-labelledby="tab-scorer" tabindex="0">
+    <h2 class="visually-hidden">Scorer</h2>
+    <p class="scorer-help">Choose a period, then score each subsystem from 0 (Baseline) to 3 (Chronic). A score of 2 or 3 opens a box asking why.</p>
+    <div class="scorer-periods" id="scorer-periods" role="group" aria-label="Periods"></div>
     <div class="scorer-form" id="scorer-form"></div>
     <div id="scorer-output-area"></div>
   </section>
 
   <!-- ── PANEL 2: GRID ── -->
-  <section class="tab-panel" id="panel-grid">
+  <section class="tab-panel" id="panel-grid" role="tabpanel" aria-labelledby="tab-grid" tabindex="0" hidden>
+    <h2 class="visually-hidden">Stress Grid</h2>
     <div class="grid-controls">
       <div class="period-add-group">
-        <input type="text" id="grid-period-input" placeholder="e.g. 2023" onkeydown="if(event.key==='Enter')addPeriodFromGrid()">
-        <button class="btn btn-small btn-accent" onclick="addPeriodFromGrid()">+ Period</button>
+        <label class="grid-label" for="grid-period-input">New period</label>
+        <input type="text" id="grid-period-input" placeholder="e.g. 2023" autocomplete="off" aria-describedby="grid-period-msg">
+        <button type="button" class="btn btn-small btn-accent" data-act="grid-add">+ Period</button>
       </div>
-      <span class="grid-hint">Click cells to cycle 0→1→2→3. Right-click to add a note.</span>
+      <p class="grid-hint" id="grid-hint">Select a cell to step its score 0 → 1 → 2 → 3. A score of 2 or 3 opens a box asking why. To add a note at any score, right-click a cell or use Add note in the Scorer.</p>
+      <p class="form-msg" id="grid-period-msg"></p>
     </div>
     <div class="grid-wrapper">
       <table class="stress-grid" id="stress-grid"></table>
@@ -1756,7 +1852,8 @@ main {
   </section>
 
   <!-- ── PANEL 3: HEAT BAR ── -->
-  <section class="tab-panel" id="panel-heatbar">
+  <section class="tab-panel" id="panel-heatbar" role="tabpanel" aria-labelledby="tab-heatbar" tabindex="0" hidden>
+    <h2 class="visually-hidden">Heat Bar</h2>
     <div class="derived-notice">
       <strong>Derived view.</strong> This visualisation auto-generates from Stress Index scores entered in the Scorer. Add periods and score subsystems to see the timeline populate.
     </div>
@@ -1764,7 +1861,8 @@ main {
   </section>
 
   <!-- ── PANEL 4: NARRATIVE ── -->
-  <section class="tab-panel" id="panel-narrative">
+  <section class="tab-panel" id="panel-narrative" role="tabpanel" aria-labelledby="tab-narrative" tabindex="0" hidden>
+    <h2 class="visually-hidden">Narrative</h2>
     <div class="demo-notice">
       <strong>Demonstration only.</strong> The scenario below is entirely fictional and does not represent any real institution. This exemplar is not derived from, inspired by, or modelled on any specific real institution, dispute, investigation, or set of events, including any matter involving the author. Any resemblance to actual events is coincidental. The sequence, timing, and event types are deliberately compressed to demonstrate pattern logic rather than realistic case progression. Narrative timelines carry legal, ethical, and reputational risk. This exemplar shows how narrative events can be disciplined — appearing only where they coincide with observable stress signals in other subsystems. Event descriptions are schematic placeholders. They are generated solely to illustrate how narrative elements are constrained by concurrent subsystem signals. Not currently editable by design.
     </div>
@@ -1772,7 +1870,8 @@ main {
   </section>
 
   <!-- ── PANEL 5: DASHBOARD ── -->
-  <section class="tab-panel" id="panel-dashboard">
+  <section class="tab-panel" id="panel-dashboard" role="tabpanel" aria-labelledby="tab-dashboard" tabindex="0" hidden>
+    <h2 class="visually-hidden">Dashboard</h2>
     <div class="demo-notice">
       <strong>Demonstration / read-only synthesis.</strong> This dashboard auto-generates a snapshot from scored data. It is a presentation layer for briefing, oversight, or publication — not an input surface.
     </div>
@@ -1801,22 +1900,25 @@ main {
     <p class="meta-citation meta-citation-tight"><strong>Licence:</strong> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Not legal advice.</p>
   </div>
 
-</main>
-
-<!-- ═══ JUSTIFICATION MODAL ═══ -->
-<div class="modal-overlay" id="note-modal" onclick="if(event.target===this)closeModal()">
-  <div class="modal">
-    <h3 id="modal-title">Justification Note</h3>
-    <div class="modal-sub" id="modal-sub"></div>
-    <textarea id="modal-textarea" placeholder="Why did you score this? What observable signal supports this rating?"></textarea>
-    <div class="modal-actions">
-      <button class="btn btn-small" onclick="closeModal()">Cancel</button>
-      <button class="btn btn-small btn-accent" onclick="saveNote()">Save</button>
-    </div>
-  </div>
 </div>
 
+<!-- Status messages for screen readers (WCAG 4.1.3). Outside everything that re-renders. -->
+<p class="visually-hidden" id="sm-status" role="status" aria-live="polite"></p>
+
 </main>
+
+<!-- ═══ JUSTIFICATION NOTE (native modal dialog: traps focus, Escape closes) ═══ -->
+<dialog class="note-dialog" id="note-modal" aria-labelledby="modal-title" aria-describedby="modal-sub">
+  <div class="modal">
+    <h2 id="modal-title">Justification Note</h2>
+    <p class="modal-sub" id="modal-sub"></p>
+    <textarea id="modal-textarea" aria-labelledby="modal-sub" placeholder="Why did you score this? What observable signal supports this rating?"></textarea>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-small" onclick="closeModal()">Cancel</button>
+      <button type="button" class="btn btn-small btn-accent" onclick="saveNote()">Save</button>
+    </div>
+  </div>
+</dialog>
 
 <footer>
     <div id="shared-footer"></div>
@@ -1893,19 +1995,88 @@ function getStressIndex(period) {
 }
 
 // ═══════════════════════════════════════════
-// TAB SWITCHING
+// ACCESSIBILITY HELPERS
+// Text from the user is escaped before it is drawn. Status messages go to one
+// polite live region (WCAG 4.1.3). When a view re-renders, keyboard focus goes
+// back to the same control (WCAG 2.4.3).
 // ═══════════════════════════════════════════
-function switchTab(id) {
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-  
-  const tabMap = { scorer: 0, grid: 1, heatbar: 2, narrative: 3, dashboard: 4 };
-  document.querySelectorAll('.tab-btn')[tabMap[id]].classList.add('active');
-  document.getElementById(`panel-${id}`).classList.add('active');
-  
+function escHtml(str) {
+  return String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function subName(id) {
+  const sub = SUBSYSTEMS.find(s => s.id === id);
+  return sub ? sub.name : id;
+}
+
+// Text colour for a band. The band colours stay for fills; text uses a darker
+// or lighter ink of the same colour so it keeps 4.5:1 in both themes.
+function ink(bandName) {
+  return `var(--ink-${String(bandName).toLowerCase()})`;
+}
+
+let statusTimer = null;
+function announce(msg) {
+  const el = document.getElementById('sm-status');
+  if (!el) return;
+  el.textContent = '';
+  clearTimeout(statusTimer);
+  statusTimer = setTimeout(() => { el.textContent = msg; }, 80);
+}
+
+function focusKey(el) {
+  if (!el || !el.dataset || !el.dataset.act) return null;
+  const d = el.dataset;
+  return [d.act, d.period || '', d.sub || '', d.score || ''].join('|');
+}
+
+function findByKey(key) {
+  if (!key) return null;
+  const [act, period, sub, score] = key.split('|');
+  const all = [...document.querySelectorAll('[data-act]')].filter(el =>
+    el.dataset.act === act && (el.dataset.period || '') === period &&
+    (el.dataset.sub || '') === sub && (el.dataset.score || '') === score);
+  return all.find(el => el.getClientRects().length) || null;
+}
+
+function focusFirst(...targets) {
+  for (const t of targets) {
+    if (!t) continue;
+    const el = t.charAt(0) === '#' ? document.querySelector(t) : findByKey(t);
+    if (el && el.getClientRects().length) { el.focus(); return el; }
+  }
+  return null;
+}
+
+// Run a re-render and put focus back on the control the user was on.
+function keepFocus(fn) {
+  const before = document.activeElement;
+  const key = focusKey(before);
+  fn();
+  if (key && (!before || !before.isConnected)) focusFirst(key);
+}
+
+// ═══════════════════════════════════════════
+// TAB SWITCHING (WAI-ARIA tabs: arrow keys move between tabs)
+// ═══════════════════════════════════════════
+const TAB_IDS = ['scorer', 'grid', 'heatbar', 'narrative', 'dashboard'];
+
+function switchTab(id, opts = {}) {
+  TAB_IDS.forEach(t => {
+    const on = t === id;
+    const tab = document.getElementById('tab-' + t);
+    const panel = document.getElementById('panel-' + t);
+    tab.classList.toggle('active', on);
+    tab.setAttribute('aria-selected', String(on));
+    tab.tabIndex = on ? 0 : -1;
+    panel.classList.toggle('active', on);
+    panel.hidden = !on;
+  });
+
   if (id === 'heatbar') renderHeatBar();
   if (id === 'narrative') renderNarrative();
   if (id === 'dashboard') renderDashboard();
+  if (opts.focus) document.getElementById('tab-' + id).focus();
 }
 
 // ═══════════════════════════════════════════
@@ -1925,25 +2096,36 @@ function resetAll() {
   saveStore();
   renderScorer();
   renderGrid();
+  announce('All data cleared.');
 }
 
 // ═══════════════════════════════════════════
 // PERIOD MANAGEMENT
 // ═══════════════════════════════════════════
 function addPeriod(label) {
-  label = label.trim();
-  if (!label || store.periods.includes(label)) return;
+  label = String(label || '').trim();
+  if (!label) return { ok: false, msg: 'Enter a label for the period, such as 2023.' };
+  if (store.periods.includes(label)) return { ok: false, msg: `${label} is already in the list. Enter a different label.` };
   store.periods.push(label);
   store.periods.sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
   store.scores[label] = {};
   SUBSYSTEMS.forEach(s => store.scores[label][s.id] = 0);
   if (!store.activePeriod) store.activePeriod = label;
   saveStore();
-  renderScorer();
-  renderGrid();
+  keepFocus(() => { renderScorer(); renderGrid(); });
+  return { ok: true, msg: `Added period ${label}.` };
 }
 
+function periodHasData(label) {
+  const s = store.scores[label] || {};
+  return Object.values(s).some(v => v > 0) || Object.keys(store.notes).some(k => k.startsWith(label + ':'));
+}
+
+// Returns the neighbouring period, so focus can move there.
 function removePeriod(label) {
+  const i = store.periods.indexOf(label);
+  if (i < 0) return null;
+  if (periodHasData(label) && !confirm(`Remove ${label} and its scores and notes? This cannot be undone.`)) return undefined;
   store.periods = store.periods.filter(p => p !== label);
   delete store.scores[label];
   Object.keys(store.notes).forEach(k => { if (k.startsWith(label + ':')) delete store.notes[k]; });
@@ -1951,64 +2133,83 @@ function removePeriod(label) {
   saveStore();
   renderScorer();
   renderGrid();
+  announce(`Removed period ${label}.`);
+  return store.periods[i] || store.periods[i - 1] || null;
 }
 
 function selectPeriod(label) {
   store.activePeriod = label;
   saveStore();
-  renderScorer();
+  keepFocus(() => renderScorer());
+  const idx = getStressIndex(label);
+  announce(`Scoring ${label}. Stress Index ${idx.toFixed(1)}, ${getBand(idx).name}.`);
 }
 
 function addPeriodFromGrid() {
   const input = document.getElementById('grid-period-input');
-  addPeriod(input.value);
-  input.value = '';
+  const msg = document.getElementById('grid-period-msg');
+  const r = addPeriod(input.value);
+  msg.textContent = r.msg;
+  msg.classList.toggle('is-error', !r.ok);
+  if (r.ok) {
+    input.value = '';
+    input.removeAttribute('aria-invalid');
+  } else {
+    input.setAttribute('aria-invalid', 'true');
+  }
+  announce(r.msg);
+  input.focus();
 }
 
 // ═══════════════════════════════════════════
 // TOOL 1: SCORER
 // ═══════════════════════════════════════════
 function renderScorer() {
-  // Period chips
+  // Period chips: each chip is two real buttons, choose and remove
   const chipContainer = document.getElementById('scorer-periods');
   let chipHTML = '';
   store.periods.forEach(p => {
-    const active = p === store.activePeriod ? 'active' : '';
-    chipHTML += `<div class="period-chip ${active}" onclick="selectPeriod('${esc(p)}')">
-      ${p} <span class="chip-remove" onclick="event.stopPropagation(); removePeriod('${esc(p)}')" title="Remove period">×</span>
-    </div>`;
+    const on = p === store.activePeriod;
+    const ep = escHtml(p);
+    chipHTML += `<span class="period-chip${on ? ' active' : ''}">` +
+      `<button type="button" class="period-chip__pick" data-act="pick" data-period="${ep}" aria-pressed="${on}">${ep}</button>` +
+      `<button type="button" class="chip-remove" data-act="remove" data-period="${ep}" aria-label="Remove period ${ep}" title="Remove period ${ep}"><span aria-hidden="true">×</span></button>` +
+      `</span>`;
   });
-  chipHTML += `<button class="btn btn-small btn-accent" onclick="promptAddPeriod()">+ Add period</button>`;
+  chipHTML += `<button type="button" class="btn btn-small btn-accent" data-act="add">+ Add period</button>`;
   chipContainer.innerHTML = chipHTML;
   
   // Form
   const form = document.getElementById('scorer-form');
   if (!store.activePeriod) {
     form.innerHTML = `<div class="empty-state" style="grid-column:1/-1">
-      <div class="empty-icon">□</div>
-      <p>Add a time period to begin scoring. Click "+ Add period" above and enter a label like "2023" or "Q1 2024".</p>
+      <div class="empty-icon" aria-hidden="true">□</div>
+      <p>Add a time period to begin scoring. Select "+ Add period" above and enter a label like "2023" or "Q1 2024".</p>
     </div>`;
     document.getElementById('scorer-output-area').innerHTML = '';
     return;
   }
   
   const period = store.activePeriod;
+  const ep = escHtml(period);
   const scores = store.scores[period] || {};
   
   let formHTML = '';
   SUBSYSTEMS.forEach(sub => {
     const val = scores[sub.id] ?? 0;
-    const noteKey = `${period}:${sub.id}`;
-    const noteText = store.notes[noteKey] || '';
+    const noteText = store.notes[`${period}:${sub.id}`] || '';
     const noteColor = BAND_COLORS_BY_SCORE[val];
+    const labelId = `sig-${sub.id}`;
     formHTML += `<div class="signal-input">
-      <div class="sig-label">${sub.name} <span style="opacity:0.35; font-weight:400">×${WEIGHTS[sub.id]}</span></div>
-      <div class="sig-sublabel">${sub.detail}</div>
-      <div class="sig-score-row">
-        ${[0,1,2,3].map(s => `<button class="score-btn ${val === s ? 'selected' : ''}" data-score="${s}" onclick="setScore('${esc(period)}','${sub.id}',${s})">${s}</button>`).join('')}
+      <h3 class="sig-label"><span id="${labelId}">${sub.name}</span> <span class="sig-weight"><span class="visually-hidden">weight </span>×${WEIGHTS[sub.id]}</span></h3>
+      <p class="sig-sublabel">${sub.detail}</p>
+      <div class="sig-score-row" role="group" aria-labelledby="${labelId}">
+        ${[0,1,2,3].map(s => `<button type="button" class="score-btn${val === s ? ' selected' : ''}" data-act="score" data-period="${ep}" data-sub="${sub.id}" data-score="${s}" aria-pressed="${val === s}">${s}<span class="visually-hidden"> ${BAND_NAMES_BY_SCORE[s]}</span></button>`).join('')}
       </div>
-      <div class="score-labels"><span>Baseline</span><span>Elevated</span><span>Acute</span><span>Chronic</span></div>
-      ${noteText ? `<div class="note-preview" style="--note-accent:${noteColor}" onclick="openNote('${esc(period)}','${sub.id}')">📝 ${noteText}</div>` : `<div style="margin-top:0.4rem"><button class="btn btn-small" style="font-size:0.55rem; opacity:0.4" onclick="openNote('${esc(period)}','${sub.id}')">+ Add note</button></div>`}
+      <div class="score-labels" aria-hidden="true"><span>Baseline</span><span>Elevated</span><span>Acute</span><span>Chronic</span></div>
+      ${noteText
+        ? `<button type="button" class="note-preview" data-act="note" data-period="${ep}" data-sub="${sub.id}" style="--note-accent:${noteColor}"><span aria-hidden="true">📝 </span><span class="visually-hidden">Edit note: </span>${escHtml(noteText)}</button>`
+        : `<div class="note-add-row"><button type="button" class="btn btn-small note-add" data-act="note" data-period="${ep}" data-sub="${sub.id}">+ Add note<span class="visually-hidden"> for ${sub.name}</span></button></div>`}
     </div>`;
   });
   form.innerHTML = formHTML;
@@ -2020,9 +2221,10 @@ function setScore(period, subId, score) {
   if (!store.scores[period]) store.scores[period] = {};
   store.scores[period][subId] = score;
   saveStore();
-  renderScorer();
-  renderGrid();
-  // G: Auto-prompt justification at Acute or Chronic
+  keepFocus(() => { renderScorer(); renderGrid(); });
+  const idx = getStressIndex(period);
+  announce(`${subName(subId)}, ${period}: ${score} (${BAND_NAMES_BY_SCORE[score]}). Stress Index ${idx.toFixed(1)}, ${getBand(idx).name}.`);
+  // G: Auto-prompt justification at Acute or Chronic (users are told this before they score)
   if (score >= 2) {
     const noteKey = `${period}:${subId}`;
     if (!store.notes[noteKey]) {
@@ -2044,19 +2246,19 @@ function renderScorerOutput(period) {
     const color = BAND_COLORS_BY_SCORE[val];
     breakdownHTML += `<div class="breakdown-row">
       <span class="br-label">${sub.name}</span>
-      <div class="br-bar-track"><div class="br-bar-fill" style="width:${pct}%; background:${color}"></div></div>
-      <span class="br-val" style="--tone:${color}">${val}</span>
+      <div class="br-bar-track" aria-hidden="true"><div class="br-bar-fill" style="width:${pct}%; background:${color}"></div></div>
+      <span class="br-val" style="--tone:${ink(BAND_NAMES_BY_SCORE[val])}">${val}</span>
     </div>`;
   });
   
   container.innerHTML = `<div class="scorer-output">
     <div class="scorer-gauge">
-      <div class="gauge-val" style="--tone:${band.color}">${index.toFixed(1)}</div>
+      <div class="gauge-val" style="--tone:${ink(band.name)}">${index.toFixed(1)}</div>
       <div class="gauge-label">Stress Index</div>
-      <div class="gauge-band" style="--tone:${band.color}; --tone-bg:${band.color}22; --tone-border:${band.color}55">${band.name}</div>
+      <div class="gauge-band" style="--tone:${ink(band.name)}; --tone-bg:${band.color}22; --tone-border:${band.color}">${band.name}</div>
     </div>
     <div class="scorer-breakdown">
-      <h4>Subsystem Breakdown — ${period}</h4>
+      <h3 class="breakdown-title">Subsystem Breakdown — ${escHtml(period)}</h3>
       ${breakdownHTML}
     </div>
   </div>
@@ -2070,11 +2272,16 @@ function renderScorerOutput(period) {
 
 function promptAddPeriod() {
   const label = prompt('Enter period label (e.g. "2023", "Q1 2024", "Term 3"):');
-  if (label) addPeriod(label);
+  if (label === null) return;
+  const r = addPeriod(label);
+  announce(r.msg);
+  if (!r.ok) alert(r.msg);
+  focusFirst('add|||');
 }
 
 // ═══════════════════════════════════════════
 // TOOL 2: SUBSYSTEM STRESS GRID
+// Every cell is a button. A cell's name says the period, subsystem and score.
 // ═══════════════════════════════════════════
 function renderGrid() {
   const table = document.getElementById('stress-grid');
@@ -2082,8 +2289,8 @@ function renderGrid() {
   if (store.periods.length === 0) {
     table.innerHTML = '';
     document.getElementById('grid-note-display').innerHTML = `<div class="empty-state">
-      <div class="empty-icon">⊞</div>
-      <p>Add time periods above to build the stress grid. Each cell can be scored 0–3 by clicking, and annotated by right-clicking.</p>
+      <div class="empty-icon" aria-hidden="true">⊞</div>
+      <p>Add time periods above to build the stress grid. Each cell can be scored 0–3 by selecting it.</p>
     </div>`;
     return;
   }
@@ -2091,24 +2298,21 @@ function renderGrid() {
   document.getElementById('grid-note-display').innerHTML = '';
   
   // Header
-  let html = `<thead><tr><th>Subsystem</th>`;
+  let html = `<caption class="visually-hidden">Stress scores by subsystem and period. Select a score to step it to the next value.</caption><thead><tr><th scope="col">Subsystem</th>`;
   store.periods.forEach(p => {
-    html += `<th>${p} <span class="th-remove" onclick="removePeriod('${esc(p)}')" title="Remove ${p}">×</span></th>`;
+    const ep = escHtml(p);
+    html += `<th scope="col"><span class="th-label">${ep}</span><button type="button" class="th-remove" data-act="remove-col" data-period="${ep}" aria-label="Remove period ${ep}" title="Remove period ${ep}"><span aria-hidden="true">×</span></button></th>`;
   });
   html += `</tr></thead><tbody>`;
   
   // Rows
   SUBSYSTEMS.forEach(sub => {
-    html += `<tr><td>${sub.name}<br><span class="sub-detail">${sub.detail}</span></td>`;
+    html += `<tr><th scope="row">${sub.name}<br><span class="sub-detail">${sub.detail}</span></th>`;
     store.periods.forEach(p => {
       const val = (store.scores[p] && store.scores[p][sub.id]) ?? 0;
-      const color = BAND_COLORS_BY_SCORE[val];
-      const noteKey = `${p}:${sub.id}`;
-      const hasNote = store.notes[noteKey] ? 'has-note' : '';
-      html += `<td><div class="grid-cell ${hasNote}" style="background:${color}" 
-        onclick="cycleGridCell('${esc(p)}','${sub.id}')" 
-        oncontextmenu="event.preventDefault(); openNote('${esc(p)}','${sub.id}')"
-        title="Score: ${val} (${BAND_NAMES_BY_SCORE[val]})${store.notes[noteKey] ? '\n📝 ' + store.notes[noteKey].substring(0,60) : ''}">${val}</div></td>`;
+      const note = store.notes[`${p}:${sub.id}`];
+      const label = `${p}, ${sub.name}: ${val}, ${BAND_NAMES_BY_SCORE[val]}${note ? ', has a note' : ''}`;
+      html += `<td><button type="button" class="grid-cell${note ? ' has-note' : ''}" data-act="cycle" data-period="${escHtml(p)}" data-sub="${sub.id}" data-band="${val}" aria-label="${escHtml(label)}"${note ? ` title="${escHtml('Note: ' + note.substring(0, 60))}"` : ''}>${val}</button></td>`;
     });
     html += `</tr>`;
   });
@@ -2123,18 +2327,17 @@ function renderGrid() {
     return store.periods.includes(period);
   });
   if (noteEntries.length > 0) {
-    let noteHtml = `<div class="note-list-wrap"><div class="note-list-title">Justification Notes</div>`;
+    let noteHtml = `<div class="note-list-wrap"><h3 class="note-list-title">Justification Notes</h3><ul class="note-list" role="list">`;
     noteEntries.forEach(([key, text]) => {
       const [period, subId] = key.split(':');
-      const sub = SUBSYSTEMS.find(s => s.id === subId);
       const score = (store.scores[period] && store.scores[period][subId]) ?? 0;
       const color = BAND_COLORS_BY_SCORE[score];
-      noteHtml += `<div class="note-list-item" style="--note-accent:${color}" onclick="openNote('${esc(period)}','${subId}')">
-        <div class="note-list-meta" style="--tone:${color}">${sub ? sub.name : subId} · ${period} · ${BAND_NAMES_BY_SCORE[score]}</div>
-        <div class="note-list-body">${text}</div>
-      </div>`;
+      noteHtml += `<li><button type="button" class="note-list-item" data-act="note" data-period="${escHtml(period)}" data-sub="${subId}" style="--note-accent:${color}">
+        <span class="note-list-meta" style="--tone:${ink(BAND_NAMES_BY_SCORE[score])}"><span class="visually-hidden">Edit note: </span>${subName(subId)} · ${escHtml(period)} · ${BAND_NAMES_BY_SCORE[score]}</span>
+        <span class="note-list-body">${escHtml(text)}</span>
+      </button></li>`;
     });
-    noteHtml += `</div>`;
+    noteHtml += `</ul></div>`;
     noteDisplay.innerHTML = noteHtml;
   } else {
     noteDisplay.innerHTML = '';
@@ -2147,8 +2350,12 @@ function cycleGridCell(period, subId) {
   const next = (current + 1) % 4;
   store.scores[period][subId] = next;
   saveStore();
-  renderGrid();
-  if (period === store.activePeriod) renderScorer();
+  keepFocus(() => {
+    renderGrid();
+    if (period === store.activePeriod) renderScorer();
+  });
+  const idx = getStressIndex(period);
+  announce(`${period}, ${subName(subId)}: ${next} (${BAND_NAMES_BY_SCORE[next]}). Stress Index ${idx.toFixed(1)}, ${getBand(idx).name}.`);
   // G: Auto-prompt justification at Acute or Chronic
   if (next >= 2) {
     const noteKey = `${period}:${subId}`;
@@ -2159,74 +2366,97 @@ function cycleGridCell(period, subId) {
 }
 
 // ═══════════════════════════════════════════
-// JUSTIFICATION NOTES
+// JUSTIFICATION NOTES (native <dialog>: focus stays inside, Escape closes,
+// and focus goes back to the control that opened it)
 // ═══════════════════════════════════════════
 let currentNoteKey = null;
+let noteReturnKey = null;
+let noteReturnEl = null;
 
-function openNote(period, subId) {
+function openNote(period, subId, opener) {
   currentNoteKey = `${period}:${subId}`;
-  const sub = SUBSYSTEMS.find(s => s.id === subId);
   const score = (store.scores[period] && store.scores[period][subId]) ?? 0;
+  noteReturnEl = opener || document.activeElement;
+  noteReturnKey = focusKey(noteReturnEl);
   
-  document.getElementById('modal-title').textContent = `${sub.name} — ${period}`;
+  document.getElementById('modal-title').textContent = `${subName(subId)} — ${period}`;
   document.getElementById('modal-sub').textContent = `Score: ${score}/3 (${BAND_NAMES_BY_SCORE[score]}) · Why this rating?`;
-  document.getElementById('modal-textarea').value = store.notes[currentNoteKey] || '';
-  document.getElementById('note-modal').classList.add('open');
-  
-  setTimeout(() => document.getElementById('modal-textarea').focus(), 100);
+  const textarea = document.getElementById('modal-textarea');
+  textarea.value = store.notes[currentNoteKey] || '';
+  const dlg = document.getElementById('note-modal');
+  if (!dlg.open) {
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+  }
+  textarea.focus();
+  textarea.setSelectionRange(textarea.value.length, textarea.value.length);
 }
 
 function saveNote() {
+  if (!currentNoteKey) return closeModal();
   const text = document.getElementById('modal-textarea').value.trim();
+  const [period, subId] = currentNoteKey.split(':');
+  const had = !!store.notes[currentNoteKey];
   if (text) {
     store.notes[currentNoteKey] = text;
   } else {
     delete store.notes[currentNoteKey];
   }
   saveStore();
-  closeModal();
   renderGrid();
   renderScorer();
+  closeModal();
+  announce(text ? `Note saved for ${subName(subId)}, ${period}.` : (had ? `Note removed for ${subName(subId)}, ${period}.` : 'No note saved.'));
 }
 
 function closeModal() {
-  document.getElementById('note-modal').classList.remove('open');
+  const dlg = document.getElementById('note-modal');
+  if (!dlg.open) return;
+  if (typeof dlg.close === 'function') dlg.close(); else { dlg.removeAttribute('open'); onNoteClosed(); }
+}
+
+function onNoteClosed() {
   currentNoteKey = null;
+  const back = findByKey(noteReturnKey) || (noteReturnEl && noteReturnEl.isConnected && noteReturnEl.getClientRects().length ? noteReturnEl : null);
+  noteReturnKey = null;
+  noteReturnEl = null;
+  if (back) back.focus();
 }
 
 // ═══════════════════════════════════════════
 // TOOL 3: HEAT BAR (DERIVED)
+// Each period shows its index and band as text above its bar (no hover needed).
 // ═══════════════════════════════════════════
 function renderHeatBar() {
   const container = document.getElementById('heatbar-content');
   
   if (store.periods.length === 0) {
     container.innerHTML = `<div class="empty-state">
-      <div class="empty-icon">▥</div>
+      <div class="empty-icon" aria-hidden="true">▥</div>
       <p>No periods scored yet. Go to the Scorer tab, add time periods, and score subsystems. The timeline will auto-generate from your data.</p>
     </div>`;
     return;
   }
   
-  let html = '<div class="heat-timeline">';
+  let html = '<ol class="heat-timeline" role="list" aria-label="Stress Index by period">';
   store.periods.forEach(p => {
     const index = getStressIndex(p);
     const band = getBand(index);
-    const pct = (index / 10) * 100;
-    html += `<div class="heat-cell">
-      <div class="h-tip">${index.toFixed(1)} · ${band.name}</div>
-      <div class="bar" style="height:${Math.max(4, pct)}%; background:${band.color}"></div>
-      <span class="h-label">${p}</span>
-    </div>`;
+    const pct = Math.max(4, (index / 10) * 100);
+    html += `<li class="heat-cell" style="--h:${pct}%">
+      <span class="h-label">${escHtml(p)}</span>
+      <span class="h-tip">${index.toFixed(1)}<span aria-hidden="true"> · </span><span class="visually-hidden">, </span>${band.name}</span>
+      <span class="bar" aria-hidden="true" style="height:${pct}%; background:${band.color}"></span>
+    </li>`;
   });
-  html += '</div>';
+  html += '</ol>';
   
   // Legend
-  html += '<div class="heat-legend">';
-  BANDS.forEach(b => {
-    html += `<div class="heat-legend-item"><div class="swatch" style="background:${b.color}"></div>${b.name} (0–${b.max})</div>`;
+  html += '<ul class="heat-legend" role="list" aria-label="Bands">';
+  BANDS.forEach((b, i) => {
+    const lo = i === 0 ? 0 : BANDS[i - 1].max;
+    html += `<li class="heat-legend-item"><span class="swatch" aria-hidden="true" style="background:${b.color}"></span>${b.name} (${lo}–${b.max})</li>`;
   });
-  html += '</div>';
+  html += '</ul>';
   
   container.innerHTML = html;
 }
@@ -2249,18 +2479,18 @@ function renderNarrative() {
     { date: 'Q3 2024', title: 'Ombudsman complaint; ongoing psychosocial audit', desc: 'Multiple external oversight bodies engaged simultaneously. Sustained stress across all subsystems.', band: 3, tag: 'External Scrutiny', subs: 'All subsystems' },
   ];
   
-  let html = '<div class="narrative-timeline">';
+  let html = '<ol class="narrative-timeline" role="list">';
   events.forEach(ev => {
     const band = BANDS[ev.band];
-    html += `<div class="nt-event" style="--tone-left:${band.color}33">
-      <div class="ev-date" style="--tone:${band.color}">${ev.date}</div>
+    html += `<li class="nt-event" style="--tone-left:${band.color}33">
+      <div class="ev-date" style="--tone:${ink(band.name)}">${ev.date}</div>
       <div class="ev-title">${ev.title}</div>
       <div class="ev-desc">${ev.desc}</div>
       <div class="ev-subs">Affected subsystems: ${ev.subs}</div>
-      <span class="ev-tag" style="--tone:${band.color}; --tone-border:${band.color}55">${ev.tag} · ${band.name}</span>
-    </div>`;
+      <span class="ev-tag" style="--tone:${ink(band.name)}; --tone-border:${band.color}">${ev.tag} · ${band.name}</span>
+    </li>`;
   });
-  html += '</div>';
+  html += '</ol>';
   html += `<div class="nt-guardrail">Guardrail: Events appear on this timeline only where they coincide with or precipitate observable stress signals across at least one other subsystem. This prevents narrative-only entries and ensures the timeline reflects systemic patterns rather than isolated anecdotes.</div>`;
   
   container.innerHTML = html;
@@ -2317,19 +2547,21 @@ function renderDashboard() {
   
   // Panel 1: Current index
   html += `<div class="dash-panel">
-    <h4>Current Stress Index${hasData ? '' : ' (Exemplar — fictional data)'}</h4>
+    <h3 class="dash-h">Current Stress Index${hasData ? '' : ' (Exemplar — fictional data)'}</h3>
     <div class="dash-center">
-      <div class="dash-index-value" style="--tone:${latestBand.color}">${latestIndex.toFixed(1)}</div>
-      <div class="dash-index-band" style="--tone:${latestBand.color}">${latestBand.name}</div>
-      <div class="dash-index-context">${unitLabel} · ${latestPeriod}</div>
+      <div class="dash-index-value" style="--tone:${ink(latestBand.name)}">${latestIndex.toFixed(1)}</div>
+      <div class="dash-index-band" style="--tone:${ink(latestBand.name)}">${latestBand.name}</div>
+      <div class="dash-index-context">${escHtml(unitLabel)} · ${escHtml(latestPeriod)}</div>
       <div class="dash-index-footnote">Informed by OECD/JRC composite indicator principles · ${SUBSYSTEMS.length} subsystems</div>
     </div>
   </div>`;
   
   // Panel 2: Sparklines
-  html += `<div class="dash-panel"><h4>Subsystem Trends (${periods[0]}–${periods[periods.length-1]})</h4>`;
+  html += `<div class="dash-panel"><h3 class="dash-h">Subsystem Trends (${escHtml(periods[0])}–${escHtml(periods[periods.length-1])})</h3>`;
   SUBSYSTEMS.forEach(sub => {
-    html += `<div class="dash-subsystem-row"><div class="dash-subsystem-label">${sub.name}</div><div class="dash-sparkline">`;
+    // Each sparkline is a picture of the scores, so it carries them as text too (WCAG 1.1.1)
+    const said = periods.map(p => { const v = (getDashScores(p)[sub.id]) ?? 0; return `${p} ${v} ${BAND_NAMES_BY_SCORE[v]}`; }).join(', ');
+    html += `<div class="dash-subsystem-row"><div class="dash-subsystem-label" id="spark-${sub.id}">${sub.name}</div><div class="dash-sparkline" role="img" aria-label="${escHtml(sub.name + ': ' + said)}">`;
     periods.forEach(p => {
       const val = (getDashScores(p)[sub.id]) ?? 0;
       const pct = Math.max(12, (val / 3) * 100);
@@ -2346,10 +2578,10 @@ function renderDashboard() {
   const trendIcon = trend > 0.5 ? '↗' : trend < -0.5 ? '↘' : '→';
   
   html += `<div class="dash-panel">
-    <h4>Trajectory</h4>
+    <h3 class="dash-h">Trajectory</h3>
     <div class="dash-center">
-      <div style="font-size:2.5rem; line-height:1; opacity:0.6">${trendIcon}</div>
-      <div class="dash-trend-label" style="--tone:${latestBand.color}">${trendLabel}</div>
+      <div class="dash-trend-icon" aria-hidden="true">${trendIcon}</div>
+      <div class="dash-trend-label" style="--tone:${ink(latestBand.name)}">${trendLabel}</div>
       <div class="dash-trend-body">
         ${latestIndex >= 7.5 ? 'Pattern consistent with sustained multi-subsystem stress. Multiple signal domains affected simultaneously.' :
           latestIndex >= 5 ? 'Active stress signals detected across subsystems. Pattern suggests compounding rather than isolated strain.' :
@@ -2363,11 +2595,11 @@ function renderDashboard() {
   </div>`;
   
   // Panel 4: Period-by-period summary
-  html += `<div class="dash-panel"><h4>Period Summary</h4>`;
+  html += `<div class="dash-panel"><h3 class="dash-h">Period Summary</h3>`;
   periods.forEach(p => {
     const idx = getDashIndex(p);
     const b = getBand(idx);
-    html += `<div class="dash-stat"><span class="sl">${p}</span><span class="sv" style="--tone:${b.color}">${idx.toFixed(1)} · ${b.name}</span></div>`;
+    html += `<div class="dash-stat"><span class="sl">${escHtml(p)}</span><span class="sv" style="--tone:${ink(b.name)}">${idx.toFixed(1)} · ${b.name}</span></div>`;
   });
   html += '</div>';
   
@@ -2375,7 +2607,7 @@ function renderDashboard() {
 
   // Print / PDF button
   html += `<div class="print-btn-wrap" style="margin-top:1.5rem; text-align:right">
-    <button class="btn btn-small" onclick="printDashboard()" title="Print or save as PDF">⎙ Print / Save as PDF</button>
+    <button type="button" class="btn btn-small" onclick="printDashboard()" title="Print or save as PDF"><span aria-hidden="true">⎙ </span>Print / Save as PDF</button>
   </div>`;
   
   container.innerHTML = html;
@@ -2383,12 +2615,7 @@ function renderDashboard() {
 
 function printDashboard() {
   // Ensure dashboard is rendered before printing
-  renderDashboard();
-  // Switch to dashboard tab visually
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.tab-btn')[4].classList.add('active');
-  document.getElementById('panel-dashboard').classList.add('active');
+  switchTab('dashboard');
   // Trigger browser print
   setTimeout(() => window.print(), 200);
 }
@@ -2426,6 +2653,7 @@ function exportJSON() {
   a.download = `stress-mapper-${(store.unitName || 'export').replace(/\s+/g, '-').toLowerCase()}-${new Date().toISOString().slice(0,10)}.json`;
   a.click();
   URL.revokeObjectURL(url);
+  announce(`Exported ${a.download}.`);
 }
 
 // ═══════════════════════════════════════════
@@ -2471,6 +2699,9 @@ function dismissBanner() {
   try {
     localStorage.setItem(BANNER_KEY, 'true');
   } catch (e) {}
+  // The button that had focus is gone: move focus to the tool's heading
+  const h1 = document.querySelector('main h1');
+  if (h1) h1.focus();
 }
 
 function checkBanner() {
@@ -2489,9 +2720,68 @@ checkBanner();
 loadStore();
 renderScorer();
 renderGrid();
+switchTab('scorer');
+
+// ═══════════════════════════════════════════
+// EVENTS: one listener per area, for every button the views draw
+// ═══════════════════════════════════════════
+(function wireEvents() {
+  const tablist = document.querySelector('.tab-nav');
+  tablist.addEventListener('click', e => {
+    const tab = e.target.closest('[role="tab"]');
+    if (tab) switchTab(tab.dataset.tab);
+  });
+  tablist.addEventListener('keydown', e => {
+    const i = TAB_IDS.indexOf((e.target.dataset && e.target.dataset.tab) || '');
+    if (i < 0) return;
+    let n = null;
+    if (e.key === 'ArrowRight') n = (i + 1) % TAB_IDS.length;
+    else if (e.key === 'ArrowLeft') n = (i - 1 + TAB_IDS.length) % TAB_IDS.length;
+    else if (e.key === 'Home') n = 0;
+    else if (e.key === 'End') n = TAB_IDS.length - 1;
+    if (n === null) return;
+    e.preventDefault();
+    switchTab(TAB_IDS[n], { focus: true });
+  });
+
+  const panels = document.querySelector('.tab-panels');
+  panels.addEventListener('click', e => {
+    const el = e.target.closest('[data-act]');
+    if (!el || !panels.contains(el)) return;
+    const { act, period, sub } = el.dataset;
+    if (act === 'pick') selectPeriod(period);
+    else if (act === 'add') promptAddPeriod();
+    else if (act === 'score') setScore(period, sub, Number(el.dataset.score));
+    else if (act === 'note') openNote(period, sub, el);
+    else if (act === 'cycle') cycleGridCell(period, sub);
+    else if (act === 'grid-add') addPeriodFromGrid();
+    else if (act === 'remove' || act === 'remove-col') {
+      const next = removePeriod(period);
+      if (next === undefined) return;   // kept after the confirm
+      if (act === 'remove') focusFirst(next ? `pick|${next}||` : null, 'add|||');
+      else focusFirst(next ? `remove-col|${next}||` : null, '#grid-period-input');
+    }
+  });
+  // Right-click a grid cell to write a note (keyboard users: Add note in the Scorer)
+  panels.addEventListener('contextmenu', e => {
+    const cell = e.target.closest('[data-act="cycle"]');
+    if (!cell) return;
+    e.preventDefault();
+    openNote(cell.dataset.period, cell.dataset.sub, cell);
+  });
+
+  document.getElementById('grid-period-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); addPeriodFromGrid(); }
+  });
+
+  const dlg = document.getElementById('note-modal');
+  dlg.addEventListener('close', onNoteClosed);
+  // A click on the backdrop closes the note without saving
+  dlg.addEventListener('click', e => { if (e.target === dlg) closeModal(); });
+})();
  </script>
 
-<script src="/js/main.js?v=2026-11-30"></script>
+<script src="/js/main.js?v=2026-12-01"></script>
 <script src="/js/components.js?v=20261201"></script>
 </body>
 </html>

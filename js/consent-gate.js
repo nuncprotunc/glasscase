@@ -53,21 +53,27 @@
   function loadAll() { loadGA(); loadAhrefs(); }
 
   /* ── banner ── */
+  /* Same pattern as jayspudvilas.com, in this site's colours: 44px pill
+     buttons, text at 4.5:1 or more, and a focus ring that shows on the
+     dark banner in both page themes (WCAG 1.4.3, 2.4.7, 2.5.8). */
   function css() {
     var el = document.createElement('style');
     el.textContent =
       '#cg-banner{position:fixed;bottom:0;left:0;right:0;z-index:10000;' +
-      'background:rgba(15,20,30,.97);color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,sans-serif;' +
-      'font-size:14px;line-height:1.5;padding:16px 24px;display:flex;align-items:center;' +
-      'justify-content:center;gap:16px;flex-wrap:wrap;box-shadow:0 -2px 12px rgba(0,0,0,.3)}' +
+      'background:#0F1730;color:#E8F4F8;border-top:4px solid #4A9FD8;' +
+      'font-family:var(--body, "Manrope", "Helvetica Neue", Arial, sans-serif);' +
+      'font-size:15px;line-height:1.5;padding:16px 24px;display:flex;align-items:center;' +
+      'justify-content:center;gap:12px 16px;flex-wrap:wrap}' +
       '#cg-banner a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600;white-space:nowrap}' +
-      '#cg-banner p{margin:0;flex:1 1 320px}' +
-      '.cg-btn{border:none;border-radius:6px;padding:8px 20px;font-size:13px;font-weight:600;' +
-      'cursor:pointer;transition:opacity .2s}' +
-      '.cg-btn--accept{background:#3b82f6;color:#fff}' +
-      '.cg-btn--decline{background:transparent;color:#94a3b8;border:1px solid #475569}' +
-      '.cg-btn:hover{opacity:.85}' +
-      '@media(max-width:600px){#cg-banner{flex-direction:column;text-align:center;gap:12px}' +
+      '#cg-banner a:focus-visible{outline:3px solid #F4C430;outline-offset:3px}' +
+      '#cg-banner p{margin:0;flex:1 1 320px;max-width:760px}' +
+      '.cg-btn{min-height:44px;border:2px solid #E8F4F8;border-radius:999px;padding:0 20px;' +
+      'font-family:inherit;font-size:15px;font-weight:600;line-height:1;cursor:pointer}' +
+      '.cg-btn--accept{background:#E8F4F8;color:#0F1730}' +
+      '.cg-btn--decline{background:transparent;color:#E8F4F8}' +
+      '.cg-btn:hover{background:#F4C430;border-color:#F4C430;color:#0F1730}' +
+      '.cg-btn:focus-visible{outline:3px solid #F4C430;outline-offset:3px}' +
+      '@media(max-width:600px){#cg-banner{flex-direction:column;align-items:stretch;text-align:left}' +
       '#cg-banner p{flex:none}}';
     document.head.appendChild(el);
   }
@@ -89,8 +95,12 @@
     }
     fit();
     window.addEventListener('resize', fit);
+    /* Text spacing or zoom can make the banner taller without a resize event */
+    var ro = window.ResizeObserver ? new ResizeObserver(fit) : null;
+    if (ro) ro.observe(b);
     document.addEventListener('focusin', onFocus);
     return function release() {
+      if (ro) ro.disconnect();
       window.removeEventListener('resize', fit);
       document.removeEventListener('focusin', onFocus);
       root.style.scrollPaddingBottom = '';
@@ -106,8 +116,8 @@
     b.setAttribute('aria-label', 'Analytics consent');
     b.innerHTML =
       '<p>This site uses Google Analytics and Ahrefs to see which pages are read, and only if you accept. Google Analytics sets cookies. <a href="/legal#s4">What is collected</a></p>' +
-      '<button class="cg-btn cg-btn--decline" id="cg-decline">Decline</button>' +
-      '<button class="cg-btn cg-btn--accept" id="cg-accept">Accept analytics</button>';
+      '<button type="button" class="cg-btn cg-btn--decline" id="cg-decline">Decline</button>' +
+      '<button type="button" class="cg-btn cg-btn--accept" id="cg-accept">Accept analytics</button>';
     document.body.appendChild(b);
     var release = reserveSpace(b);
     document.getElementById('cg-accept').addEventListener('click', function () {

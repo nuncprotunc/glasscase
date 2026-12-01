@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-AU">
 <head>
-<script src="/js/consent-gate.js?v=20261201" defer></script>
+<script src="/js/consent-gate.js?v=20261201b" defer></script>
 <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Consideration Matrix v0.3 | GlassCase</title>
@@ -110,7 +110,7 @@
     if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
   })();
 </script>
-<link rel="stylesheet" href="/css/style.css?v=20261201w">
+<link rel="stylesheet" href="/css/style.css?v=20261201x">
     
     <style>
         /* Page-specific styles for Consideration Matrix */
@@ -1078,6 +1078,32 @@
   [data-theme="light"] .matrix-container svg text[fill="#e2e8f0"] { fill: var(--text); }
   [data-theme="light"] .matrix-key-item { color: var(--text-soft); }
 }
+
+/* ─── Accessibility layer (WCAG 2.2 AA, December 2026) ─────────────── */
+/* Show/hide buttons fill their header, so the whole bar is the control */
+.legend-header, .expand-header { padding: 0; }
+.legend-header h3, .expand-header h4 { margin: 0; width: 100%; }
+.disclose-btn {
+  -webkit-appearance: none; appearance: none;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  width: 100%; margin: 0; padding: 0.75rem 1rem;
+  background: transparent; border: 0; border-radius: inherit;
+  font: inherit; color: inherit; text-align: left; cursor: pointer;
+}
+.expand-header .disclose-btn { padding: 0.6rem 0.9rem; }
+/* Diagram labels measured against their quadrant fills */
+[data-theme="light"] .matrix-container svg text[fill="#94a3b8"] { fill: #475569; }
+[data-theme="light"] .matrix-container svg text[fill="#22c55e"] { fill: #166534; }
+:root:not([data-theme="light"]) .matrix-container svg text[fill="#3b82f6"] { fill: #93C5FD; }
+:root:not([data-theme="light"]) .matrix-container svg text[fill="#ef4444"] { fill: #FCA5A5; }
+.matrix-text-version { margin-top: 1rem; }
+.matrix-text-version summary { cursor: pointer; font-weight: 700; padding: 0.6rem 0; }
+.matrix-text-version table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.9rem; }
+.matrix-text-version :is(th, td) { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border: 1px solid var(--line); overflow-wrap: anywhere; hyphens: auto; }
+.matrix-text-version table { table-layout: fixed; }
+.matrix-text-version thead td, .matrix-text-version tbody th { width: 24%; }
+.legend-header, .expand-header { cursor: auto; }
+.matrix-text-version ul { margin: 0.35rem 0 0; padding-left: 1.1rem; }
     </style>
 </head>
 <body>
@@ -1114,6 +1140,7 @@
             <p>Use it to map mandatory versus discretionary considerations, diagnose jurisdictional error (failure to consider mandatory matters), and structure review grounds for internal review or tribunal appeals.</p>
         </div>
 
+        <h2 class="visually-hidden">The matrix</h2>
         <div class="matrix-shell" id="matrix-visual">
             <a class="pill-primary" href="#matrix-visual">2×2 Matrix</a>
             <div class="matrix-key">
@@ -1134,7 +1161,7 @@
                     <span>No duty to consider</span>
                 </div>
             </div>
-            <div class="matrix-container">
+            <div class="matrix-container" tabindex="0" role="region" aria-label="Consideration Matrix diagram (scrolls sideways on small screens)">
                 <svg width="672" height="528" viewBox="0 0 560 440" aria-labelledby="matrix-title">
                     <title id="matrix-title">Consideration Matrix</title>
                     <!-- Grid structure -->
@@ -1222,12 +1249,36 @@
                     </a>
                 </svg>
             </div>
+            <details class="matrix-text-version">
+                <summary>Text version of the matrix</summary>
+                <table>
+                    <caption class="visually-hidden">Consideration Matrix: whether a matter was considered, by the type of consideration</caption>
+                    <thead>
+                        <tr><td></td><th scope="col">Mandatory</th><th scope="col">Permissible / discretionary</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Considered</th>
+                            <td><strong>Lawful compliance.</strong> Statutory requirements met. For example:
+                                <ul><li>Statutory criteria</li><li>Natural justice</li><li>Jurisdictional facts</li><li>Applicant submissions</li></ul></td>
+                            <td><strong>Lawful discretion.</strong> The space for weighting and balancing. For example:
+                                <ul><li>Policy guidance</li><li>Mitigating circumstances</li><li>Public interest factors</li><li>Comparable decisions</li><li>Proportionality</li><li>Aggravating factors</li></ul></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Not considered</th>
+                            <td><strong>Jurisdictional error.</strong> Failure to consider a mandatory relevant matter. Reviewable under <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/adra1977396/s5.html" target="_blank" rel="noopener">ADJR Act s 5(1)(e), (2)(b)</a>. For example:
+                                <ul><li>Ignored submission</li><li>Skipped <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/foia1982222/s11b.html" target="_blank" rel="noopener">s 11B factors</a></li><li>Missing detriment</li></ul></td>
+                            <td><strong>No duty to consider.</strong> A permissible omission or an irrelevant matter. For example:
+                                <ul><li>Irrelevant material</li><li>Prohibited considerations</li><li>Embarrassment to government</li><li>Unrelated precedent</li></ul></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </details>
         </div>
 
         <div class="legend-card">
-            <div class="legend-header" onclick="toggleLegend()">
-                <h3>Doctrinal basis (non-exhaustive)</h3>
-                <span class="legend-toggle" id="toggleText">Show ▼</span>
+            <div class="legend-header">
+                <h3><button type="button" class="disclose-btn" aria-expanded="false" aria-controls="legendContent" onclick="toggleLegend(this)"><span>Doctrinal basis (non-exhaustive)</span><span class="legend-toggle" id="toggleText">Show <span aria-hidden="true">▼</span></span></button></h3>
             </div>
             <div class="legend-content collapsed" id="legendContent">
                 <div class="legend-item">
@@ -1269,6 +1320,7 @@
             </div>
         </div>
 
+        <h2 class="visually-hidden">Worked examples</h2>
         <div class="example-card">
             <h3>Worked example: Licensing decision</h3>
             <div class="example-context">
@@ -1382,9 +1434,8 @@
                 <span class="quote-attr"><em>Minister for Aboriginal Affairs v Peko-Wallsend Ltd</em> (1986) 162 CLR 24, 30 (Gibbs CJ)</span>
             </div>
 
-            <div class="expand-header" onclick="togglePekoDetail()">
-                <h4>Show legal reasoning</h4>
-                <span class="expand-toggle" id="pekoToggleText">Show ▼</span>
+            <div class="expand-header">
+                <h4><button type="button" class="disclose-btn" aria-expanded="false" aria-controls="pekoDetailContent" onclick="togglePekoDetail(this)"><span>Legal reasoning</span><span class="expand-toggle" id="pekoToggleText">Show <span aria-hidden="true">▼</span></span></button></h4>
             </div>
             <div class="expand-content collapsed" id="pekoDetailContent">
                 <p><strong>Statutory construction.</strong> Whether a consideration is mandatory depends on the statutory scheme and purpose. <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/alrta1976444/s50.html" target="_blank" rel="noopener">Section 50(3)</a> required the Commissioner to comment on detriment. <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/1982/69.html" target="_blank" rel="noopener"><em>R v Toohey; Ex parte Meneling Station Pty Ltd</em> [1982] HCA 69; (1982) 158 CLR 327</a> held the Commissioner must comment on detriment but cannot weigh it in deciding whether to recommend a grant. This made the Minister the only decision-maker who could balance detriment against the claims of traditional owners. If the Minister were merely entitled — not bound — to consider detriment, affected parties would have no forum in which their interests could compel consideration.</p>
@@ -1459,30 +1510,18 @@
     </footer>
 
     <script>
-        function toggleLegend() {
-            const content = document.getElementById('legendContent');
-            const toggleText = document.getElementById('toggleText');
-            if (content.classList.contains('collapsed')) {
-                content.classList.remove('collapsed');
-                toggleText.textContent = 'Hide ▲';
-            } else {
-                content.classList.add('collapsed');
-                toggleText.textContent = 'Show ▼';
-            }
+        // Show/hide buttons: the button says whether its section is open (aria-expanded)
+        function toggleSection(btn, contentId, textId) {
+            const content = document.getElementById(contentId);
+            const open = content.classList.contains('collapsed');
+            content.classList.toggle('collapsed', !open);
+            if (btn) btn.setAttribute('aria-expanded', String(open));
+            document.getElementById(textId).innerHTML = open ? 'Hide <span aria-hidden="true">▲</span>' : 'Show <span aria-hidden="true">▼</span>';
         }
-        function togglePekoDetail() {
-            const content = document.getElementById('pekoDetailContent');
-            const toggleText = document.getElementById('pekoToggleText');
-            if (content.classList.contains('collapsed')) {
-                content.classList.remove('collapsed');
-                toggleText.textContent = 'Hide ▲';
-            } else {
-                content.classList.add('collapsed');
-                toggleText.textContent = 'Show ▼';
-            }
-        }
+        function toggleLegend(btn) { toggleSection(btn, 'legendContent', 'toggleText'); }
+        function togglePekoDetail(btn) { toggleSection(btn, 'pekoDetailContent', 'pekoToggleText'); }
     </script>
-    <script src="/js/main.js?v=2026-11-30"></script>
+    <script src="/js/main.js?v=2026-12-01"></script>
     <script src="/js/components.js?v=20261201"></script>
 </body>
 </html>

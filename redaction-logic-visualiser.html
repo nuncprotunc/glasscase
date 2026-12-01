@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="/js/consent-gate.js?v=20261201" defer></script>
+<script src="/js/consent-gate.js?v=20261201b" defer></script>
 <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>FOI Redaction Logic Visualiser | GlassCase</title>
@@ -34,7 +34,7 @@
   })();
 </script>
 <link rel="stylesheet" href="/fonts/fonts.css?v=20261130b" />
-<link rel="stylesheet" href="/css/style.css?v=20261201w" />
+<link rel="stylesheet" href="/css/style.css?v=20261201x" />
 
   <script type="application/ld+json">
   {
@@ -71,11 +71,23 @@
       padding: 0;
       background: transparent;
     }
+    /* Text kept for screen readers while it is not shown on screen */
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    /* Each step box is a link to its section: show where keyboard focus is */
+    .step-link:focus-visible { outline: 3px solid #F4C430; outline-offset: 3px; }
+    [data-theme="light"] .step-link:focus-visible { outline-color: #1A1F2E; }
   </style>
 </head>
 <body>
 
-  <div id="root"></div>
+  <main id="root"></main>
 
   <script src="/vendor/react-18.3.1.min.js"></script>
   <script src="/vendor/react-dom-18.3.1.min.js"></script>
@@ -436,39 +448,61 @@
         return { ...baseStyle, ...typeStyles[step.type] };
       };
 
-      const StepBox = ({ step, style = {} }) => (
-        <div
-          style={{ ...getStepStyle(step), ...style }}
-          onMouseEnter={() => setActiveStep(step.id)}
-          onMouseLeave={() => setActiveStep(null)}
-          onClick={() => {
-            if (!step.link) return;
-            const newWin = window.open(step.link, '_blank', 'noopener,noreferrer');
-            if (newWin) newWin.opener = null;
-          }}
-        >
-          <div style={{ fontWeight: 600, fontSize: '14px', marginBottom: '4px' }}>
-            {step.label}
-          </div>
-          {step.section && (
-            <div style={{ fontSize: '12px', fontFamily: 'monospace' }}>
-              {step.section}
-            </div>
-          )}
-          {activeStep === step.id && step.description && (
-            <div style={{
-              fontSize: '11px',
-              marginTop: '8px',
-              padding: '8px',
-              background: palette.descBg,
-              borderRadius: '4px',
-              textAlign: 'left'
-            }}>
-              {step.description}
-            </div>
-          )}
-        </div>
-      );
+      // A step with a section is a real link (keyboard and screen readers reach it).
+      // Its description shows on hover or keyboard focus, and is always in the
+      // link's text for screen readers.
+      // A plain function, not a component: React keeps the same <a> element
+      // across re-renders, so keyboard focus stays on it when its description opens.
+      const renderStep = (step, style = {}) => {
+        const active = activeStep === step.id;
+        const inner = (
+          <>
+            <span style={{ display: 'block', fontWeight: 600, fontSize: '14px', marginBottom: '4px' }}>
+              {step.label}
+            </span>
+            {step.section && (
+              <span style={{ display: 'block', fontSize: '12px', fontFamily: 'monospace' }}>
+                {step.section}
+              </span>
+            )}
+            {step.description && (
+              <span
+                className={active ? undefined : 'visually-hidden'}
+                style={active ? {
+                  display: 'block',
+                  fontSize: '12px',
+                  marginTop: '8px',
+                  padding: '8px',
+                  background: palette.descBg,
+                  borderRadius: '4px',
+                  textAlign: 'left'
+                } : undefined}
+              >
+                {' '}{step.description}
+              </span>
+            )}
+            {step.link && <span className="visually-hidden"> (opens AustLII in a new tab)</span>}
+          </>
+        );
+        if (!step.link) {
+          return <div style={{ ...getStepStyle(step), ...style, cursor: 'default' }}>{inner}</div>;
+        }
+        return (
+          <a
+            className="step-link"
+            href={step.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ ...getStepStyle(step), ...style, display: 'block', textDecoration: 'none' }}
+            onMouseEnter={() => setActiveStep(step.id)}
+            onMouseLeave={() => setActiveStep(null)}
+            onFocus={() => setActiveStep(step.id)}
+            onBlur={() => setActiveStep(null)}
+          >
+            {inner}
+          </a>
+        );
+      };
 
       // Arrow labels are small text: on each theme use an ink that keeps 4.5:1 (WCAG 2.2 AA)
       const LABEL_INK = {
@@ -595,7 +629,7 @@
               {isMobile ? (
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                   <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '8px' }}>
-                    <StepBox step={steps.start} />
+                    {renderStep(steps.start)}
                   </div>
 
                   <div style={{ display: 'flex', justifyContent: 'center' }}>
@@ -603,21 +637,21 @@
                   </div>
 
                   <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '16px' }}>
-                    <StepBox step={steps.exemption} />
+                    {renderStep(steps.exemption)}
                   </div>
 
                   <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: '16px' }}>
                     <div style={{ padding: '12px', borderRadius: '2px', border: `1px solid ${palette.sectionBorder}`, background: palette.sectionBg }}>
                       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                         <Arrow direction="down" label="No exemption" color="#22c55e" />
-                        <StepBox step={steps.release} />
+                        {renderStep(steps.release)}
                       </div>
                     </div>
 
                     <div style={{ padding: '12px', borderRadius: '2px', border: `1px solid ${palette.sectionBorder}`, background: palette.sectionBg }}>
                       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                         <Arrow direction="down" label="Absolute (Div 2)" color="#ef4444" />
-                        <StepBox step={steps.division2} />
+                        {renderStep(steps.division2)}
                         <Arrow direction="down" label="To s 22" color="#ef4444" />
                       </div>
                     </div>
@@ -625,9 +659,9 @@
                     <div style={{ padding: '12px', borderRadius: '2px', border: `1px solid ${palette.sectionBorder}`, background: palette.sectionBg }}>
                       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                         <Arrow direction="down" label="Conditional (Div 3)" color="#f59e0b" />
-                        <StepBox step={steps.division3} />
+                        {renderStep(steps.division3)}
                         <Arrow direction="down" label="To PIT" color="#f59e0b" />
-                        <StepBox step={steps.publicInterest} />
+                        {renderStep(steps.publicInterest)}
 
                         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', width: '100%', marginTop: '8px', justifyItems: 'center' }}>
                           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
@@ -665,7 +699,7 @@
                   </div>
 
                   <div style={{ display: 'flex', justifyContent: 'center', marginTop: '16px', marginBottom: '8px' }}>
-                    <StepBox step={steps.editedCopy} />
+                    {renderStep(steps.editedCopy)}
                   </div>
 
                   <div style={{ display: 'flex', justifyContent: 'center' }}>
@@ -673,7 +707,7 @@
                   </div>
 
                   <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '8px' }}>
-                    <StepBox step={steps.reasons} />
+                    {renderStep(steps.reasons)}
                   </div>
 
                   <div style={{ display: 'flex', justifyContent: 'center' }}>
@@ -700,7 +734,7 @@
               ) : (
                 <>
                   <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '8px' }}>
-                    <StepBox step={steps.start} />
+                    {renderStep(steps.start)}
                   </div>
 
                   <div style={{ display: 'flex', justifyContent: 'center' }}>
@@ -708,7 +742,7 @@
                   </div>
 
                   <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '8px' }}>
-                    <StepBox step={steps.exemption} />
+                    {renderStep(steps.exemption)}
                   </div>
 
                   <div style={{ display: 'grid', width: '100%', minWidth: '720px', gridTemplateColumns: 'repeat(3, minmax(220px, 1fr))', gap: '24px', marginBottom: '8px', justifyItems: 'center' }}>
@@ -725,13 +759,13 @@
 
                   <div style={{ display: 'grid', width: '100%', minWidth: '720px', gridTemplateColumns: 'repeat(3, minmax(220px, 1fr))', gap: '24px', marginBottom: '8px', justifyItems: 'center' }}>
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                      <StepBox step={steps.release} />
+                      {renderStep(steps.release)}
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                      <StepBox step={steps.division2} />
+                      {renderStep(steps.division2)}
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                      <StepBox step={steps.division3} />
+                      {renderStep(steps.division3)}
                     </div>
                   </div>
 
@@ -749,7 +783,7 @@
                     <div></div>
                     <div></div>
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                      <StepBox step={steps.publicInterest} />
+                      {renderStep(steps.publicInterest)}
                     </div>
                   </div>
 
@@ -789,7 +823,7 @@
                   </div>
 
                   <div style={{ display: 'flex', justifyContent: 'center', marginTop: '16px', marginBottom: '8px' }}>
-                    <StepBox step={steps.editedCopy} />
+                    {renderStep(steps.editedCopy)}
                   </div>
 
                   <div style={{ display: 'flex', justifyContent: 'center' }}>
@@ -797,7 +831,7 @@
                   </div>
 
                   <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '8px' }}>
-                    <StepBox step={steps.reasons} />
+                    {renderStep(steps.reasons)}
                   </div>
 
                   <div style={{ display: 'flex', justifyContent: 'center' }}>
@@ -834,7 +868,7 @@
               fontSize: '13px',
               color: palette.textMuted
             }}>
-              <strong style={{ color: palette.noteStrong }}>Note:</strong> Click any box to view the relevant section on AustLII.
+              <strong style={{ color: palette.noteStrong }}>Note:</strong> Select any box to open the relevant section on AustLII. Point at a box, or move to it with the Tab key, to see what the step involves.
               This visualiser shows the standard pathway; actual decisions may involve multiple exemptions,
               partial redactions, and iterative assessment of individual documents within a release pack.
             </div>

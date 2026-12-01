@@ -1127,3 +1127,7 @@ html[data-theme-transitioning] *::after {
    tools draw their fields with outline: none and only a 1px colour change. */
 :root :is(input, select, textarea):focus-visible,
 :root iframe:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* Comments: a short notice above the giscus box, at the point of collection */
+.comments-note { max-width: 70ch; margin: 0 0 1.25rem; font-size: 0.95rem; line-height: 1.55; color: var(--text-soft); }
+.comments-note a { color: var(--text); }
