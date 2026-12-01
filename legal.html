@@ -358,7 +358,36 @@
         :root .legal-callout p { color: var(--text); }
         :root .legal-tag, :root .legal-cookie-btn { border-width: 2px; }
         @media (max-width: 640px) { :root .legal-card { padding: 1.5rem 0 0; } }
-    </style>
+    
+/* ===== One reading column (December 2026) =====
+   The summary, contents, callouts and the "What is collected" list share the
+   paragraphs' left and right edges. Same information, same markup; the table
+   reads one item at a time, labels on the left, answers on one shared edge. */
+:root { --legal-measure: 680px; }
+:root .legal-body > * { max-width: var(--legal-measure); }
+:root .legal-section p, :root .legal-section li, :root .legal-glance li p { max-width: none; }
+:root .legal-glance ul { grid-template-columns: minmax(0, 1fr) max-content; column-gap: 1.75rem; }
+
+:root .legal-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:root .legal-table, :root .legal-table tbody, :root .legal-table tr { display: block; width: auto; }
+:root .legal-table caption { display: block; padding-bottom: 10px; }
+:root .legal-table tr { padding: 16px 0 14px; border-top: 1px solid var(--lg-line); }
+:root .legal-table tbody tr:first-child { border-top: 3px solid var(--heavy); }
+:root .legal-table tbody tr:last-child { border-bottom: 1px solid var(--lg-line); }
+:root .legal-table th, :root .legal-table td { padding: 0; border: 0; }
+:root .legal-table tbody th { display: block; width: auto; }
+:root .legal-table .legal-what, :root .legal-table td {
+  display: grid; grid-template-columns: 132px minmax(0, 1fr); column-gap: 22px; align-items: baseline;
+  margin-top: 8px; max-width: none; text-wrap: pretty;
+}
+:root .legal-table .legal-what::before { content: "What"; content: "What" / ""; }
+:root .legal-table td::before { content: attr(data-label); content: attr(data-label) / ""; }
+:root .legal-table .legal-what::before, :root .legal-table td::before { display: block; font-size: 12.5px; font-weight: 700; line-height: inherit; color: var(--lg-soft); }
+@media (max-width: 560px) {
+  :root .legal-table .legal-what, :root .legal-table td { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+  :root .legal-glance ul { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
 </head>
 <body>
     <div id="shared-header"></div>
