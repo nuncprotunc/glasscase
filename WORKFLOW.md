@@ -17,3 +17,14 @@ Default rule for this repo: whenever a change is made, commit and push immediate
 - Keep commits small and scoped to the change just made.
 - `/Users/jsp-16/github-projects/private` is the canonical private workspace for JD/private material.
 - Do not move/copy private study content into this repo unless explicitly requested.
+
+## Consistency for new pages and elements
+
+Every new page or element reuses what the site already has, so the sites look and behave the same everywhere.
+
+- Start a new page from an existing page of the same kind. Keep the shared header and footer from `js/components.js`, the fonts, and `css/style.css` with the same `?v=` as the other pages.
+- Use the shared components in `css/style.css` instead of page-only styles: buttons are `.btn` with `.btn-primary` or `.btn-secondary`; pills, tags and status labels are `.pill` (the same look as `.pill-primary`) or `.chip`.
+- Never centre pill text by nudging padding or line-height. The "Pill labels: optical centring" part of `css/style.css` (section 9) trims every pill label to its cap height and centres it. If a page really needs a new pill class, add it there.
+- Add every new page to `sitemap.xml`.
+- Before pushing a page change, run `node scripts/check-pills.js`. It serves the site locally, checks every pill on every page in the sitemap at desktop and phone widths, and fails if any label sits more than 0.25px off centre.
+
