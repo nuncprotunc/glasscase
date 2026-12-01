@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-AU">
 <head>
-<script src="/js/consent-gate.js" defer></script>
+<script src="/js/consent-gate.js?v=20261201" defer></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Position Paper | GlassCase</title>
@@ -149,7 +149,7 @@
     if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
   })();
 </script>
-<link rel="stylesheet" href="/css/style.css?v=20261201t">
+<link rel="stylesheet" href="/css/style.css?v=20261201u">
 <style>
   :root {
     --gc-deep: var(--bg-secondary);
@@ -1039,6 +1039,10 @@
   :root .d-step { border-radius: 2px; font: 600 13px/1.3 var(--body); background: var(--bg); color: var(--text); box-shadow: none; }
   :root .d-step.on { color: var(--midnight); background: var(--transparency-cyan); border-color: var(--transparency-cyan); box-shadow: none; }
   :root .d-step.fail { color: var(--midnight); background: #E86880; border-color: #E86880; box-shadow: none; }
+  /* Steps after the break: dashed and soft rather than faded, so their text keeps 4.5:1 */
+  :root .diagram .d-step.d-step--after:not(.on):not(.fail),
+  :root[data-theme="light"] .diagram .d-step.d-step--after:not(.on):not(.fail) { border-style: dashed; border-color: var(--text-soft); color: var(--text-soft); background: transparent; }
+  :root .diagram .d-arr.d-arr--after, :root[data-theme="light"] .diagram .d-arr.d-arr--after { color: var(--text-soft); }
   :root[data-theme="light"] .diagram .d-step:not(.on):not(.fail),
   :root[data-theme="light"] .diagram .d-arr,
   :root[data-theme="light"] .tl-labels,
@@ -1197,9 +1201,9 @@
     <div class="d-arr">→</div>
     <div class="d-step fail">Users understand it</div>
     <div class="d-brk">✕</div>
-    <div class="d-step" style="opacity:.38">Behaviour changes</div>
-    <div class="d-arr" style="opacity:.25">→</div>
-    <div class="d-step" style="opacity:.28">System improves</div>
+    <div class="d-step d-step--after">Behaviour changes</div>
+    <div class="d-arr d-arr--after">→</div>
+    <div class="d-step d-step--after">System improves</div>
     <div class="d-cap">The transparency action cycle — adapted from Fung, Graham &amp; Weil (2007). The chain breaks at comprehension.</div>
   </div>
 
@@ -1694,6 +1698,6 @@
 </footer>
 
 <script src="/js/main.js?v=2026-11-30"></script>
-<script src="/js/components.js?v=2026-11-30"></script>
+<script src="/js/components.js?v=20261201"></script>
 </body>
 </html>

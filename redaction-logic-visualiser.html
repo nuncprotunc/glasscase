@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="/js/consent-gate.js" defer></script>
+<script src="/js/consent-gate.js?v=20261201" defer></script>
 <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>FOI Redaction Logic Visualiser | GlassCase</title>
@@ -34,7 +34,7 @@
   })();
 </script>
 <link rel="stylesheet" href="/fonts/fonts.css?v=20261130b" />
-<link rel="stylesheet" href="/css/style.css?v=20261201t" />
+<link rel="stylesheet" href="/css/style.css?v=20261201u" />
 
   <script type="application/ld+json">
   {
@@ -100,7 +100,7 @@
           return {
             pageBg: '#FFFFFF',
             textPrimary: '#1a1a2e',
-            textMuted: '#64748b',
+            textMuted: '#475569',
             headingSolid: '#1a1a2e',
             disclaimerBg: '#eaf3ff',
             disclaimerBorder: '#c7ddf7',
@@ -115,7 +115,7 @@
             noteBg: '#eaf3ff',
             noteBorder: '#c7ddf7',
             attrBorder: '#d9e4f0',
-            attrText: '#64748b',
+            attrText: '#475569',
             neutralArrow: '#64748b',
             chipReleaseBg: '#dcfce7',
             chipReleaseText: '#166534',
@@ -123,7 +123,7 @@
             chipRefuseText: '#991b1b',
             finalReleaseBg: '#dcfce7',
             finalReleaseText: '#166534',
-            finalReleaseSub: '#64748b',
+            finalReleaseSub: '#475569',
           };
         }
 
@@ -145,7 +145,7 @@
           noteBg: 'rgba(59, 130, 246, 0.1)',
           noteBorder: 'rgba(59, 130, 246, 0.3)',
           attrBorder: 'rgba(255,255,255,0.1)',
-          attrText: '#64748b',
+          attrText: '#94a3b8',
           neutralArrow: '#64748b',
           chipReleaseBg: 'rgba(34, 197, 94, 0.1)',
           chipReleaseText: '#86efac',
@@ -451,7 +451,7 @@
             {step.label}
           </div>
           {step.section && (
-            <div style={{ fontSize: '12px', opacity: 0.8, fontFamily: 'monospace' }}>
+            <div style={{ fontSize: '12px', fontFamily: 'monospace' }}>
               {step.section}
             </div>
           )}
@@ -470,6 +470,11 @@
         </div>
       );
 
+      // Arrow labels are small text: on each theme use an ink that keeps 4.5:1 (WCAG 2.2 AA)
+      const LABEL_INK = {
+        light: { '#22c55e': '#15803d', '#ef4444': '#b91c1c', '#f59e0b': '#b45309', '#60a5fa': '#1d4ed8', '#64748b': '#475569' },
+        dark: { '#ef4444': '#f87171', '#64748b': '#94a3b8' },
+      };
       const Arrow = ({ direction = 'down', label, color = '#64748b', style = {} }) => (
         <div style={{
           display: 'flex',
@@ -481,7 +486,7 @@
           {label && (
             <span style={{
               fontSize: '11px',
-              color: color,
+              color: (LABEL_INK[document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'][color] || color),
               marginBottom: direction === 'down' ? '4px' : 0,
               marginRight: direction === 'right' ? '8px' : 0,
               whiteSpace: 'nowrap'

@@ -75,9 +75,9 @@ const COMPONENTS = {
   header: `
     <header class="site-header" id="top">
       <div class="site-header__inner">
-        <a href="/" class="brand" aria-label="GlassCase home">
+        <a href="/" class="brand">
           ${gcMark()}
-          <span class="brand__name">Glass<i>/</i>Case</span>
+          <span class="brand__name">Glass<i aria-hidden="true">/</i>Case</span>
         </a>
         <button type="button" class="toggle menu-button" aria-expanded="false" aria-controls="siteNav" onclick="toggleMobileMenu()">Menu</button>
         <nav class="site-nav" id="siteNav" aria-label="Primary">
