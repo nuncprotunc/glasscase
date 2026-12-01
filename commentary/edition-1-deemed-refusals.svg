@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200" role="img" aria-labelledby="t d">
   <title id="t">Edition 1 — The Deemed Refusal Trigger</title>
-  <desc id="d">A three-stage timeline. Request received, the 30 working day processing window, and the deemed refusal once the window expires. The FOI Act treats silence as a refusal and the applicant may seek IC review as if the agency had refused.</desc>
+  <desc id="d">A three-stage timeline. Request received, the 30-day processing window (calendar days, counted from the day after the request arrives), and the deemed refusal once the window expires. The FOI Act treats silence as a refusal and the applicant may seek IC review as if the agency had refused.</desc>
 
   <defs>
     <style type="text/css"><![CDATA[
@@ -34,15 +34,15 @@
 
   <text class="eyebrow" x="600" y="92" text-anchor="middle">Edition 1 &#183; Governance by Design</text>
   <text class="title" x="600" y="170" text-anchor="middle">The Deemed Refusal Trigger</text>
-  <text class="subtitle" x="600" y="218" text-anchor="middle">When an agency doesn't respond within 30 working days,</text>
+  <text class="subtitle" x="600" y="218" text-anchor="middle">When an agency doesn't respond within 30 days,</text>
   <text class="subtitle" x="600" y="246" text-anchor="middle">the FOI Act treats silence as a refusal.</text>
 
   <rect x="80" y="300" width="1040" height="820" rx="2" ry="2" fill="rgba(26,31,46,0.45)" stroke="rgba(74,159,216,0.25)" stroke-width="1"/>
 
   <!-- Stage labels (top) -->
   <text class="stage-lbl-on" x="290" y="390" text-anchor="middle">Request received</text>
-  <text class="stage-lbl"    x="600" y="390" text-anchor="middle">Working days 1&#8211;30</text>
-  <text class="stage-lbl"    x="910" y="390" text-anchor="middle">Working day 31+</text>
+  <text class="stage-lbl"    x="600" y="390" text-anchor="middle">Calendar days 1&#8211;30</text>
+  <text class="stage-lbl"    x="910" y="390" text-anchor="middle">Day 31+</text>
 
   <!-- Stage names -->
   <text class="stage-name-on" x="290" y="430" text-anchor="middle">Request received</text>
@@ -57,7 +57,7 @@
   <circle cx="910" cy="510" r="12" fill="#0F1730" stroke="#64748B" stroke-width="2"/>
 
   <!-- Descriptions -->
-  <text class="stage-desc" x="290" y="580" text-anchor="middle">Clock starts next working day</text>
+  <text class="stage-desc" x="290" y="580" text-anchor="middle">Clock starts the next day</text>
   <text class="stage-desc" x="600" y="572" text-anchor="middle">Agency must respond</text>
   <text class="stage-desc" x="600" y="596" text-anchor="middle">or request extension</text>
   <text class="stage-desc" x="910" y="572" text-anchor="middle">Silence is treated</text>
@@ -66,7 +66,7 @@
   <!-- Progress bar -->
   <rect x="120" y="700" width="900" height="5" rx="2" fill="rgba(74,159,216,0.15)"/>
   <rect x="120" y="700" width="780" height="5" rx="2" fill="#3ABEF9"/>
-  <text class="barlabel" x="1015" y="708" text-anchor="start">30 working days</text>
+  <text class="barlabel" x="1015" y="708" text-anchor="start">30 days</text>
 
   <!-- Statutory trigger divider -->
   <line x1="120" y1="790" x2="475" y2="790" stroke="rgba(74,159,216,0.18)" stroke-width="1"/>
@@ -79,7 +79,7 @@
   <text class="trigger-body" x="600" y="925" text-anchor="middle">Applicant can seek <tspan class="accent">IC review</tspan> as if agency refused</text>
 
   <!-- Caption -->
-  <text class="caption-line" x="600" y="1080" text-anchor="middle">FOI Act 1982 (Cth) s 15AC &#183; Freedom of Information Amendment Bill 2025</text>
+  <text class="caption-line" x="600" y="1080" text-anchor="middle">FOI Act 1982 (Cth) ss 15(5)(b), 15AC</text>
 
   <text class="footer" x="600" y="1170" text-anchor="middle">GlassCase &#183; Governance by Design</text>
 </svg>
