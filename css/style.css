@@ -543,7 +543,7 @@ footer {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: flex-start;   /* both halves start at the same top line */
   gap: 40px 64px;
 }
 footer .site-footer__top .mark { width: 84px; height: 84px; }
@@ -600,6 +600,16 @@ footer .site-footer__top .mark { width: 84px; height: 84px; }
 .family a:not(.site-footer__totop):hover span { text-decoration: underline; text-decoration-color: var(--gold-accent); text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .family a[aria-current] span { text-decoration: underline; text-decoration-color: var(--glass-blue); text-decoration-thickness: 3px; text-underline-offset: 5px; }
 .family a:not(.site-footer__totop) svg { width: 30px; height: 30px; flex: 0 0 auto; }
+
+/* Phones: the label on its own line, then the three sites in one even row,
+   each logo above its name, so the row never breaks unevenly */
+@media (max-width: 560px) {
+  .family { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 8px; align-items: start; }
+  .family__label { grid-column: 1 / -1; }
+  .family a:not(.site-footer__totop) { flex-direction: column; justify-content: flex-start; gap: 8px; min-height: 0; padding: 6px 0; font-size: 16px; line-height: 1.15; text-align: center; text-wrap: balance; }
+  .family a:not(.site-footer__totop) svg { width: 40px; height: 40px; }
+  .family .site-footer__totop { grid-column: 1 / -1; justify-self: end; margin-left: 0; }
+}
 
 /* Each page keeps its own legal lines in .footer-bottom */
 .footer-bottom {
