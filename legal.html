@@ -365,6 +365,8 @@
    reads one item at a time, labels on the left, answers on one shared edge. */
 :root { --legal-measure: 680px; }
 :root .legal-body > * { max-width: var(--legal-measure); }
+/* One centred reading column: the page head and the body share its edges */
+:root .legal-hero, :root .legal-body { max-width: calc(var(--legal-measure) + 2 * var(--gutter)); margin-inline: auto; }
 :root .legal-section p, :root .legal-section li, :root .legal-glance li p { max-width: none; }
 :root .legal-glance ul { grid-template-columns: minmax(0, 1fr) max-content; column-gap: 1.75rem; }
 
