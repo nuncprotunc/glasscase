@@ -1137,3 +1137,9 @@ html[data-theme-transitioning] *::after {
 /* Comments: a short notice above the giscus box, at the point of collection */
 .comments-note { max-width: 70ch; margin: 0 0 1.25rem; font-size: 0.95rem; line-height: 1.55; color: var(--text-soft); }
 .comments-note a { color: var(--text); }
+
+/* WCAG conformance: W3C's logo (a local copy, as W3C allows) beside the
+   statement that sets out what it covers. Both links are 44px tall. */
+.site-footer__wcag { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin: 14px 0 0; font-size: 14px; }
+.site-footer__wcag a { display: inline-flex; align-items: center; min-height: 44px; }
+.site-footer__wcag img { display: block; width: 88px; height: 31px; }
