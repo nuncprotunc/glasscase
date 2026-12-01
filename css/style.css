@@ -15,6 +15,7 @@
    6. Home
    7. Inner pages: shared patterns
    8. Relaxed reading, motion, print
+   9. Pill labels: optical centring
 
    Rules for every page
    - Colours come from the tokens below. Never hard-code a colour in a page.
@@ -279,7 +280,9 @@ a:hover { text-decoration-color: var(--gold-accent); }
 .band .btn.btn-primary:hover { background: var(--ice); border-color: var(--ice); color: var(--midnight); }
 .band .btn.btn-secondary:hover { color: var(--glass-blue); }
 
-/* Version and status labels: the one place the mono face is used */
+/* Version and status labels: the one place the mono face is used.
+   New pills use .pill (same look as .pill-primary). See WORKFLOW.md. */
+.pill,
 .pill-primary,
 .chip {
   display: inline-flex;
@@ -478,9 +481,7 @@ a.pill-primary:focus-visible {
 .site-nav__tools { display: flex; flex-wrap: wrap; gap: 8px; }
 
 .toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  display: inline-block;
   min-height: 44px;
   padding: 0 16px;
   border: 2px solid var(--heavy);
@@ -492,13 +493,13 @@ a.pill-primary:focus-visible {
   word-spacing: normal;
   cursor: pointer;
 }
-.toggle b { font-weight: 800; }
+.toggle b { margin-right: calc(6px - 0.2em); font-weight: 800; }  /* 6px with the space */
 .toggle[aria-pressed="true"] { background: var(--heavy); border-color: var(--heavy); color: var(--bg); font-weight: 700; }
 
 .menu-button { display: none; }
 
 @media (max-width: 1180px) {
-  .menu-button { display: inline-flex; font-weight: 700; }
+  .menu-button { display: inline-block; font-weight: 700; }
   .site-nav {
     display: none;
     flex: 1 0 100%;
@@ -1049,4 +1050,35 @@ html[data-theme-transitioning] *::after {
 /* Phones: the header already carries the mark, so the hero drops its large copy */
 @media (max-width: 760px) {
   .home-hero .mark, .nf-main .mark { display: none; }
+}
+
+/* 9. Pill labels: optical centring ---------------------------------------- */
+/* Browsers round font metrics and round down the space above a line, so a
+   short label can sit up to 1.5px high in its pill. text-box trims each label
+   to its cap height and baseline, and the pill centres what is left. Every
+   pill keeps its height. :root lifts these rules above page styles.
+   A new pill class must be added here: see WORKFLOW.md. */
+@media screen {
+  @supports (text-box: trim-both cap alphabetic) {
+    /* Pills with a set height: centre the trimmed line in it */
+    :root :is(.pill, .pill-primary, .chip, .pill-special, .pill-vic, .stages__done, a.btn, .pdf-btn, .notice-switch a) {
+      display: inline-block;
+      align-content: center;
+      text-align: center;
+      text-box: trim-both cap alphabetic;
+    }
+    /* Links with an icon stay flex; the label beside the icon is trimmed */
+    :root :is(.thought-piece-cta, .download-btn) > span { text-box: trim-both cap alphabetic; }
+
+    /* Pills sized by padding: half the trimmed space goes back into the padding */
+    :root :is(.skip-link, .example-item .quadrant, .legal-tag, .tab-btn .tab-badge) { text-box: trim-both cap alphabetic; }
+    :root .skip-link { padding-block: calc(12px + (1lh - 1cap) / 2); }
+    :root .example-item .quadrant { padding-block: calc(2px + (1lh - 1cap) / 2); }
+    :root .legal-tag { padding-block: calc(1px + (1lh - 1cap) / 2); }
+    :root .tab-btn .tab-badge { display: inline-block; padding-block: calc(1.6px + (1lh - 1cap) / 2); }
+
+    /* Buttons centre their own content */
+    :root :is(.toggle, .legal-cookie-btn) { text-box: trim-both cap alphabetic; }
+    :root .legal-cookie-btn { min-height: calc(1lh + 9px); padding-block: 0; }
+  }
 }
