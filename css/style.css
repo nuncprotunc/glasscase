@@ -1080,5 +1080,8 @@ html[data-theme-transitioning] *::after {
     /* Buttons centre their own content */
     :root :is(.toggle, .legal-cookie-btn) { text-box: trim-both cap alphabetic; }
     :root .legal-cookie-btn { min-height: calc(1lh + 9px); padding-block: 0; }
+
+    /* Number markers with a set size: centre the numeral on its cap height */
+    :root :is(.legal-toc b, .legal-section-num) { display: block; text-align: center; align-content: center; text-box: trim-both cap alphabetic; }
   }
 }

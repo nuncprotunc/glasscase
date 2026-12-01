@@ -65,346 +65,208 @@
     if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
   })();
 </script>
-<link rel="stylesheet" href="/css/style.css?v=20261201s-11-30">
+<link rel="stylesheet" href="/css/style.css?v=20261201t">
     <style>
-        /* Page-specific styles for Use, Privacy & Legal */
-        main {
-            padding: 0;
+        /* Use, Privacy & Legal ---------------------------------------------
+           The same frame as the notices on jayspudvilas.com and lightkey.org:
+           the page head, one panel with the summary and the contents, then
+           numbered sections. Each number sits in the left column and the text
+           runs up to 780px beside it, under a heavy rule the width of the page. */
+        main { padding: 0; }
+
+        .page-head--legal, .legal-body {
+            --lg-line: rgba(74, 159, 216, 0.3);
+            --lg-accent: var(--transparency-cyan);
+            --lg-on-accent: #0b1220;
+            --lg-mark: var(--glass-blue);      /* section numbers */
+            --lg-on-mark: var(--midnight);
+        }
+        [data-theme="light"] :is(.page-head--legal, .legal-body) {
+            --lg-line: #c9ced6;
+            --lg-accent: #0a6a9f;
+            --lg-on-accent: #FFFFFF;
+            --lg-mark: #0a6a9f;
+            --lg-on-mark: #FFFFFF;
         }
 
-        .legal-hero {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 56px 28px 0;
-            text-align: center;
-        }
-
-        .legal-hero .pill-primary {
-            margin-bottom: 10px;
-        }
-
-        .legal-hero h1 {
-            font-family: 'Manrope', system-ui, -apple-system, sans-serif;
-            font-size: clamp(26px, 5vw, 36px);
-            font-weight: 800;
-            letter-spacing: -0.5px;
-            line-height: 1.2;
-            color: var(--ice-blue);
-            margin-bottom: 14px;
-        }
-
-        .legal-hero-sub {
-            font-size: 16px;
-            color: var(--slate);
-            line-height: 1.85;
-            max-width: 880px;
-            margin-left: auto;
-            margin-right: auto;
-            margin-bottom: 8px;
-        }
-
-        .legal-updated {
-            font-size: 12.5px;
-            color: var(--slate);
-            opacity: 0.7;
-            margin-bottom: 40px;
-        }
-
-        .legal-body {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 28px 80px;
-        }
-
-        .legal-card {
-            background: linear-gradient(180deg, rgba(26, 31, 46, 0.6), rgba(26, 31, 46, 0.3));
-            border: 1px solid rgba(74, 159, 216, 0.25);
-            border-radius: 14px;
-            padding: 2.25rem 2.5rem;
-            transition: all 0.3s ease;
-        }
-
-        .legal-card:hover {
-            border-color: var(--transparency-cyan);
-            transform: translateY(-1px);
-            box-shadow: 0 8px 24px rgba(58, 190, 249, 0.12);
-        }
-
-        [data-theme="light"] .legal-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-primary);
-        }
-
-        [data-theme="light"] .legal-card:hover {
-            background: var(--bg-card);
-            border-color: var(--border-primary);
-            box-shadow: none;
-        }
-
-        .legal-section + .legal-section {
-            margin-top: 1.75rem;
-            padding-top: 1.5rem;
-            border-top: 1px solid rgba(74, 159, 216, 0.15);
-        }
-
-        .legal-section-num {
-            font-size: 10px;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--slate);
-            font-weight: 600;
-            margin-bottom: 4px;
-        }
-        
-        .legal-section h2 {
-            font-family: 'Manrope', system-ui, -apple-system, sans-serif;
-            font-size: 1.0625rem;
-            font-weight: 700;
-            color: var(--steel-blue);
-            margin-bottom: 0.75rem;
-            line-height: 1.3;
-            padding-bottom: 0;
-            border-bottom: none;
-        }
-
-        [data-theme="light"] .legal-section h2 {
-            color: var(--text-primary);
-        }
-        
-        .legal-section p {
-            font-size: 15px;
-            color: var(--white);
-            line-height: 1.85;
-        }
-
-        [data-theme="light"] .legal-section p {
-            color: var(--text-primary);
-        }
-
-        .legal-section p + p {
-            margin-top: 0.75rem;
-        }
-        
-        .legal-section ul {
-            margin: 0.6rem 0 0.75rem 1.1rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.3rem;
-        }
-        
-        .legal-section li {
-            font-size: 15px;
-            color: var(--white);
-            line-height: 1.75;
-        }
-
-        [data-theme="light"] .legal-section li {
-            color: var(--text-primary);
-        }
-
-        .legal-section a {
-            color: var(--transparency-cyan);
-            text-decoration: none;
-            border-bottom: 1px solid rgba(74, 159, 216, 0.3);
-            transition: color 0.2s, border-color 0.2s;
-        }
-
-        .legal-section a:hover {
-            color: var(--ice-blue);
-            border-color: var(--ice-blue);
-        }
-
-        [data-theme="light"] .legal-section a {
-            color: var(--accent-primary);
-            border-bottom-color: var(--border-primary);
-        }
-
-        [data-theme="light"] .legal-section a:hover {
-            color: var(--accent-hover);
-            border-color: var(--accent-hover);
-        }
-
-        .legal-callout {
-            background: rgba(74, 159, 216, 0.08);
-            border: 1px solid rgba(74, 159, 216, 0.25);
-            border-radius: 8px;
-            padding: 0.9rem 1.1rem;
-            margin-top: 0.75rem;
-        }
-
-        .legal-callout p {
-            font-size: 14px;
-            color: var(--transparency-cyan);
-            line-height: 1.75;
-        }
-
-        [data-theme="light"] .legal-callout {
-            background: var(--bg-callout);
-            border-color: var(--border-primary);
-        }
-
-        [data-theme="light"] .legal-callout p {
-            color: var(--text-primary);
-        }
-        
-        @media (max-width: 640px) {
-            .legal-hero {
-                padding: 40px 20px 0;
-            }
-            .legal-body {
-                padding: 0 20px 64px;
-            }
-            .legal-card {
-                padding: 1.5rem 1.25rem;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .legal-hero h1 {
-                font-size: 2rem;
-            }
-        }
-        .legal-hero, .legal-body { --lg-text: var(--white); --lg-soft: var(--slate); --lg-line: rgba(74, 159, 216, 0.3); --lg-accent: var(--transparency-cyan); --lg-on-accent: #0b1220; --lg-panel: rgba(26, 31, 46, 0.45); }
-        [data-theme="light"] .legal-hero, [data-theme="light"] .legal-body { --lg-text: var(--text-primary); --lg-soft: var(--text-primary); --lg-line: #c9ced6; --lg-accent: #0a6a9f; --lg-on-accent: #ffffff; --lg-panel: var(--bg-card); }
-
-        /* Navigation aids: notice switcher, at a glance, contents, data table */
-        .notice-switch { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin: 0 0 28px; font-size: 13.5px; font-weight: 600; color: var(--lg-soft); }
+        /* Page head: title on the left; summary, date and the other notices on the right */
+        .page-head--legal { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+        @media (max-width: 860px) { .page-head--legal { grid-template-columns: minmax(0, 1fr); } }
+        .page-head--legal .page-head__lede { max-width: 46ch; }
+        .legal-updated { margin-top: 16px; font-size: 14px; font-weight: 600; color: var(--text-soft); }
+        .notice-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; font-size: 14px; font-weight: 600; color: var(--text-soft); }
         .notice-switch span { margin-right: 4px; }
-        .notice-switch a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--lg-line); border-radius: 999px; color: var(--lg-text); text-decoration: none; }
+        .notice-switch a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 15px; border: 2px solid var(--lg-line); border-radius: 999px; color: var(--text); text-decoration: none; }
         .notice-switch a:hover { border-color: var(--lg-accent); }
         .notice-switch a[aria-current] { background: var(--lg-accent); border-color: var(--lg-accent); color: var(--lg-on-accent); }
-        .legal-updated { margin-bottom: 18px; }
-        .legal-glance { margin: 0 0 20px; padding: 1.5rem 1.75rem 0.6rem; border: 1px solid var(--lg-line); border-radius: 14px; background: var(--lg-panel); }
-        .legal-glance h2 { margin: 0 0 0.5rem; font-size: 1.25rem; line-height: 1.3; color: var(--lg-text); }
-        .legal-glance ul { list-style: none; margin: 0.9rem 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 66ch) max-content minmax(0, 1fr); column-gap: 2.5rem; }
-        .legal-glance li { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: baseline; padding: 0.7rem 0; border-top: 1px solid var(--lg-line); }
-        .legal-glance li p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--lg-text); text-wrap: pretty; }
-        .legal-glance li a { justify-self: start; white-space: nowrap; }
-        .legal-glance li a, .legal-toc a { color: var(--lg-accent); font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-        .legal-toc { margin: 0 0 20px; }
-        .legal-toc h2 { margin: 0 0 0.4rem; font-size: 13px; font-weight: 700; color: var(--lg-soft); }
-        .legal-toc ol { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 2px 22px; }
-        .legal-toc a { display: inline-block; padding: 9px 0; }
-        .legal-section h2, .legal-section h3, .legal-table-wrap, .legal-glance { scroll-margin-top: 88px; }
-        .legal-section h3 { margin: 1.5rem 0 0.5rem; font-size: 15.5px; font-weight: 700; line-height: 1.35; color: var(--lg-text); }
-        .legal-section h3 + p { margin-top: 0; }
-        .legal-table-wrap { margin: 1rem 0 0.5rem; }
-        .legal-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 14px; line-height: 1.55; color: var(--lg-text); }
-        .legal-table caption { padding-bottom: 8px; text-align: left; font-weight: 700; font-size: 15px; }
-        .legal-table th, .legal-table td { padding: 12px 14px 12px 0; text-align: left; vertical-align: top; border-top: 1px solid var(--lg-line); font-weight: 400; }
-        .legal-table thead th { font-size: 12.5px; font-weight: 700; color: var(--lg-soft); }
-        .legal-table thead th:nth-child(1) { width: 40%; }
-        .legal-table thead th:nth-child(2) { width: 22%; }
-        .legal-table thead th:nth-child(3) { width: 20%; }
-        .legal-table thead th:nth-child(4) { width: 18%; }
-        .legal-table td { text-wrap: balance; }
-        .legal-table tbody th b { margin-right: 8px; font-size: 15px; font-weight: 700; }
-        .legal-tag { display: inline-block; margin: 0; padding: 1px 9px; vertical-align: 1px; white-space: nowrap; border: 1px solid var(--lg-line); border-radius: 999px; font-size: 12px; font-weight: 600; }
-        .legal-tag--always { background: var(--lg-accent); border-color: var(--lg-accent); color: var(--lg-on-accent); }
-        .legal-what { display: block; margin-top: 6px; max-width: 54ch; text-wrap: pretty; }
-        .legal-cookie-btn { display: inline-block; margin: -4px 1px; padding: 2px 12px 3px; line-height: 1.3; vertical-align: baseline; border: 1px solid var(--lg-accent); border-radius: 999px; background: transparent; color: var(--lg-accent); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
-        .legal-cookie-btn:hover { background: var(--lg-accent); color: var(--lg-on-accent); }
-        .notice-switch a:focus-visible, .legal-cookie-btn:focus-visible, .legal-glance a:focus-visible, .legal-toc a:focus-visible { outline: 3px solid var(--lg-accent); outline-offset: 3px; }
-        @media (max-width: 860px) {
-            .legal-glance { padding: 1.25rem 1.25rem 0.5rem; }
-            .legal-glance ul { grid-template-columns: minmax(0, 1fr); }
-            .legal-glance li a { padding-top: 0.25rem; }
-            .legal-what { max-width: none; }
-            .legal-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-            .legal-table, .legal-table tbody, .legal-table tr, .legal-table th, .legal-table td { display: block; width: auto; }
-            .legal-table tr { padding: 14px 0; border-top: 1px solid var(--lg-line); }
-            .legal-table th, .legal-table td { padding: 0; border: 0; }
-            .legal-table tbody th { width: auto; }
-            .legal-table caption { display: block; }
-            .legal-table td { margin-top: 8px; }
-            .legal-table td::before { content: attr(data-label); display: block; font-size: 12.5px; font-weight: 700; color: var(--lg-soft); }
-        }
 
-        /* ===== Shared design layer (December 2026) =====
-           Left-set page head, Bricolage headings, square panels, sentence-case labels. */
-        :root .legal-hero { max-width: var(--max); padding: 40px var(--gutter) 0; text-align: left; }
-        :root .legal-hero .pill-primary { margin: 0 0 20px; }
-        :root .legal-hero h1 {
+        .legal-body { max-width: var(--max); margin-inline: auto; padding: 0 var(--gutter) 88px; }
+
+        /* The short version and the contents share one panel, as wide as the notice */
+        .legal-intro {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(240px, 290px);
+            column-gap: clamp(36px, 4.5vw, 64px);
+            padding: clamp(22px, 3vw, 34px) clamp(20px, 3vw, 36px) 14px;
+            border: 3px solid var(--heavy);
+            border-radius: 2px;
+        }
+        .legal-intro h2 { font-weight: 700; font-size: clamp(24px, 2.6vw, 30px); line-height: 1.1; letter-spacing: -0.02em; }
+        .legal-glance ul {
+            list-style: none;
+            margin-top: 16px;
+            border-top: 3px solid var(--heavy);
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) max-content;
+            column-gap: 36px;
+        }
+        .legal-glance li {
+            display: grid;
+            grid-template-columns: subgrid;
+            grid-column: 1 / -1;
+            align-items: baseline;
+            padding: 12px 0 10px;
+            border-top: 1px solid var(--rule);
+        }
+        .legal-glance li:first-child { border-top: 0; }
+        .legal-glance li p { font-size: 17px; font-weight: 500; line-height: 1.45; text-wrap: pretty; }
+        .legal-glance li a { justify-self: start; padding: 6px 0; font-size: 15px; font-weight: 600; white-space: nowrap; }
+        .legal-toc__list { margin-top: 16px; border-top: 3px solid var(--heavy); display: grid; column-gap: 32px; }
+        .legal-toc a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 48px;
+            padding: 6px 0;
+            border-top: 1px solid var(--rule);
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.3;
+            text-decoration: none;
+        }
+        .legal-toc a:first-child { border-top: 0; }
+        .legal-toc a:hover span { text-decoration: underline; text-decoration-color: var(--gold-accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+        .legal-toc b {
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--lg-mark);
+            color: var(--lg-on-mark);
             font-family: var(--display);
             font-weight: 800;
-            font-size: clamp(44px, 7.2vw, 100px);
-            line-height: 0.92;
-            letter-spacing: -0.04em;
-            color: var(--text);
-            margin: 0 0 22px;
-            text-wrap: balance;
+            font-size: 15px;
+            line-height: 1;
         }
-        :root .legal-hero-sub { max-width: 720px; margin-inline: 0; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.5; color: var(--text); }
-        :root .legal-updated { color: var(--text-soft); font-weight: 600; }
-        :root .notice-switch { justify-content: flex-start; margin: 24px 0 44px; }
-        :root .notice-switch a { border-width: 2px; }
-        :root .legal-body { max-width: var(--max); padding: 0 var(--gutter) 88px; }
-        :root .legal-glance { border: 3px solid var(--heavy); border-radius: 2px; background: transparent; }
-        :root .legal-glance h2 { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 2.6vw, 30px); letter-spacing: -0.02em; }
-        :root .legal-card,
-        :root .legal-card:hover { background: transparent; border: 0; border-top: 3px solid var(--heavy); border-radius: 0; box-shadow: none; padding: 2rem 0 0; }
-        :root .legal-section + .legal-section { border-top: 1px solid var(--rule); }
-        :root .legal-section-num { font: 700 14px/1.3 var(--body); text-transform: none; letter-spacing: 0; color: var(--text-soft); }
-        :root .legal-section h2 {
-            font-family: var(--display);
-            font-weight: 700;
-            font-size: clamp(24px, 3vw, 32px);
-            line-height: 1.08;
-            letter-spacing: -0.025em;
-            color: var(--text);
+        /* Tablet: the contents move under the summary, in two columns */
+        @media (max-width: 1000px) {
+            .legal-intro { grid-template-columns: minmax(0, 1fr); }
+            .legal-toc { margin-top: 30px; }
+            .legal-toc__list { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); grid-auto-flow: column; }
+            .legal-toc a:nth-child(4) { border-top: 0; }
         }
-        :root .legal-section p, :root .legal-section li, :root .legal-glance li p { max-width: 74ch; }
-        :root .legal-callout { border: 0; border-left: 6px solid var(--glass-blue); border-radius: 0; background: var(--card); }
-        :root .legal-callout p { color: var(--text); }
-        :root .legal-tag, :root .legal-cookie-btn { border-width: 2px; }
-        @media (max-width: 640px) { :root .legal-card { padding: 1.5rem 0 0; } }
-    
-/* ===== One reading column (December 2026) =====
-   The summary, contents, callouts and the "What is collected" list share the
-   paragraphs' left and right edges. Same information, same markup; the table
-   reads one item at a time, labels on the left, answers on one shared edge. */
-:root { --legal-measure: 680px; }
-:root .legal-body > * { max-width: var(--legal-measure); }
-/* One centred reading column: the page head and the body share its edges */
-:root .legal-hero, :root .legal-body { max-width: calc(var(--legal-measure) + 2 * var(--gutter)); margin-inline: auto; }
-:root .legal-section p, :root .legal-section li, :root .legal-glance li p { max-width: none; }
-:root .legal-glance ul { grid-template-columns: minmax(0, 1fr) max-content; column-gap: 1.75rem; }
+        /* Phone: everything in one column */
+        @media (max-width: 640px) {
+            .legal-glance ul { grid-template-columns: minmax(0, 1fr); }
+            .legal-glance li { padding: 14px 0 8px; }
+            .legal-glance li a { padding: 8px 0 4px; }
+            .legal-toc__list { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
+            .legal-toc a:nth-child(4) { border-top: 1px solid var(--rule); }
+        }
 
-:root .legal-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-:root .legal-table, :root .legal-table tbody, :root .legal-table tr { display: block; width: auto; }
-:root .legal-table caption { display: block; padding-bottom: 10px; }
-:root .legal-table tr { padding: 16px 0 14px; border-top: 1px solid var(--lg-line); }
-:root .legal-table tbody tr:first-child { border-top: 3px solid var(--heavy); }
-:root .legal-table tbody tr:last-child { border-bottom: 1px solid var(--lg-line); }
-:root .legal-table th, :root .legal-table td { padding: 0; border: 0; }
-:root .legal-table tbody th { display: block; width: auto; }
-:root .legal-table .legal-what, :root .legal-table td {
-  display: grid; grid-template-columns: 132px minmax(0, 1fr); column-gap: 22px; align-items: baseline;
-  margin-top: 8px; max-width: none; text-wrap: pretty;
-}
-:root .legal-table .legal-what::before { content: "What"; content: "What" / ""; }
-:root .legal-table td::before { content: attr(data-label); content: attr(data-label) / ""; }
-:root .legal-table .legal-what::before, :root .legal-table td::before { display: block; font-size: 12.5px; font-weight: 700; line-height: inherit; color: var(--lg-soft); }
-@media (max-width: 560px) {
-  :root .legal-table .legal-what, :root .legal-table td { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
-  :root .legal-glance ul { grid-template-columns: minmax(0, 1fr); }
-}
-</style>
+        /* Sections: the number in the left column, the text beside it */
+        .legal-section {
+            margin-top: 36px;
+            padding-top: 36px;
+            border-top: 3px solid var(--heavy);
+            display: grid;
+            grid-template-columns: 64px minmax(0, 780px);
+            gap: 0 40px;
+        }
+        .legal-section > * { grid-column: 2; }
+        .legal-section-num {
+            grid-column: 1;
+            grid-row: 1 / span 40;
+            align-self: start;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 64px;
+            height: 64px;
+            background: var(--lg-mark);
+            color: var(--lg-on-mark);
+            font-family: var(--display);
+            font-weight: 800;
+            font-size: 36px;
+            line-height: 1;
+        }
+        .legal-section h2 { margin-bottom: 18px; font-weight: 700; font-size: clamp(28px, 3vw, 42px); line-height: 1.05; letter-spacing: -0.025em; }
+        .legal-section h3 { margin: 26px 0 10px; font-size: 22px; }
+        .legal-section p { margin-bottom: 16px; }
+        .legal-section ul { margin-bottom: 16px; padding-left: 22px; }
+        .legal-section li { margin-bottom: 6px; }
+        .legal-callout { margin-bottom: 16px; padding: 20px 24px; border-left: 6px solid var(--glass-blue); background: var(--card); }
+        .legal-callout p { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.45; }
+        @media (max-width: 700px) {
+            .legal-section { grid-template-columns: minmax(0, 1fr); }
+            .legal-section > *, .legal-section-num { grid-column: 1; grid-row: auto; }
+            .legal-section-num { width: 52px; height: 52px; margin-bottom: 16px; font-size: 30px; }
+        }
+
+        /* What is collected: one item at a time, labels on the left and the
+           answers on one shared edge. The table keeps its markup and roles. */
+        .legal-table-wrap { margin: 8px 0 24px; }
+        .legal-table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.5; }
+        .legal-table caption { display: block; padding-bottom: 12px; text-align: left; font-family: var(--display); font-weight: 600; font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; }
+        .legal-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+        .legal-table, .legal-table tbody, .legal-table tr, .legal-table tbody th { display: block; width: auto; }
+        .legal-table tr { padding: 16px 0 18px; border-top: 1px solid var(--rule); }
+        .legal-table tbody tr:first-child { border-top: 3px solid var(--heavy); }
+        .legal-table tbody tr:last-child { border-bottom: 1px solid var(--rule); }
+        .legal-table th, .legal-table td { padding: 0; border: 0; text-align: left; font-weight: 400; }
+        .legal-table tbody th b { margin-right: 10px; font-size: 19px; font-weight: 700; }
+        .legal-table .legal-what, .legal-table td {
+            display: grid;
+            grid-template-columns: 132px minmax(0, 1fr);
+            column-gap: 22px;
+            align-items: baseline;
+            margin-top: 8px;
+            text-wrap: pretty;
+        }
+        .legal-table .legal-what { margin-top: 12px; }
+        .legal-table .legal-what::before { content: "What"; content: "What" / ""; }
+        .legal-table td::before { content: attr(data-label); content: attr(data-label) / ""; }
+        .legal-table .legal-what::before, .legal-table td::before { font-size: 14px; font-weight: 600; color: var(--text-soft); }
+        @media (max-width: 560px) {
+            .legal-table .legal-what, .legal-table td { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+        }
+        .legal-tag { display: inline-block; padding: 1px 10px; vertical-align: 1px; white-space: nowrap; border: 2px solid var(--lg-line); border-radius: 999px; font-size: 13px; font-weight: 600; line-height: 1.5; }
+        .legal-tag--always { background: var(--lg-accent); border-color: var(--lg-accent); color: var(--lg-on-accent); }
+        .legal-cookie-btn { display: inline-block; margin: -4px 1px; padding: 2px 12px 3px; line-height: 1.3; vertical-align: baseline; border: 2px solid var(--lg-accent); border-radius: 999px; background: transparent; color: var(--lg-accent); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+        .legal-cookie-btn:hover { background: var(--lg-accent); color: var(--lg-on-accent); }
+    </style>
 </head>
 <body>
+    <a class="skip-link" href="#content">Skip to content</a>
     <div id="shared-header"></div>
     <div id="shared-mobile-menu"></div>
 
-    <div class="legal-hero">
-        <p class="pill-primary">glasscase.org</p>
-        <h1>Use, Privacy &amp; Legal</h1>
-        <p class="legal-hero-sub">Plain-English notes on how this site works. This page explains what the content is (and isn't), how analytics are used, and the basics on copyright, reuse and governing law.</p>
-        <p class="legal-updated">Last updated: 30 November 2026</p>
-  <nav class="notice-switch" aria-label="Legal notices for each site"><span>Legal notices</span><a href="https://jayspudvilas.com/legal/">jayspudvilas.com</a><a href="https://glasscase.org/legal" aria-current="page">GlassCase</a><a href="https://lightkey.org/legal/">LightKey</a></nav>
-    </div>
+    <main id="content" aria-labelledby="legal-title">
+        <header class="page-head page-head--legal">
+            <h1 id="legal-title">Use, Privacy &amp;&nbsp;Legal</h1>
+            <div class="page-head__side">
+                <p class="page-head__lede">Plain-English notes on how this site works. This page explains what the content is (and isn't), how analytics are used, and the basics on copyright, reuse and governing law.</p>
+                <p class="legal-updated">Last updated: 30 November 2026</p>
+                <nav class="notice-switch" aria-label="Legal notices for each site"><span>Legal notices</span><a href="https://jayspudvilas.com/legal/">jayspudvilas.com</a><a href="https://glasscase.org/legal" aria-current="page">GlassCase</a><a href="https://lightkey.org/legal/">LightKey</a></nav>
+            </div>
+        </header>
 
-    <main class="legal-body" aria-labelledby="legal-title">
+        <div class="legal-body">
 
+<div class="legal-intro">
 <section class="legal-glance" aria-labelledby="glance-title">
 <h2 id="glance-title">At a glance</h2>
 <ul>
@@ -418,20 +280,21 @@
 </section>
 <nav class="legal-toc" aria-labelledby="toc-title">
 <h2 id="toc-title">On this page</h2>
-<ol>
-<li><a href="#s1">Not legal advice</a></li>
-<li><a href="#s2">Accuracy</a></li>
-<li><a href="#s3">Copyright and reuse</a></li>
-<li><a href="#s4">Privacy and cookies</a></li>
-<li><a href="#s5">Accessibility</a></li>
-<li><a href="#s6">Governing law and contact</a></li>
-</ol>
+<div class="legal-toc__list">
+<a href="#s1"><b>1</b><span>Not legal advice</span></a>
+<a href="#s2"><b>2</b><span>Accuracy</span></a>
+<a href="#s3"><b>3</b><span>Copyright and reuse</span></a>
+<a href="#s4"><b>4</b><span>Privacy and cookies</span></a>
+<a href="#s5"><b>5</b><span>Accessibility</span></a>
+<a href="#s6"><b>6</b><span>Governing law and contact</span></a>
+</div>
 </nav>
+</div>
 
         <div class="legal-card">
 
             <section class="legal-section" aria-labelledby="s1">
-                <p class="legal-section-num">Section 1</p>
+                <p class="legal-section-num"><span class="visually-hidden">Section </span>1</p>
                 <h2 id="s1">Information only &mdash; not legal advice</h2>
                     <p>GlassCase® is a project of Jay Spudvilas (Jayden Spudvilas-Powell), operating in a personal capacity. References to "GlassCase" and "we" on this site refer to this project and its author. GlassCase is not a registered legal entity.</p>
                     <p>GlassCase.org is a civic-tech lab that maps how Australian law works in practice — a diagnostic layer for Australian civic-legal systems. It publishes tools, taxonomies and guidance for analysing administrative processes, FOI redactions and transparency systems.</p>
@@ -443,7 +306,7 @@
             </section>
 
             <section class="legal-section" aria-labelledby="s2">
-                <p class="legal-section-num">Section 2</p>
+                <p class="legal-section-num"><span class="visually-hidden">Section </span>2</p>
                 <h2 id="s2">Accuracy &amp; liability</h2>
                     <p>We aim to keep information accurate and up to date, but we cannot guarantee completeness or that everything remains current over time. Law changes. Legislation is amended. Court decisions evolve the interpretation of statutory provisions. Content on this site may not reflect the most recent developments.</p>
                     <p>This page and all site content may be updated at any time without notice. The full version history of this site is publicly available on <a href="https://github.com/nuncprotunc/glasscase" target="_blank" rel="noopener">GitHub</a>, where you can review what changed and when.</p>
@@ -455,7 +318,7 @@
             </section>
 
             <section class="legal-section" aria-labelledby="s3">
-                <p class="legal-section-num">Section 3</p>
+                <p class="legal-section-num"><span class="visually-hidden">Section </span>3</p>
                 <h2 id="s3">Copyright &amp; reuse</h2>
                     <p>Content on this site is © 2025–2026 Jayden Spudvilas-Powell (GlassCase).</p>
                     <p>Unless otherwise noted, the written content of this site is licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. You may share and adapt it for any purpose, including commercially, if you credit GlassCase (Jayden Spudvilas-Powell), link to the page you used and say if you made changes. The licence does not cover the GlassCase&reg; name and logos, the site&rsquo;s design, or third-party material, which remain subject to their own terms. The site&rsquo;s source code is available under the <a href="https://github.com/nuncprotunc/glasscase/blob/main/LICENSE" target="_blank" rel="noopener">MIT Licence</a>.</p>
@@ -466,7 +329,7 @@
             </section>
 
             <section class="legal-section" aria-labelledby="s4">
-                <p class="legal-section-num">Section 4</p>
+                <p class="legal-section-num"><span class="visually-hidden">Section </span>4</p>
                 <h2 id="s4">Privacy, analytics &amp; cookies</h2>
 <p>This site collects as little as it can. The table lists everything, and the notes under it explain each row.</p>
 <div class="legal-table-wrap" id="data">
@@ -524,12 +387,12 @@
             </section>
 
             <section class="legal-section" aria-labelledby="s5">
-                <p class="legal-section-num">Section 5</p>
+                <p class="legal-section-num"><span class="visually-hidden">Section </span>5</p>
                 <h2 id="s5">Accessibility</h2>
                 <div class="legal-callout">
                     <p>GlassCase publishes specialist tools and analysis. The content is necessarily detailed and assumes familiarity with administrative law concepts.</p>
                 </div>
-                <p style="margin-top: 0.75rem;">
+                <p>
                     We design for structural clarity — consistent navigation, logical hierarchy and readable typography — but we recognise that this material is complex by nature. Where we can simplify without losing precision, we do.
                 </p>
                 <p>
@@ -541,7 +404,7 @@
             </section>
 
             <section class="legal-section" aria-labelledby="s6">
-                <p class="legal-section-num">Section 6</p>
+                <p class="legal-section-num"><span class="visually-hidden">Section </span>6</p>
                 <h2 id="s6">Governing law &amp; contact</h2>
                     <p>This site is operated from <a href="https://www.vic.gov.au/" target="_blank" rel="noopener">Victoria</a>, Australia. The law of Victoria governs any disputes or issues arising out of or in connection with this site. Any disputes will be subject to the non-exclusive jurisdiction of the courts of Victoria. We encourage informal resolution of any concerns before formal proceedings.</p>
                     <p>Tools on this site analyse Commonwealth and state legislation (including the <a href="https://www.legislation.gov.au/C2004A02562/latest/text" target="_blank" rel="noopener"><em>Freedom of Information Act 1982</em> (Cth)</a> and related instruments). Legislation is quoted here to explain and analyse it. These extracts are not authorised versions and are not official guidance. Always check the current authorised version and authoritative sources such as the OAIC FOI Guidelines.</p>
@@ -551,6 +414,7 @@
                     <p>This notice applies to glasscase.org only. Related sites have their own notices: <a href="https://jayspudvilas.com/legal/" target="_blank" rel="noopener">jayspudvilas.com</a> and <a href="https://lightkey.org/legal/" target="_blank" rel="noopener">LightKey</a>.</p>
             </section>
 
+        </div>
         </div>
     </main>
 
