@@ -411,3 +411,13 @@ article h1,
   color: var(--text);
 }
 .back-link { font-weight: 700; color: var(--text); }
+
+/* Text version of each diagram (WCAG 1.1.1): everything the picture shows, as text */
+.text-version { margin: -0.5rem 0 2rem; padding: 0 0 0 1rem; border-left: 3px solid var(--rule); }
+.text-version summary { cursor: pointer; padding: 0.5rem 0; font: 700 15px/1.4 var(--body); color: var(--text); }
+.text-version__body { padding: 0.25rem 0 0.5rem; }
+.text-version__body > :first-child { margin-top: 0; }
+.text-version table { width: 100%; margin: 0.5rem 0 1rem; border-collapse: collapse; font-size: 0.95rem; }
+.text-version caption { padding-bottom: 0.5rem; text-align: left; font-weight: 600; }
+.text-version :is(th, td) { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.text-version :is(ol, ul) { padding-left: 1.25rem; }
