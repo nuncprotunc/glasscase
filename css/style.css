@@ -1123,3 +1123,7 @@ html[data-theme-transitioning] *::after {
 :root[data-theme="light"] .tl-vis { color: #0A6A9F; }
 :root .d-cap { opacity: 1; }
 
+/* Form fields and embedded tools show the focus ring too (SC 2.4.7): some
+   tools draw their fields with outline: none and only a 1px colour change. */
+:root :is(input, select, textarea):focus-visible,
+:root iframe:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
