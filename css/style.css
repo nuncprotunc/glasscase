@@ -48,7 +48,7 @@
   --rule: rgba(232, 244, 248, 0.26);  /* the light rule between rows */
   --card: #17213F;
   --tint: #1D2A47;
-  --btn-bg: var(--glass-blue);
+  --btn-bg: #60ACE0;               /* glass blue, lifted to 7:1 against the midnight label */
   --btn-text: var(--midnight);
   --link-line: var(--transparency-cyan);
   --focus: var(--gold-accent);
@@ -641,6 +641,12 @@ footer .site-footer__top .mark { width: 84px; height: 84px; }
   white-space: nowrap;
 }
 
+/* Targets: every link in the header and footer menus is at least 44 by 44px
+   (WCAG 2.2, 2.5.5). The sizes match the old padding to within half a pixel. */
+.site-nav a { min-width: 44px; text-align: center; }
+.site-footer__col a { display: flex; align-items: center; min-width: 44px; min-height: 44px; padding-block: 0; }
+.site-footer__totop { min-height: 44px; padding-block: 0; }
+
 /* 5. Page heads ----------------------------------------------------------- */
 
 .page-head {
@@ -1019,7 +1025,7 @@ footer .site-footer__top .mark { width: 84px; height: 84px; }
 .nf-copy { margin-top: 26px; max-width: 600px; font-size: 19px; line-height: 1.5; }
 .nf-links { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; }
 .nf-more { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 0 22px; font-size: 16px; font-weight: 700; }
-.nf-more a { padding: 10px 0; }
+.nf-more a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding-block: 0; }
 .nf-main .mark { flex: 1 1 260px; max-width: 420px; min-width: 0; margin: 0 auto; }
 
 .shimmer, .prism-glow { animation: none; }

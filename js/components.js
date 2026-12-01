@@ -87,7 +87,7 @@ const COMPONENTS = {
           <a href="/commentary" data-nav="commentary">Commentary</a>
           <a href="/submissions" data-nav="submissions">Submissions</a>
           <span class="site-nav__rule" aria-hidden="true"></span>
-          <a class="ext" href="https://lightkey.org" target="_blank" rel="noopener">LightKey${GC_EXT_ICON}</a>
+          <a class="ext" href="https://lightkey.org">LightKey${GC_EXT_ICON}</a>
           <span class="site-nav__tools">
             <button type="button" class="toggle" id="gcReadingToggle"
                     aria-pressed="false"
