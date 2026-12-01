@@ -1152,36 +1152,46 @@ html[data-theme-transitioning] *::after {
    (js/glossary.js) can hide it. The tools stay hidden unless the script runs, so without
    it the page is simply the two lists. */
 :is(.gloss-tools, .gloss-az, .gloss-section, .gloss > div, .gloss-empty)[hidden] { display: none !important; }
-.gloss-tools { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter) 28px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 32px; }
-.gloss-tools__search { flex: 1 1 280px; max-width: 460px; display: flex; flex-direction: column; gap: 6px; }
-.gloss-tools__label { margin: 0; font-size: 14px; font-weight: 700; }
+
+/* The search sits in the page head, under the lede. The box comes last, so it lines up
+   with the foot of the title; the count shares the label's row. */
+.gloss-tools { margin-top: 30px; display: flex; flex-direction: column; gap: 8px; }
+.gloss-tools__top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 20px; }
+.gloss-tools__label { margin: 0; font-size: 15px; font-weight: 700; }
+.gloss-tools__count { margin: 0; font-size: 14px; color: var(--text-soft); font-variant-numeric: tabular-nums; }
+.gloss-tools__help { margin: 0; max-width: 60ch; font-size: 14px; line-height: 1.45; color: var(--text-soft); }
 .gloss-tools__input {
-  min-height: 44px;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 4px;
   padding: 0 14px;
   border: 2px solid var(--heavy);
   border-radius: 0;
   background: var(--card);
   color: var(--text);
   font: inherit;
-  font-size: 16px;
+  font-size: 17px;
   -webkit-appearance: none;
   appearance: none;
 }
-.gloss-tools__help { margin: 0; max-width: 52ch; font-size: 14px; line-height: 1.45; color: var(--text-soft); }
-.gloss-tools__count { flex: 1 0 100%; margin: 0; font-size: 14px; color: var(--text-soft); }
-/* One row of letters that sticks to the top, scrolling sideways on a narrow screen */
-.gloss-az { position: sticky; top: 0; z-index: 40; background: var(--bg); border-block: 1px solid var(--rule); }
+
+/* One row of letters that sticks to the top. It draws its hairline only once stuck: at rest
+   it sits just above the first list's heavy rule, which does the dividing (glossary.js sets
+   data-stuck). */
+.gloss-az { position: sticky; top: 0; z-index: 40; background: var(--bg); border-bottom: 1px solid var(--rule); }
+.gloss-az[data-stuck="false"] { border-bottom-color: transparent; }
+.gloss-az__mark { height: 1px; margin-bottom: -1px; }
 .gloss-az__inner {
   position: relative;
   max-width: var(--max);
   margin-inline: auto;
-  padding: 8px var(--gutter) 8px calc(var(--gutter) - 10px);
+  padding: 8px var(--gutter);
   display: flex;
   gap: 2px;
   overflow-x: auto;
   scrollbar-width: none;
   overscroll-behavior-x: contain;
-  scroll-padding-inline: calc(var(--gutter) - 10px) var(--gutter);
+  scroll-padding-inline: var(--gutter);
 }
 .gloss-az__inner::-webkit-scrollbar { display: none; }
 .gloss-az button {
@@ -1208,13 +1218,13 @@ html[data-theme-transitioning] *::after {
    fill's text colour on the selected letter so it stays visible */
 .gloss-az button:focus-visible { outline-width: 4px; outline-offset: -4px; }
 .gloss-az button[aria-pressed="true"]:focus-visible { outline-color: var(--btn-text); }
-/* The page keeps no top padding for scrolling here. With it, a letter inside the sticky row
-   always counted as covered, so each Tab along the row scrolled the page back up. The
-   clearance sits instead on what lies below the row: the definitions that links jump to,
-   and every control that can take focus (2.4.11). */
-:root:has(.gloss-az) { scroll-padding-top: 0; }
-:root:has(.gloss-az) :is([id], a[href], button, input, select, textarea, summary, [tabindex]):not(.gloss-az *) { scroll-margin-top: 100px; }
-@media (max-width: 1100px) {
+/* The row's first letter lines up with the heavy rule under it. With room for the whole
+   alphabet, the letters spread so the row ends where the rule does too */
+@media (min-width: 1200px) {
+  .gloss-az__inner { justify-content: space-between; }
+}
+/* Without room, the row scrolls sideways and fades at its end to show there is more */
+@media (max-width: 1199px) {
   .gloss-az__inner {
     padding-right: 48px;
     scroll-padding-inline-end: 48px;
@@ -1222,15 +1232,45 @@ html[data-theme-transitioning] *::after {
     mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent);
   }
 }
-.gloss-lists { padding-block: 8px 56px; }
-.gloss-section { margin-top: 40px; padding-top: 18px; border-top: 3px solid var(--heavy); }
-.gloss-section h2 { margin: 0 0 22px; font-size: clamp(28px, 3vw, 36px); line-height: 1.1; }
+/* The page keeps no top padding for scrolling here. With it, a letter inside the sticky row
+   always counted as covered, so each Tab along the row scrolled the page back up. The
+   clearance sits instead on what lies below the row: the definitions that links jump to,
+   and every control that can take focus (2.4.11). */
+:root:has(.gloss-az) { scroll-padding-top: 0; }
+:root:has(.gloss-az) :is([id], a[href], button, input, select, textarea, summary, [tabindex]):not(.gloss-az *) { scroll-margin-top: 100px; }
+
+/* The lists: each name on the left, its terms on the right, as in the site's index rows.
+   The first list shown sits close under the letters; later ones keep the usual space above
+   their rule. On a wide screen each list's name stays in view beside its terms. */
+.gloss-lists { padding-block: 12px 64px; }
+.gloss-section {
+  display: grid;
+  grid-template-columns: minmax(180px, 280px) minmax(0, 1fr);
+  gap: 16px 40px;
+  padding-top: 22px;
+  border-top: 3px solid var(--heavy);
+}
+.gloss-section:not([hidden]) ~ .gloss-section { margin-top: 56px; }
+.gloss-section h2 { margin: 0; font-size: clamp(28px, 3vw, 36px); line-height: 1.1; }
+@media (min-width: 861px) {
+  .gloss-section > h2 { position: sticky; top: 92px; align-self: start; }
+}
 .gloss { margin: 0; max-width: 72ch; }
 .gloss > div + div { margin-top: 18px; }
 .gloss dt { margin: 0; font-size: 18px; font-weight: 700; scroll-margin-top: 84px; }
 .gloss dd { margin: 4px 0 0; font-size: 17px; line-height: 1.6; }
 .gloss dt:target { background: var(--tint); box-shadow: 0 0 0 6px var(--tint); }
-.gloss-empty { margin: 28px 0 0; font-size: 18px; font-weight: 600; }
+
+/* The end of the page: the no-match message and the invitation to suggest a word, in the
+   same column as the definitions */
+.gloss-end { display: grid; grid-template-columns: minmax(180px, 280px) minmax(0, 1fr); column-gap: 40px; margin-top: 8px; }
+.gloss-section:not([hidden]) ~ .gloss-end { margin-top: 56px; }
+.gloss-end > * { grid-column: 2; max-width: 72ch; }
+@media (max-width: 860px) {
+  .gloss-section, .gloss-end { grid-template-columns: minmax(0, 1fr); }
+  .gloss-end > * { grid-column: 1; }
+}
+.gloss-empty { margin: 0; font-size: 18px; font-weight: 600; }
 .gloss-empty__reset {
   margin-left: 8px;
   min-height: 44px;
@@ -1244,4 +1284,5 @@ html[data-theme-transitioning] *::after {
   font-weight: 700;
   cursor: pointer;
 }
-.gloss__missing { margin: 32px 0 0; }
+.gloss__missing { margin: 0; padding-top: 20px; border-top: 1px solid var(--rule); font-size: 17px; }
+.gloss-empty:not([hidden]) + .gloss__missing { margin-top: 32px; }
