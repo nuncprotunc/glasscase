@@ -643,7 +643,10 @@ footer .site-footer__top .mark { width: 84px; height: 84px; }
 
 /* Targets: every link in the header and footer menus is at least 44 by 44px
    (WCAG 2.2, 2.5.5). The sizes match the old padding to within half a pixel. */
-.site-nav a { min-width: 44px; text-align: center; }
+.site-nav a { min-width: 44px; }
+/* Centre a short label in its 44px box only in the desktop row. In the phone
+   menu each link fills the width, so the text stays left-aligned. */
+@media (min-width: 1181px) { .site-nav a { text-align: center; } }
 .site-footer__col a { display: flex; align-items: center; min-width: 44px; min-height: 44px; padding-block: 0; }
 .site-footer__totop { min-height: 44px; padding-block: 0; }
 
