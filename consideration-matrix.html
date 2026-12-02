@@ -110,7 +110,8 @@
     if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
   })();
 </script>
-<link rel="stylesheet" href="/css/style.css?v=20261202-links1">
+<link rel="stylesheet" href="/css/style.css?v=20261202-links2">
+<link rel="stylesheet" href="/css/new-tab.css?v=1" media="screen">
     
     <style>
         /* Page-specific styles for Consideration Matrix */
@@ -282,6 +283,10 @@
             display: block;
             margin: 0 auto;
             min-width: 540px;
+        }
+
+        @media (forced-colors: active) {
+            .matrix-container .new-tab-mark { stroke: LinkText !important; }
         }
 
         .matrix-container svg text {
@@ -827,6 +832,7 @@
         [data-theme="light"] .matrix-container svg text[fill="#ef4444"] {
             fill: #b91c1c;
         }
+        [data-theme="light"] .new-tab-mark[stroke="#ef4444"] { stroke: #b91c1c; }
 
         [data-theme="light"] .matrix-container svg text[fill="#94a3b8"] {
             fill: #64748b;
@@ -846,6 +852,7 @@
         [data-theme="light"] .matrix-container svg text[fill="#fca5a5"] {
             fill: #991b1b;
         }
+        [data-theme="light"] .new-tab-mark[stroke="#fca5a5"] { stroke: #991b1b; }
 
         [data-theme="light"] .matrix-container svg text[fill="#cbd5e1"] {
             fill: #475569;
@@ -1159,6 +1166,12 @@
             <div class="matrix-container" tabindex="0" role="region" aria-label="Consideration Matrix diagram (scrolls sideways on small screens)">
                 <svg width="672" height="528" viewBox="0 0 560 440" aria-labelledby="matrix-title">
                     <title id="matrix-title">Consideration Matrix</title>
+                    <defs>
+                        <symbol id="matrix-new-tab" viewBox="0 0 8 8">
+                            <path d="M1.5 6.5l5-5m-4.5 0h4.5V6" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        </symbol>
+                    </defs>
+
                     <!-- Grid structure -->
                     <line x1="200" y1="60" x2="200" y2="400" stroke="#334155" stroke-width="2"/>
                     <line x1="60" y1="230" x2="500" y2="230" stroke="#334155" stroke-width="2"/>
@@ -1225,7 +1238,8 @@
                     <circle cx="75" cy="350" r="4" fill="#ef4444"/>
                     <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/foia1982222/s11b.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab." aria-labelledby="matrix-foi-link">
                         <title>Skipped s 11B factors (opens in a new tab)</title>
-                        <text id="matrix-foi-link" x="85" y="353" fill="#fca5a5" font-size="9" style="cursor: pointer; text-decoration: underline;">Skipped s 11B factors<tspan class="new-tab-mark" aria-hidden="true"> ↗</tspan></text>
+                        <text id="matrix-foi-link" textLength="85.6" x="85" y="353" fill="#fca5a5" font-size="9" style="cursor: pointer; text-decoration: underline;">Skipped s 11B factors</text>
+                        <use class="new-tab-mark" href="#matrix-new-tab" x="171.6" y="347" width="6" height="6" stroke="#fca5a5" aria-hidden="true"/>
                     </a>
                     <circle cx="75" cy="370" r="4" fill="#ef4444"/>
                     <text x="85" y="373" fill="#fca5a5" font-size="9">Missing detriment</text>
@@ -1242,7 +1256,8 @@
                     <rect x="62" y="232" width="136" height="166" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="5,3" rx="2"/>
                     <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/adra1977396/s5.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab." aria-labelledby="matrix-adjr-link">
                         <title>↑ Reviewable under ADJR s 5(1)(e), (2)(b) (opens in a new tab)</title>
-                        <text id="matrix-adjr-link" x="130" y="418" text-anchor="middle" fill="#ef4444" font-size="9" font-weight="500" style="cursor: pointer; text-decoration: underline;">↑ Reviewable under ADJR s 5(1)(e), (2)(b)<tspan class="new-tab-mark" aria-hidden="true"> ↗</tspan></text>
+                        <text id="matrix-adjr-link" textLength="171.2" x="130" y="418" text-anchor="middle" fill="#ef4444" font-size="9" font-weight="500" style="cursor: pointer; text-decoration: underline;">↑ Reviewable under ADJR s 5(1)(e), (2)(b)</text>
+                        <use class="new-tab-mark" href="#matrix-new-tab" x="216.6" y="412" width="6" height="6" stroke="#ef4444" aria-hidden="true"/>
                     </a>
                 </svg>
             </div>
@@ -1482,7 +1497,7 @@
         <p class="meta-text meta-text-top"><strong>Cite as:</strong> Jay Spudvilas, &lsquo;Consideration Matrix&rsquo;, <em>GlassCase</em> (Web Page, Version 0.3, March 2026) &lt;https://glasscase.org/consideration-matrix.html&gt;.</p>
         <p class="meta-text meta-text-tight"><strong>Licence:</strong> <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">CC BY 4.0</a>. Not legal advice.</p>
 
-      <p class="link-key"><span aria-hidden="true">↗ </span><span id="new-tab-note">Opens in a new tab.</span></p>
+      <p class="link-key"><span class="new-tab-icon" aria-hidden="true"></span><span id="new-tab-note">Opens in a new tab.</span></p>
     </main>
 
     <footer>
