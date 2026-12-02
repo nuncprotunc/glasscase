@@ -792,6 +792,9 @@ footer .site-footer__top .mark { width: 84px; height: 84px; }
   --focus: var(--lk-ink);
 }
 .sibling--lightkey:hover { color: var(--lk-ink); }
+/* The focus ring sits inside the card, in LightKey's ink on its cream: outside, on the
+   dark theme's night background, the ink ring could not be seen */
+.sibling--lightkey:focus-visible { outline-offset: -8px; }
 .sibling__text { flex: 1.4 1 420px; min-width: 0; }
 .sibling__kicker { font-size: 15px; font-weight: 700; color: var(--lk-stone); }
 .sibling__name {
