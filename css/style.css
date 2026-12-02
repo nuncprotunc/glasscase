@@ -328,18 +328,7 @@ a.pill-primary:focus-visible {
 .download-btn:hover { background: var(--heavy); color: var(--bg); }
 .download-btn svg { width: 16px; height: 16px; }
 
-/* The same marker is explained in text on every page. */
-.link-key {
-  margin: 1rem auto;
-  width: fit-content;
-  max-width: 100%;
-  font-size: 1rem;
-  line-height: 1.5;
-}
-.notice-switch + .link-key { margin: .5rem 0 0; }
-@media print { .link-key, .new-tab-mark { display: none; } }
-
-/* The mark: one beam, a prism, three rays */
+.notice-switch + /* The mark: one beam, a prism, three rays */
 .mark { display: block; }
 .mark .mark-beam { stroke: var(--core); }
 .mark .mark-prism { fill: var(--core); }
