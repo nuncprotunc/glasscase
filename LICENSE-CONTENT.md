@@ -8,8 +8,8 @@ licensed under the **Creative Commons Attribution 4.0 International
 You are free to share and adapt this content for any purpose, including
 commercially, provided you give appropriate credit.
 
-- Full legal text: <https://creativecommons.org/licenses/by/4.0/legalcode>
-- Plain-language summary: <https://creativecommons.org/licenses/by/4.0/>
+- Full legal text: <a href="https://creativecommons.org/licenses/by/4.0/legalcode" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">https://creativecommons.org/licenses/by/4.0/legalcode</a>
+- Plain-language summary: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">https://creativecommons.org/licenses/by/4.0/</a>
 
 Copyright (c) 2026 Jayden Spudvilas-Powell.
 
@@ -20,7 +20,7 @@ code is licensed under the MIT Licence — see [LICENSE](LICENSE).
 Jayden Spudvilas-Powell. GlassCase is a registered trade mark in Australia:
 trade mark no. 2622499 (IP Australia, class 41).
 
-- Trade mark record: <https://search.ipaustralia.gov.au/trademarks/search/view/2622499>
+- Trade mark record: <a href="https://search.ipaustralia.gov.au/trademarks/search/view/2622499" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">https://search.ipaustralia.gov.au/trademarks/search/view/2622499</a>
 
 CC BY 4.0 does not grant any trade mark rights. Nothing in this licence
 grants any right to use these marks.
