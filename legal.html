@@ -178,7 +178,10 @@
         }
 
         /* Sections: the number in the left column, the text beside it */
+        /* Each section is only as wide as its number and text column, so its rule ends where
+           the text does instead of running on across the empty side of the page */
         .legal-section {
+            max-width: calc(64px + 40px + 780px);
             margin-top: 36px;
             padding-top: 36px;
             border-top: 3px solid var(--heavy);
