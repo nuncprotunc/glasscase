@@ -1,6 +1,6 @@
 /**
  * Shared JavaScript for GlassCase.org
- * Handles: the small-screen menu, outbound link behaviour
+ * Handles the small-screen menu and scroll reveals.
  */
 
 function toggleMobileMenu() {
@@ -23,34 +23,6 @@ function closeMobileMenu() {
     button.textContent = 'Menu';
     // Focus would otherwise stay on a link that is now hidden (WCAG 2.4.3)
     if (hadFocus) button.focus();
-}
-
-function initOutboundLinks() {
-    const internalHosts = new Set([
-        window.location.host,
-        'glasscase.org',
-        'www.glasscase.org'
-    ]);
-
-    document.querySelectorAll('a[href]').forEach((a) => {
-        const href = a.getAttribute('href');
-        if (!href) return;
-        if (href.startsWith('#') || href.startsWith('/#')) return;
-        if (href.startsWith('mailto:') || href.startsWith('tel:')) return;
-
-        let url;
-        try {
-            url = new URL(href, window.location.href);
-        } catch {
-            return;
-        }
-
-        if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
-        if (internalHosts.has(url.host)) return;
-
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-    });
 }
 
 function initScrollReveal() {
@@ -78,7 +50,6 @@ function initScrollReveal() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    initOutboundLinks();
     initScrollReveal();
     
     // Close menu on escape key

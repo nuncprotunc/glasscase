@@ -69,8 +69,6 @@ const GC_FAMILY = {
   </svg>`
 };
 
-const GC_EXT_ICON = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 8 L8 2 M3.5 2 H8 V6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
-
 const COMPONENTS = {
   header: `
     <header class="site-header" id="top">
@@ -87,7 +85,7 @@ const COMPONENTS = {
           <a href="/commentary" data-nav="commentary">Commentary</a>
           <a href="/submissions" data-nav="submissions">Submissions</a>
           <span class="site-nav__rule" aria-hidden="true"></span>
-          <a class="ext" href="https://lightkey.org">LightKey${GC_EXT_ICON}</a>
+          <a href="https://lightkey.org">LightKey</a>
           <span class="site-nav__tools">
             <button type="button" class="toggle" id="gcReadingToggle"
                     aria-pressed="false"
@@ -114,7 +112,7 @@ const COMPONENTS = {
           <p class="site-footer__title">Get in touch</p>
           <a class="site-footer__email" href="mailto:research@glasscase.org">research@glasscase.org</a>
           <p class="site-footer__tagline">GlassCase®. Making integrity visible.</p>
-          <p class="site-footer__wcag"><a class="site-footer__wcag-badge" href="https://www.w3.org/WAI/WCAG2AA-Conformance" title="Explanation of WCAG 2 Level AA conformance"><img src="/badges/wcag2.2AA.png" width="88" height="31" alt="Level AA conformance, W3C Web Content Accessibility Guidelines 2.2"></a><a href="/legal#conformance">Accessibility statement</a></p>
+          <p class="site-footer__wcag"><a class="site-footer__wcag-badge" href="https://www.w3.org/WAI/WCAG2AA-Conformance" title="Explanation of WCAG 2 Level AA conformance. Opens in a new tab." target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note"><img src="/badges/wcag2.2AA.png" width="88" height="31" alt="Level AA conformance, W3C Web Content Accessibility Guidelines 2.2"></a><a href="/legal#conformance">Accessibility statement</a></p>
         </div>
         <nav class="site-footer__cols" aria-label="Site and project links">
           <div class="site-footer__col">
@@ -138,9 +136,9 @@ const COMPONENTS = {
           </div>
           <div class="site-footer__col">
             <h2>Elsewhere</h2>
-            <a href="https://linkedin.com/company/glasscase-org">LinkedIn</a>
-            <a href="https://glasscase.substack.com/">Substack</a>
-            <a href="https://bsky.app/profile/glasscase.org">Bluesky</a>
+            <a href="https://linkedin.com/company/glasscase-org" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">LinkedIn</a>
+            <a href="https://glasscase.substack.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">Substack</a>
+            <a href="https://bsky.app/profile/glasscase.org" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">Bluesky</a>
           </div>
         </nav>
       </div>
@@ -227,11 +225,6 @@ function injectComponents() {
   if (document.querySelector('script[src*="giscus.app"], .comments-note')) {
     const badge = document.querySelector('.site-footer__wcag-badge');
     if (badge) badge.remove();
-  }
-
-  // Outbound links in the newly injected markup
-  if (typeof initOutboundLinks === 'function') {
-    initOutboundLinks();
   }
 
   // Mark the current section in the nav

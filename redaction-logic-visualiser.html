@@ -34,7 +34,7 @@
   })();
 </script>
 <link rel="stylesheet" href="/fonts/fonts.css?v=20261130b" />
-<link rel="stylesheet" href="/css/style.css?v=20261202d" />
+<link rel="stylesheet" href="/css/style.css?v=20261202-links1" />
 
   <script type="application/ld+json">
   {
@@ -481,7 +481,6 @@
                 {' '}{step.description}
               </span>
             )}
-            {step.link && <span className="visually-hidden"> (opens AustLII in a new tab)</span>}
           </>
         );
         if (!step.link) {
@@ -491,6 +490,8 @@
           <a
             className="step-link"
             href={step.link}
+            aria-describedby="new-tab-note"
+            title="Opens AustLII in a new tab."
             target="_blank"
             rel="noopener noreferrer"
             style={{ ...getStepStyle(step), ...style, display: 'block', textDecoration: 'none' }}
@@ -858,6 +859,8 @@
               )}
             </div>
 
+            <p className="link-key"><span aria-hidden="true">↗ </span><span id="new-tab-note">Opens in a new tab.</span></p>
+
             {/* Footer note */}
             <div style={{
               marginTop: '24px',
@@ -868,7 +871,7 @@
               fontSize: '13px',
               color: palette.textMuted
             }}>
-              <strong style={{ color: palette.noteStrong }}>Note:</strong> Select any box to open the relevant section on AustLII. Point at a box, or move to it with the Tab key, to see what the step involves.
+              <strong style={{ color: palette.noteStrong }}>Note:</strong> Select a box marked ↗ to open the relevant section on AustLII in a new tab. Point at a box, or move to it with the Tab key, to see what the step involves.
               This visualiser shows the standard pathway; actual decisions may involve multiple exemptions,
               partial redactions, and iterative assessment of individual documents within a release pack.
             </div>
