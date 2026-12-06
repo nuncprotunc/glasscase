@@ -1060,6 +1060,43 @@ html[data-theme-transitioning] *::after {
   }
 }
 
+/* Version history: the latest version stays in view, earlier ones fold away.
+   A native <details>, so it opens without scripts and from the keyboard. */
+.vh-more { margin-top: 0.5rem; }
+.vh-more > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  min-height: 44px;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text);
+}
+.vh-more > summary::-webkit-details-marker { display: none; }
+.vh-more > summary::before {
+  content: "+";
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 2px solid currentColor;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+}
+.vh-more[open] > summary::before { content: "\2212"; }
+.vh-more > summary:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.vh-more[open] > summary .vh-more__show, .vh-more:not([open]) > summary .vh-more__hide { display: none; }
+.vh-more > :not(summary) { margin-top: 0.5rem; }
+.vh-more > :last-child { margin-bottom: 0; }
+@media print {
+  /* On paper the whole record prints, open or closed */
+  .vh-more > summary { display: none; }
+  .vh-more::details-content { content-visibility: visible; display: block; }
+}
+
 @media print {
   :root, [data-theme="light"] { --bg: #FFFFFF; --text: #000000; --text-soft: #333333; --line: #000000; --card: #FFFFFF; --core: #000000; }
   .site-nav, .menu-button, .skip-link, #cg-banner { display: none !important; }
