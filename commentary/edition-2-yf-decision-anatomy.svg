@@ -51,38 +51,38 @@
   <text class="ref"    x="1060" y="440" text-anchor="end">[66]-[69], [78]-[83]</text>
 
   <!-- Row 2 (multi-line) -->
-  <text class="agency" x="140" y="510">"Disclosure would allow</text>
-  <text class="agency" x="140" y="534">members of the public to</text>
-  <text class="agency" x="140" y="558">circumvent established channels"</text>
+  <text class="agency" x="140" y="510">Disclosure would let the public</text>
+  <text class="agency" x="140" y="534">"circumvent established methods</text>
+  <text class="agency" x="140" y="558">and dedicated points of contact"</text>
   <text class="arrow"  x="510" y="510">&#8594;</text>
   <text class="law"    x="540" y="510">Which documents?</text>
   <text class="law"    x="540" y="534">Which staff details?</text>
   <text class="law"    x="540" y="558">What evidence of harm?</text>
-  <text class="ref"    x="1060" y="510" text-anchor="end">[68], [78]-[83]</text>
+  <text class="ref"    x="1060" y="510" text-anchor="end">[72]-[73]; [68], [80]-[83]</text>
 
   <!-- Row 3 -->
   <text class="agency" x="140" y="640">Generic assertion</text>
   <text class="arrow"  x="510" y="640">&#8594;</text>
   <text class="law"    x="540" y="640">Particular adverse effect</text>
-  <text class="ref"    x="1060" y="640" text-anchor="end">[67]-[69], [83]-[85]</text>
+  <text class="ref"    x="1060" y="640" text-anchor="end">[67]-[68], [80]-[83]</text>
 
   <!-- Row 4 -->
   <text class="agency" x="140" y="710">"In all circumstances"</text>
   <text class="arrow"  x="510" y="710">&#8594;</text>
   <text class="law"    x="540" y="710">For these documents</text>
-  <text class="ref"    x="1060" y="710" text-anchor="end">[78]-[80]</text>
+  <text class="ref"    x="1060" y="710" text-anchor="end">[78]-[79]</text>
 
   <!-- Row 5 -->
   <text class="agency" x="140" y="780">Class claim</text>
   <text class="arrow"  x="510" y="780">&#8594;</text>
   <text class="law"    x="540" y="780">Case-by-case weighing</text>
-  <text class="ref"    x="1060" y="780" text-anchor="end">[78], [79], Guidelines [6.11]</text>
+  <text class="ref"    x="1060" y="780" text-anchor="end">[70], [79], Guidelines [6.11]</text>
 
   <!-- Bottom callout -->
   <rect x="120" y="850" width="960" height="120" rx="2" ry="2" fill="rgba(58,190,249,0.06)" stroke="rgba(58,190,249,0.3)" stroke-width="1"/>
   <rect x="120" y="850" width="4" height="120" fill="#3ABEF9" rx="2"/>
   <text x="600" y="918" text-anchor="middle">
-    <tspan class="callout-mark">&#215;</tspan><tspan class="callout-body" dx="14">Agency fails to discharge s 55D onus</tspan><tspan class="callout-ref" dx="14">[71]-[85]</tspan>
+    <tspan class="callout-mark">&#215;</tspan><tspan class="callout-body" dx="14">Agency fails to discharge s 55D onus</tspan><tspan class="callout-ref" dx="14">[71], [83]-[84]</tspan>
   </text>
 
   <!-- Caption -->
