@@ -35,7 +35,8 @@ Every new page or element reuses what the site already has, so the sites look an
 ## Version history
 
 - On a tool page the latest version, and the "Not yet a 1.0" note, stay in view. Every earlier version goes in one `<details class="vh-more">` under them, with the summary "Show the N earlier versions" (or "the earlier version" for one). The style is in `css/style.css`; on paper the whole record prints.
-- Zenodo copies lag the site. Wherever a DOI is listed, give the live version and the version Zenodo holds, as in "(v0.4; Zenodo copy v0.3)". A citation that points to a DOI keeps the version that DOI holds. When a new version is deposited, update both.
+- Every Zenodo link, badge and citation uses the "all versions" DOI, which always opens the latest deposit. Give no version number beside a DOI, so nothing changes when a new version is deposited. A tool's version lives on its own page: the pill, the version history and the cite-as line.
+- All-versions DOIs: Consideration Matrix 18087523, Redaction Taxonomy 18062442, Stress Mapper 18522838, GlassCase position paper 18814498, LightKey position paper 18814593, LightKey FOI pathway 20302674.
 
 ## Corrections
 
