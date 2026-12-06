@@ -4,15 +4,15 @@
 <script src="/js/consent-gate.js?v=20261201c" defer></script>
 <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stress Mapper Methodology v0.1 | GlassCase</title>
-    <meta name="description" content="Methodology note for the GlassCase Institutional Stress Mapper. Covers construct design, scoring logic, weighting rationale, limitations, and citation anchors.">
+    <title>Stress Mapper Methodology v0.2 | GlassCase</title>
+    <meta name="description" content="Methodology note for the GlassCase Institutional Stress Mapper. Covers construct design, scoring logic, why the subsystems are not weighted, limitations, and citation anchors.">
     <meta name="author" content="Jay Spudvilas (Jayden Spudvilas-Powell)">
     <link rel="canonical" href="https://glasscase.org/stress-mapper-methodology">
     <link rel="me" href="https://substack.com/@glasscase" />
     <link rel="me" href="https://glasscase.substack.com/" />
     
     <!-- Open Graph -->
-    <meta property="og:title" content="Stress Mapper Methodology v0.1 | GlassCase">
+    <meta property="og:title" content="Stress Mapper Methodology v0.2 | GlassCase">
     <meta property="og:description" content="Methodology note for the GlassCase Institutional Stress Mapper.">
     <meta property="og:site_name" content="GlassCase">
     <meta property="og:locale" content="en_AU">
@@ -25,7 +25,7 @@
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Stress Mapper Methodology v0.1 | GlassCase">
+    <meta name="twitter:title" content="Stress Mapper Methodology v0.2 | GlassCase">
     <meta name="twitter:description" content="Methodology note for the GlassCase Institutional Stress Mapper.">
     <meta name="twitter:image" content="https://glasscase.org/og-image.png">
     
@@ -38,8 +38,8 @@
           "@type": "WebPage",
           "@id": "https://glasscase.org/stress-mapper-methodology.html",
           "url": "https://glasscase.org/stress-mapper-methodology.html",
-          "name": "Stress Mapper Methodology v0.1",
-          "description": "Methodology note for the GlassCase Institutional Stress Mapper. Covers construct design, scoring logic, weighting rationale, limitations, and citation anchors.",
+          "name": "Stress Mapper Methodology v0.2",
+          "description": "Methodology note for the GlassCase Institutional Stress Mapper. Covers construct design, scoring logic, why the subsystems are not weighted, limitations, and citation anchors.",
           "inLanguage": "en-AU",
           "isPartOf": {
             "@type": "WebSite",
@@ -217,6 +217,16 @@
             color: var(--text-primary);
         }
 
+        .method-formula {
+            font-family: var(--font-mono);
+            font-size: 0.95rem;
+            color: var(--text);
+            padding: 0.75rem 1rem;
+            border-left: 4px solid var(--glass-blue);
+            background: var(--card);
+            overflow-wrap: anywhere;
+        }
+
         .updated {
             font-family: var(--font-mono);
             font-size: 0.65rem;
@@ -295,9 +305,9 @@
 
     <main id="content">
         <a href="/stress-mapper" class="back-link">← Back to Stress Mapper</a>
-        <span class="pill-primary">v0.1</span>
+        <span class="pill-primary">v0.2</span>
         <h1>Stress Mapper Methodology</h1>
-        <p class="subtitle">Technical note on construct design, scoring logic, weighting rationale, and limitations for the GlassCase® Institutional Stress Mapper.</p>
+        <p class="subtitle">Technical note on construct design, scoring logic, why the subsystems are not weighted, and limitations for the GlassCase® Institutional Stress Mapper. This note describes v0.2 (December 2026). What changed from v0.1 is listed in <a href="#versions">section 9</a>.</p>
 
         <h2>1. Purpose and scope</h2>
         <p>The Institutional Stress Mapper is a <strong>structured triage tool</strong>. We built it to detect patterns of institutional stress over time. It does not produce findings or conclusions. It sits in the tradition of risk-based regulatory triage (Sparrow, 2000): identifying where deeper inquiry may be warranted, without claiming to determine what happened or why.</p>
@@ -354,92 +364,69 @@
 
         <p>These five draw on organisational failure literature (Reason, Vaughan, Perrow), institutional crisis theory (Boin &amp; 't Hart), safety culture frameworks (Westrum), regulatory craft (Sparrow) and responsive regulation theory (Braithwaite). No single model produced this list. It is a synthesis of dimensions that keep recurring across those traditions.</p>
         <p>The subsystem decomposition follows Reason's model. Latent failures accumulate across organisational layers before they surface as active failures. Scoring across multiple time periods draws on Perrow's argument that cascading failures in tightly coupled systems are inherent properties of the system rather than aberrations. Vaughan's normalisation of deviance explains why the timeline view matters. Each tolerated deviation resets the baseline. Trigger incidents compound rather than resolve.</p>
-        <p>We weight Transparency &amp; Compliance highest (×1.3) because FOI data provides the strongest publicly verifiable signal. OAIC quarterly statistics back this up. Refusal rates are a measurable, longitudinal indicator of governance health. Rising refusal rates and FOI volume surges have been documented as stress signals on the institutions themselves, beyond just the impact on applicants.</p>
+        <p>The subsystems differ in how far a score can be checked. For a Commonwealth agency, a Transparency &amp; Compliance score can be compared with a public source: the OAIC publishes each agency&rsquo;s FOI requests, outcomes and response times, updated quarterly. Organisational Climate has no source like that. v0.1 treated this difference as a reason to count Transparency &amp; Compliance for more (×1.3). v0.2 does not: how checkable a score is tells you how far to trust it, not how much strain it shows. Record the source in a note instead (section 5).</p>
 
         <h2>4. Scoring scale</h2>
-        <p>Each subsystem is scored on a <strong>0–3 ordinal scale</strong> per time period:</p>
+        <p>Each subsystem is scored on a <strong>0–3 ordinal scale</strong> for each time period, or left not scored. A score describes one subsystem in one period.</p>
 
         <div class="method-scroll" tabindex="0" role="region" aria-label="Scoring scale table (scrolls sideways on small screens)"><table class="method-table">
             <thead>
                 <tr>
                     <th>Score</th>
-                    <th>Band</th>
+                    <th>Name</th>
                     <th>Meaning</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
+                    <td><strong>–</strong></td>
+                    <td>Not scored</td>
+                    <td>You have no information on this subsystem for this period. It is left out of the index. It is not the same as 0</td>
+                </tr>
+                <tr>
                     <td><strong>0</strong></td>
                     <td>Baseline</td>
-                    <td>No observable stress signals beyond normal operational variation</td>
+                    <td>No stress signals beyond normal variation</td>
                 </tr>
                 <tr>
                     <td><strong>1</strong></td>
                     <td>Elevated</td>
-                    <td>Early or isolated signals that may warrant monitoring</td>
+                    <td>Early or isolated signals. Worth watching</td>
                 </tr>
                 <tr>
                     <td><strong>2</strong></td>
                     <td>Acute</td>
-                    <td>Clear stress signals across multiple indicators; active concern</td>
+                    <td>Clear signals across several indicators in this subsystem</td>
                 </tr>
                 <tr>
                     <td><strong>3</strong></td>
                     <td>Chronic</td>
-                    <td>Sustained, cross-subsystem stress with no recovery trajectory</td>
+                    <td>Severe signals in this subsystem that have lasted beyond one period, or show no sign of easing</td>
                 </tr>
             </tbody>
         </table></div>
 
-        <p>This is an <strong>ordinal scale</strong>. It is not interval or ratio. A score of 2 does not mean "twice as stressed" as 1. The bands are qualitative states. The scale is deliberately coarse because we are building a triage tool.</p>
+        <p>This is an <strong>ordinal scale</strong>. It is not interval or ratio. A score of 2 does not mean "twice as stressed" as 1. The scores are qualitative states. The scale is deliberately coarse because we are building a triage tool.</p>
+        <p><strong>A score is about one subsystem.</strong> v0.1 defined a score of 3 as "sustained, cross-subsystem stress". One subsystem cannot show that on its own, so v0.2 defines every score by what is seen inside the subsystem being scored. Whether strain is spread across subsystems is shown by the index and the Dashboard.</p>
+        <p><strong>Not scored is not 0.</strong> A new period starts with every subsystem not scored. A 0 is a statement that you looked and found nothing unusual. v0.1 had no way to say "I do not know", so a subsystem nobody had assessed counted as Baseline and pulled the index down.</p>
         <p>At Acute and Chronic levels, the tool encourages users to record a justification note explaining what observable signal supports the rating. This is advisory. Users can score without writing a note. But high scores without documented reasoning are analytically weak, and anyone reviewing the output should treat them accordingly.</p>
 
-        <h2>5. Composite index and weighting</h2>
-        <p>Individual subsystem scores are combined into a single <strong>Stress Index</strong> (0–10 scale) using a weighted arithmetic mean, normalised to the 0–10 range.</p>
+        <h2>5. Composite index</h2>
+        <p>The subsystem scores for a period are combined into a single <strong>Stress Index</strong> on a 0–10 scale. The index is the mean of the scored subsystems, each counted equally, rescaled from 0–3 to 0–10 and shown to one decimal place:</p>
+        <p class="method-formula">index = (sum of the scores ÷ (3 × number of subsystems scored)) × 10</p>
+        <p>Scores of 2, 1 and 3 with two subsystems not scored give (6 ÷ 9) × 10 = 6.7.</p>
 
-        <h3>Why weights exist</h3>
-        <p>Equal weighting is not neutral. It is an implicit claim that all subsystems contribute equally to institutional stress. We do not think that is true. Some signals are more externally verifiable, more reliably observable or more strongly predictive of systemic problems. The weights reflect that.</p>
+        <h3>How many subsystems must be scored</h3>
+        <p>An index needs at least <strong>three of the five</strong> subsystems scored. With fewer, the tool shows no index for that period. An index built on three or four says so wherever it appears ("3 of 5 scored"), because it is less comparable with a full one: a unit scored only on its three worst subsystems will look worse than the same unit scored on all five. The export records how many subsystems each index rests on.</p>
+        <p>Three of five is a judgement call. We have not tested it against real cases.</p>
 
-        <h3>Current weights</h3>
-        <div class="method-scroll" tabindex="0" role="region" aria-label="Current weights table (scrolls sideways on small screens)"><table class="method-table">
-            <thead>
-                <tr>
-                    <th>Subsystem</th>
-                    <th>Weight</th>
-                    <th>Rationale</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>Leadership &amp; Governance</td>
-                    <td>×1.2</td>
-                    <td>Leadership instability is a strong leading indicator with downstream effects across all subsystems</td>
-                </tr>
-                <tr>
-                    <td>Workforce Stability</td>
-                    <td>×1.0</td>
-                    <td>Standard baseline weight</td>
-                </tr>
-                <tr>
-                    <td>Transparency &amp; Compliance</td>
-                    <td>×1.3</td>
-                    <td>FOI and compliance data are the most publicly verifiable signals; repeated statutory non-compliance is a strong proxy for systemic governance stress</td>
-                </tr>
-                <tr>
-                    <td>Organisational Climate</td>
-                    <td>×1.0</td>
-                    <td>Standard baseline weight</td>
-                </tr>
-                <tr>
-                    <td>External Scrutiny</td>
-                    <td>×1.1</td>
-                    <td>External oversight engagement reflects severity and public visibility of institutional problems</td>
-                </tr>
-            </tbody>
-        </table></div>
+        <h3>Why there are no weights</h3>
+        <p>v0.1 weighted the subsystems: Transparency &amp; Compliance ×1.3, Leadership &amp; Governance ×1.2, External Scrutiny ×1.1, and the other two ×1.0. The reasons were design judgement. We had no data showing that any subsystem predicts trouble better than another.</p>
+        <p>In December 2026 we counted what the weights did. Across all 1,024 possible sets of scores for a period, they moved the index by 0.46 points at most compared with equal weights, and put 33 sets (3.2%) in a different band. Across all 523,776 pairs of score sets, they reversed the order of a pair 202 times (0.04%). Weights that change almost nothing, and rest on no evidence, add a claim the tool cannot support. v0.2 removes them.</p>
+        <p>Counting every subsystem equally is a choice too: the OECD handbook treats every weighting scheme, equal weighting included, as a value judgement. Equal weighting is the choice that claims least. If evidence later shows that one subsystem matters more, the weights can come back: they are one line in the page&rsquo;s code.</p>
 
         <div class="note-box">
-            <strong>Sensitivity.</strong> These weights are provisional. We kept the range narrow (1.0–1.3) so that no single subsystem can dominate the composite. Our sensitivity testing was qualitative and design-oriented. It was not a formal statistical robustness analysis. Under reasonable alternative weighting scenarios, including equal weighting, the rank-order of periods and overall trend shape are generally preserved. That suggests the patterns the tool surfaces are not artefacts of the weighting choices. A full count in December 2026 put numbers on this. Across all 1,024 possible sets of scores for a period, the weights move the index by at most 0.46 points compared with equal weights, and put 33 sets (3.2%) in a different band. Across all 523,776 pairs of score sets, the weights reverse the order of a pair 202 times (0.04%). The weights therefore change little: they break ties more often than they change a result.
+            <strong>If you used v0.1.</strong> Your saved data still loads. An index worked out by v0.1 can differ from the v0.2 figure for the same scores by up to 0.5, and in 33 of the 1,024 possible score sets the band differs. A 0 saved by v0.1 stays a 0, because v0.1 could not tell 0 from not scored. Clear any score you did not mean by choosing it again in the Scorer.
         </div>
 
         <h3>Severity bands</h3>
@@ -454,15 +441,16 @@
 
         <h2>6. Data handling</h2>
         <p>Everything stays in the browser. All data is stored locally via <code>localStorage</code>. Nothing is transmitted to GlassCase servers. Data persists across sessions on the same device until the user clears it or resets the tool.</p>
-        <p>Users can export a structured JSON file containing all scores, justification notes, computed indices, and full metadata (tool version, methodology reference, disclaimer). Notes are user commentary. They are included in exports but never published or shared unless the user distributes the file themselves.</p>
+        <p>Users can export a structured JSON file containing all scores (a subsystem left not scored is recorded as <code>null</code>), justification notes, each period&rsquo;s index with the number of subsystems it rests on, and full metadata (tool version, methodology reference, disclaimer). Notes are user commentary. They are included in exports but never published or shared unless the user distributes the file themselves.</p>
 
         <h2>7. Limitations and non-claims</h2>
         <ul>
             <li>This tool does not measure institutional health. It structures how a user interprets observable signals.</li>
-            <li>Scores are ordinal. We use a weighted mean on ordinal data, which is a pragmatic approximation. We are aware of the limitation and made the design choice deliberately.</li>
-            <li>A new period starts with every subsystem at 0. The tool has no "not scored" state, so a subsystem you have not assessed counts as Baseline and pulls the index down. Score all five before reading a period's index, or say in a note which ones you could not assess.</li>
+            <li>Scores are ordinal. We take a mean of ordinal data, which is a pragmatic approximation. We are aware of the limitation and made the design choice deliberately.</li>
+            <li>An index built on three or four subsystems is less comparable with one built on five. The tool marks it, and a reader should too.</li>
+            <li>The score definitions are written, but they are still broad. They have not been tested for whether two people apply them the same way.</li>
 <li>Five subsystems is not exhaustive. We chose commonly observable dimensions. This is not a complete model of how institutions work.</li>
-            <li>Weights are provisional. They reflect our design judgement informed by the literature. We have not calibrated them empirically against outcome data.</li>
+            <li>The index counts every subsystem equally. That is a choice, not a finding. The band edges (2.5, 5, 7.5) and the three-of-five rule are also judgement calls. None of them has been calibrated against outcome data.</li>
             <li>The tool does not establish causation, intent, motive or wrongdoing.</li>
             <li>Output should not be used as evidence in legal, regulatory or administrative proceedings without independent professional verification.</li>
             <li>Two users scoring the same institution for the same period may produce different results. That is expected. The tool structures judgement without standardising it. Disagreement between scorers is informative. It highlights where signals are ambiguous or contested.</li>
@@ -483,11 +471,11 @@
 
         <p class="cite">Hormann, Shana, &lsquo;Exploring Resilience: In the Face of Trauma&rsquo; (2018) 3(1) <em>Humanistic Management Journal</em> 91. See also Patricia Vivian and Shana Hormann, <em>Organizational Trauma and Healing</em> (CreateSpace, 2013) — Foundational work on organisational trauma as a systemic concept. Informs the stress-vs-trauma framing distinction: stress is the load condition; trauma is the outcome when stress exceeds capacity over time.</p>
 
-        <p class="cite">Office of the Australian Information Commissioner, &lsquo;FOI Statistics&rsquo; (Web Page) &lt;https://www.oaic.gov.au&gt; — Published quarterly. Raw data source for FOI volume, refusal rates, and processing times as longitudinal institutional health indicators.</p>
+        <p class="cite">Office of the Australian Information Commissioner, &lsquo;Australian Government Freedom of Information Statistics&rsquo; (Web Page) &lt;<a href="https://www.oaic.gov.au/freedom-of-information/australian-government-freedom-of-information-statistics" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">https://www.oaic.gov.au/freedom-of-information/australian-government-freedom-of-information-statistics</a>&gt; — Dashboard of each Commonwealth agency&rsquo;s FOI requests, outcomes and response times over five years, updated quarterly. A public source against which a Transparency &amp; Compliance score can be checked.</p>
 
         <p class="cite">Organisation for Economic Co-operation and Development, <em>OECD Public Integrity Indicators</em> (OECD Publishing, 2024) — Dimensional precedent for decomposing institutional integrity into observable subsystems.</p>
 
-        <p class="cite">Organisation for Economic Co-operation and Development and Joint Research Centre, <em>Handbook on Constructing Composite Indicators: Methodology and User Guide</em> (OECD Publishing, 2008) — Framework for composite indicator construction, weighting, normalisation, and robustness testing.</p>
+        <p class="cite">Organisation for Economic Co-operation and Development and Joint Research Centre, <em>Handbook on Constructing Composite Indicators: Methodology and User Guide</em> (OECD Publishing, 2008) — Framework for composite indicator construction, weighting, normalisation, and robustness testing. Treats equal weighting as a choice that needs stating, like any other.</p>
 
         <p class="cite">Perrow, Charles, <em>Normal Accidents: Living with High-Risk Technologies</em> (Basic Books, 1984) — Cascading failure in complex, tightly coupled systems as an inherent property rather than an aberration. Theoretical basis for the timeline heat bar and escalation patterns.</p>
 
@@ -499,7 +487,21 @@
 
         <p class="cite">Westrum, Ron, &lsquo;A Typology of Organisational Cultures&rsquo; (2004) 13(Suppl 2) <em>Quality and Safety in Health Care</em> ii22 — Organisational culture typology (pathological, bureaucratic, generative) as a framework for interpreting climate signals.</p>
 
-        <p class="updated">Last updated: 6 December 2026. Corrections on that date: the band edges are stated exactly, the starting score of a new period is disclosed as a limitation, the sensitivity check is given in numbers, and two citations are corrected (the title of Hormann 2018, and the name Westrum&rsquo;s journal had in 2004).</p>
+        <h2 id="versions">9. Version history</h2>
+        <p><strong>v0.2</strong> (December 2026), after a full review of the tool and this note:</p>
+        <ul>
+            <li>Weights removed. Every subsystem counts the same (section 5).</li>
+            <li>A subsystem can be left not scored and is then left out of the index. An index needs three of five scored, and a partial index is marked (sections 4 and 5).</li>
+            <li>Each score has a written meaning that refers only to the subsystem being scored (section 4).</li>
+            <li>Band edges stated exactly: a band takes its lower edge.</li>
+            <li>The sensitivity check is given in numbers. v0.1 described it in words only.</li>
+            <li>The claim that rising refusal rates had been "documented as stress signals" is removed. We could not point to a source for it.</li>
+            <li>Two citations corrected: the title of Hormann 2018, and the name Westrum&rsquo;s journal had in 2004. The OAIC statistics citation now points to the dashboard itself.</li>
+        </ul>
+        <p><strong>v0.1</strong> (February 2026): first release. Five subsystems, a 0–3 scale, a weighted index and four bands.</p>
+        <p><strong>Not yet a 1.0.</strong> Before that, the band edges and the three-of-five rule need testing against real cases, and the score definitions need a check that two people scoring the same unit reach similar scores.</p>
+
+        <p class="updated">Last updated: 6 December 2026 (v0.2).</p>
   <span id="new-tab-note" hidden>Opens in a new tab.</span>
     </main>
 
@@ -519,6 +521,6 @@
     </footer>
 
     <script src="/js/main.js?v=20261202-links1"></script>
-    <script src="/js/components.js?v=20261206a-links1"></script>
+    <script src="/js/components.js?v=20261206b-links1"></script>
 </body>
 </html>
