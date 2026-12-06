@@ -65,7 +65,7 @@
     if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
   })();
 </script>
-<link rel="stylesheet" href="/css/style.css?v=20261207-cmt">
+<link rel="stylesheet" href="/css/style.css?v=20261207-lic">
 <link rel="stylesheet" href="/css/new-tab.css?v=3" media="screen">
     <style>
         /* Use, Privacy & Legal ---------------------------------------------
@@ -255,7 +255,10 @@
            "At a glance" and "On this page" stay open, and a link to anything inside a
            section opens it (js/folds.js). Sections run the full width of the page; only
            their text stops at the reading measure. */
-        .legal-section { max-width: none; grid-template-columns: 64px minmax(0, 1fr); }
+        .legal-section { max-width: none; }
+        /* Wider than a phone only: on phones each section is one column (rule above),
+           and a 64px first column here would squeeze the text into it. */
+        @media (min-width: 701px) { .legal-section { grid-template-columns: 64px minmax(0, 1fr); } }
         .legal-fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px; cursor: pointer; list-style: none; }
         .legal-fold > summary::-webkit-details-marker { display: none; }
         .legal-fold > summary h2 { margin: 0; }
@@ -348,6 +351,14 @@
                 <details class="legal-fold">
                 <summary><h2 id="s3">Copyright &amp; reuse</h2></summary>
                     <p>Content on this site is © 2025–2026 Jay Spudvilas (Jayden Spudvilas-Powell).</p>
+                    <h3 id="licences">Which licence covers what</h3>
+                    <dl class="gloss lic-list">
+                    <div><dt>Our writing and our three tools</dt><dd><b>CC BY 4.0.</b> Use them for anything, including paid work. Credit GlassCase and link to the page.</dd></div>
+                    <div><dt>The site&rsquo;s code</dt><dd><b>MIT Licence.</b> Use and change it freely. Keep the copyright and licence notice with it.</dd></div>
+                    <div><dt>Laws, decisions and documents we quote</dt><dd><b>Their owners&rsquo; terms.</b> They are not ours to share, so check the owner&rsquo;s rules before you reuse them.</dd></div>
+                    <div><dt>The GlassCase&reg; name and logos, and the site design</dt><dd><b>All rights reserved.</b> Ask us before you use them.</dd></div>
+                    </dl>
+                    <h3 id="licence-detail">In detail</h3>
                     <p>Unless otherwise noted, the written content of this site is licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. You may share and adapt it for any purpose, including commercially, if you credit GlassCase (Jayden Spudvilas-Powell), link to the page you used and say if you made changes. The licence does not cover the GlassCase&reg; name and logos, the site&rsquo;s design, or third-party material, which remain subject to their own terms. The site&rsquo;s source code is available under the <a href="https://github.com/nuncprotunc/glasscase/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">MIT Licence</a>.</p>
                     <p>Where materials are released under open licences (such as the <a href="/consideration-matrix">Consideration Matrix</a>, <a href="/redaction-taxonomy">Redaction Taxonomy</a> and <a href="/stress-mapper">Institutional Stress Mapper</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">CC BY 4.0</a>), those licence terms apply. Code, data and other materials published on platforms such as <a href="https://github.com/nuncprotunc/glasscase" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">GitHub<span class="visually-hidden">: this site&rsquo;s repository</span></a> are governed by the licences stated in those repositories. A licence covers the material itself, not the ideas or methods behind it.</p>
                     <p><strong>Other people&rsquo;s material.</strong> This site reproduces and analyses legislation, court and tribunal decisions and government documents. Commonwealth legislation is reproduced from the <a href="https://www.legislation.gov.au/terms-of-use" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">Federal Register of Legislation</a>, which licenses its content under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">CC BY 4.0</a>. These extracts are not authorised versions. Any other third-party material appears on one of two bases: with the owner&rsquo;s permission or under the licence it was published with; or as a fair dealing for criticism or review under <a href="https://www.legislation.gov.au/Series/C1968A00063" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">section 41 of the <em>Copyright Act 1968</em> (Cth)</a>, in which case the work and its author are acknowledged, as that section requires. Copyright in that material stays with its owner, and the CC BY 4.0 licence above does not extend to it. If you reuse it, you need your own basis for doing so. Exceptions such as fair dealing for research or study (section 40) depend on your purpose, not ours. If you own material used here and think it should be credited differently or removed, contact <a href="mailto:research@glasscase.org">research@glasscase.org</a>.</p>

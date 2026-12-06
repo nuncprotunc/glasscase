@@ -1358,9 +1358,10 @@ main :is(.gloss, .score-guide) dt { padding-right: 24px; font-family: var(--body
 main :is(.gloss, .score-guide) dd { font-size: 16px; line-height: 26px; }
 @media (max-width: 600px) {
   main :is(.gloss > div, .score-guide dl) { grid-template-columns: minmax(0, 1fr); }
-  main :is(.gloss, .score-guide) dt { padding-bottom: 0; }
+  /* Same weight as the rule that sets the row padding, so these win on phones */
+  main :is(.gloss > div, .score-guide dl) > dt { padding-bottom: 0; }
   main .score-guide dl > dt { border-bottom: 0; }
-  main :is(.gloss, .score-guide) dd { padding-top: 2px; }
+  main :is(.gloss > div, .score-guide dl) > dd { padding-top: 2px; }
 }
 
 /* Phones: a shorter footer. The header already carries the mark, the links
