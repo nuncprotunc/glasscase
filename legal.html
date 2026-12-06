@@ -65,7 +65,7 @@
     if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
   })();
 </script>
-<link rel="stylesheet" href="/css/style.css?v=20261206c">
+<link rel="stylesheet" href="/css/style.css?v=20261206-foot3">
 <link rel="stylesheet" href="/css/new-tab.css?v=3" media="screen">
     <style>
         /* Use, Privacy & Legal ---------------------------------------------
@@ -250,7 +250,25 @@
         .legal-tag--always { background: var(--lg-accent); border-color: var(--lg-accent); color: var(--lg-on-accent); }
         .legal-cookie-btn { display: inline-block; margin: -4px 1px; padding: 2px 12px 3px; line-height: 1.3; vertical-align: baseline; border: 2px solid var(--lg-accent); border-radius: 999px; background: transparent; color: var(--lg-accent); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
         .legal-cookie-btn:hover { background: var(--lg-accent); color: var(--lg-on-accent); }
-    </style>
+    
+        /* Each section folds behind its heading, as on jayspudvilas.com and LightKey.
+           "At a glance" and "On this page" stay open, and a link to anything inside a
+           section opens it (js/folds.js). Sections run the full width of the page; only
+           their text stops at the reading measure. */
+        .legal-section { max-width: none; grid-template-columns: 64px minmax(0, 1fr); }
+        .legal-section :is(p, li) { max-width: var(--measure); }
+        .legal-fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px; cursor: pointer; list-style: none; }
+        .legal-fold > summary::-webkit-details-marker { display: none; }
+        .legal-fold > summary h2 { margin: 0; }
+        .legal-fold > summary::after { content: ""; flex: 0 0 auto; width: 40px; height: 40px; border: 2px solid currentColor; border-radius: 50%; background: linear-gradient(currentColor, currentColor) center / 14px 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 14px no-repeat; }
+        .legal-fold[open] > summary::after { background: linear-gradient(currentColor, currentColor) center / 14px 2px no-repeat; }
+        .legal-fold > summary:hover h2 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+        .legal-fold[open] > summary { margin-bottom: 18px; }
+        @media print {
+            .legal-fold > summary::after { display: none; }
+            .legal-fold::details-content { content-visibility: visible; display: block; }
+        }
+</style>
 </head>
 <body>
     <a class="skip-link" href="#content">Skip to content</a>
@@ -299,7 +317,8 @@
 
             <section class="legal-section" aria-labelledby="s1">
                 <p class="legal-section-num"><span class="visually-hidden">Section </span>1</p>
-                <h2 id="s1">Information only &mdash; not legal advice</h2>
+                <details class="legal-fold">
+                <summary><h2 id="s1">Information only &mdash; not legal advice</h2></summary>
                     <p>GlassCase® is a project of Jay Spudvilas (Jayden Spudvilas-Powell), operating in a personal capacity. References to "GlassCase" and "we" on this site refer to this project and its author. GlassCase is not a registered legal entity.</p>
                     <p>GlassCase.org is a civic-tech lab that maps how Australian law works in practice — a diagnostic layer for Australian civic-legal systems. It publishes tools, taxonomies and guidance for analysing administrative processes, FOI redactions and transparency systems.</p>
                     <p>Nothing on this site is legal, financial or professional advice, and using this site does not create a solicitor-client or advisory relationship. This includes, but is not limited to, the <a href="/consideration-matrix">Consideration Matrix</a>, <a href="/redaction-taxonomy">Redaction Taxonomy</a>, <a href="/stress-mapper">Institutional Stress Mapper</a>, and any future tools published on this site. If you need advice, you should seek independent advice from a qualified professional in your jurisdiction.</p>
@@ -307,11 +326,13 @@
                     <p><a href="https://lightkey.org">LightKey</a> is a GlassCase initiative delivered as a separate site. Its pathway guides are educational resources only and are subject to the same limitations described on this page. LightKey&rsquo;s own notice also sets out <a href="https://lightkey.org/legal/#before-you-rely">what to check before you rely on a pathway</a>. <a href="https://lightkey.org/legal/">LightKey</a> and <a href="https://jayspudvilas.com/legal/">jayspudvilas.com</a> have their own terms and privacy notices.</p>
                     <p>Future tools, including the FOI Process Visualiser and Procedural Fairness Simulator, are designed as educational resources, not professional advisory tools.</p>
                     <p>Unless clearly stated otherwise, all views are those of the project lead (Jay Spudvilas) and do not represent any current or past employer, agency or organisation.</p>
+            </details>
             </section>
 
             <section class="legal-section" aria-labelledby="s2">
                 <p class="legal-section-num"><span class="visually-hidden">Section </span>2</p>
-                <h2 id="s2">Accuracy &amp; liability</h2>
+                <details class="legal-fold">
+                <summary><h2 id="s2">Accuracy &amp; liability</h2></summary>
                     <p>We aim to keep information accurate and up to date, but we cannot guarantee completeness or that everything remains current over time. Law changes. Legislation is amended. Court decisions evolve the interpretation of statutory provisions. Content on this site may not reflect the most recent developments.</p>
                     <p>This page and all site content may be updated at any time without notice. The full version history of this site is publicly available on <a href="https://github.com/nuncprotunc/glasscase" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">GitHub</a>, where you can review what changed and when.</p>
                     <p id="corrections-policy"><strong>Corrections.</strong> When we find an error we fix the text where it is. If a fact, a citation or a quotation was wrong, the piece carries a short note at its foot saying what changed, and the correction is listed with its date on the <a href="/corrections">corrections page</a>. Tools record changes in their own version history. A dated update is different: it marks something that happened after a piece was published. To report an error, email <a href="mailto:research@glasscase.org">research@glasscase.org</a>.</p>
@@ -320,22 +341,26 @@
                     <p>Tools and taxonomies are designed for comparative analysis and transparency auditing. They are not substitutes for statutory interpretation or official guidance. The <a href="https://glasscase.org/stress-mapper">Institutional Stress Mapper</a> produces diagnostic signals based on user-entered assessments. Output reflects the data entered by the user, not validated findings, and has not been independently verified. It should not be treated as evidence of institutional conduct. Statutory mappings and exemption references are provided for educational context only. They may be incomplete, simplified, or superseded by legislative amendment. Always verify against current legislation.</p>
                     <p>Materials on this site are not intended for use as evidence in legal proceedings or as a basis for formal complaints to review bodies without independent professional advice. For authoritative FOI guidance, see the <a href="https://www.oaic.gov.au/freedom-of-information/freedom-of-information-guidance-for-government-agencies/foi-guidelines" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">OAIC FOI Guidelines</a>.</p>
                     <p>This site links to external websites and resources. We are not responsible for the content, accuracy or privacy practices of external sites. Links do not imply endorsement.</p>
+            </details>
             </section>
 
             <section class="legal-section" aria-labelledby="s3">
                 <p class="legal-section-num"><span class="visually-hidden">Section </span>3</p>
-                <h2 id="s3">Copyright &amp; reuse</h2>
+                <details class="legal-fold">
+                <summary><h2 id="s3">Copyright &amp; reuse</h2></summary>
                     <p>Content on this site is © 2025–2026 Jay Spudvilas (Jayden Spudvilas-Powell).</p>
                     <p>Unless otherwise noted, the written content of this site is licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. You may share and adapt it for any purpose, including commercially, if you credit GlassCase (Jayden Spudvilas-Powell), link to the page you used and say if you made changes. The licence does not cover the GlassCase&reg; name and logos, the site&rsquo;s design, or third-party material, which remain subject to their own terms. The site&rsquo;s source code is available under the <a href="https://github.com/nuncprotunc/glasscase/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">MIT Licence</a>.</p>
                     <p>Where materials are released under open licences (such as the <a href="/consideration-matrix">Consideration Matrix</a>, <a href="/redaction-taxonomy">Redaction Taxonomy</a> and <a href="/stress-mapper">Institutional Stress Mapper</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">CC BY 4.0</a>), those licence terms apply. Code, data and other materials published on platforms such as <a href="https://docs.github.com/en/site-policy/privacy-policies" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">GitHub<span class="visually-hidden">&rsquo;s privacy policies</span></a> are governed by the licences stated in those repositories.</p>
                     <p><strong>Other people&rsquo;s material.</strong> This site reproduces and analyses legislation, court and tribunal decisions and government documents. Commonwealth legislation is reproduced from the <a href="https://www.legislation.gov.au/terms-of-use" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">Federal Register of Legislation</a>, which licenses its content under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">CC BY 4.0</a>. These extracts are not authorised versions. Any other third-party material appears on one of two bases: with the owner&rsquo;s permission or under the licence it was published with; or as a fair dealing for criticism or review under <a href="https://www.legislation.gov.au/Series/C1968A00063" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">section 41 of the <em>Copyright Act 1968</em> (Cth)</a>, in which case the work and its author are acknowledged, as that section requires. Copyright in that material stays with its owner, and the CC BY 4.0 licence above does not extend to it. If you reuse it, you need your own basis for doing so. Exceptions such as fair dealing for research or study (section 40) depend on your purpose, not ours. If you own material used here and think it should be credited differently or removed, contact <a href="mailto:research@glasscase.org">research@glasscase.org</a>.</p>
                     <p><strong>Trade marks.</strong> "GlassCase" and the GlassCase® mark are trade marks of Jayden Spudvilas-Powell. GlassCase is a registered trade mark in Australia: trade mark no. <a href="https://search.ipaustralia.gov.au/trademarks/search/view/2622499" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">2622499</a> (IP Australia, class 41). Nothing on this page, and no open licence referred to above, grants any right to use these marks.</p>
                     <p>For permission to use content beyond the scope described above, contact <a href="mailto:research@glasscase.org">research@glasscase.org</a>.</p>
+            </details>
             </section>
 
             <section class="legal-section" aria-labelledby="s4">
                 <p class="legal-section-num"><span class="visually-hidden">Section </span>4</p>
-                <h2 id="s4">Privacy, analytics &amp; cookies</h2>
+                <details class="legal-fold">
+                <summary><h2 id="s4">Privacy, analytics &amp; cookies</h2></summary>
 <p>This site collects as little as it can. The table lists everything, and the notes under it explain each row.</p>
 <div class="legal-table-wrap" id="data">
 <table class="legal-table" role="table">
@@ -391,11 +416,13 @@
 <p>This site is not directed at children under 16, and we do not knowingly collect personal information from children.</p>
 <p>We take reasonable steps to protect the personal information we hold. The site is served over HTTPS and has no user accounts or passwords. No method of sending information over the internet is completely secure.</p>
 
+            </details>
             </section>
 
             <section class="legal-section" aria-labelledby="s5">
                 <p class="legal-section-num"><span class="visually-hidden">Section </span>5</p>
-                <h2 id="s5">Accessibility</h2>
+                <details class="legal-fold">
+                <summary><h2 id="s5">Accessibility</h2></summary>
                 <div class="legal-callout">
                     <p>GlassCase publishes specialist tools and analysis. The content is necessarily detailed and assumes familiarity with administrative law concepts.</p>
                 </div>
@@ -437,11 +464,13 @@
                 <p>
                     If you encounter an accessibility barrier on either site, please contact us at <a href="mailto:research@glasscase.org">research@glasscase.org</a>.
                 </p>
+            </details>
             </section>
 
             <section class="legal-section" aria-labelledby="s6">
                 <p class="legal-section-num"><span class="visually-hidden">Section </span>6</p>
-                <h2 id="s6">Governing law &amp; contact</h2>
+                <details class="legal-fold">
+                <summary><h2 id="s6">Governing law &amp; contact</h2></summary>
                     <p>This site is operated from <a href="https://www.vic.gov.au/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">Victoria</a>, Australia. The law of Victoria governs any disputes or issues arising out of or in connection with this site. Any disputes will be subject to the non-exclusive jurisdiction of the courts of Victoria. We encourage informal resolution of any concerns before formal proceedings.</p>
                     <p>Tools on this site analyse Commonwealth and state legislation (including the <a href="https://www.legislation.gov.au/C2004A02562/latest/text" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><em>Freedom of Information Act 1982</em> (Cth)</a> and related instruments). Legislation is quoted here to explain and analyse it. These extracts are not authorised versions and are not official guidance. Always check the current authorised version and authoritative sources such as the OAIC FOI Guidelines.</p>
                     <p>If you have questions or concerns about this notice, you can contact us at <a href="mailto:research@glasscase.org">research@glasscase.org</a>.</p>
@@ -450,6 +479,7 @@
                     <h3 id="changes">Changes to this notice</h3>
                     <p>If we plan to collect more personal information, use it for a new purpose, share it more widely or keep it for longer, we will post a notice on the affected pages at least 30 days before the change takes effect. We will explain what is changing, when it starts and what choices you have.</p>
                     <p>If a change goes beyond the analytics choice you previously made, the changed analytics will stay off unless you accept them. Corrections and changes that reduce data collection can take effect immediately. If we need to act sooner to protect people or comply with the law, we will explain the change as soon as we can lawfully do so. The date at the top of this page shows when this notice last changed.</p>
+            </details>
             </section>
 
         </div>
@@ -469,6 +499,7 @@
     </footer>
 
     <script src="/js/main.js?v=20261202-links1"></script>
-    <script src="/js/components.js?v=20261206b-links1"></script>
+    <script src="/js/folds.js?v=20261206b" defer></script>
+    <script src="/js/components.js?v=20261206-foot1"></script>
 </body>
 </html>

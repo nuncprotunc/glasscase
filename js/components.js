@@ -115,26 +115,22 @@ const COMPONENTS = {
           <p class="site-footer__tagline">GlassCase®. Making integrity visible.</p>
           <p class="site-footer__wcag"><a class="site-footer__wcag-badge" href="https://www.w3.org/WAI/WCAG2AA-Conformance" title="Explanation of WCAG 2 Level AA conformance"><img src="/badges/wcag2.2AA.png" width="88" height="31" alt="Level AA conformance, W3C Web Content Accessibility Guidelines 2.2"></a><a href="/legal#conformance">Accessibility statement</a></p>
         </div>
-        <nav class="site-footer__cols" aria-label="Site and project links">
+        <nav class="site-footer__cols" aria-label="Footer links">
           <div class="site-footer__col">
             <h2>Site</h2>
             <a href="/">Home</a>
-            <a href="/#problem">Problem</a>
-            <a href="/#available-now">Available Now</a>
-            <a href="/#roadmap">Roadmap</a>
             <a href="/position/">Position Paper</a>
             <a href="/tools">Tools</a>
             <a href="/findings">Findings</a>
             <a href="/commentary">Commentary</a>
             <a href="/submissions">Submissions</a>
+          </div>
+          <div class="site-footer__col">
+            <h2>More</h2>
             <a href="/glossary">Glossary</a>
             <a href="/corrections">Corrections</a>
             <a href="/legal">Use, Privacy &amp; Legal</a>
-            <a href="#" onclick="if(typeof resetAnalyticsConsent==='function')resetAnalyticsConsent();return false;">Cookie Settings</a>
-          </div>
-          <div class="site-footer__col">
-            <h2>Projects</h2>
-            <a href="https://lightkey.org">LightKey</a>
+            <a href="#" onclick="if(typeof resetAnalyticsConsent==='function')resetAnalyticsConsent();return false;">Cookie settings</a>
           </div>
           <div class="site-footer__col">
             <h2>Elsewhere</h2>

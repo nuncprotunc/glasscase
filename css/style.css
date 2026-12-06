@@ -1362,3 +1362,32 @@ main :is(.gloss, .score-guide) dd { padding-right: max(0px, calc(100% - var(--me
   main .score-guide dl > dt { border-bottom: 0; }
   main :is(.gloss, .score-guide) dd { padding-top: 2px; }
 }
+
+/* Phones: a shorter footer. The header already carries the mark, the links
+   sit in two columns, and "Back to top" shares a line with the strip's label.
+   (The same rules on GlassCase, LightKey and jayspudvilas.com.) */
+@media (max-width: 560px) {
+  .site-footer__top .mark { display: none; }
+  .site-footer__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 24px 20px; }
+  .site-footer__col { min-width: 0; }
+  /* The longest column takes the left side; the other two stack beside it */
+  .site-footer__col:first-child { grid-row: span 2; }
+  .family__label { grid-column: 1 / 3; grid-row: 1; align-self: center; }
+  .family .site-footer__totop { grid-column: 3; grid-row: 1; justify-self: end; margin: 0; }
+}
+
+/* Correction logs: one row per corrected piece, the date as its label, the
+   fixes folded under a one-line summary (corrections pages) */
+main .corr-log { list-style: none; margin: 14px 0 0; padding: 0; border-top: 3px solid var(--heavy); }
+main .corr-log > li { display: grid; grid-template-columns: var(--kv-label) minmax(0, 1fr); max-width: none; margin: 0; border-bottom: 1px solid var(--rule); }
+main .corr-log > li > * { margin: 0; padding-block: 12px 13px; }
+main .corr-log .corr-log__date { padding-right: 24px; font-size: 15px; font-weight: 700; line-height: 1.6; color: var(--text); }
+main .corr-log > li > div > :first-child { margin-top: 0; }
+main .corr-log > li > div > * { max-width: var(--measure); }
+main .corr-log ul { margin: 8px 0 0; padding-left: 1.25rem; }
+main .corr-log li li + li { margin-top: 8px; }
+@media (max-width: 600px) {
+  main .corr-log > li { grid-template-columns: minmax(0, 1fr); }
+  main .corr-log .corr-log__date { padding-bottom: 0; }
+  main .corr-log > li > div { padding-top: 2px; }
+}
