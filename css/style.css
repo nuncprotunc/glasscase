@@ -1060,8 +1060,10 @@ html[data-theme-transitioning] *::after {
   }
 }
 
-/* Version history: the latest version stays in view, earlier ones fold away.
-   A native <details>, so it opens without scripts and from the keyboard. */
+/* Folds for what most readers skip: the detail of each version's changes,
+   earlier versions, sources and citation lists. The current version and its
+   caveats stay in view. A native <details>, so it opens without scripts and
+   from the keyboard, and everything prints. */
 .vh-more { margin-top: 0.5rem; }
 .vh-more > summary {
   display: flex;
