@@ -65,7 +65,7 @@
     if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
   })();
 </script>
-<link rel="stylesheet" href="/css/style.css?v=20261206-foot3">
+<link rel="stylesheet" href="/css/style.css?v=20261206-read4">
 <link rel="stylesheet" href="/css/new-tab.css?v=3" media="screen">
     <style>
         /* Use, Privacy & Legal ---------------------------------------------
@@ -235,7 +235,7 @@
         .legal-table .legal-what, .legal-table td {
             display: grid;
             grid-template-columns: var(--kv-label) minmax(0, 1fr);
-            padding: 12px max(0px, calc(100% - var(--kv-label) - var(--measure))) 13px 0;
+            padding: 12px 0 13px;
             border-bottom: 1px solid var(--rule);
             text-wrap: pretty;
         }
@@ -267,6 +267,18 @@
         @media print {
             .legal-fold > summary::after { display: none; }
             .legal-fold::details-content { content-visibility: visible; display: block; }
+        }
+
+        /* Desktop: the notice is one column at the reading width (plus the section
+           numbers), so the summary box and every section, table and example share one
+           right edge. "On this page" sits beside it and stays in view as you read.
+           (The same layout on jayspudvilas.com, GlassCase and LightKey.) */
+        @media (min-width: 1001px) {
+            .legal-body { display: grid; grid-template-columns: minmax(0, calc(104px + var(--measure))) minmax(200px, 260px); column-gap: clamp(48px, 6vw, 96px); align-items: start; }
+            .legal-intro { display: contents; }
+            .legal-glance { grid-column: 1; grid-row: 1; padding: clamp(22px, 3vw, 34px) clamp(20px, 3vw, 36px) 14px; border: 3px solid var(--heavy); border-radius: 2px; }
+            .legal-toc { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 24px; }
+            .legal-card { grid-column: 1; grid-row: 2; min-width: 0; }
         }
 </style>
 </head>
