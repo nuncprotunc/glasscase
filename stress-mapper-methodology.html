@@ -83,7 +83,7 @@
     if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
   })();
 </script>
-<link rel="stylesheet" href="/css/style.css?v=20261203a">
+<link rel="stylesheet" href="/css/style.css?v=20261206a">
 <link rel="stylesheet" href="/css/new-tab.css?v=3" media="screen">
     
     <style>
@@ -439,18 +439,18 @@
         </table></div>
 
         <div class="note-box">
-            <strong>Sensitivity.</strong> These weights are provisional. We kept the range narrow (1.0–1.3) so that no single subsystem can dominate the composite. Our sensitivity testing was qualitative and design-oriented. It was not a formal statistical robustness analysis. Under reasonable alternative weighting scenarios, including equal weighting, the rank-order of periods and overall trend shape are generally preserved. That suggests the patterns the tool surfaces are not artefacts of the weighting choices.
+            <strong>Sensitivity.</strong> These weights are provisional. We kept the range narrow (1.0–1.3) so that no single subsystem can dominate the composite. Our sensitivity testing was qualitative and design-oriented. It was not a formal statistical robustness analysis. Under reasonable alternative weighting scenarios, including equal weighting, the rank-order of periods and overall trend shape are generally preserved. That suggests the patterns the tool surfaces are not artefacts of the weighting choices. A full count in December 2026 put numbers on this. Across all 1,024 possible sets of scores for a period, the weights move the index by at most 0.46 points compared with equal weights, and put 33 sets (3.2%) in a different band. Across all 523,776 pairs of score sets, the weights reverse the order of a pair 202 times (0.04%). The weights therefore change little: they break ties more often than they change a result.
         </div>
 
         <h3>Severity bands</h3>
         <p>The 0–10 Stress Index is mapped to four severity bands:</p>
         <ul>
-            <li><strong class="band-label-baseline">Baseline</strong> (0–2.5) — Normal operational range</li>
-            <li><strong class="band-label-elevated">Elevated</strong> (2.5–5) — Detectable strain; monitoring warranted</li>
-            <li><strong class="band-label-acute">Acute</strong> (5–7.5) — Active stress; intervention may be warranted</li>
-            <li><strong class="band-label-chronic">Chronic</strong> (7.5–10) — Sustained systemic stress</li>
+            <li><strong class="band-label-baseline">Baseline</strong> (below 2.5) — Normal operational range</li>
+            <li><strong class="band-label-elevated">Elevated</strong> (2.5 to below 5) — Detectable strain; monitoring warranted</li>
+            <li><strong class="band-label-acute">Acute</strong> (5 to below 7.5) — Active stress; intervention may be warranted</li>
+            <li><strong class="band-label-chronic">Chronic</strong> (7.5 and above) — Sustained systemic stress</li>
         </ul>
-        <p>These bands are evenly distributed across the 0–10 scale. They are communicative scaffolding. We have not empirically validated the cutpoints. The graduated escalation borrows from Ayres and Braithwaite's responsive regulation framework (1992), essentially the enforcement pyramid turned sideways into a diagnostic scale. Each band implies a different posture: monitor, pay active attention, consider intervention or recognise sustained systemic concern.</p>
+        <p>These bands are evenly distributed across the 0–10 scale. A band takes its lower edge, so an index of exactly 5 is Acute, and the band is read from the index as shown, to one decimal place. They are communicative scaffolding. We have not empirically validated the cutpoints. The graduated escalation borrows from Ayres and Braithwaite's responsive regulation framework (1992), essentially the enforcement pyramid turned sideways into a diagnostic scale. Each band implies a different posture: monitor, pay active attention, consider intervention or recognise sustained systemic concern.</p>
 
         <h2>6. Data handling</h2>
         <p>Everything stays in the browser. All data is stored locally via <code>localStorage</code>. Nothing is transmitted to GlassCase servers. Data persists across sessions on the same device until the user clears it or resets the tool.</p>
@@ -460,7 +460,8 @@
         <ul>
             <li>This tool does not measure institutional health. It structures how a user interprets observable signals.</li>
             <li>Scores are ordinal. We use a weighted mean on ordinal data, which is a pragmatic approximation. We are aware of the limitation and made the design choice deliberately.</li>
-            <li>Five subsystems is not exhaustive. We chose commonly observable dimensions. This is not a complete model of how institutions work.</li>
+            <li>A new period starts with every subsystem at 0. The tool has no "not scored" state, so a subsystem you have not assessed counts as Baseline and pulls the index down. Score all five before reading a period's index, or say in a note which ones you could not assess.</li>
+<li>Five subsystems is not exhaustive. We chose commonly observable dimensions. This is not a complete model of how institutions work.</li>
             <li>Weights are provisional. They reflect our design judgement informed by the literature. We have not calibrated them empirically against outcome data.</li>
             <li>The tool does not establish causation, intent, motive or wrongdoing.</li>
             <li>Output should not be used as evidence in legal, regulatory or administrative proceedings without independent professional verification.</li>
@@ -480,7 +481,7 @@
 
         <p class="cite">Braithwaite, John, <em>Restorative Justice and Responsive Regulation</em> (Oxford University Press, 2002) — Responsive regulation theory and the escalation logic that informs severity band design.</p>
 
-        <p class="cite">Hormann, Shana, &lsquo;The Strengths and Shadows Model&rsquo; (2018) 3(1) <em>Humanistic Management Journal</em> 91. See also Patricia Vivian and Shana Hormann, <em>Organizational Trauma and Healing</em> (CreateSpace, 2013) — Foundational work on organisational trauma as a systemic concept. Informs the stress-vs-trauma framing distinction: stress is the load condition; trauma is the outcome when stress exceeds capacity over time.</p>
+        <p class="cite">Hormann, Shana, &lsquo;Exploring Resilience: In the Face of Trauma&rsquo; (2018) 3(1) <em>Humanistic Management Journal</em> 91. See also Patricia Vivian and Shana Hormann, <em>Organizational Trauma and Healing</em> (CreateSpace, 2013) — Foundational work on organisational trauma as a systemic concept. Informs the stress-vs-trauma framing distinction: stress is the load condition; trauma is the outcome when stress exceeds capacity over time.</p>
 
         <p class="cite">Office of the Australian Information Commissioner, &lsquo;FOI Statistics&rsquo; (Web Page) &lt;https://www.oaic.gov.au&gt; — Published quarterly. Raw data source for FOI volume, refusal rates, and processing times as longitudinal institutional health indicators.</p>
 
@@ -496,9 +497,9 @@
 
         <p class="cite">Vaughan, Diane, <em>The Challenger Launch Decision: Risky Technology, Culture, and Deviance at NASA</em> (University of Chicago Press, 1996) — Normalisation of deviance and how institutional signals are missed or reinterpreted.</p>
 
-        <p class="cite">Westrum, Ron, &lsquo;A Typology of Organisational Cultures&rsquo; (2004) 13(Suppl 2) <em>BMJ Quality &amp; Safety</em> ii22 — Organisational culture typology (pathological, bureaucratic, generative) as a framework for interpreting climate signals.</p>
+        <p class="cite">Westrum, Ron, &lsquo;A Typology of Organisational Cultures&rsquo; (2004) 13(Suppl 2) <em>Quality and Safety in Health Care</em> ii22 — Organisational culture typology (pathological, bureaucratic, generative) as a framework for interpreting climate signals.</p>
 
-        <p class="updated">Last updated: 8 February 2026</p>
+        <p class="updated">Last updated: 6 December 2026. Corrections on that date: the band edges are stated exactly, the starting score of a new period is disclosed as a limitation, the sensitivity check is given in numbers, and two citations are corrected (the title of Hormann 2018, and the name Westrum&rsquo;s journal had in 2004).</p>
   <span id="new-tab-note" hidden>Opens in a new tab.</span>
     </main>
 
