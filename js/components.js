@@ -259,7 +259,8 @@ function gcInitThemeToggle() {
     btns.forEach(function(btn) {
       btn.setAttribute('aria-pressed', String(light));
     });
-    gcStore('glasscase-theme', light ? 'light' : 'dark');
+    // Saved only when someone picks a theme, so a first visit stores nothing
+    if (animate) gcStore('glasscase-theme', light ? 'light' : 'dark');
 
     if (animate) {
       transitionTimer = setTimeout(function() {
