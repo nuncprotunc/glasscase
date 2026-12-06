@@ -60,12 +60,13 @@ const GC_FAMILY = {
   </svg>`,
   lightkey: `<svg viewBox="0 0 60 60" aria-hidden="true" focusable="false">
     <circle cx="30" cy="30" r="30" fill="#F5F0E8"/>
-    <g transform="translate(10.5 8.5) scale(0.39)">
-      <path d="M22 86 V50 Q22 20 50 20 Q78 20 78 50 V86" fill="none" stroke="#5C4D3A" stroke-width="9"/>
-      <path d="M39.5 25 L42.5 8 H57.5 L60.5 25 Z" fill="#9A5530"/>
-      <path d="M35 76 H65" fill="none" stroke="#3D7A8A" stroke-width="6" stroke-linecap="round"/>
-      <path d="M12 88 H88" fill="none" stroke="#5C4D3A" stroke-width="7" stroke-linecap="round"/>
-    </g>
+    <svg x="9" y="8.5" width="42" height="42" viewBox="6 5 88 88">
+      <path d="M31 85V46A19 19 0 0 1 69 46V85Z" fill="#F1D4AE"/>
+      <path d="M17 83V46A33 33 0 0 1 83 46V83H69V46A19 19 0 0 0 31 46V83Z" fill="#8B7355"/>
+      <path d="M14.5 83a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2zM68.5 83a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" fill="#5C4D3A"/>
+      <path d="M37.5 84h25a2.5 2.5 0 0 1 0 5h-25a2.5 2.5 0 0 1 0-5z" fill="#3D7A8A"/>
+      <path d="M46.12 31.51 L40.42 10.26 L59.58 10.26 L53.88 31.51Z" fill="#9A5530"/>
+    </svg>
   </svg>`
 };
 
