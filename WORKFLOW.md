@@ -30,3 +30,20 @@ Every new page or element reuses what the site already has, so the sites look an
 - Before pushing a page change, run `node scripts/check-pills.js`. It serves the site locally, checks every pill on every page in the sitemap at desktop and phone widths, and fails if any label sits more than 0.25px off centre.
 - After changing `position/index.html` or its styles, run `node scripts/build-position-pdf.js`. It prints the position paper twice from the page itself, in the site's dark theme and its light theme, then checks both PDFs: every run of text at AA contrast or better (measured from the PDF by `scripts/pdf-contrast.py`, which reads the ink and the pixels behind it), tagged with its language for screen readers, and the same words in light and dark. The PDFs fall behind the page if this is skipped: in December 2026 they still carried colours the page had already fixed, as low as 1.5:1. The check also sees what a check of the web page misses, such as the letter a `::before` draws. Needs Playwright and Python with PyMuPDF (`pip install pymupdf`).
 
+
+## Corrections
+
+The public rule is on `/corrections` and in `/legal` section 2. In practice:
+
+- **Fix the text where the error is.** Do not put boxes or notes inside the body of a piece.
+- **One note at the foot.** If a fact, a citation or a quotation was wrong, add or extend the single
+  `<p class="correction-note">` that sits just above the Sources block. Write it like a newspaper
+  correction: the date, what the piece said, what is right. Link it to the entry on `/corrections`.
+- **Log it.** Add the detail to `corrections.html` under the date, newest first.
+- **Tools** record changes in their own Version History and take a new version number when how they
+  work changes. A fix that changes no code or category takes a third digit (v0.3.1).
+- **Updates are not corrections.** Something that happened after publication goes in an
+  `update-box` labelled "Update" with the date. Keep it to one box and one paragraph.
+- **Small edits are not listed**: clearer wording, an added source, a fixed link.
+- **Read the primary source in full before writing a correction.** A correction written from a
+  search snippet has already had to be corrected once.

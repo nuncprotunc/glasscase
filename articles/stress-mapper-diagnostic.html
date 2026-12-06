@@ -350,7 +350,10 @@ article h1,
   border-left-width: 3px;
   border-radius: 2px;
   background: transparent;
+  margin: 2rem 0;
+  padding: 1.25rem 1.5rem;
 }
+.update-box p { margin: 0.5rem 0 0; }
 .update-box-label {
   font: 700 15px/1.3 var(--body);
   letter-spacing: 0;
@@ -412,6 +415,11 @@ article h1,
 
                 <p>Transparency &amp; Compliance carries the highest weight (×1.3) because FOI data is the most publicly verifiable signal of governance health. OAIC quarterly statistics provide longitudinal data that anyone can check. When refusal rates spike or processing times blow out, that is a measurable signal, not an inference. The weight range across all five subsystems is narrow (1.0–1.3), so no single dimension can dominate the composite. The methodology note covers the sensitivity reasoning in detail.</p>
 
+                <div class="update-box">
+                    <div class="update-box-label">Update · 6 December 2026</div>
+                    <p>This essay describes v0.1. In v0.2 the weights are gone: every subsystem counts the same. A count of all 1,024 possible sets of scores showed that the weights moved the index by 0.46 points at most, and there was no evidence that one subsystem matters more than another. A subsystem can now be left not scored instead of counting as 0, and each score has a written meaning. The <a href="/stress-mapper-methodology">methodology note</a> sets out the changes.</p>
+                </div>
+
                 <p>The tool is deliberately coarse. It scores at triage level. It does not produce findings or conclusions. It structures how a user interprets observable signals and surfaces where deeper inquiry may be warranted. The discipline is in the decomposition: the tool forces the scorer to attribute stress to specific subsystems and specific time periods, which is exactly the structure that informal narrative lacks. Two users scoring the same institution for the same period may produce different results. That is expected. Disagreement between scorers highlights where signals are ambiguous or contested. That is itself informative.</p>
 
                 <div class="cta-box">
@@ -471,6 +479,6 @@ article h1,
 
     <!-- Shared Logic -->
     <script src="/js/main.js?v=20261202-links1"></script>
-    <script src="/js/components.js?v=20261206a-links1"></script>
+    <script src="/js/components.js?v=20261206b-links1"></script>
 </body>
 </html>

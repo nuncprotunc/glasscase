@@ -4,7 +4,7 @@
 <script src="/js/consent-gate.js?v=20261201c" defer></script>
 <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FOI Redaction Taxonomy (Australia) v0.3 | GlassCase</title>
+    <title>FOI Redaction Taxonomy (Australia) v0.3.1 | GlassCase</title>
     <meta name="description" content="Practical coding scheme for analysing FOI redactions across Australian jurisdictions and tracking transparency trends.">
     <meta name="keywords" content="FOI, freedom of information, redaction analysis, transparency, administrative law, GlassCase, Jay Spudvilas, Australia">
     <meta name="author" content="Jay Spudvilas (Jayden Spudvilas-Powell)">
@@ -13,7 +13,7 @@
     <link rel="me" href="https://glasscase.substack.com/" />
     
     <!-- Open Graph -->
-    <meta property="og:title" content="FOI Redaction Taxonomy (Australia) v0.3 | GlassCase">
+    <meta property="og:title" content="FOI Redaction Taxonomy (Australia) v0.3.1 | GlassCase">
     <meta property="og:description" content="Practical coding scheme for analysing FOI redactions across Australian jurisdictions.">
     <meta property="og:site_name" content="GlassCase">
     <meta property="og:locale" content="en_AU">
@@ -26,7 +26,7 @@
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="FOI Redaction Taxonomy (Australia) v0.3 | GlassCase">
+    <meta name="twitter:title" content="FOI Redaction Taxonomy (Australia) v0.3.1 | GlassCase">
     <meta name="twitter:description" content="Practical coding scheme for analysing FOI redactions across Australian jurisdictions.">
     <meta name="twitter:image" content="https://glasscase.org/og-image.png">
     
@@ -39,7 +39,7 @@
           "@type": "WebPage",
           "@id": "https://glasscase.org/redaction-taxonomy.html",
           "url": "https://glasscase.org/redaction-taxonomy.html",
-          "name": "FOI Redaction Taxonomy (Australia) v0.3",
+          "name": "FOI Redaction Taxonomy (Australia) v0.3.1",
           "description": "Practical coding scheme for analysing FOI redactions across Australian jurisdictions. Compare redaction patterns, assess decision quality, and track transparency trends.",
           "inLanguage": "en-AU",
           "isPartOf": {
@@ -67,9 +67,9 @@
           },
           "about": {
             "@type": "CreativeWork",
-            "name": "GlassCase Redaction Taxonomy v0.3",
+            "name": "GlassCase Redaction Taxonomy v0.3.1",
             "description": "A practical coding scheme for analysing FOI redactions across Australian jurisdictions. Designed for comparative analysis of redaction patterns and decision quality.",
-            "version": "0.3",
+            "version": "0.3.1",
             "datePublished": "2024-12-01",
             "dateModified": "2026-12-06",
             "inLanguage": "en-AU",
@@ -738,9 +738,9 @@
 
     <main id="content">
         <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
-            <span class="pill-primary">v0.3</span>
+            <span class="pill-primary">v0.3.1</span>
             <a href="https://doi.org/10.5281/zenodo.18874058" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; align-self: flex-start;" aria-describedby="new-tab-note" title="Opens in a new tab.">
-                <img src="/badges/doi-18874058.svg" width="194" height="20" alt="DOI: 10.5281/zenodo.18874058">
+                <img src="/badges/doi-18874058.svg" width="194" height="20" alt="DOI: 10.5281/zenodo.18874058 (deposit of an earlier version)">
             </a>
         </div>
         <h1>Redaction Taxonomy</h1>
@@ -756,7 +756,7 @@
         </a>
 
         <div class="intro">
-            <p><strong>GlassCase® Redaction Taxonomy v0.3</strong> is a practical coding scheme for analysing FOI releases across Australian jurisdictions. It is designed for comparative analysis of redaction patterns and decision quality, not as a substitute for statutory exemption categories.</p>
+            <p><strong>GlassCase® Redaction Taxonomy v0.3.1</strong> is a practical coding scheme for analysing FOI releases across Australian jurisdictions. It is designed for comparative analysis of redaction patterns and decision quality, not as a substitute for statutory exemption categories.</p>
             <p>Optional statutory mapping is provided for Commonwealth FOI to support jurisdiction-specific reporting (see <a href="#statutory-mapping">Statutory Mapping</a> below).</p>
             <p><strong>Diagnostic tool.</strong> This taxonomy is an analyst's coding scheme, not a substitute for statutory interpretation or legal advice. Codes reflect analytical categories, not legal findings. Output should not be treated as evidence of exemption validity or agency conduct.</p>
         </div>
@@ -772,7 +772,7 @@
                 class="visualiser-frame"
                 title="FOI Redaction Logic Visualiser"
                 loading="lazy"
-                src="/redaction-logic-visualiser.html?v=0.2.6"
+                src="/redaction-logic-visualiser.html?v=0.3.1"
                 style="height: 860px;"
             ></iframe>
         </div>
@@ -1100,7 +1100,8 @@
         <h2>Version History</h2>
         
         <div class="category-block" style="margin-bottom: 1rem;">
-            <p style="margin: 0 0 0.75rem;"><strong>Corrections</strong> (6 December 2026): Flag P7 now cites s 26(1)(aa) with s 11A(5): s 11A(5) sets the public interest test, and s 26(1)(aa) is the provision that requires the reasons to state the public interest factors. The Redaction Logic Visualiser now shows the outcome where access is refused. No code or category has changed.</p>
+            <p style="margin: 0 0 0.75rem;"><strong>v0.3.1</strong> (December 2026): Corrections, after a full review against the Act. Flag P7 now cites s 26(1)(aa) with s 11A(5): s 11A(5) sets the public interest test, and s 26(1)(aa) is the provision that requires the reasons to state the public interest factors. The Redaction Logic Visualiser now ends in two outcomes, an edited copy (ss 11A(3), 22) or refusal (ss 11A(4), 26); before, it showed only the first. The CSV coding sheet carries the same P7 correction. No code or category has changed, which is why this is a third-digit release.</p>
+            <p style="margin: 0 0 0.75rem;"><strong>Not yet a 1.0.</strong> The codes have not been tested for whether two people code the same document the same way, and the section mapping covers the Commonwealth Act only. The Zenodo deposit (DOI 10.5281/zenodo.18874058) was made before v0.3.1 and does not include these changes.</p>
             <p style="margin: 0;"><strong>v0.3</strong> (March 2026): Doctrinal refinements — D2 sub-codes for deliberative material (s 47C), E category expanded to cover operational methods (s 47E), new pattern flags P6 (factual material under deliberative exemption) and P7 (public interest test absent).</p>
         </div>
 
@@ -1113,7 +1114,7 @@
         </div>
 
         <div style="height: 1.5rem;"></div>
-        <p class="meta-text meta-text-top"><strong>Cite as:</strong> Jayden Spudvilas-Powell, &lsquo;Redaction Taxonomy&rsquo;, <em>GlassCase</em> (Web Page, Version 0.3, March 2026) &lt;https://glasscase.org/redaction-taxonomy.html&gt;.</p>
+        <p class="meta-text meta-text-top"><strong>Cite as:</strong> Jayden Spudvilas-Powell, &lsquo;Redaction Taxonomy&rsquo;, <em>GlassCase</em> (Web Page, Version 0.3.1, December 2026) &lt;https://glasscase.org/redaction-taxonomy.html&gt;.</p>
         <p class="meta-text meta-text-tight"><strong>CSV coding sheet available:</strong> <a href="glasscase-redaction-coding-sheet.csv" download>Download CSV</a></p>
         <p class="meta-text meta-text-tight"><strong>Licence:</strong> <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">CC BY 4.0</a>. Not legal advice.</p>
   <span id="new-tab-note" hidden>Opens in a new tab.</span>
@@ -1136,6 +1137,6 @@
 </footer>
 
 <script src="/js/main.js?v=20261202-links1"></script>
-<script src="/js/components.js?v=20261206a-links1"></script>
+<script src="/js/components.js?v=20261206b-links1"></script>
 </body>
 </html>

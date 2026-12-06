@@ -124,6 +124,7 @@ const COMPONENTS = {
             <a href="/#available-now">Available Now</a>
             <a href="/#roadmap">Roadmap</a>
             <a href="/glossary">Glossary</a>
+            <a href="/corrections">Corrections</a>
             <a href="/legal">Use, Privacy &amp; Legal</a>
             <a href="#" onclick="if(typeof resetAnalyticsConsent==='function')resetAnalyticsConsent();return false;">Cookie Settings</a>
           </div>

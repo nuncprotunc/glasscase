@@ -504,7 +504,7 @@ const RedactionFlowVisualizer = () => {
         }}>
           GlassCase · 
           FOI Redaction Logic Visualiser · 
-          Part of the Redaction Taxonomy v0.2 · 
+          Part of the Redaction Taxonomy v0.3.1 · 
           CC BY 4.0
         </div>
       </div>

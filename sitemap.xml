@@ -37,6 +37,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://glasscase.org/corrections</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://glasscase.org/glossary</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>

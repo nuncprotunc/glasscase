@@ -4,7 +4,7 @@
 <script src="/js/consent-gate.js?v=20261201c" defer></script>
 <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Institutional Stress Mapper v0.1 | GlassCase</title>
+    <title>Institutional Stress Mapper v0.2 | GlassCase</title>
     <meta name="description" content="Diagnostic tool for mapping institutional stress signals over time. Score subsystems, detect patterns, identify where deeper inquiry may be warranted.">
     <meta name="keywords" content="institutional stress, organisational health, diagnostic tool, composite indicators, GlassCase, Jay Spudvilas, Australia">
     <meta name="author" content="Jay Spudvilas (Jayden Spudvilas-Powell)">
@@ -13,7 +13,7 @@
     <link rel="me" href="https://glasscase.substack.com/" />
     
     <!-- Open Graph -->
-    <meta property="og:title" content="Institutional Stress Mapper v0.1 | GlassCase">
+    <meta property="og:title" content="Institutional Stress Mapper v0.2 | GlassCase">
     <meta property="og:description" content="Diagnostic tool for mapping institutional stress signals over time.">
     <meta property="og:site_name" content="GlassCase">
     <meta property="og:locale" content="en_AU">
@@ -26,7 +26,7 @@
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Institutional Stress Mapper v0.1 | GlassCase">
+    <meta name="twitter:title" content="Institutional Stress Mapper v0.2 | GlassCase">
     <meta name="twitter:description" content="Diagnostic tool for mapping institutional stress signals over time.">
     <meta name="twitter:image" content="https://glasscase.org/og-image.png">
     
@@ -39,7 +39,7 @@
           "@type": "WebPage",
           "@id": "https://glasscase.org/stress-mapper.html",
           "url": "https://glasscase.org/stress-mapper.html",
-          "name": "Institutional Stress Mapper v0.1",
+          "name": "Institutional Stress Mapper v0.2",
           "description": "Diagnostic tool for mapping institutional stress signals over time. Score subsystems, detect patterns, identify where deeper inquiry may be warranted.",
           "inLanguage": "en-AU",
           "isPartOf": {
@@ -67,9 +67,9 @@
           },
           "about": {
             "@type": "CreativeWork",
-            "name": "GlassCase Institutional Stress Mapper v0.1",
+            "name": "GlassCase Institutional Stress Mapper v0.2",
             "description": "A diagnostic tool for mapping institutional stress signals over time using observable data and composite indicators.",
-            "version": "0.1",
+            "version": "0.2",
             "datePublished": "2026-02-07",
             "dateModified": "2026-12-06",
             "inLanguage": "en-AU",
@@ -1281,6 +1281,10 @@ main {
   line-height: 1.6;
 }
 
+.meta-card p + p, .meta-card ul + p { margin-top: 0.75rem; }
+.meta-card ul { margin: 0.5rem 0 0; padding-left: 1.25rem; line-height: 1.6; }
+.meta-card li + li { margin-top: 0.4rem; }
+
 .meta-spacer {
   height: 1.5rem;
 }
@@ -1489,7 +1493,7 @@ main {
 
   /* Print header — disclaimer + unit info */
   #panel-dashboard::before {
-    content: 'GlassCase.org · Institutional Stress Mapper v0.1 · DIAGNOSTIC TOOL\A Scores reflect user-entered assessments. They are not validated findings. Output is not suitable for use as evidence in legal, regulatory or administrative proceedings.';
+    content: 'GlassCase.org · Institutional Stress Mapper v0.2 · DIAGNOSTIC TOOL\A Scores reflect user-entered assessments. They are not validated findings. Output is not suitable for use as evidence in legal, regulatory or administrative proceedings.';
     display: block;
     white-space: pre-line;
     font-family: 'JetBrains Mono', monospace;
@@ -1710,6 +1714,17 @@ main {
 .stress-grid th[scope="row"] { font-family: var(--body); text-transform: none; letter-spacing: 0; font-weight: 500; text-align: left; color: var(--text); }
 .stress-grid th[scope="row"] .sub-detail { color: var(--text-soft); font-weight: 400; }
 .grid-cell { border: 0; padding: 0; font-family: var(--font-mono); cursor: pointer; }
+.grid-cell[data-band="none"] { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--sm-border); }
+.heat-cell.is-empty .bar, .dash-sparkline .spark.is-empty { box-shadow: inset 0 0 0 1px var(--sm-border); }
+.heat-cell .h-basis, .scorer-gauge .gauge-basis { display: block; font-size: 0.72rem; font-weight: 400; color: var(--text-soft); }
+.scorer-gauge .gauge-basis { margin-top: 0.4rem; }
+.score-guide { margin: 0 0 1.25rem; font-size: 0.9rem; color: var(--text); }
+.score-guide summary { cursor: pointer; font-weight: 600; width: fit-content; padding: 0.35rem 0; }
+.score-guide dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 1rem; margin: 0.5rem 0; }
+.score-guide dt { font-weight: 600; white-space: nowrap; }
+.score-guide dd { margin: 0; }
+.score-guide p { margin: 0.5rem 0; max-width: 70ch; }
+@media (max-width: 560px) { .score-guide dl { grid-template-columns: 1fr; gap: 0; } .score-guide dd { margin-bottom: 0.5rem; } }
 .grid-cell[data-band="0"] { background: #3a7d5c; color: #FFFFFF; }
 .grid-cell[data-band="1"] { background: #c49a3c; color: #0F1730; }
 .grid-cell[data-band="2"] { background: #c45a3c; color: #000000; }
@@ -1764,13 +1779,13 @@ main {
 <!-- ═══ TOOL HEADER ═══ -->
 <header class="app-header">
   <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
-    <span class="pill-primary">v0.1</span>
+    <span class="pill-primary">v0.2</span>
     <a href="https://doi.org/10.5281/zenodo.18522839" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; align-self: flex-start;" aria-describedby="new-tab-note" title="Opens in a new tab.">
-      <img src="/badges/doi-18522839.svg" width="194" height="20" alt="DOI: 10.5281/zenodo.18522839">
+      <img src="/badges/doi-18522839.svg" width="194" height="20" alt="DOI: 10.5281/zenodo.18522839 (deposit of an earlier version)">
     </a>
   </div>
   <h1 tabindex="-1">Institutional Stress Mapper</h1>
-  <p class="intro">Map institutional stress signals over time using observable data. Score subsystems, detect patterns, identify where deeper inquiry may be warranted. Two input tools, one derived view, two reference demonstrations.</p>
+  <p class="intro">Map institutional stress signals over time using observable data. Score subsystems, detect patterns, identify where deeper inquiry may be warranted. Two input tools, one derived view, two reference demonstrations. In v0.2 every subsystem counts the same, and a subsystem you have no information on can be left not scored.</p>
   
   <a class="thought-piece-cta" href="/articles/stress-mapper-diagnostic.html">
     <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1831,7 +1846,19 @@ main {
   <!-- ── PANEL 1: SCORER ── -->
   <section class="tab-panel active" id="panel-scorer" role="tabpanel" aria-labelledby="tab-scorer" tabindex="0">
     <h2 class="visually-hidden">Scorer</h2>
-    <p class="scorer-help">Choose a period, then score each subsystem from 0 (Baseline) to 3 (Chronic). A score of 2 or 3 opens a box asking why.</p>
+    <p class="scorer-help">Choose a period, then score each subsystem from 0 (Baseline) to 3 (Chronic). Score only what you have information on: leave the rest unscored. Select a score again to clear it. A score of 2 or 3 opens a box asking why.</p>
+    <details class="score-guide">
+      <summary>What each score means</summary>
+      <p>A score describes one subsystem in one period.</p>
+      <dl>
+        <dt>Not scored</dt><dd>You have no information. This is not the same as 0, and it is left out of the index.</dd>
+        <dt>0 · Baseline</dt><dd>No stress signals beyond normal variation.</dd>
+        <dt>1 · Elevated</dt><dd>Early or isolated signals. Worth watching.</dd>
+        <dt>2 · Acute</dt><dd>Clear signals across several indicators in this subsystem.</dd>
+        <dt>3 · Chronic</dt><dd>Severe signals in this subsystem that have lasted beyond one period, or show no sign of easing.</dd>
+      </dl>
+      <p>Whether strain is spread across subsystems is shown by the index and the Dashboard, not by any one score.</p>
+    </details>
     <div class="scorer-periods" id="scorer-periods" role="group" aria-label="Periods"></div>
     <div class="scorer-form" id="scorer-form"></div>
     <div id="scorer-output-area"></div>
@@ -1846,7 +1873,7 @@ main {
         <input type="text" id="grid-period-input" placeholder="e.g. 2023" autocomplete="off" aria-describedby="grid-period-msg">
         <button type="button" class="btn btn-small btn-accent" data-act="grid-add">+ Period</button>
       </div>
-      <p class="grid-hint" id="grid-hint">Select a cell to step its score 0 → 1 → 2 → 3. A score of 2 or 3 opens a box asking why. To add a note at any score, right-click a cell or use Add note in the Scorer.</p>
+      <p class="grid-hint" id="grid-hint">Select a cell to step its score: not scored (–) → 0 → 1 → 2 → 3, then back to not scored. A score of 2 or 3 opens a box asking why. To add a note at any score, right-click a cell or use Add note in the Scorer.</p>
       <p class="form-msg" id="grid-period-msg"></p>
     </div>
     <div class="grid-wrapper">
@@ -1889,19 +1916,27 @@ main {
       <p>
         <strong><a href="/consideration-matrix">Consideration Matrix</a></strong> — 2×2 diagnostic framework for administrative law decision-making.<br>
         <strong><a href="/redaction-taxonomy">FOI Redaction Taxonomy</a></strong> — Practical coding scheme for analysing FOI redactions across Australian jurisdictions.<br>
-        <strong><a href="/stress-mapper-methodology">Stress Mapper Methodology</a></strong> — Technical note on construct design, scoring logic, weighting rationale and limitations.<br>
+        <strong><a href="/stress-mapper-methodology">Stress Mapper Methodology</a></strong> — Technical note on construct design, scoring logic, why the subsystems are not weighted, and limitations.<br>
         <strong><a href="/legal">Use, Privacy &amp; Legal</a></strong> — How GlassCase® works, data practices and legal information.
       </p>
     </div>
 
     <h2 class="meta-heading meta-heading-spaced">Version History</h2>
     <div class="meta-card meta-card-version">
-      <p><strong>Corrections</strong> (6 December 2026): Periods labelled by quarter, term or month now sort in time order ("Q3 2022" used to sort after "Q1 2023"). A band now takes its lower edge everywhere: an index of exactly 2.5, 5 or 7.5 showed the lower band beside text for the higher one. The dashboard summary now reports how many subsystems are above Baseline and for how many periods, in place of statements the index alone could not support. Scores and weights are unchanged.</p>
+      <p><strong>v0.2</strong> (December 2026): Scoring reworked, after a full review of the tool.</p>
+      <ul>
+        <li><strong>No weights.</strong> Every subsystem now counts the same. The v0.1 weights (1.0 to 1.3) had no evidence behind them. Across all 1,024 possible sets of scores they moved the index by 0.46 points at most and changed the band for 33 sets.</li>
+        <li><strong>Not scored is no longer 0.</strong> A subsystem can be left not scored and is then left out of the index. v0.1 counted it as 0, which made a unit with missing information look calm. An index needs at least three of the five subsystems scored, and an index built on three or four says so.</li>
+        <li><strong>Each score has a written meaning.</strong> See &ldquo;What each score means&rdquo; in the Scorer. v0.1 gave the four scores names only.</li>
+        <li><strong>Corrected.</strong> Periods labelled by quarter, term or month now sort in time order (&ldquo;Q3 2022&rdquo; used to sort after &ldquo;Q1 2023&rdquo;). A band now takes its lower edge everywhere: an index of exactly 2.5, 5 or 7.5 showed the lower band beside text for the higher one. The dashboard summary now reports how many subsystems are above Baseline and for how many periods, in place of statements the index alone could not support.</li>
+        <li><strong>Your saved data.</strong> Data saved by v0.1 still loads. A 0 saved by v0.1 stays a 0, because v0.1 could not tell 0 from not scored: clear any score you did not mean. An index worked out by v0.1 can differ from v0.2 by up to 0.5. Exports are marked version 0.2.</li>
+      </ul>
+      <p><strong>Not yet a 1.0.</strong> The band edges (2.5, 5, 7.5) and the three-of-five rule are still judgement calls. They have not been tested against real cases, and nobody has yet checked whether two people scoring the same unit reach similar scores. The Zenodo deposit (DOI 10.5281/zenodo.18522839) was made before v0.2 and does not include these changes.</p>
       <p><strong>v0.1</strong> (February 2026): Initial release. Five-subsystem triage model with weighted composite index, ordinal scoring, heat-bar timeline and narrative demonstration.</p>
     </div>
 
     <div class="meta-spacer"></div>
-    <p class="meta-citation"><strong>Cite as:</strong> Jayden Spudvilas-Powell, &lsquo;Institutional Stress Mapper&rsquo;, <em>GlassCase</em> (Web Page, Version 0.1, February 2026) &lt;https://glasscase.org/stress-mapper.html&gt;.</p>
+    <p class="meta-citation"><strong>Cite as:</strong> Jayden Spudvilas-Powell, &lsquo;Institutional Stress Mapper&rsquo;, <em>GlassCase</em> (Web Page, Version 0.2, December 2026) &lt;https://glasscase.org/stress-mapper.html&gt;.</p>
     <p class="meta-citation meta-citation-tight"><strong>Licence:</strong> <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">CC BY 4.0</a>. Not legal advice.</p>
   </div>
 
@@ -1954,7 +1989,12 @@ const SUBSYSTEMS = [
   { id: 'external', name: 'External Scrutiny', detail: 'Audits · OVIC · WorkSafe · Ombudsman · media' },
 ];
 
-const WEIGHTS = { governance: 1.2, workforce: 1.0, transparency: 1.3, climate: 1.0, external: 1.1 };
+// v0.2: every subsystem counts the same. v0.1 weighted them from 1.0 to 1.3. Across every
+// possible set of scores that moved the index by 0.46 points at most, so the weights were
+// removed (see the methodology note). To weight a subsystem again, change its number here.
+const WEIGHTS = { governance: 1, workforce: 1, transparency: 1, climate: 1, external: 1 };
+const MIN_SCORED = 3;   // an index needs at least this many of the subsystems scored
+const NEUTRAL = 'var(--text-soft)';
 
 const BANDS = [
   { name: 'Baseline', max: 2.5, color: '#3a7d5c' },
@@ -2013,18 +2053,40 @@ let store = {
   notes: {},              // { '2019:governance': 'text', ... }
 };
 
-function getStressIndex(period) {
-  const s = store.scores[period];
-  if (!s) return 0;
-  let weighted = 0, totalWeight = 0;
-  for (const sub of SUBSYSTEMS) {
-    const val = s[sub.id] ?? 0;
-    weighted += val * WEIGHTS[sub.id];
-    totalWeight += 3 * WEIGHTS[sub.id];
-  }
-  if (totalWeight === 0) return 0;
-  return Math.round((weighted / totalWeight) * 10 * 10) / 10;
+// A subsystem's score in one period: 0 to 3, or null when it has not been scored.
+// "Not scored" is not Baseline: it means the scorer has no information.
+function scoreIn(scores, subId) {
+  const v = scores ? scores[subId] : null;
+  return (v === 0 || v === 1 || v === 2 || v === 3) ? v : null;
 }
+// The index for one period: the mean of the scored subsystems, on a 0 to 10 scale.
+// Unscored subsystems are left out, never counted as 0. With fewer than MIN_SCORED
+// scored there is no index (value and band are null).
+function indexOf(scores) {
+  let sum = 0, weight = 0, scored = 0;
+  for (const sub of SUBSYSTEMS) {
+    const v = scoreIn(scores, sub.id);
+    if (v === null) continue;
+    sum += v * WEIGHTS[sub.id];
+    weight += 3 * WEIGHTS[sub.id];
+    scored++;
+  }
+  const value = scored >= MIN_SCORED ? Math.round((sum / weight) * 10 * 10) / 10 : null;
+  return { value, scored, partial: value !== null && scored < SUBSYSTEMS.length, band: value === null ? null : getBand(value) };
+}
+function getStressIndex(period) { return indexOf(store.scores[period]); }
+// How an index is written: the number, its band, and how many subsystems it rests on
+const indexNum = info => info.value === null ? '–' : info.value.toFixed(1);
+const indexBand = info => info.value === null ? 'Not enough scored' : info.band.name;
+const indexTone = info => info.value === null ? NEUTRAL : ink(info.band.name);
+const indexBasis = info => info.value === null ? `${info.scored} of ${SUBSYSTEMS.length} scored, ${MIN_SCORED} needed`
+  : info.partial ? `${info.scored} of ${SUBSYSTEMS.length} scored` : '';
+const indexSaid = info => info.value === null ? `No Stress Index yet: ${indexBasis(info)}`
+  : `Stress Index ${indexNum(info)}, ${info.band.name}` + (info.partial ? `, from ${indexBasis(info)}` : '');
+const scoreNum = v => v === null ? '–' : String(v);
+const scoreName = v => v === null ? 'Not scored' : BAND_NAMES_BY_SCORE[v];
+const scoreColor = v => v === null ? 'transparent' : BAND_COLORS_BY_SCORE[v];
+const scoreTone = v => v === null ? NEUTRAL : ink(BAND_NAMES_BY_SCORE[v]);
 
 // ═══════════════════════════════════════════
 // ACCESSIBILITY HELPERS
@@ -2141,7 +2203,7 @@ function addPeriod(label) {
   store.periods.push(label);
   store.periods.sort(byTime);
   store.scores[label] = {};
-  SUBSYSTEMS.forEach(s => store.scores[label][s.id] = 0);
+  SUBSYSTEMS.forEach(s => store.scores[label][s.id] = null);   // not scored yet
   if (!store.activePeriod) store.activePeriod = label;
   saveStore();
   keepFocus(() => { renderScorer(); renderGrid(); });
@@ -2173,8 +2235,7 @@ function selectPeriod(label) {
   store.activePeriod = label;
   saveStore();
   keepFocus(() => renderScorer());
-  const idx = getStressIndex(label);
-  announce(`Scoring ${label}. Stress Index ${idx.toFixed(1)}, ${getBand(idx).name}.`);
+  announce(`Scoring ${label}. ${indexSaid(getStressIndex(label))}.`);
 }
 
 function addPeriodFromGrid() {
@@ -2228,12 +2289,12 @@ function renderScorer() {
   
   let formHTML = '';
   SUBSYSTEMS.forEach(sub => {
-    const val = scores[sub.id] ?? 0;
+    const val = scoreIn(scores, sub.id);
     const noteText = store.notes[`${period}:${sub.id}`] || '';
-    const noteColor = BAND_COLORS_BY_SCORE[val];
+    const noteColor = val === null ? 'var(--sm-border)' : BAND_COLORS_BY_SCORE[val];
     const labelId = `sig-${sub.id}`;
     formHTML += `<div class="signal-input">
-      <h3 class="sig-label"><span id="${labelId}">${sub.name}</span> <span class="sig-weight"><span class="visually-hidden">weight </span>×${WEIGHTS[sub.id]}</span></h3>
+      <h3 class="sig-label"><span id="${labelId}">${sub.name}</span>${val === null ? ' <span class="sig-weight">not scored</span>' : ''}</h3>
       <p class="sig-sublabel">${sub.detail}</p>
       <div class="sig-score-row" role="group" aria-labelledby="${labelId}">
         ${[0,1,2,3].map(s => `<button type="button" class="score-btn${val === s ? ' selected' : ''}" data-act="score" data-period="${ep}" data-sub="${sub.id}" data-score="${s}" aria-pressed="${val === s}">${s}<span class="visually-hidden"> ${BAND_NAMES_BY_SCORE[s]}</span></button>`).join('')}
@@ -2249,15 +2310,15 @@ function renderScorer() {
   renderScorerOutput(period);
 }
 
+// score is 0 to 3, or null to clear it (choosing the selected score again clears it)
 function setScore(period, subId, score) {
   if (!store.scores[period]) store.scores[period] = {};
   store.scores[period][subId] = score;
   saveStore();
   keepFocus(() => { renderScorer(); renderGrid(); });
-  const idx = getStressIndex(period);
-  announce(`${subName(subId)}, ${period}: ${score} (${BAND_NAMES_BY_SCORE[score]}). Stress Index ${idx.toFixed(1)}, ${getBand(idx).name}.`);
+  announce(`${subName(subId)}, ${period}: ${score === null ? 'not scored' : `${score} (${BAND_NAMES_BY_SCORE[score]})`}. ${indexSaid(getStressIndex(period))}.`);
   // G: Auto-prompt justification at Acute or Chronic (users are told this before they score)
-  if (score >= 2) {
+  if (score !== null && score >= 2) {
     const noteKey = `${period}:${subId}`;
     if (!store.notes[noteKey]) {
       openNote(period, subId);
@@ -2267,27 +2328,27 @@ function setScore(period, subId, score) {
 
 function renderScorerOutput(period) {
   const container = document.getElementById('scorer-output-area');
-  const index = getStressIndex(period);
-  const band = getBand(index);
+  const info = getStressIndex(period);
   const scores = store.scores[period] || {};
-  
+
   let breakdownHTML = '';
   SUBSYSTEMS.forEach(sub => {
-    const val = scores[sub.id] ?? 0;
-    const pct = (val / 3) * 100;
-    const color = BAND_COLORS_BY_SCORE[val];
+    const val = scoreIn(scores, sub.id);
+    const pct = ((val ?? 0) / 3) * 100;
+    const color = scoreColor(val);
     breakdownHTML += `<div class="breakdown-row">
       <span class="br-label">${sub.name}</span>
       <div class="br-bar-track" aria-hidden="true"><div class="br-bar-fill" style="width:${pct}%; background:${color}"></div></div>
-      <span class="br-val" style="--tone:${ink(BAND_NAMES_BY_SCORE[val])}">${val}</span>
+      <span class="br-val" style="--tone:${scoreTone(val)}">${scoreNum(val)}<span class="visually-hidden"> ${scoreName(val)}</span></span>
     </div>`;
   });
   
   container.innerHTML = `<div class="scorer-output">
     <div class="scorer-gauge">
-      <div class="gauge-val" style="--tone:${ink(band.name)}">${index.toFixed(1)}</div>
+      <div class="gauge-val" style="--tone:${indexTone(info)}">${indexNum(info)}</div>
       <div class="gauge-label">Stress Index</div>
-      <div class="gauge-band" style="--tone:${ink(band.name)}; --tone-bg:${band.color}22; --tone-border:${band.color}">${band.name}</div>
+      <div class="gauge-band" style="--tone:${indexTone(info)}; --tone-bg:${info.band ? info.band.color + '22' : 'transparent'}; --tone-border:${info.band ? info.band.color : 'var(--sm-border)'}">${indexBand(info)}</div>
+      ${indexBasis(info) ? `<div class="gauge-basis">${indexBasis(info)}</div>` : ''}
     </div>
     <div class="scorer-breakdown">
       <h3 class="breakdown-title">Subsystem Breakdown — ${escHtml(period)}</h3>
@@ -2295,9 +2356,9 @@ function renderScorerOutput(period) {
     </div>
   </div>
   <div class="scorer-method">
-    <div class="scorer-method-row"><strong>Model:</strong> ${SUBSYSTEMS.length} subsystems · 0–3 input → weighted 0–10 index · <a href="/stress-mapper-methodology">Full methodology</a></div>
+    <div class="scorer-method-row"><strong>Model:</strong> ${SUBSYSTEMS.length} subsystems · 0–3 input → 0–10 index · <a href="/stress-mapper-methodology">Full methodology</a></div>
     <div class="scorer-method-row"><strong>Bands:</strong> Baseline below 2.5 · Elevated 2.5 to below 5 · Acute 5 to below 7.5 · Chronic 7.5 and above</div>
-    <div class="scorer-method-row"><strong>Weights:</strong> Transparency &amp; Compliance highest (×1.3). All weights are provisional. No weighting scheme is normatively neutral.</div>
+    <div class="scorer-method-row"><strong>Index:</strong> The mean of the scored subsystems, each counted equally. Unscored subsystems are left out, not counted as 0. An index needs at least ${MIN_SCORED} of ${SUBSYSTEMS.length} scored.</div>
     <div class="scorer-method-row"><strong>Scale:</strong> Ordinal, deliberately coarse. Designed for triage-level pattern detection.</div>
   </div>`;
 }
@@ -2341,10 +2402,10 @@ function renderGrid() {
   SUBSYSTEMS.forEach(sub => {
     html += `<tr><th scope="row">${sub.name}<br><span class="sub-detail">${sub.detail}</span></th>`;
     store.periods.forEach(p => {
-      const val = (store.scores[p] && store.scores[p][sub.id]) ?? 0;
+      const val = scoreIn(store.scores[p], sub.id);
       const note = store.notes[`${p}:${sub.id}`];
-      const label = `${p}, ${sub.name}: ${val}, ${BAND_NAMES_BY_SCORE[val]}${note ? ', has a note' : ''}`;
-      html += `<td><button type="button" class="grid-cell${note ? ' has-note' : ''}" data-act="cycle" data-period="${escHtml(p)}" data-sub="${sub.id}" data-band="${val}" aria-label="${escHtml(label)}"${note ? ` title="${escHtml('Note: ' + note.substring(0, 60))}"` : ''}>${val}</button></td>`;
+      const label = `${p}, ${sub.name}: ${val === null ? 'not scored' : `${val}, ${BAND_NAMES_BY_SCORE[val]}`}${note ? ', has a note' : ''}`;
+      html += `<td><button type="button" class="grid-cell${note ? ' has-note' : ''}" data-act="cycle" data-period="${escHtml(p)}" data-sub="${sub.id}" data-band="${val === null ? 'none' : val}" aria-label="${escHtml(label)}"${note ? ` title="${escHtml('Note: ' + note.substring(0, 60))}"` : ''}>${scoreNum(val)}</button></td>`;
     });
     html += `</tr>`;
   });
@@ -2362,10 +2423,10 @@ function renderGrid() {
     let noteHtml = `<div class="note-list-wrap"><h3 class="note-list-title">Justification Notes</h3><ul class="note-list" role="list">`;
     noteEntries.forEach(([key, text]) => {
       const [period, subId] = key.split(':');
-      const score = (store.scores[period] && store.scores[period][subId]) ?? 0;
-      const color = BAND_COLORS_BY_SCORE[score];
+      const score = scoreIn(store.scores[period], subId);
+      const color = score === null ? 'var(--sm-border)' : BAND_COLORS_BY_SCORE[score];
       noteHtml += `<li><button type="button" class="note-list-item" data-act="note" data-period="${escHtml(period)}" data-sub="${subId}" style="--note-accent:${color}">
-        <span class="note-list-meta" style="--tone:${ink(BAND_NAMES_BY_SCORE[score])}"><span class="visually-hidden">Edit note: </span>${subName(subId)} · ${escHtml(period)} · ${BAND_NAMES_BY_SCORE[score]}</span>
+        <span class="note-list-meta" style="--tone:${scoreTone(score)}"><span class="visually-hidden">Edit note: </span>${subName(subId)} · ${escHtml(period)} · ${scoreName(score)}</span>
         <span class="note-list-body">${escHtml(text)}</span>
       </button></li>`;
     });
@@ -2378,18 +2439,18 @@ function renderGrid() {
 
 function cycleGridCell(period, subId) {
   if (!store.scores[period]) store.scores[period] = {};
-  const current = store.scores[period][subId] ?? 0;
-  const next = (current + 1) % 4;
+  // not scored → 0 → 1 → 2 → 3 → not scored
+  const current = scoreIn(store.scores[period], subId);
+  const next = current === null ? 0 : current === 3 ? null : current + 1;
   store.scores[period][subId] = next;
   saveStore();
   keepFocus(() => {
     renderGrid();
     if (period === store.activePeriod) renderScorer();
   });
-  const idx = getStressIndex(period);
-  announce(`${period}, ${subName(subId)}: ${next} (${BAND_NAMES_BY_SCORE[next]}). Stress Index ${idx.toFixed(1)}, ${getBand(idx).name}.`);
+  announce(`${period}, ${subName(subId)}: ${next === null ? 'not scored' : `${next} (${BAND_NAMES_BY_SCORE[next]})`}. ${indexSaid(getStressIndex(period))}.`);
   // G: Auto-prompt justification at Acute or Chronic
-  if (next >= 2) {
+  if (next !== null && next >= 2) {
     const noteKey = `${period}:${subId}`;
     if (!store.notes[noteKey]) {
       openNote(period, subId);
@@ -2407,12 +2468,12 @@ let noteReturnEl = null;
 
 function openNote(period, subId, opener) {
   currentNoteKey = `${period}:${subId}`;
-  const score = (store.scores[period] && store.scores[period][subId]) ?? 0;
+  const score = scoreIn(store.scores[period], subId);
   noteReturnEl = opener || document.activeElement;
   noteReturnKey = focusKey(noteReturnEl);
   
   document.getElementById('modal-title').textContent = `${subName(subId)} — ${period}`;
-  document.getElementById('modal-sub').textContent = `Score: ${score}/3 (${BAND_NAMES_BY_SCORE[score]}) · Why this rating?`;
+  document.getElementById('modal-sub').textContent = score === null ? 'Not scored yet · What do you know so far?' : `Score: ${score}/3 (${BAND_NAMES_BY_SCORE[score]}) · Why this rating?`;
   const textarea = document.getElementById('modal-textarea');
   textarea.value = store.notes[currentNoteKey] || '';
   const dlg = document.getElementById('note-modal');
@@ -2471,13 +2532,13 @@ function renderHeatBar() {
   
   let html = '<ol class="heat-timeline" role="list" aria-label="Stress Index by period">';
   store.periods.forEach(p => {
-    const index = getStressIndex(p);
-    const band = getBand(index);
-    const pct = Math.max(4, (index / 10) * 100);
-    html += `<li class="heat-cell" style="--h:${pct}%">
+    const info = getStressIndex(p);
+    const pct = Math.max(4, ((info.value ?? 0) / 10) * 100);
+    const basis = indexBasis(info);
+    html += `<li class="heat-cell${info.value === null ? ' is-empty' : ''}" style="--h:${pct}%">
       <span class="h-label">${escHtml(p)}</span>
-      <span class="h-tip">${index.toFixed(1)}<span aria-hidden="true"> · </span><span class="visually-hidden">, </span>${band.name}</span>
-      <span class="bar" aria-hidden="true" style="height:${pct}%; background:${band.color}"></span>
+      <span class="h-tip">${info.value === null ? 'No index' : `${indexNum(info)}<span aria-hidden="true"> · </span><span class="visually-hidden">, </span>${info.band.name}`}${basis ? `<span class="h-basis">${basis}</span>` : ''}</span>
+      <span class="bar" aria-hidden="true" style="height:${pct}%; background:${info.band ? info.band.color : 'transparent'}"></span>
     </li>`;
   });
   html += '</ol>';
@@ -2486,7 +2547,8 @@ function renderHeatBar() {
   html += '<ul class="heat-legend" role="list" aria-label="Bands">';
   BANDS.forEach((b, i) => {
     const lo = i === 0 ? 0 : BANDS[i - 1].max;
-    html += `<li class="heat-legend-item"><span class="swatch" aria-hidden="true" style="background:${b.color}"></span>${b.name} (${lo}–${b.max})</li>`;
+    const range = i === 0 ? `below ${b.max}` : i === BANDS.length - 1 ? `${lo} and above` : `${lo} to below ${b.max}`;
+    html += `<li class="heat-legend-item"><span class="swatch" aria-hidden="true" style="background:${b.color}"></span>${b.name} (${range})</li>`;
   });
   html += '</ul>';
   
@@ -2560,19 +2622,10 @@ function renderDashboard() {
     return hasData ? (store.scores[p] || {}) : (exemplarScores[p] || {});
   }
   
-  function getDashIndex(p) {
-    const s = getDashScores(p);
-    let weighted = 0, totalWeight = 0;
-    for (const sub of SUBSYSTEMS) {
-      weighted += (s[sub.id] ?? 0) * WEIGHTS[sub.id];
-      totalWeight += 3 * WEIGHTS[sub.id];
-    }
-    return totalWeight === 0 ? 0 : Math.round((weighted / totalWeight) * 10 * 10) / 10;
-  }
-  
+  const getDashIndex = p => indexOf(getDashScores(p));
+
   const latestPeriod = periods[periods.length - 1];
-  const latestIndex = getDashIndex(latestPeriod);
-  const latestBand = getBand(latestIndex);
+  const latest = getDashIndex(latestPeriod);
   const unitLabel = store.unitName || 'Exemplar Unit';
   
   let html = `<div class="dash-grid">`;
@@ -2581,9 +2634,9 @@ function renderDashboard() {
   html += `<div class="dash-panel">
     <h3 class="dash-h">Current Stress Index${hasData ? '' : ' (Exemplar — fictional data)'}</h3>
     <div class="dash-center">
-      <div class="dash-index-value" style="--tone:${ink(latestBand.name)}">${latestIndex.toFixed(1)}</div>
-      <div class="dash-index-band" style="--tone:${ink(latestBand.name)}">${latestBand.name}</div>
-      <div class="dash-index-context">${escHtml(unitLabel)} · ${escHtml(latestPeriod)}</div>
+      <div class="dash-index-value" style="--tone:${indexTone(latest)}">${indexNum(latest)}</div>
+      <div class="dash-index-band" style="--tone:${indexTone(latest)}">${indexBand(latest)}</div>
+      <div class="dash-index-context">${escHtml(unitLabel)} · ${escHtml(latestPeriod)}${indexBasis(latest) ? ` · ${indexBasis(latest)}` : ''}</div>
       <div class="dash-index-footnote">Informed by OECD/JRC composite indicator principles · ${SUBSYSTEMS.length} subsystems</div>
     </div>
   </div>`;
@@ -2592,44 +2645,50 @@ function renderDashboard() {
   html += `<div class="dash-panel"><h3 class="dash-h">Subsystem Trends (${escHtml(periods[0])}–${escHtml(periods[periods.length-1])})</h3>`;
   SUBSYSTEMS.forEach(sub => {
     // Each sparkline is a picture of the scores, so it carries them as text too (WCAG 1.1.1)
-    const said = periods.map(p => { const v = (getDashScores(p)[sub.id]) ?? 0; return `${p} ${v} ${BAND_NAMES_BY_SCORE[v]}`; }).join(', ');
+    const said = periods.map(p => { const v = scoreIn(getDashScores(p), sub.id); return v === null ? `${p} not scored` : `${p} ${v} ${BAND_NAMES_BY_SCORE[v]}`; }).join(', ');
     html += `<div class="dash-subsystem-row"><div class="dash-subsystem-label" id="spark-${sub.id}">${sub.name}</div><div class="dash-sparkline" role="img" aria-label="${escHtml(sub.name + ': ' + said)}">`;
     periods.forEach(p => {
-      const val = (getDashScores(p)[sub.id]) ?? 0;
-      const pct = Math.max(12, (val / 3) * 100);
-      html += `<div class="spark" style="height:${pct}%; background:${BAND_COLORS_BY_SCORE[val]}"></div>`;
+      const val = scoreIn(getDashScores(p), sub.id);
+      const pct = Math.max(12, ((val ?? 0) / 3) * 100);
+      html += `<div class="spark${val === null ? ' is-empty' : ''}" style="height:${pct}%; background:${scoreColor(val)}"></div>`;
     });
     html += '</div></div>';
   });
   html += '</div>';
   
-  // Panel 3: Trajectory
-  const indices = periods.map(p => getDashIndex(p));
-  const trend = indices.length >= 2 ? (indices[indices.length-1] - indices[indices.length-2]) : 0;
-  const trendLabel = trend > 0.5 ? 'Escalating' : trend < -0.5 ? 'Improving' : 'Stable';
-  const trendIcon = trend > 0.5 ? '↗' : trend < -0.5 ? '↘' : '→';
-  
-  // What the scores themselves show for the latest period: how many subsystems are above
-  // baseline, and for how many periods in a row the index has been in this band or higher.
-  // (The index alone cannot say whether strain is spread across subsystems or has lasted.)
+  // Panel 3: Trajectory. Read only from periods that have an index.
+  const infos = periods.map(p => getDashIndex(p));
+  const known = infos.map((info, i) => ({ info, i })).filter(x => x.info.value !== null);
+  const last = known[known.length - 1], prev = known[known.length - 2];
+  const latestKnown = last && last.i === periods.length - 1;
+  const trend = latestKnown && prev ? last.info.value - prev.info.value : null;
+  const trendLabel = trend === null ? 'Not enough scored' : trend > 0.5 ? 'Escalating' : trend < -0.5 ? 'Improving' : 'Stable';
+  const trendIcon = trend === null ? '·' : trend > 0.5 ? '↗' : trend < -0.5 ? '↘' : '→';
+
+  // What the scores themselves show for the latest period: how many of the scored subsystems
+  // are above Baseline, and for how many periods in a row the index has been in this band or
+  // higher. (The index alone cannot say whether strain is spread or has lasted.)
   const latestScores = getDashScores(latestPeriod);
-  const raised = SUBSYSTEMS.filter(sub => (latestScores[sub.id] ?? 0) >= 1).length;
-  const high = SUBSYSTEMS.filter(sub => (latestScores[sub.id] ?? 0) >= 2).length;
+  const scoredNow = SUBSYSTEMS.filter(sub => scoreIn(latestScores, sub.id) !== null).length;
+  const raised = SUBSYSTEMS.filter(sub => (scoreIn(latestScores, sub.id) ?? 0) >= 1).length;
+  const high = SUBSYSTEMS.filter(sub => (scoreIn(latestScores, sub.id) ?? 0) >= 2).length;
   const rank = b => BANDS.indexOf(b);
   let run = 0;
-  for (let i = periods.length - 1; i >= 0 && rank(getBand(indices[i])) >= rank(latestBand); i--) run++;
-  const spread = raised === 0 ? 'No subsystem is scored above Baseline.'
-    : `${raised} of ${SUBSYSTEMS.length} subsystems ${raised === 1 ? 'is' : 'are'} scored above Baseline${high ? `, ${high} at Acute or Chronic` : ''}.`;
-  const held = latestBand.name === 'Baseline' ? ''
-    : run > 1 ? ` The index has been ${latestBand.name} or higher for ${run} periods in a row.`
-    : periods.length > 1 ? ' The period before was in a lower band.' : '';
-  const trendBody = spread + held;
+  if (latestKnown) for (let i = periods.length - 1; i >= 0 && infos[i].value !== null && rank(infos[i].band) >= rank(latest.band); i--) run++;
+  const spread = scoredNow === 0 ? 'No subsystem is scored for this period yet.'
+    : raised === 0 ? `None of the ${scoredNow} scored subsystems is above Baseline.`
+    : `${raised} of ${scoredNow} scored subsystems ${raised === 1 ? 'is' : 'are'} above Baseline${high ? `, ${high} at Acute or Chronic` : ''}.`;
+  const unscored = scoredNow > 0 && scoredNow < SUBSYSTEMS.length ? ` ${SUBSYSTEMS.length - scoredNow} not scored.` : '';
+  const held = !latestKnown || latest.band.name === 'Baseline' ? ''
+    : run > 1 ? ` The index has been ${latest.band.name} or higher for ${run} periods in a row.`
+    : prev ? ' The last period with an index was in a lower band.' : '';
+  const trendBody = spread + unscored + held;
 
   html += `<div class="dash-panel">
     <h3 class="dash-h">Trajectory</h3>
     <div class="dash-center">
       <div class="dash-trend-icon" aria-hidden="true">${trendIcon}</div>
-      <div class="dash-trend-label" style="--tone:${ink(latestBand.name)}">${trendLabel}</div>
+      <div class="dash-trend-label" style="--tone:${indexTone(latest)}">${trendLabel}</div>
       <div class="dash-trend-body">
         ${trendBody}
       </div>
@@ -2642,9 +2701,8 @@ function renderDashboard() {
   // Panel 4: Period-by-period summary
   html += `<div class="dash-panel"><h3 class="dash-h">Period Summary</h3>`;
   periods.forEach(p => {
-    const idx = getDashIndex(p);
-    const b = getBand(idx);
-    html += `<div class="dash-stat"><span class="sl">${escHtml(p)}</span><span class="sv" style="--tone:${ink(b.name)}">${idx.toFixed(1)} · ${b.name}</span></div>`;
+    const info = getDashIndex(p);
+    html += `<div class="dash-stat"><span class="sl">${escHtml(p)}</span><span class="sv" style="--tone:${indexTone(info)}">${info.value === null ? 'No index' : `${indexNum(info)} · ${info.band.name}`}${indexBasis(info) ? ` (${indexBasis(info)})` : ''}</span></div>`;
   });
   html += '</div>';
   
@@ -2672,11 +2730,12 @@ function exportJSON() {
   const exportData = {
     _meta: {
       tool: 'GlassCase Institutional Stress Mapper',
-      version: '0.1',
+      version: '0.2',
       exported: new Date().toISOString(),
       methodology: 'Informed by OECD/JRC composite indicator principles',
       disclaimer: 'Diagnostic tool. Scores reflect user-entered assessments. Output is not suitable for use as evidence in legal, regulatory or administrative proceedings.',
       subsystems: SUBSYSTEMS.map(s => ({ id: s.id, name: s.name, weight: WEIGHTS[s.id] })),
+      index: `Mean of the scored subsystems on a 0 to 10 scale. A null score means not scored and is left out. An index needs at least ${MIN_SCORED} subsystems scored; otherwise it is null.`,
       bands: BANDS.map((b, i) => ({ name: b.name, from: i ? BANDS[i - 1].max : 0, max: b.max })),   // from is included, max is not (except 10)
     },
     unit: { name: store.unitName, sector: store.sector },
@@ -2687,8 +2746,8 @@ function exportJSON() {
   };
   
   store.periods.forEach(p => {
-    const idx = getStressIndex(p);
-    exportData.indices[p] = { score: idx, band: getBand(idx).name };
+    const info = getStressIndex(p);
+    exportData.indices[p] = { score: info.value, band: info.band ? info.band.name : null, subsystems_scored: info.scored };
   });
   
   const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
@@ -2725,6 +2784,9 @@ function loadStore() {
       store.periods = (parsed.periods || []).slice().sort(byTime);   // in time order, whatever order they were saved in
       store.activePeriod = parsed.activePeriod || (store.periods[0] || null);
       store.scores = parsed.scores || {};
+      // Keep only real scores; anything else is "not scored". (Data saved by v0.1 has a 0
+      // for every subsystem of a new period. Those zeros are kept as they were saved.)
+      for (const p of Object.keys(store.scores)) for (const sub of SUBSYSTEMS) store.scores[p][sub.id] = scoreIn(store.scores[p], sub.id);
       store.notes = parsed.notes || {};
       // Restore UI fields
       document.getElementById('unit-name').value = store.unitName;
@@ -2796,7 +2858,7 @@ switchTab('scorer');
     const { act, period, sub } = el.dataset;
     if (act === 'pick') selectPeriod(period);
     else if (act === 'add') promptAddPeriod();
-    else if (act === 'score') setScore(period, sub, Number(el.dataset.score));
+    else if (act === 'score') { const v = Number(el.dataset.score); setScore(period, sub, scoreIn(store.scores[period], sub) === v ? null : v); }
     else if (act === 'note') openNote(period, sub, el);
     else if (act === 'cycle') cycleGridCell(period, sub);
     else if (act === 'grid-add') addPeriodFromGrid();
@@ -2827,6 +2889,6 @@ switchTab('scorer');
  </script>
 
 <script src="/js/main.js?v=20261202-links1"></script>
-<script src="/js/components.js?v=20261206a-links1"></script>
+<script src="/js/components.js?v=20261206b-links1"></script>
 </body>
 </html>

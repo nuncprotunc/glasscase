@@ -394,6 +394,14 @@ article h1,
   text-transform: none;
   color: var(--text);
 }
+.correction-note {
+  margin: 2rem 0;
+  padding-top: 1rem;
+  border-top: 3px solid var(--heavy);
+  font: 500 15px/1.6 var(--body);
+  color: var(--text);
+}
+.correction-note a { white-space: nowrap; }
 .subscribe-cta {
   border: 3px solid var(--heavy);
   border-radius: 2px;
