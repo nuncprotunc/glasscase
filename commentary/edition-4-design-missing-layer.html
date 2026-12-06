@@ -80,7 +80,7 @@
     if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
   })();
 </script>
-<link rel="stylesheet" href="/css/style.css?v=20261207-fill2">
+<link rel="stylesheet" href="/css/style.css?v=20261207-cmt">
 <link rel="stylesheet" href="/css/new-tab.css?v=3" media="screen">
     <!-- Commentary Article Styles -->
     <link rel="stylesheet" href="/css/commentary-article.css?v=2026-12-06a">
@@ -299,8 +299,9 @@
 
             <section class="comments" aria-label="Comments">
                 <h2>Comments</h2>
-                <p class="comments-note">Comments are hosted by <a href="https://giscus.app/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">giscus</a> and kept in GitHub Discussions. Loading this box sends giscus your IP address and browser details. To comment you need a GitHub account, and what you post is public. <a href="/legal#hosting">Privacy: comments and hosting</a>.</p>
-                <script src="https://giscus.app/client.js"
+                <p class="comments-note">Comments are hosted by <a href="https://giscus.app/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">giscus</a> and kept in GitHub Discussions. They load only if you select Show comments, which sends giscus and GitHub your IP address, browser details and this page&rsquo;s address. To comment you need a GitHub account, and what you post is public. <a href="/legal#hosting">Privacy: comments and hosting</a>.</p>
+                <button type="button" class="btn btn-secondary comments-show" hidden>Show comments</button>
+                <script type="text/plain" data-giscus-src="https://giscus.app/client.js"
                     data-repo="nuncprotunc/glasscase"
                     data-repo-id="R_kgDOQKqshg"
                     data-category="General"
@@ -337,6 +338,6 @@
 
     <!-- Shared Logic -->
     <script src="/js/main.js?v=20261202-links1"></script>
-    <script src="/js/components.js?v=20261207-ops"></script>
+    <script src="/js/components.js?v=20261207-cmt"></script>
 </body>
 </html>

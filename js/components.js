@@ -15,7 +15,7 @@
  * 2. No inline style attributes.
  * 3. The theme toggle is wired by gcInitThemeToggle() after injection: every
  *    element with [data-theme-toggle] is picked up.
- * 4. Giscus comments follow the site theme (gcSyncGiscusTheme). Light mode uses
+ * 4. Giscus comments load only on request (gcInitComments) and follow the site theme (gcSyncGiscusTheme). Light mode uses
  *    "light_high_contrast" so the metadata text stays readable.
  */
 
@@ -165,6 +165,31 @@ function gcGetGiscusTheme() {
     : 'dark';
 }
 
+// Comments load only when someone asks. Until then the page holds the giscus
+// settings in an inert script, and nothing is sent to giscus or GitHub.
+function gcInitComments() {
+  const btn = document.querySelector('.comments-show');
+  const inert = document.querySelector('script[data-giscus-src]');
+  if (!btn || !inert) return;
+  btn.hidden = false;
+  btn.addEventListener('click', function() {
+    const s = document.createElement('script');
+    Array.prototype.forEach.call(inert.attributes, function(a) {
+      if (a.name !== 'type' && a.name !== 'data-giscus-src') s.setAttribute(a.name, a.value);
+    });
+    s.setAttribute('data-theme', gcGetGiscusTheme());
+    s.src = inert.getAttribute('data-giscus-src');
+    s.async = true;
+    const section = btn.closest('section');
+    const heading = section && section.querySelector('h2');
+    inert.replaceWith(s);
+    btn.remove();
+    gcInitGiscusThemeBridge();
+    // The button is gone, so focus moves to the section heading (WCAG 2.4.3)
+    if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus(); }
+  });
+}
+
 function gcSyncGiscusTheme() {
   const giscusScript = document.querySelector('script[src="https://giscus.app/client.js"]');
   if (!giscusScript) return;
@@ -235,6 +260,7 @@ function injectComponents() {
   gcInitThemeToggle();
   gcInitReadingToggle();
   gcInitGiscusThemeBridge();
+  gcInitComments();
 }
 
 function gcInitThemeToggle() {

@@ -65,7 +65,7 @@
     if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
   })();
 </script>
-<link rel="stylesheet" href="/css/style.css?v=20261207-fill2">
+<link rel="stylesheet" href="/css/style.css?v=20261207-cmt">
 <link rel="stylesheet" href="/css/new-tab.css?v=3" media="screen">
     <style>
         /* Use, Privacy & Legal ---------------------------------------------
@@ -294,7 +294,7 @@
 <li><p>Nothing here is legal advice, and that includes the tools.</p><a href="#s1">Section 1</a></li>
 <li><p>Our writing is free to reuse with credit, under CC BY 4.0, and the site&rsquo;s code is under the MIT Licence. The GlassCase&reg; name and logos and other people&rsquo;s material are not included.</p><a href="#s3">Section 3</a></li>
 <li><p>Analytics are off unless you accept them, and you can change your mind at any time.</p><a href="#choice">Your choice</a></li>
-<li><p>Whatever you choose on the banner, GitHub (the host) receives your IP address when pages load. Commentary pages also load a comments box from giscus.</p><a href="#hosting">Hosting</a></li>
+<li><p>Whatever you choose on the banner, GitHub (the host) receives your IP address when pages load. Comments from giscus load only if you select Show comments.</p><a href="#hosting">Hosting</a></li>
 <li><p>No advertising, no selling data, no profiling.</p><a href="#data">What is collected</a></li>
 <li><p>Questions, corrections or complaints go to research@glasscase.org. We reply within 30 days.</p><a href="#rights">Your rights</a></li>
 </ul>
@@ -369,7 +369,7 @@
 <tr role="row"><th scope="row" role="rowheader"><b>Google Analytics 4</b><span class="legal-tag">Only if you accept</span><span class="legal-what">Pages viewed, how far you scroll, links you follow to other sites, files you download and when you start a form (not what you type), plus referring site, approximate location, device and browser. It sets cookies and uses your IP address to estimate location.</span></th><td role="cell" data-label="Why">To see which pages are read and improve them</td><td role="cell" data-label="Kept for">Visit details: 2 months. Data linked to your browser: up to 14 months after your last visit</td><td role="cell" data-label="Who receives it">Google. We see aggregate reports</td></tr>
 <tr role="row"><th scope="row" role="rowheader"><b>Ahrefs Web Analytics</b><span class="legal-tag">Only if you accept</span><span class="legal-what">Page views, referring site, country, device and browser. Ahrefs states that it sets no cookies and does not store IP addresses with this data.</span></th><td role="cell" data-label="Why">To see which pages are read and improve them</td><td role="cell" data-label="Kept for">Set by Ahrefs&rsquo;s policy</td><td role="cell" data-label="Who receives it">Ahrefs. We see aggregate reports</td></tr>
 <tr role="row"><th scope="row" role="rowheader"><b>Hosting by GitHub Pages</b><span class="legal-tag legal-tag--always">Whatever you choose</span><span class="legal-what">Your IP address, logged by GitHub when your browser asks for a page.</span></th><td role="cell" data-label="Why">GitHub&rsquo;s own security</td><td role="cell" data-label="Kept for">Set by GitHub</td><td role="cell" data-label="Who receives it">GitHub. We cannot see these logs</td></tr>
-<tr role="row"><th scope="row" role="rowheader"><b>Comments box (giscus)</b><span class="legal-tag legal-tag--always">Commentary pages only</span><span class="legal-what">Your IP address, browser details and the page&rsquo;s address, sent when a commentary or article page loads its comments box. Anything you post is public.</span></th><td role="cell" data-label="Why">To show and host comments</td><td role="cell" data-label="Kept for">Set by giscus and GitHub</td><td role="cell" data-label="Who receives it">giscus and GitHub</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><b>Comments box (giscus)</b><span class="legal-tag">Only if you ask</span><span class="legal-what">Your IP address, browser details and the page&rsquo;s address, sent when you select Show comments on a commentary or article page. Anything you post is public.</span></th><td role="cell" data-label="Why">To show and host comments</td><td role="cell" data-label="Kept for">Set by giscus and GitHub</td><td role="cell" data-label="Who receives it">giscus and GitHub</td></tr>
 <tr role="row"><th scope="row" role="rowheader"><b>Email you send</b><span class="legal-tag">Only if you write</span><span class="legal-what">Your name, email address and message.</span></th><td role="cell" data-label="Why">To reply to you</td><td role="cell" data-label="Kept for">Up to 24 months, longer if we keep working together</td><td role="cell" data-label="Who receives it">Our email provider and us</td></tr>
 <tr role="row"><th scope="row" role="rowheader"><b>Settings in your browser</b><span class="legal-tag">On your device</span><span class="legal-what">Your analytics choice, your theme, Relaxed reading, and whether you have dismissed the Stress Mapper&rsquo;s disclaimer.</span></th><td role="cell" data-label="Why">So the site remembers them</td><td role="cell" data-label="Kept for">Until you clear them</td><td role="cell" data-label="Who receives it">This site does not receive them. They stay in this browser.</td></tr>
 <tr role="row"><th scope="row" role="rowheader"><b>Stress Mapper assessments</b><span class="legal-tag">On your device</span><span class="legal-what">The unit name, sector, periods, scores and justification notes you enter in the Stress Mapper. They are saved in this browser and stay after you close the tab, so on a shared computer, select Reset before you leave. Browser storage is not encrypted, so do not enter names, identifying details, or confidential material you are not authorised to share.</span></th><td role="cell" data-label="Why">So your assessment is still there when you come back</td><td role="cell" data-label="Kept for">Until you select Reset in the tool or clear this site&rsquo;s data in your browser</td><td role="cell" data-label="Who receives it">GlassCase does not receive them through the tool. They stay in this browser unless you export a copy and send it</td></tr>
@@ -389,7 +389,7 @@
 
 <h3 id="hosting">Hosting</h3>
 <p>One thing happens whatever you choose on the banner. This site is hosted on GitHub Pages, and GitHub logs each visitor&rsquo;s IP address for security. We cannot see those logs. The typefaces, scripts and images are served from this site itself, so unless you accept analytics, opening a page contacts no other service, with the one exception below.</p>
-<p>The exception is comments. Commentary and article pages show a comments box from <a href="https://giscus.app/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">giscus</a>, an open-source tool that keeps each discussion in GitHub Discussions. Opening one of those pages loads the box from giscus.app, which sends giscus your IP address, browser details and the page&rsquo;s address, so it can show that page&rsquo;s discussion. Posting a comment needs a GitHub account, and what you post is public. No other page loads it.</p>
+<p>The exception is comments. Commentary and article pages show a comments box from <a href="https://giscus.app/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">giscus</a>, an open-source tool that keeps each discussion in GitHub Discussions. The box loads only when you select Show comments. Then giscus.app receives your IP address, browser details and the page&rsquo;s address, so it can show that page&rsquo;s discussion, and GitHub supplies commenters&rsquo; profile pictures. Until you select it, nothing is sent to giscus. Posting a comment needs a GitHub account, and what you post is public.</p>
 <p>Google, Ahrefs, GitHub and giscus may process information outside Australia, including in the United States and the European Union. Their own policies explain what they do with it:</p>
 <ul>
 <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">Google Privacy Policy</a></li>
@@ -434,16 +434,16 @@
                 </p>
                 <h3 id="conformance">WCAG 2.2 Level AA</h3>
                 <p>
-                    This statement was made on 3&nbsp;December 2026. It covers the web pages of glasscase.org: every page listed in the site map, and the page shown when an address is not found. It does not cover PDF documents on the site, such as the position papers and submissions, or the page templates kept on the site for building new pages.
+                    This statement was made on 7&nbsp;December 2026. It covers the web pages of glasscase.org: every page listed in the site map, and the page shown when an address is not found. It does not cover PDF documents on the site, such as the position papers and submissions, or the page templates kept on the site for building new pages.
                 </p>
                 <p>
-                    Apart from the eight pages listed below, those pages conform to the <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">Web Content Accessibility Guidelines (WCAG) 2.2</a> at Level AA. That includes the Institutional Stress Mapper, the Consideration Matrix and the Redaction Logic Visualiser.
+                    Those pages conform to the <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">Web Content Accessibility Guidelines (WCAG) 2.2</a> at Level AA. That includes the Institutional Stress Mapper, the Consideration Matrix and the Redaction Logic Visualiser. The one exception is the comments box described below.
                 </p>
                 <p>
                     The pages rely on HTML, CSS, SVG, JavaScript and WAI-ARIA. They were checked with automated tests (axe-core) on every page, in light and dark themes and at desktop and phone widths, and by hand: keyboard-only use of every page and tool, text spacing, zoom to 400%, colour contrast measured against what is actually on screen, and text alternatives for images and diagrams. Testing used Chromium, the engine behind Chrome and Edge; features that behave differently in Firefox and Safari were checked for safe fallbacks.
                 </p>
                 <p>
-                    The eight pages below each carry a comments box from giscus, a third-party service whose content we do not control. For these pages this is a statement of partial conformance: they do not conform, but would conform to WCAG 2.2 at Level AA if the comments box were removed.
+                    The eight pages below can show a comments box from giscus, a third-party service whose content we do not control. It appears only when you select Show comments. Once it is showing, this is a statement of partial conformance for that page: the box itself may not conform, and the rest of the page does.
                 </p>
                 <ul>
                     <li><a href="/commentary/edition-1-deemed-refusals">Edition 1: Deemed Refusals</a></li>
@@ -500,6 +500,6 @@
 
     <script src="/js/main.js?v=20261202-links1"></script>
     <script src="/js/folds.js?v=20261206b" defer></script>
-    <script src="/js/components.js?v=20261207-ops"></script>
+    <script src="/js/components.js?v=20261207-cmt"></script>
 </body>
 </html>
