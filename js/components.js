@@ -119,10 +119,14 @@ const COMPONENTS = {
           <div class="site-footer__col">
             <h2>Site</h2>
             <a href="/">Home</a>
-            <a href="/position/">Position Paper</a>
             <a href="/#problem">Problem</a>
             <a href="/#available-now">Available Now</a>
             <a href="/#roadmap">Roadmap</a>
+            <a href="/position/">Position Paper</a>
+            <a href="/tools">Tools</a>
+            <a href="/findings">Findings</a>
+            <a href="/commentary">Commentary</a>
+            <a href="/submissions">Submissions</a>
             <a href="/glossary">Glossary</a>
             <a href="/corrections">Corrections</a>
             <a href="/legal">Use, Privacy &amp; Legal</a>
@@ -130,10 +134,6 @@ const COMPONENTS = {
           </div>
           <div class="site-footer__col">
             <h2>Projects</h2>
-            <a href="/tools">Tools</a>
-            <a href="/findings">Findings</a>
-            <a href="/commentary">Commentary</a>
-            <a href="/submissions">Submissions</a>
             <a href="https://lightkey.org">LightKey</a>
           </div>
           <div class="site-footer__col">
