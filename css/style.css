@@ -1120,7 +1120,7 @@ html[data-theme-transitioning] *::after {
 @media screen {
   @supports (text-box: trim-both cap alphabetic) {
     /* Pills with a set height: centre the trimmed line in it */
-    :root :is(.pill, .pill-primary, .chip, .pill-special, .pill-vic, .stages__done, a.btn, .pdf-btn, .notice-switch a, .gloss-az button) {
+    :root :is(.pill, .pill-primary, .chip, .pill-special, .pill-vic, .stages__done, a.btn, .comments-show, .pdf-btn, .notice-switch a, .gloss-az button) {
       display: inline-block;
       align-content: center;
       text-align: center;

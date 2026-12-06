@@ -136,4 +136,5 @@ The legal page must describe what the site actually does. Check both together wh
 - **Analytics:** `js/consent-gate.js` sets Google consent mode (ad storage, ad user data and ad personalisation denied) and `allow_google_signals: false`, `allow_ad_personalization_signals: false`. Keep them.
 - **Google Analytics admin** (checked 7 Dec 2026): Google signals off, no Google Ads links, enhanced measurement on (page views, scrolls, outbound clicks, site search, form interactions, video, file downloads). If a setting changes, update the legal page's Google Analytics row and retention sentence the same day.
 - **Typed text never goes in the address.** Search and filter boxes may put a chosen filter (a letter, a type, a state) in the address, never the words someone types: Google Analytics records page addresses.
+- **Comments (giscus):** load only when someone selects Show comments (`gcInitComments` in `js/components.js`). New comment pages keep the giscus script as `type="text/plain" data-giscus-src=…` with the Show comments button before it.
 - **Storage:** list every key the site writes in the legal page's "Settings in your browser" row.
