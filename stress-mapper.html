@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-AU">
 <head>
-<script src="/js/consent-gate.js?v=20261201c" defer></script>
+<script src="/js/consent-gate.js?v=20261207a" defer></script>
 <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Institutional Stress Mapper v0.2 | GlassCase</title>
@@ -2190,7 +2190,7 @@ function resetAll() {
   store = { unitName: '', sector: '', periods: [], activePeriod: null, scores: {}, notes: {} };
   document.getElementById('unit-name').value = '';
   document.getElementById('unit-sector').value = '';
-  saveStore();
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}   // Reset leaves nothing saved in this browser
   renderScorer();
   renderGrid();
   announce('All data cleared.');
@@ -2892,6 +2892,6 @@ switchTab('scorer');
  </script>
 
 <script src="/js/main.js?v=20261202-links1"></script>
-<script src="/js/components.js?v=20261206-foot1"></script>
+<script src="/js/components.js?v=20261207-ops"></script>
 </body>
 </html>
