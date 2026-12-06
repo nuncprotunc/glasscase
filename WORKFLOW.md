@@ -35,8 +35,6 @@ Every new page or element reuses what the site already has, so the sites look an
 ## Version history
 
 - On a tool page the latest version, and the "Not yet a 1.0" note, stay in view. Every earlier version goes in one `<details class="vh-more">` under them, with the summary "Show the N earlier versions" (or "the earlier version" for one). The style is in `css/style.css`; on paper the whole record prints.
-- Every Zenodo link, badge and citation uses the "all versions" DOI, which always opens the latest deposit. Give no version number beside a DOI, so nothing changes when a new version is deposited. A tool's version lives on its own page: the pill, the version history and the cite-as line.
-- All-versions DOIs: Consideration Matrix 18087523, Redaction Taxonomy 18062442, Stress Mapper 18522838, GlassCase position paper 18814498, LightKey position paper 18814593, LightKey FOI pathway 20302674.
 
 ## Corrections
 
@@ -54,3 +52,11 @@ The public rule is on `/corrections` and in `/legal` section 2. In practice:
 - **Small edits are not listed**: clearer wording, an added source, a fixed link.
 - **Read the primary source in full before writing a correction.** A correction written from a
   search snippet has already had to be corrected once.
+
+## Versions
+
+- `versions.json` is the one list of current versions and DOIs for all three sites. The master is the copy in the GlassCase repo (served at glasscase.org/versions.json); LightKey and jayspudvilas.com keep identical copies.
+- To release a new version: change it in `versions.json` on GlassCase, copy the file to the other two sites, then run `python3 scripts/check-versions.py` on all three and fix every line it lists. Rebuild any PDF it names.
+- Every version number in a page must sit inside an element marked `data-version="ITEM"` (it states the current version; the check compares it with the list), `data-version-history` (a past version, a dated update box, a correction note or a corrections page) or `data-version-ignore` (not one of ours: WCAG 2.2, a book edition, a glossary example). An unmarked version number fails the check, so a new mention cannot slip through.
+- A page that belongs to an item (its home page in `versions.json`) may name only that item's current version in its title, meta tags and JSON-LD.
+- Every Zenodo DOI on the site must be an all-versions DOI in the list.
