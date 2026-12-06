@@ -104,3 +104,26 @@ needs no styles of its own.
   "Show the N fixes". A link to a row opens its fold (js/folds.js).
 - **Legal pages.** Each numbered section folds behind its heading and runs
   the full width of the page, like the "At a glance" box above it.
+
+## Statutory fidelity (every statement of law)
+
+Plain English may simplify the wording of a provision, never its legal
+effect. Before a statement of law goes on a page, check it in this order:
+
+1. **Provision.** The exact Act, section, subsection and paragraph.
+2. **Operation.** Who holds the power or duty, what triggers it, and the
+   conditions on it. Keep "must" and "may" apart.
+3. **Meaning.** Read the text in context and with its purpose, not one
+   word on its own.
+4. **Plain English.** Say what it means without dropping a condition,
+   exception, time-limit rule or limit on review.
+5. **Consequence.** What the reader can expect, what is discretionary, and
+   what they must check for themselves.
+6. **Currency.** Check amendments, commencement and transitional provisions
+   against the authorised text (Federal Register of Legislation or the
+   state's own register), not only AustLII.
+
+Pages explain how a process generally works. They never apply the law to a
+reader's own facts or tell a reader what to do in their own case. If a
+statement of law turns out to be wrong in a way that could change what a
+reader did, it goes on the corrections page with the date.
