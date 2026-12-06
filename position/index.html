@@ -1073,7 +1073,8 @@
   :root[data-theme="light"] :is(.fc-num, .pr-num) { color: #1F6FA8; }
   :root[data-theme="light"] .obj-q { color: #7A5A00; }
   :root[data-theme="light"] .eco-tag--public, :root[data-theme="light"] .tc-a .tc-tag { color: #7A5A00; }
-  :root .obj-q::before { border-radius: 0; }
+  /* The Q in its square takes the label's colour: gold on the light theme's pale square was 1.5:1 */
+  :root .obj-q::before { border-radius: 0; color: inherit; }
   :root .obj :is(h3, h4) { font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: -0.015em; color: var(--text); }
   :root .bound-item { color: var(--text); font-size: 0.95rem; border-bottom-color: var(--rule); }
   :root .closing p { font-family: var(--display); font-weight: 600; font-size: clamp(20px, 2.2vw, 26px); line-height: 1.25; letter-spacing: -0.015em; color: var(--text); }
