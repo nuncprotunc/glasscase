@@ -1330,10 +1330,10 @@ html[data-theme-transitioning] *::after {
    2. A heavy rule opens every table; a light rule sits under every row.
    3. Label-and-value lists all use one label column (--kv-label). On phones
       the label sits above the value.
-   4. Lists and tables made of running text stop at the reading width
-      (--measure, in rem), so their rules end where their text ends.
+   4. Only the text wraps at the reading measure (--measure), so lines stay
+      readable while the rules run edge to edge.
    ========================================================================== */
-:root { --measure: 43rem; --kv-label: 180px; }
+:root { --measure: 66ch; --kv-label: 180px; }
 
 /* Data tables. The Stress Mapper's scoring grid is a form, not a table of
    facts, and the privacy table is a label-and-value list (legal.html). */
@@ -1348,7 +1348,7 @@ main table:not(.stress-grid):not(.legal-table) tr:hover :is(th, td) { background
 main :is(.table-scroll, .method-scroll) { margin-block: 14px 0; border: 0; border-radius: 0; }
 
 /* Label-and-value lists */
-main :is(.gloss, .score-guide dl) { margin: 0; padding: 0; max-width: var(--measure); border-top: 3px solid var(--heavy); }
+main :is(.gloss, .score-guide dl) { margin: 0; padding: 0; max-width: none; border-top: 3px solid var(--heavy); }
 main .gloss > div { display: grid; grid-template-columns: var(--kv-label) minmax(0, 1fr); border-bottom: 1px solid var(--rule); }
 main .gloss > div + div { margin-top: 0; }
 main .score-guide dl { display: grid; grid-template-columns: var(--kv-label) minmax(0, 1fr); gap: 0; }
@@ -1378,12 +1378,11 @@ main :is(.gloss, .score-guide) dd { font-size: 16px; line-height: 26px; }
 
 /* Correction logs: one row per corrected piece, the date as its label, the
    fixes folded under a one-line summary (corrections pages) */
-main .corr-log { list-style: none; max-width: var(--measure); margin: 14px 0 0; padding: 0; border-top: 3px solid var(--heavy); }
+main .corr-log { list-style: none; margin: 14px 0 0; padding: 0; border-top: 3px solid var(--heavy); }
 main .corr-log > li { display: grid; grid-template-columns: var(--kv-label) minmax(0, 1fr); max-width: none; margin: 0; border-bottom: 1px solid var(--rule); }
 main .corr-log > li > * { margin: 0; padding-block: 12px 13px; }
 main .corr-log .corr-log__date { padding-right: 24px; font-size: 15px; font-weight: 700; line-height: 1.6; color: var(--text); }
 main .corr-log > li > div > :first-child { margin-top: 0; }
-main .corr-log > li > div > * { max-width: var(--measure); }
 main .corr-log ul { margin: 8px 0 0; padding-left: 1.25rem; }
 main .corr-log li li + li { margin-top: 8px; }
 @media (max-width: 600px) {
@@ -1391,12 +1390,3 @@ main .corr-log li li + li { margin-top: 8px; }
   main .corr-log .corr-log__date { padding-bottom: 0; }
   main .corr-log > li > div { padding-top: 2px; }
 }
-
-/* Boxes that hold only text are the reading width, so their edges meet the
-   text inside them. A one-line box (the subscribe line) fits its line. */
-main :is(.limitations, .category-block:not(:has(table, .table-scroll, figure, [class*="grid"])), .score-guide, .intro, .page-intro, .meta-card) { max-width: var(--measure); }
-main .subscribe-cta { width: fit-content; max-width: 100%; }
-
-/* Running text stops at the reading width on every page. :where() keeps this
-   at zero weight, so a component that sets its own width still wins. */
-main :where(p, dd, blockquote, :not(.rows) > li) { max-width: var(--measure); }

@@ -9,9 +9,9 @@
   It serves this folder on a free local port, opens every page in sitemap.xml
   plus 404.html at desktop (1280px) and phone (390px) widths, opens every fold,
   and reports any list, table, figure or grid that ends short of the right
-  edge of its column (the widest thing beside it) without stopping at the
-  reading width (--measure), and any ruled row inside one that is narrower
-  than the list. Lists set in two columns on
+  edge of its column (the widest thing beside it), any ruled row inside one
+  that is narrower than the list, and any ruled list, table or text box whose
+  text stops well short of its right edge. Lists set in two columns on
   purpose are allowed, and so are pictures (role="img"). To leave anything
   else out on purpose, give it data-width-ignore.
 */
@@ -80,7 +80,7 @@ function measure() {
     const w = el.getBoundingClientRect().right - el.parentElement.getBoundingClientRect().left - parseFloat(ps.paddingLeft) - parseFloat(ps.borderLeftWidth);
     const ruled = [...el.children].some(c => parseFloat(getComputedStyle(c).borderBottomWidth) || parseFloat(getComputedStyle(c).borderTopWidth)) || parseFloat(s.borderTopWidth) > 0;
     // A bulleted list may be indented; it is measured to its right edge, so the indent does not count
-    if (room >= 200 && room - w > 4 && !atMeasure(el.getBoundingClientRect().width)) out.push(`${name(el)}${ruled ? '' : ' (unruled)'}: ends ${Math.round(room - w)}px short of its column`);
+    if (room >= 200 && room - w > 4) out.push(`${name(el)}${ruled ? '' : ' (unruled)'}: ends ${Math.round(room - w)}px short of its column`);
     if (s.columnCount !== 'auto' || s.columnWidth !== 'auto' || s.display.includes('grid') || s.display.includes('flex')) continue;
     const own = inner(el);
     for (const row of el.children) {
@@ -90,6 +90,25 @@ function measure() {
       if (own - rw > 4) out.push(`ruled row ${name(row)} in ${name(el)}: ${Math.round(rw)}px of ${Math.round(own)}px`);
     }
   }
+  // Boxes (a fill or a border on two or more sides) narrower than their column
+  for (const el of main.querySelectorAll('p, div, aside, section, blockquote')) {
+    if (el.closest('nav, header, footer, .site-footer, svg, form, [role="img"], [aria-hidden="true"], [data-width-ignore]')) continue;
+    const s = getComputedStyle(el);
+    if (s.display === 'none' || !el.offsetParent || s.display.startsWith('inline') || s.position === 'absolute' || s.position === 'fixed') continue;
+    const ps = getComputedStyle(el.parentElement);
+    if (ps.display.includes('grid') || ps.display.includes('flex')) continue;
+    const filled = s.backgroundColor !== 'rgba(0, 0, 0, 0)' && s.backgroundColor !== ps.backgroundColor;
+    const sides = ['Top', 'Right', 'Bottom', 'Left'].filter(k => parseFloat(s['border' + k + 'Width']) > 0).length;
+    if (!filled && sides < 2) continue;
+    const w = el.getBoundingClientRect().width;
+    if (w < 40) continue;   // a rule or a connector, not a box
+    const sibs = [...el.parentElement.children].filter(c => c !== el && getComputedStyle(c).display !== 'none' && c.getBoundingClientRect().width > 0);
+    const left = el.parentElement.getBoundingClientRect().left + parseFloat(ps.paddingLeft) + parseFloat(ps.borderLeftWidth);
+    const room = sibs.length ? Math.max(...sibs.map(c => c.getBoundingClientRect().right)) - left : inner(el.parentElement);
+    const reach = el.getBoundingClientRect().right - left;
+    if (room >= 300 && room - reach > 40) out.push(`box ${name(el)}: ends ${Math.round(room - reach)}px short of its column`);
+  }
+
   // Rules that run past their text: a ruled list or table much wider than the
   // reading width whose text all stops well short of its right edge
   const textRight = el => {
@@ -118,8 +137,16 @@ function measure() {
     if (!ruled) continue;
     const box = el.getBoundingClientRect();
     if (measure && box.width <= measure + 40) continue;
-    const tr = textRight(el);
-    if (tr && box.right - tr > 120) out.push(`${name(el)}: its rules run ${Math.round(box.right - tr)}px past its text`);
+    // Text held back inside it: a paragraph, item or value given its own
+    // max-width or a wide right padding, so it stops short of its cell
+    for (const t of el.querySelectorAll('p, li, dd, dt, td, th, blockquote')) {
+      if (t.closest('summary, [hidden], svg') || !t.offsetParent) continue;
+      const ts = getComputedStyle(t);
+      const cell = t.parentElement.closest('dd, td, th, li, div, section, details, figure') || el;
+      const room = cell.getBoundingClientRect().width;
+      const capped = (ts.maxWidth !== 'none' && parseFloat(ts.maxWidth) < room - 40 && t.getBoundingClientRect().width < room - 40) || parseFloat(ts.paddingRight) > 40;
+      if (capped) { out.push(`${name(el)}: text held back inside it (${name(t)}: ${ts.maxWidth !== 'none' ? 'max-width ' + ts.maxWidth : 'padding-right ' + ts.paddingRight})`); break; }
+    }
   }
   return [...new Set(out)];
 }
