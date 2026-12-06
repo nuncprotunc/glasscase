@@ -32,6 +32,11 @@ Every new page or element reuses what the site already has, so the sites look an
 - After changing `position/index.html` or its styles, run `node scripts/build-position-pdf.js`. It prints the position paper twice from the page itself, in the site's dark theme and its light theme, then checks both PDFs: every run of text at AA contrast or better (measured from the PDF by `scripts/pdf-contrast.py`, which reads the ink and the pixels behind it), tagged with its language for screen readers, and the same words in light and dark. The PDFs fall behind the page if this is skipped: in December 2026 they still carried colours the page had already fixed, as low as 1.5:1. The check also sees what a check of the web page misses, such as the letter a `::before` draws. Needs Playwright and Python with PyMuPDF (`pip install pymupdf`).
 
 
+## Version history
+
+- On a tool page the latest version, and the "Not yet a 1.0" note, stay in view. Every earlier version goes in one `<details class="vh-more">` under them, with the summary "Show the N earlier versions" (or "the earlier version" for one). The style is in `css/style.css`; on paper the whole record prints.
+- Zenodo copies lag the site. Wherever a DOI is listed, give the live version and the version Zenodo holds, as in "(v0.4; Zenodo copy v0.3)". A citation that points to a DOI keeps the version that DOI holds. When a new version is deposited, update both.
+
 ## Corrections
 
 The public rule is on `/corrections` and in `/legal` section 2. In practice:
