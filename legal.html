@@ -65,7 +65,7 @@
     if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
   })();
 </script>
-<link rel="stylesheet" href="/css/style.css?v=20261207-lic">
+<link rel="stylesheet" href="/css/style.css?v=20261207-flow2">
 <link rel="stylesheet" href="/css/new-tab.css?v=3" media="screen">
     <style>
         /* Use, Privacy & Legal ---------------------------------------------
@@ -371,7 +371,21 @@
                 <p class="legal-section-num"><span class="visually-hidden">Section </span>4</p>
                 <details class="legal-fold">
                 <summary><h2 id="s4">Privacy, analytics &amp; cookies</h2></summary>
-<p>This site collects as little as it can. The table lists everything, and the notes under it explain each row.</p>
+<p>This site collects as little as it can. The picture shows where information goes. The table after it lists everything, and the notes under it explain each row.</p>
+<figure class="flow" data-play-once aria-labelledby="flow-title">
+<figcaption class="flow__title" id="flow-title">Where your information goes</figcaption>
+<div class="flow__body">
+<div class="flow__you"><b>Your browser</b><p>Kept here, never sent: your settings and any Stress Mapper assessment.</p></div>
+<ul class="flow__routes" role="list">
+<li class="flow__route"><span class="flow__line" aria-hidden="true"></span><div class="flow__end"><span class="legal-tag legal-tag--always">Whatever you choose</span><b>GitHub, which hosts the site</b><p>Your IP address, for its own security. We cannot see it.</p></div></li>
+<li class="flow__route flow__route--if"><span class="flow__line" aria-hidden="true"><i class="flow__gate"></i></span><div class="flow__end"><span class="legal-tag">Only if you accept</span><b>Google Analytics</b><p>The pages you read and how you use them. It sets cookies. We see totals only.</p></div></li>
+<li class="flow__route flow__route--if"><span class="flow__line" aria-hidden="true"><i class="flow__gate"></i></span><div class="flow__end"><span class="legal-tag">Only if you accept</span><b>Ahrefs</b><p>Page views, country and device. No cookies. We see totals only.</p></div></li>
+<li class="flow__route flow__route--if"><span class="flow__line" aria-hidden="true"><i class="flow__gate"></i></span><div class="flow__end"><span class="legal-tag">Only if you ask</span><b>giscus and GitHub</b><p>On commentary pages, when you select Show comments: your IP address, browser details and the page&rsquo;s address.</p></div></li>
+<li class="flow__route flow__route--if"><span class="flow__line" aria-hidden="true"><i class="flow__gate"></i></span><div class="flow__end"><span class="legal-tag">Only if you write</span><b>Us, by email</b><p>Your name, email address and message.</p></div></li>
+</ul>
+</div>
+<p class="flow__note">Each of the three sites (jayspudvilas.com, glasscase.org and lightkey.org) asks you separately and has its own analytics. Nothing is combined across them.</p>
+</figure>
 <div class="legal-table-wrap" id="data">
 <table class="legal-table" role="table">
 <caption>What is collected when you visit</caption>
@@ -516,7 +530,7 @@
     </footer>
 
     <script src="/js/main.js?v=20261202-links1"></script>
-    <script src="/js/folds.js?v=20261206b" defer></script>
+    <script src="/js/folds.js?v=20261207-flow" defer></script>
     <script src="/js/components.js?v=20261207-cmt"></script>
 </body>
 </html>
