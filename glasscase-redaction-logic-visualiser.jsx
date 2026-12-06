@@ -17,7 +17,7 @@ const RedactionFlowVisualizer = () => {
       section: 'Part IV',
       description: 'Does an exemption apply to the document or part of it?',
       type: 'decision',
-      link: 'http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/index.html#p4'
+      link: 'https://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/index.html#p4'
     },
     division2: {
       id: 'division2',
@@ -25,7 +25,7 @@ const RedactionFlowVisualizer = () => {
       section: 'ss 33–47A',
       description: 'National security, Cabinet, law enforcement, legal privilege, trade secrets, etc.',
       type: 'exemption-absolute',
-      link: 'http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/index.html#p4-d2'
+      link: 'https://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/index.html#p4-d2'
     },
     division3: {
       id: 'division3',
@@ -33,7 +33,7 @@ const RedactionFlowVisualizer = () => {
       section: 'ss 47B–47J',
       description: 'Personal privacy, deliberative processes, business affairs, agency operations, etc.',
       type: 'exemption-conditional',
-      link: 'http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/index.html#p4-d3'
+      link: 'https://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/index.html#p4-d3'
     },
     publicInterest: {
       id: 'publicInterest',
@@ -41,7 +41,7 @@ const RedactionFlowVisualizer = () => {
       section: 's 11A(5), s 11B',
       description: 'Would access be contrary to public interest? Weigh factors for and against disclosure.',
       type: 'decision',
-      link: 'http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s11b.html'
+      link: 'https://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s11b.html'
     },
     editedCopy: {
       id: 'editedCopy',
@@ -49,7 +49,7 @@ const RedactionFlowVisualizer = () => {
       section: 's 22',
       description: 'Delete exempt matter if reasonably practicable. Provide meaningful access to remainder.',
       type: 'process',
-      link: 'http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s22.html'
+      link: 'https://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s22.html'
     },
     reasons: {
       id: 'reasons',
@@ -57,7 +57,7 @@ const RedactionFlowVisualizer = () => {
       section: 's 26',
       description: 'State findings on material questions of fact, reasons for refusal, and public interest factors.',
       type: 'process',
-      link: 'http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s26.html'
+      link: 'https://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s26.html'
     },
     release: {
       id: 'release',
@@ -436,24 +436,44 @@ const RedactionFlowVisualizer = () => {
             <StepBox step={steps.reasons} />
           </div>
 
-          <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <Arrow direction="down" label="With redactions" color="#22c55e" />
-          </div>
-
-          {/* Row 10: Final Release */}
-          <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <div style={{
-              padding: '16px 24px',
-              background: 'rgba(34, 197, 94, 0.15)',
-              border: '2px solid #22c55e',
-              borderRadius: '8px',
-              textAlign: 'center'
-            }}>
-              <div style={{ fontWeight: 700, color: '#86efac', fontSize: '16px' }}>
-                Release edited copy
+          {/* Row 10: the two outcomes */}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '16px', justifyItems: 'center', alignItems: 'start' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+              <Arrow direction="down" label="With redactions" color="#22c55e" />
+              <div style={{
+                padding: '16px 24px',
+                background: 'rgba(34, 197, 94, 0.15)',
+                border: '2px solid #22c55e',
+                borderRadius: '8px',
+                textAlign: 'center'
+              }}>
+                <div style={{ fontWeight: 700, color: '#86efac', fontSize: '16px' }}>
+                  Release edited copy
+                </div>
+                <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: '4px' }}>
+                  s 11A(3), s 22
+                </div>
               </div>
-              <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: '4px' }}>
-                s 11A(3), s 22
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+              <Arrow direction="down" label="Nothing can be released" color="#ef4444" />
+              <div style={{
+                padding: '16px 24px',
+                background: 'rgba(239, 68, 68, 0.08)',
+                border: '2px solid #ef4444',
+                borderRadius: '8px',
+                textAlign: 'center',
+                maxWidth: '300px'
+              }}>
+                <div style={{ fontWeight: 700, color: '#fca5a5', fontSize: '16px' }}>
+                  Refuse access
+                </div>
+                <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: '4px' }}>
+                  s 11A(4), s 26
+                </div>
+                <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: '6px' }}>
+                  The whole document is exempt, or an edited copy is not reasonably practicable. The applicant can seek review.
+                </div>
               </div>
             </div>
           </div>

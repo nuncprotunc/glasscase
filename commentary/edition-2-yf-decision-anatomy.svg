@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200" role="img" aria-labelledby="t d">
   <title id="t">Edition 2 — The YF Decision Anatomy</title>
-  <desc id="d">A doctrinal table comparing what the agency provided against what the law required in YF and Services Australia [2025] AICmr 59. Five rows map agency assertions to the specific obligations of s 47E(d), with paragraph references. The agency failed to discharge the s 55D onus.</desc>
+  <desc id="d">A doctrinal table comparing what the agency provided against what the law required in YF and Services Australia [2021] AICmr 59. Five rows map agency assertions to the specific obligations of s 47E(d), with paragraph references. The agency failed to discharge the s 55D onus.</desc>
 
   <defs>
     <style type="text/css"><![CDATA[
@@ -41,7 +41,7 @@
   <!-- Column headers -->
   <text class="colhead" x="140" y="370">Agency provided</text>
   <text class="colhead" x="510" y="370">Law required</text>
-  <text class="colhead" x="1060" y="370" text-anchor="end">[AICMR 59]</text>
+  <text class="colhead" x="1060" y="370" text-anchor="end">[AICmr 59]</text>
   <line x1="120" y1="390" x2="1080" y2="390" stroke="rgba(74,159,216,0.15)" stroke-width="1"/>
 
   <!-- Row 1 -->
@@ -76,7 +76,7 @@
   <text class="agency" x="140" y="780">Class claim</text>
   <text class="arrow"  x="510" y="780">&#8594;</text>
   <text class="law"    x="540" y="780">Case-by-case weighing</text>
-  <text class="ref"    x="1060" y="780" text-anchor="end">[78], [79], Guidelines [6.28]</text>
+  <text class="ref"    x="1060" y="780" text-anchor="end">[78], [79], Guidelines [6.11]</text>
 
   <!-- Bottom callout -->
   <rect x="120" y="850" width="960" height="120" rx="2" ry="2" fill="rgba(58,190,249,0.06)" stroke="rgba(58,190,249,0.3)" stroke-width="1"/>
@@ -86,7 +86,7 @@
   </text>
 
   <!-- Caption -->
-  <text class="caption-line" x="600" y="1080" text-anchor="middle">&#8220;YF&#8221; and Services Australia [2025] AICMR 59</text>
+  <text class="caption-line" x="600" y="1080" text-anchor="middle">&#8220;YF&#8221; and Services Australia [2021] AICmr 59</text>
 
   <text class="footer" x="600" y="1170" text-anchor="middle">GlassCase &#183; Governance by Design</text>
 </svg>

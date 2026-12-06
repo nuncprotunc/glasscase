@@ -23,7 +23,7 @@ FLAG_DICT,P3,,Mosaic risk without explanation: could identify an individual asse
 FLAG_DICT,P4,,Category drift: privacy invoked to remove operational embarrassment e.g. redacting process errors that do not identify anyone,,,,,,,
 FLAG_DICT,P5,,Blanket application: entire paragraphs blacked out where only one sentence contains sensitive detail,,,,,,,
 FLAG_DICT,P6,,Factual material removed under deliberative exemption: briefing statistics; background summaries or chronological facts redacted under s 47C despite being purely factual material excluded by s 47C(2)(b),,,,,,,
-FLAG_DICT,P7,,Public interest test absent: decision states document is conditionally exempt but no public interest balancing reasoning appears as required by s 11A(5),,,,,,,
+FLAG_DICT,P7,,Public interest test absent: decision states document is conditionally exempt but no public interest balancing reasoning appears as required by ss 11A(5) and 26(1)(aa),,,,,,,
 LOG,FOI-2024-001,3,Entire recommendation paragraph,Deliberative processes,s 47C,,D2,P5,Brief,Blanket redaction: only one sentence arguably deliberative
 LOG,FOI-2024-001,4,Senior policy officer title,Personal privacy,s 47F,,A2,P1,Brief,Title alone does not identify individual in large agency
 LOG,FOI-2024-001,7,Contractor pricing schedule,Business affairs,s 47G,,C2,,Brief,
