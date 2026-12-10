@@ -3,6 +3,8 @@
 <head>
 <script src="/js/consent-gate.js?v=20261207a" defer></script>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Qf+nDwe810RLGVGe2U2kTpQPm0rRXrdv/RQqa6gSeMU=' 'sha256-atLV+z46VvxGLbhrVvRdtOMtzJNjqojn92P00y6hWFM=' https://www.googletagmanager.com https://giscus.app; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'self' https://giscus.app; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Institutional Stress Mapper v0.2 | GlassCase</title>
     <meta name="description" content="Diagnostic tool for mapping institutional stress signals over time. Score subsystems, detect patterns, identify where deeper inquiry may be warranted.">
@@ -1772,7 +1774,7 @@ main {
 <!-- ═══ DISCLAIMER BANNER ═══ -->
 <div class="disclaimer-banner" id="disclaimer-banner">
   <span><strong>Diagnostic tool.</strong> Scores reflect user-entered assessments. This tool identifies where deeper inquiry may be warranted. It does not produce evidence, findings or conclusions.</span>
-  <button type="button" class="dismiss-btn" onclick="dismissBanner()">Understood</button>
+  <button type="button" class="dismiss-btn" data-on-click="dismissBanner">Understood</button>
 </div>
 
 <main id="content">
@@ -1806,11 +1808,11 @@ main {
   <div class="unit-bar-inner">
     <div class="unit-field" style="flex:2">
       <label for="unit-name">Unit / Organisation Name</label>
-      <input type="text" id="unit-name" placeholder="e.g. Northside Primary School" oninput="onUnitChange()">
+      <input type="text" id="unit-name" placeholder="e.g. Northside Primary School" data-on-input="onUnitChange">
     </div>
     <div class="unit-field" style="flex:1">
       <label for="unit-sector">Sector</label>
-      <select id="unit-sector" onchange="onUnitChange()">
+      <select id="unit-sector" data-on-change="onUnitChange">
         <option value="">Select…</option>
         <option value="education">Education</option>
         <option value="health">Health</option>
@@ -1824,8 +1826,8 @@ main {
       </select>
     </div>
     <div class="unit-actions">
-      <button type="button" class="btn btn-small" onclick="resetAll()" title="Clear all data">Reset</button>
-      <button type="button" class="btn btn-small btn-accent" onclick="exportJSON()" title="Export data as JSON">Export <span aria-hidden="true">↓</span></button>
+      <button type="button" class="btn btn-small" data-on-click="resetAll" title="Clear all data">Reset</button>
+      <button type="button" class="btn btn-small btn-accent" data-on-click="exportJSON" title="Export data as JSON">Export <span aria-hidden="true">↓</span></button>
     </div>
   </div>
   <p class="sm-storage-note">What you enter is saved in this browser only, and it stays after you close the tab. Nothing is sent to GlassCase. On a shared computer, select Reset when you finish. <a href="/legal#storage">Privacy: saved in your browser</a>.</p>
@@ -1957,8 +1959,8 @@ main {
     <p class="modal-sub" id="modal-sub"></p>
     <textarea id="modal-textarea" aria-labelledby="modal-sub" placeholder="Why did you score this? What observable signal supports this rating?"></textarea>
     <div class="modal-actions">
-      <button type="button" class="btn btn-small" onclick="closeModal()">Cancel</button>
-      <button type="button" class="btn btn-small btn-accent" onclick="saveNote()">Save</button>
+      <button type="button" class="btn btn-small" data-on-click="closeModal">Cancel</button>
+      <button type="button" class="btn btn-small btn-accent" data-on-click="saveNote">Save</button>
     </div>
   </div>
 </dialog>
@@ -2713,7 +2715,7 @@ function renderDashboard() {
 
   // Print / PDF button
   html += `<div class="print-btn-wrap" style="margin-top:1.5rem; text-align:right">
-    <button type="button" class="btn btn-small" onclick="printDashboard()" title="Print or save as PDF"><span aria-hidden="true">⎙ </span>Print / Save as PDF</button>
+    <button type="button" class="btn btn-small" data-on-click="printDashboard" title="Print or save as PDF"><span aria-hidden="true">⎙ </span>Print / Save as PDF</button>
   </div>`;
   
   container.innerHTML = html;

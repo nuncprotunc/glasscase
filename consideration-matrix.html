@@ -3,6 +3,8 @@
 <head>
 <script src="/js/consent-gate.js?v=20261207a" defer></script>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Qf+nDwe810RLGVGe2U2kTpQPm0rRXrdv/RQqa6gSeMU=' 'sha256-w2IxIM24VX/g3dX1arrmoVaQ9pZIRpx5YXa3FTRqwjA=' https://www.googletagmanager.com https://giscus.app; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'self' https://giscus.app; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Consideration Matrix v0.4 | GlassCase</title>
     <meta name="description" content="Diagnostic tool for mapping mandatory considerations, discretion and reviewable error in Australian administrative law.">
@@ -1290,7 +1292,7 @@
 
         <div class="legend-card">
             <div class="legend-header">
-                <h3><button type="button" class="disclose-btn" aria-expanded="false" aria-controls="legendContent" onclick="toggleLegend(this)"><span>Doctrinal basis (non-exhaustive)</span><span class="legend-toggle" id="toggleText">Show <span aria-hidden="true">▼</span></span></button></h3>
+                <h3><button type="button" class="disclose-btn" aria-expanded="false" aria-controls="legendContent" data-on-click="toggleLegend"><span>Doctrinal basis (non-exhaustive)</span><span class="legend-toggle" id="toggleText">Show <span aria-hidden="true">▼</span></span></button></h3>
             </div>
             <div class="legend-content collapsed" id="legendContent">
                 <div class="legend-item">
@@ -1451,7 +1453,7 @@
             </div>
 
             <div class="expand-header">
-                <h4><button type="button" class="disclose-btn" aria-expanded="false" aria-controls="pekoDetailContent" onclick="togglePekoDetail(this)"><span>Legal reasoning</span><span class="expand-toggle" id="pekoToggleText">Show <span aria-hidden="true">▼</span></span></button></h4>
+                <h4><button type="button" class="disclose-btn" aria-expanded="false" aria-controls="pekoDetailContent" data-on-click="togglePekoDetail"><span>Legal reasoning</span><span class="expand-toggle" id="pekoToggleText">Show <span aria-hidden="true">▼</span></span></button></h4>
             </div>
             <div class="expand-content collapsed" id="pekoDetailContent">
                 <p><strong>Statutory construction.</strong> Whether a consideration is mandatory depends on the statutory scheme and purpose. <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/alrta1976444/s50.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">Section 50(3)</a> required the Commissioner to comment on detriment. <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/1982/69.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><em>R v Toohey; Ex parte Meneling Station Pty Ltd</em> [1982] HCA 69; (1982) 158 CLR 327</a> held the Commissioner must comment on detriment but cannot weigh it in deciding whether to recommend a grant. This made the Minister the only decision-maker who could balance detriment against the claims of traditional owners. If the Minister were merely entitled — not bound — to consider detriment, affected parties would have no forum in which their interests could compel consideration.</p>
