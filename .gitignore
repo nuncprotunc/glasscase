@@ -48,3 +48,6 @@ yarn-error.log*
 # Private strategy/prep docs (never push to GitHub Pages)
 private
 private/
+
+# Wrangler local state
+.wrangler/
