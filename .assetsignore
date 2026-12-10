@@ -14,3 +14,7 @@ scripts/
 src/
 vendor/babel-*
 node_modules/
+# Authoring templates: copied to make new pages, not for readers
+template.html
+templates/
+commentary/template-edition.html

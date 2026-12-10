@@ -1,0 +1,25 @@
+# Built by scripts/redirects.py; do not edit by hand.
+# Old page addresses go permanently (301) to the clean address.
+/articles/admin-decisions-fail.html /articles/admin-decisions-fail 301
+/articles/redactions-chaotic.html /articles/redactions-chaotic 301
+/articles/stress-mapper-diagnostic.html /articles/stress-mapper-diagnostic 301
+/commentary.html /commentary 301
+/commentary/edition-1-deemed-refusals.html /commentary/edition-1-deemed-refusals 301
+/commentary/edition-2-reasons-decisions.html /commentary/edition-2-reasons-decisions 301
+/commentary/edition-3-when-review-cant-reach.html /commentary/edition-3-when-review-cant-reach 301
+/commentary/edition-4-design-missing-layer.html /commentary/edition-4-design-missing-layer 301
+/commentary/edition-5-record-vs-decision.html /commentary/edition-5-record-vs-decision 301
+/consideration-matrix.html /consideration-matrix 301
+/corrections.html /corrections 301
+/findings.html /findings 301
+/glossary.html /glossary 301
+/index.html / 301
+/legal.html /legal 301
+/position/index.html /position/ 301
+/position /position/ 301
+/redaction-logic-visualiser.html /redaction-logic-visualiser 301
+/redaction-taxonomy.html /redaction-taxonomy 301
+/stress-mapper-methodology.html /stress-mapper-methodology 301
+/stress-mapper.html /stress-mapper 301
+/submissions.html /submissions 301
+/tools.html /tools 301
