@@ -50,6 +50,12 @@ The public rule is on `/corrections` and in `/legal` section 2. In practice:
   `<p class="correction-note">` that sits just above the Sources block. Write it like a newspaper
   correction: the date, what the piece said, what is right. Link it to the entry on `/corrections`.
 - **Log it.** Add the detail to `corrections.html` under the date, newest first.
+- **Copies.** Fix the text in two places only: this site (the canonical copy) and the newsletter of
+  record, the Governance by Design edition on LinkedIn (its foot line reads "Corrected <date>: <n>
+  fixes, listed at glasscase.org/corrections", linked). A fix that changes a deposited file goes out
+  as a new Zenodo version (see "Releasing a new version"). Every other copy (the Substack article,
+  LinkedIn and Bluesky posts, a page on another site) gets one dated line that links to
+  `/corrections`, and nothing else: no rewrite, no second note.
 - **Tools** record changes in their own Version History and take a new version number when how they
   work changes. A fix that changes no code or category takes a third digit (v0.3.1).
 - **Updates are not corrections.** Something that happened after publication goes in an
