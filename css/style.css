@@ -1332,6 +1332,10 @@ html[data-theme-transitioning] *::after {
       the label sits above the value.
    4. Only the text wraps at the reading measure (--measure), so lines stay
       readable while the rules run edge to edge.
+   5. One rule per edge. When a list or table starts a section, the section's
+      heavy rule is its opening rule, so the list drops its own. When the next
+      section's heavy rule follows, the last row drops its light rule. Two
+      lines never stack with nothing between them.
    ========================================================================== */
 :root { --measure: 66ch; --kv-label: 180px; }
 
@@ -1446,3 +1450,8 @@ main .corr-log li li + li { margin-top: 8px; }
   .flow .flow__line::after { display: none; }
 }
 
+
+/* One rule per edge (rule 5 of the shared construction above). */
+main .gloss-section > .gloss { border-top: 0; }
+main .gloss-section:has(~ .gloss-section:not([hidden])) .gloss > div:not([hidden]):not(:has(~ div:not([hidden]))) { border-bottom: 0; }
+.gloss__missing { border-top: 0; }
