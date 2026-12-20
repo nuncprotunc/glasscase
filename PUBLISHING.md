@@ -206,6 +206,30 @@ Current: Going to a Tribunal Alpha 0.1, all-versions DOI 10.5281/zenodo.24929564
 - APA 7: Spudvilas-Powell, J. (2026). *Going to a tribunal: A LightKey legal pathway* (Alpha 0.1). Zenodo. https://doi.org/10.5281/zenodo.24929564
 - AGLC4: Jayden Spudvilas-Powell, *Going to a Tribunal: A LightKey Legal Pathway* (Guide, Alpha 0.1, Zenodo, 2026) <https://doi.org/10.5281/zenodo.24929564>.
 
+## After a Data Breach
+
+Not yet on Zenodo. Make a new upload with the fields below, then add its all-versions DOI to versions.json.
+
+**Zenodo (New upload)**
+
+- Title: After a Data Breach: A LightKey Legal Pathway
+- Version: Alpha 0.1
+- Publisher: Zenodo
+- Creator: Spudvilas-Powell, Jayden (ORCID 0009-0000-0945-0380)
+- Description, first paragraph: A plain-language pathway for people told their personal information was in a data breach: checking the notice is real, protecting each kind of information taken, banning a credit report, free help and the right to complain. Not legal advice. Live version: https://lightkey.org/pathways/after-a-data-breach/
+
+## Making a Privacy Complaint
+
+Not yet on Zenodo. Make a new upload with the fields below, then add its all-versions DOI to versions.json.
+
+**Zenodo (New upload)**
+
+- Title: Making a Privacy Complaint: A LightKey Legal Pathway
+- Version: Alpha 0.1
+- Publisher: Zenodo
+- Creator: Spudvilas-Powell, Jayden (ORCID 0009-0000-0945-0380)
+- Description, first paragraph: An interactive, plain-language pathway for complaining about how a business or government agency handled your personal information, for the federal Privacy Act and each state and territory: the organisation first, then the regulator, then a tribunal or court where one exists, with each time limit. Not legal advice. Live version: https://lightkey.org/pathways/making-a-privacy-complaint/
+
 ## Court Observation Tool
 
 Current: Court Observation Tool Version 1.1, all-versions DOI 10.5281/zenodo.18659536, first released 2026-02-16.
