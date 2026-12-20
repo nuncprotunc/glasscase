@@ -613,7 +613,8 @@ def build_pack(key, it, row, sites, ledger, dest, pt):
 
 
 def apply(reg, rows, sites, ledger, online, args, pt):
-    done = []
+    """Returns what changed for good (recorded in the ledger) and the packs built (rebuilt every run)."""
+    done, packs = [], []
     master = (ROOT / "versions.json").read_bytes()
     for name, base in sites.items():
         if name != "glasscase" and (base / "versions.json").read_bytes() != master:
@@ -631,14 +632,17 @@ def apply(reg, rows, sites, ledger, online, args, pt):
     for key, row in rows.items():
         if row.get("action") in ("first deposit", "new version") and row["files"]:
             folder, warnings = build_pack(key, reg["items"][key], row, sites, ledger, dest, pt)
-            done.append(f"Built the upload pack {folder} ({len(row['files'])} files).")
-            done += warnings
+            packs.append(f"{folder} ({len(row['files'])} files)")
+            packs += warnings
     # ledger: what Zenodo shows now
     for key, row in rows.items():
-        have = {d.get("record") for d in ledger.setdefault("deposits", {}).setdefault(key, [])}
+        have = {d.get("record") for d in ledger.setdefault("deposits", {}).setdefault(key, []) if not d.get("source")}
         for v in row.get("zenodo_all") or []:
             if v["record"] not in have:
-                ledger["deposits"][key].append({k: v[k] for k in ("version", "record", "doi", "published", "files")} | {"seen": TODAY})
+                # an entry made by hand for this version gives way to what Zenodo shows
+                ledger["deposits"][key] = [d for d in ledger["deposits"][key]
+                                           if not (d.get("source") and vnum(d["version"]) == vnum(v["version"]))]
+                ledger["deposits"][key].append({k: v[k] for k in ("version", "record", "published", "files")} | {"seen": TODAY})
                 done.append(f"Ledger: recorded {row['name']} {vnum(v['version'])} (Zenodo record {v['record']}).")
         if not ledger["deposits"][key]:
             del ledger["deposits"][key]
@@ -666,7 +670,7 @@ def apply(reg, rows, sites, ledger, online, args, pt):
         ledger.setdefault("runs", []).append({"date": TODAY, "online": bool(online), "done": done})
         LEDGER.parent.mkdir(exist_ok=True)
         LEDGER.write_text(json.dumps(ledger, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    return done
+    return done, packs
 
 
 def main():
@@ -696,18 +700,20 @@ def main():
     else:
         online = gather_online(reg, sites)
     rows, extra, site_checks = reconcile(reg, sites, ledger, online)
-    done = apply(reg, rows, sites, ledger, online, args, publish_text()) if args.apply else []
+    done, packs = apply(reg, rows, sites, ledger, online, args, publish_text()) if args.apply else ([], [])
     if done:   # what was just changed can change the picture
         rows, extra, site_checks = reconcile(reg, sites, load(LEDGER), online)
     text = report(reg, rows, extra, site_checks, online, problems, "apply" if args.apply else "dry run")
     if args.apply:
-        text += "\n## Done in this run\n\n" + ("\n".join(f"- {d}" for d in done) if done else "- Nothing needed changing.") + "\n"
+        text += "\n## Changed in this run\n\n" + ("\n".join(f"- {d}" for d in done) if done else "- Nothing needed changing.") + "\n"
+        if packs:
+            text += "\n## Upload packs (rebuilt every run)\n\n" + "\n".join(f"- {p}" for p in packs) + "\n"
     print(text)
     if args.report:
         Path(args.report).write_text(text, encoding="utf-8")
     if args.json:
         Path(args.json).write_text(json.dumps({"date": TODAY, "online": online, "rows": rows, "extra": extra,
-                                               "sites": site_checks, "done": done}, indent=1, default=str), encoding="utf-8")
+                                               "sites": site_checks, "done": done, "packs": packs}, indent=1, default=str), encoding="utf-8")
     bad = [n for n, c in site_checks.items() if not c["ok"] or not c["same_register"]]
     sys.exit(1 if bad else 0)
 
