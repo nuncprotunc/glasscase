@@ -1,0 +1,55 @@
+name: Reconcile publications (dry run)
+
+# Started by hand: Actions tab > Reconcile publications > Run workflow, or
+#   gh workflow run reconcile-publications.yml
+# It checks out the three sites, reads the public Zenodo, ORCID and DOI records, and reports what
+# is out of step with versions.json. It changes nothing, publishes nothing and holds no keys.
+# The report is the run's summary page. The log also prints what the public records returned, as
+# JSON that scripts/reconcile-publications.py --online-from can read on a computer with no network.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reconcile-publications
+  cancel-in-progress: true
+
+jobs:
+  reconcile:
+    name: Sites, Zenodo, ORCID and DOIs against versions.json
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: glasscase
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: nuncprotunc/lightkey
+          path: lightkey
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: nuncprotunc/jayspudvilas
+          path: jayspudvilas
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: pdftotext, for the version check of each PDF
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - name: Reconcile (dry run)
+        working-directory: glasscase
+        run: |
+          set +e
+          python3 scripts/reconcile-publications.py --dry-run --report "$RUNNER_TEMP/report.md" --json "$RUNNER_TEMP/reconciliation.json" > /dev/null
+          status=$?
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/report.md"
+          echo "::group::What the public records returned (JSON, for --online-from)"
+          python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print('RECONCILIATION-ONLINE ' + json.dumps({'online': d['online']}, separators=(',',':')))" "$RUNNER_TEMP/reconciliation.json"
+          echo "::endgroup::"
+          exit $status

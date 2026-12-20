@@ -26,6 +26,7 @@ Default rule for this repo: whenever a change is made, commit and push immediate
 - **Ask whether it still reads as one composition.** Is the main thing to do the most prominent? Is supplementary text set apart from it? Has anything been left stranded, squeezed or floating?
 - **Redesign when the content has outgrown the layout.** Do not append.
 - **Run the checks, then look again.** The checks find candidates. They do not judge whether a section looks composed: a person still looks.
+- **Punctuation after a no-wrap run goes inside it.** A phone number, or a link or phrase set not to wrap, keeps its comma or full stop with it: `<span class="nb"><a href="/corrections">All corrections</a>.</span>`. Left outside, the mark can start the next line, because the site lets a long word break anywhere. `node scripts/check-fit.js` fails on it.
 
 ## Consistency for new pages and elements
 
@@ -107,7 +108,28 @@ Do these in order, for every release (a corrections release such as Alpha 0.1.1 
 10. **Zenodo is not linked to GitHub.** Zenodo's GitHub link archives a whole repository as one record, and the GlassCase repo holds four works, so new versions are deposited by hand (step 8) from `PUBLISHING.md`.
 
     Publications loads further down the profile page, so open `linkedin.com/in/jayspudvilas/details/publications/` rather than reading the main profile. Turn **Notify network** off before saving an Experience edit.
-11. **Zenodo upload pack.** If Jay is uploading by hand, give him a zip with the files, each guide's CHANGES text and these steps.
+11. **Zenodo upload pack.** `python3 scripts/reconcile-publications.py --apply` builds it (see "Reconciling a release" below). If Jay is uploading by hand, give him a zip of the pack and these steps.
+
+### Reconciling a release: one command
+
+`scripts/reconcile-publications.py` works out everything that follows from `versions.json`, so no one has to remember where a work is mentioned. Run it before a release to see what is out of step, and after it to confirm nothing is. To have Claude do it: "Run the publication reconciliation workflow for this release."
+
+- **Dry run.** `python3 scripts/reconcile-publications.py --dry-run` changes nothing. It reports, for every work in `versions.json`:
+  - the version on the site, the latest version on Zenodo, and the next step (none, new version, first deposit);
+  - whether the site's files are byte for byte the files on Zenodo (it compares checksums and downloads nothing);
+  - whether the words on the work's pages changed after its version was set or deposited (from git);
+  - whether the all-versions DOI opens a Zenodo record;
+  - whether ORCID lists the work, with the right title and the all-versions DOI;
+  - whether each site passes `check-versions.py` and its live `versions.json` matches the master;
+  - which LinkedIn entries have not been checked since their title or description changed.
+- **It needs the internet** for Zenodo, ORCID, DOIs and the live sites. On GitHub: Actions > "Reconcile publications (dry run)" > Run workflow (or `gh workflow run reconcile-publications.yml` in the glasscase repo). The report is the run's summary page. Where there is no internet, add `--offline`, or `--online-from FILE` with the JSON a GitHub run printed.
+- **Apply.** `python3 scripts/reconcile-publications.py --apply` also copies `versions.json` to the other two sites, runs `publish-text.py --write` on all three, builds an upload pack for every work that needs a Zenodo deposit (in `../release-packs/`), and records what it saw and did in `release/ledger.json`. Commit the results on each site as usual. Running it twice changes nothing the second time.
+- **It never publishes.** It holds no passwords, keys or tokens. A Zenodo deposit, an ORCID edit and a LinkedIn edit are made in the browser, by Jay or with his approval, from the upload pack and `PUBLISHING.md`. A new DOI is permanent, so Jay approves every deposit before **Publish**.
+- **Upload packs.** A pack holds the files named the way the Zenodo record names them (`release/ledger.json`, "packs"), `README.txt` and `MANIFEST.txt` (checksums; not for upload). The README comes from `release/readme/<item>.txt`, and its "what changed" text from the section for that version in `release/changes/<item>.md`. Write that section before building the pack.
+- **A first deposit** has no DOI to print. On Zenodo, start the upload and reserve the DOI. Zenodo shows the version's DOI. The all-versions DOI ends in the draft's parent id: read it from the draft, do not guess it (signed in, `zenodo.org/api/records/<draft id>/draft` shows `"parent": {"id": …}`). Put the all-versions DOI in `versions.json`. Run `--apply`, rebuild that pathway's PDFs so they carry the DOI, run `--apply` again for the final pack, then upload and publish.
+- **Rulings.** When a page's words changed with no new version number, the report asks for a ruling. Read the changes. If they are presentation only, record it: `--apply --reviewed ITEM=presentation:"why"`. If they change what the work says, release a new version (the steps above).
+- **LinkedIn** has no public record to read. After checking an entry in the browser, record it with `--apply --linkedin-checked ITEM` (or `all`). The report then stays quiet until that work's title or description changes.
+- **Statuses in a report to Jay:** done, verified (the public record was read and matches), pending (waiting on a step named in the report), blocked (say by what), and unnecessary.
 
 ## Folding secondary material
 

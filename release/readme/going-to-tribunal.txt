@@ -1,0 +1,95 @@
+GOING TO A TRIBUNAL: A LIGHTKEY LEGAL PATHWAY
+{{label}}, as at {{date}}
+
+Author: Jayden Spudvilas-Powell (ORCID 0009-0000-0945-0380)
+Publisher: LightKey, a GlassCase(R) initiative
+Live version: https://lightkey.org/pathways/going-to-a-tribunal/
+Source code: https://github.com/nuncprotunc/lightkey (commit {{commit}})
+Related research: "When the Pathway Is the Barrier", LightKey position paper,
+https://doi.org/10.5281/zenodo.18814593
+Every LightKey pathway: https://lightkey.org/pathways/
+
+
+WHAT THIS IS
+
+A plain-language pathway showing how a case runs at each of the eight state
+and territory civil and administrative tribunals in Australia: VCAT, NCAT,
+QCAT, SAT, SACAT, TASCAT, ACAT and NTCAT. It goes from checking you can apply
+(and who pays costs), through applying, directions hearings, trying to agree
+and the final hearing (including decisions "on the papers"), to the decision,
+enforcing it, and what you can do if you disagree.
+
+This deposit holds the printable copies: one PDF for every state or
+territory and every kind of case the page offers (8 x 7 = {{count}} files).
+Each holds the steps for that tribunal, the help for a missed time limit and
+the tribunal's contact details. The live page also has "What can I apply
+for?", "Going to a hearing" (including whether you can have a lawyer) and the
+full list of sources for every tribunal. The PDFs are printed from the live
+page by the site's own build, which checks every copy against its print
+rules. The live page is the interactive version.
+
+General information, not legal advice. The pathway was checked from 1 to
+7 December 2026 against each tribunal's own website and the Act that sets it
+up. Rules, fees and contacts change, so check the tribunal's website and
+follow your notice.
+
+
+WHAT CHANGED IN {{LABEL}}
+
+{{changes}}
+
+Corrections are listed at https://lightkey.org/corrections/
+
+
+FILES
+
+<state>-<case>.pdf
+
+  state  tribunal
+  vic    VCAT, Victoria
+  nsw    NCAT, New South Wales
+  qld    QCAT, Queensland
+  wa     SAT, Western Australia
+  sa     SACAT, South Australia
+  tas    TASCAT, Tasmania
+  act    ACAT, Australian Capital Territory
+  nt     NTCAT, Northern Territory
+
+  case            kind of case
+  general         General pathway
+  renting         With notes for renting
+  money           With notes for money or goods
+  guardianship    With notes for adult guardianship
+  government      With notes for a government decision
+  privacy         With notes for a privacy complaint
+  discrimination  With notes for discrimination
+
+Some choices open with a note that the case starts somewhere else, such as a
+court, a commissioner or a dispute resolution service. Where a kind of case
+does not go to that tribunal at all, the tribunal's steps are left out and
+the PDF says where the case goes instead: tas-renting, act-privacy,
+sa-privacy and tas-privacy.
+
+Every PDF is A4, tagged for screen readers, marked as English, set in text of
+8 point or larger, and checked for AAA contrast (7:1, or 4.5:1 for large
+text). 51 files are two pages. The four named above are one page, and
+vic-privacy is three.
+
+
+LICENCE
+
+The written content is (c) 2026 Jayden Spudvilas-Powell, licensed under
+Creative Commons Attribution 4.0 International (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+Credit LightKey (Jayden Spudvilas-Powell), link to the page you used and say
+if you made changes. The licence does not cover the LightKey and GlassCase(R)
+names and logos, the site design, or laws and other material quoted from
+their owners, which stay under their owners' terms.
+
+
+HOW TO CITE
+
+{{aglc}}
+
+{{apa}}

@@ -1,0 +1,82 @@
+CHALLENGING AN FOI DECISION: A LIGHTKEY LEGAL PATHWAY
+{{label}}, as at {{date}}
+
+Author: Jayden Spudvilas-Powell (ORCID 0009-0000-0945-0380)
+Publisher: LightKey, a GlassCase(R) initiative
+Live version: https://lightkey.org/pathways/challenging-an-foi-decision/
+Source code: https://github.com/nuncprotunc/lightkey (commit {{commit}})
+Related research: "When the Pathway Is the Barrier", LightKey position paper,
+https://doi.org/10.5281/zenodo.18814593
+Companion pathway: "Making an FOI Request", LightKey,
+https://doi.org/10.5281/zenodo.20302674
+Every LightKey pathway: https://lightkey.org/pathways/
+
+
+WHAT THIS IS
+
+A plain-language pathway for having a freedom of information (FOI) decision
+looked at again, for each of Australia's nine governments: the Commonwealth,
+the six states and the two territories. It covers decisions that refuse or
+partly refuse access, and requests with no decision in time. It goes from
+reading the decision and its deadlines, through internal review and review
+by an information commissioner or ombudsman, to the outcome and any tribunal
+or court that comes next.
+
+This deposit holds the printable copies: one PDF for each government
+({{count}} files). Each holds the seven steps for that government, what to do
+if no decision has arrived, and the reviewer's phone number. The live page
+also has the difference between a review and a complaint, full contact
+details for every reviewer and the list of sources. The PDFs are printed from
+the live page by the site's own build, which checks every copy against its
+print rules.
+
+General information, not legal advice. The pathway was checked on
+8 December 2026 against each reviewer's website and the Act on the official
+legislation website. Review deadlines are short and strict, so check what
+starts yours and follow your decision letter.
+
+
+WHAT CHANGED IN {{LABEL}}
+
+{{changes}}
+
+Corrections are listed at https://lightkey.org/corrections/
+
+
+FILES
+
+<government>.pdf
+
+  file  government                    reviewer
+  cth   Commonwealth                  OAIC
+  vic   Victoria                      OVIC
+  nsw   New South Wales               IPC
+  qld   Queensland                    OIC
+  wa    Western Australia             OIC WA
+  sa    South Australia               Ombudsman SA
+  tas   Tasmania                      Ombudsman Tasmania
+  act   Australian Capital Territory  ACT Ombudsman
+  nt    Northern Territory            Information Commissioner NT
+
+Every PDF is two A4 pages, tagged for screen readers, marked as English, set
+in text of 8 point or larger, and checked for AAA contrast (7:1, or 4.5:1 for
+large text).
+
+
+LICENCE
+
+The written content is (c) 2026 Jayden Spudvilas-Powell, licensed under
+Creative Commons Attribution 4.0 International (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+Credit LightKey (Jayden Spudvilas-Powell), link to the page you used and say
+if you made changes. The licence does not cover the LightKey and GlassCase(R)
+names and logos, the site design, or laws and other material quoted from
+their owners, which stay under their owners' terms.
+
+
+HOW TO CITE
+
+{{aglc}}
+
+{{apa}}
