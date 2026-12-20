@@ -1,5 +1,5 @@
 {
-  "about": "Release history for the works in versions.json, kept by scripts/reconcile-publications.py. deposits: each Zenodo version the script has seen on the public record. reviews: rulings that changes to a work's text need no new version. linkedin: when a LinkedIn entry was last checked by hand. packs: how upload files are named when the Zenodo record does not use the site's file names. runs: what each --apply run changed. No passwords, keys or tokens belong in this file.",
+  "about": "Release history for the works in versions.json, kept by scripts/reconcile-publications.py. deposits: each Zenodo version the script has seen on the public record, by record number (a version's DOI is 10.5281/zenodo. followed by that number), plus any entered by hand, which say so in \"source\". reviews: rulings that changes to a work's text need no new version. linkedin: when a LinkedIn entry was last checked by hand. packs: how upload files are named when the Zenodo record does not use the site's file names. runs: what each --apply run changed. No passwords, keys or tokens belong in this file.",
   "packs": {
     "foi-request": {
       "rename": "LightKey_FOI_Pathway_Alpha_{version}_{STEM}.pdf"
@@ -8,7 +8,32 @@
       "rename": "LightKey_After_a_Data_Breach_Alpha_{version}.pdf"
     }
   },
-  "deposits": {},
+  "deposits": {
+    "foi-request": [
+      {
+        "version": "0.2.1",
+        "record": "24967440",
+        "published": "2026-12-08",
+        "source": "lightkey.org/corrections names this record for this version (8 December 2026). Entered by hand, not read from Zenodo by this script."
+      }
+    ],
+    "challenging-foi": [
+      {
+        "version": "0.1.1",
+        "record": "24967371",
+        "published": "2026-12-08",
+        "source": "lightkey.org/corrections names this record for this version (8 December 2026). Entered by hand, not read from Zenodo by this script."
+      }
+    ],
+    "going-to-tribunal": [
+      {
+        "version": "0.1",
+        "record": "",
+        "published": "2026-12-07",
+        "source": "First deposit, from the upload pack of 7 December 2026. Its record number is not on file. Entered by hand, not read from Zenodo by this script."
+      }
+    ]
+  },
   "reviews": {},
   "linkedin": {},
   "runs": []
