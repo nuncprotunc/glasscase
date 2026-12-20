@@ -11,6 +11,8 @@ wrangler.jsonc
 requirements.txt
 *.py
 scripts/
+# Release ledger, README templates and change notes for Zenodo deposits
+release/
 src/
 vendor/babel-*
 node_modules/

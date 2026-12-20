@@ -1,0 +1,87 @@
+MAKING A PRIVACY COMPLAINT: A LIGHTKEY LEGAL PATHWAY
+{{label}}, as at {{date}}
+
+Author: Jayden Spudvilas-Powell (ORCID 0009-0000-0945-0380)
+Publisher: LightKey, a GlassCase(R) initiative
+Live version: https://lightkey.org/pathways/making-a-privacy-complaint/
+Source code: https://github.com/nuncprotunc/lightkey (commit {{commit}})
+Related research: "When the Pathway Is the Barrier", LightKey position paper,
+https://doi.org/10.5281/zenodo.18814593
+Companion pathway: "After a Data Breach", LightKey,
+https://lightkey.org/pathways/after-a-data-breach/
+Every LightKey pathway: https://lightkey.org/pathways/
+
+
+WHAT THIS IS
+
+A plain-language pathway for complaining about how a business or government
+agency handled your personal information. It covers the federal Privacy Act,
+which applies to most businesses and to Australian Government agencies, and
+the privacy rules for government agencies in each state and territory. It
+goes from working out who handled the information, through complaining to
+them first and the time limit that follows, to the regulator, the outcome and
+any tribunal or court that comes next.
+
+This deposit holds the printable copies: one PDF for the federal pathway and
+one for each state and territory ({{count}} files). Each holds the seven steps
+for that government's agencies, the first time limit and the regulator's
+contact details. The live page also has the questions that tell you which
+pathway is yours, full contact details for every regulator and the list of
+sources. The PDFs are printed from the live page by the site's own build,
+which checks every copy against its print rules. The live page is the
+interactive version.
+
+General information, not legal advice. The pathway was checked on
+20 December 2026 against each regulator's website and the law on the official
+legislation website. Some time limits are short, so check yours.
+
+
+WHAT CHANGED IN {{LABEL}}
+
+{{changes}}
+
+Corrections are listed at https://lightkey.org/corrections/
+
+
+FILES
+
+<government>.pdf
+
+  file  who it covers                    regulator
+  cth   Businesses and federal agencies  Office of the Australian Information
+                                         Commissioner
+  vic   Victoria                         Office of the Victorian Information
+                                         Commissioner
+  nsw   New South Wales                  Information and Privacy Commission NSW
+  qld   Queensland                       Office of the Information Commissioner
+                                         Queensland
+  wa    Western Australia                Office of the Information Commissioner
+                                         (WA)
+  sa    South Australia                  Privacy Committee of South Australia
+  tas   Tasmania                         Ombudsman Tasmania
+  act   Australian Capital Territory     ACT Human Rights Commission
+  nt    Northern Territory               Office of the Information Commissioner
+                                         NT
+
+Every PDF is A4, tagged for screen readers, marked as English, set in text of
+8 point or larger, and checked for AAA contrast (7:1, or 4.5:1 for large
+text). Eight files are two pages; sa is one page.
+
+
+LICENCE
+
+The written content is (c) 2026 Jayden Spudvilas-Powell, licensed under
+Creative Commons Attribution 4.0 International (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+Credit LightKey (Jayden Spudvilas-Powell), link to the page you used and say
+if you made changes. The licence does not cover the LightKey and GlassCase(R)
+names and logos, the site design, or laws and other material quoted from
+their owners, which stay under their owners' terms.
+
+
+HOW TO CITE
+
+{{aglc}}
+
+{{apa}}

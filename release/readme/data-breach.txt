@@ -1,0 +1,68 @@
+AFTER A DATA BREACH: A LIGHTKEY LEGAL PATHWAY
+{{label}}, as at {{date}}
+
+Author: Jayden Spudvilas-Powell (ORCID 0009-0000-0945-0380)
+Publisher: LightKey, a GlassCase(R) initiative
+Live version: https://lightkey.org/pathways/after-a-data-breach/
+Source code: https://github.com/nuncprotunc/lightkey (commit {{commit}})
+Related research: "When the Pathway Is the Barrier", LightKey position paper,
+https://doi.org/10.5281/zenodo.18814593
+Companion pathway: "Making a Privacy Complaint", LightKey,
+https://lightkey.org/pathways/making-a-privacy-complaint/
+Every LightKey pathway: https://lightkey.org/pathways/
+
+
+WHAT THIS IS
+
+A plain-language pathway for people in Australia who have been told their
+personal information was in a data breach. It goes from checking the notice
+is real and reading what it says, through protecting each kind of information
+involved (passwords, bank details, a driver licence, Medicare, a passport, a
+tax file number, health information), banning a credit report, free help and
+watching for scams, to asking the organisation questions or complaining.
+
+This deposit holds the printable copy: one PDF (three A4 pages) with the
+seven steps, how to look after yourself, who can help and where to complain.
+The steps are the same across Australia, so there is one copy, not one for
+each state. The live page also has the list of sources. The PDF is printed
+from the live page by the site's own build, which checks it against its print
+rules.
+
+General information, not legal advice. The pathway was checked on
+20 December 2026 against each service's website. Advice and services change,
+so check the official site before you act.
+
+
+WHAT CHANGED IN {{LABEL}}
+
+{{changes}}
+
+Corrections are listed at https://lightkey.org/corrections/
+
+
+FILES
+
+LightKey_After_a_Data_Breach_Alpha_<version>.pdf
+
+The PDF is A4, tagged for screen readers, marked as English, set in text of
+8 point or larger, and checked for AAA contrast (7:1, or 4.5:1 for large
+text).
+
+
+LICENCE
+
+The written content is (c) 2026 Jayden Spudvilas-Powell, licensed under
+Creative Commons Attribution 4.0 International (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+Credit LightKey (Jayden Spudvilas-Powell), link to the page you used and say
+if you made changes. The licence does not cover the LightKey and GlassCase(R)
+names and logos, the site design, or laws and other material quoted from
+their owners, which stay under their owners' terms.
+
+
+HOW TO CITE
+
+{{aglc}}
+
+{{apa}}

@@ -1,0 +1,15 @@
+{
+  "about": "Release history for the works in versions.json, kept by scripts/reconcile-publications.py. deposits: each Zenodo version the script has seen on the public record. reviews: rulings that changes to a work's text need no new version. linkedin: when a LinkedIn entry was last checked by hand. packs: how upload files are named when the Zenodo record does not use the site's file names. runs: what each --apply run changed. No passwords, keys or tokens belong in this file.",
+  "packs": {
+    "foi-request": {
+      "rename": "LightKey_FOI_Pathway_Alpha_{version}_{STEM}.pdf"
+    },
+    "data-breach": {
+      "rename": "LightKey_After_a_Data_Breach_Alpha_{version}.pdf"
+    }
+  },
+  "deposits": {},
+  "reviews": {},
+  "linkedin": {},
+  "runs": []
+}
