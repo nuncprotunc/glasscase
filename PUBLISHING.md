@@ -133,12 +133,12 @@ Current: When the Pathway Is the Barrier Version 1.2, all-versions DOI 10.5281/z
 
 ## Making an FOI Request
 
-Current: Making an FOI Request Alpha 0.2.1, all-versions DOI 10.5281/zenodo.20302674, first released 2026-05-20.
+Current: Making an FOI Request Alpha 0.2.2, all-versions DOI 10.5281/zenodo.20302674, first released 2026-05-20.
 
 **Zenodo (New version)**
 
 - Title: Making an FOI Request: A LightKey Legal Pathway
-- Version: Alpha 0.2.1
+- Version: Alpha 0.2.2
 - Publisher: Zenodo
 - Creator: Spudvilas-Powell, Jayden (ORCID 0009-0000-0945-0380)
 - Description, first paragraph: An interactive, plain-language pathway for making a freedom of information request to any of Australia’s nine governments, with the law, fee, time limit and where to get help for each. Not legal advice. Live version: https://lightkey.org/pathways/making-an-foi-request/
@@ -153,17 +153,17 @@ Current: Making an FOI Request Alpha 0.2.1, all-versions DOI 10.5281/zenodo.2030
 
 **Citations**
 
-- APA 7: Spudvilas-Powell, J. (2026). *Making an FOI request: A LightKey legal pathway* (Alpha 0.2.1). Zenodo. https://doi.org/10.5281/zenodo.20302674
-- AGLC4: Jayden Spudvilas-Powell, *Making an FOI Request: A LightKey Legal Pathway* (Guide, Alpha 0.2.1, Zenodo, 2026) <https://doi.org/10.5281/zenodo.20302674>.
+- APA 7: Spudvilas-Powell, J. (2026). *Making an FOI request: A LightKey legal pathway* (Alpha 0.2.2). Zenodo. https://doi.org/10.5281/zenodo.20302674
+- AGLC4: Jayden Spudvilas-Powell, *Making an FOI Request: A LightKey Legal Pathway* (Guide, Alpha 0.2.2, Zenodo, 2026) <https://doi.org/10.5281/zenodo.20302674>.
 
 ## Challenging an FOI Decision
 
-Current: Challenging an FOI Decision Alpha 0.1.1, all-versions DOI 10.5281/zenodo.24931008, first released 2026-12-07.
+Current: Challenging an FOI Decision Alpha 0.1.2, all-versions DOI 10.5281/zenodo.24931008, first released 2026-12-07.
 
 **Zenodo (New version)**
 
 - Title: Challenging an FOI Decision: A LightKey Legal Pathway
-- Version: Alpha 0.1.1
+- Version: Alpha 0.1.2
 - Publisher: Zenodo
 - Creator: Spudvilas-Powell, Jayden (ORCID 0009-0000-0945-0380)
 - Description, first paragraph: An interactive, plain-language pathway for having a freedom of information decision looked at again, for each of Australia’s nine governments: internal review, then an information commissioner or ombudsman, then a tribunal or court, with each deadline. Not legal advice. Live version: https://lightkey.org/pathways/challenging-an-foi-decision/
@@ -178,17 +178,17 @@ Current: Challenging an FOI Decision Alpha 0.1.1, all-versions DOI 10.5281/zenod
 
 **Citations**
 
-- APA 7: Spudvilas-Powell, J. (2026). *Challenging an FOI decision: A LightKey legal pathway* (Alpha 0.1.1). Zenodo. https://doi.org/10.5281/zenodo.24931008
-- AGLC4: Jayden Spudvilas-Powell, *Challenging an FOI Decision: A LightKey Legal Pathway* (Guide, Alpha 0.1.1, Zenodo, 2026) <https://doi.org/10.5281/zenodo.24931008>.
+- APA 7: Spudvilas-Powell, J. (2026). *Challenging an FOI decision: A LightKey legal pathway* (Alpha 0.1.2). Zenodo. https://doi.org/10.5281/zenodo.24931008
+- AGLC4: Jayden Spudvilas-Powell, *Challenging an FOI Decision: A LightKey Legal Pathway* (Guide, Alpha 0.1.2, Zenodo, 2026) <https://doi.org/10.5281/zenodo.24931008>.
 
 ## Going to a Tribunal
 
-Current: Going to a Tribunal Alpha 0.1, all-versions DOI 10.5281/zenodo.24929564, first released 2026-12-07.
+Current: Going to a Tribunal Alpha 0.2, all-versions DOI 10.5281/zenodo.24929564, first released 2026-12-07.
 
 **Zenodo (New version)**
 
 - Title: Going to a Tribunal: A LightKey Legal Pathway
-- Version: Alpha 0.1
+- Version: Alpha 0.2
 - Publisher: Zenodo
 - Creator: Spudvilas-Powell, Jayden (ORCID 0009-0000-0945-0380)
 - Description, first paragraph: An interactive, plain-language pathway through a case at each of Australia’s eight state and territory civil and administrative tribunals, from checking you can apply to the decision, enforcing it and what comes next. Not legal advice. Live version: https://lightkey.org/pathways/going-to-a-tribunal/
@@ -203,8 +203,32 @@ Current: Going to a Tribunal Alpha 0.1, all-versions DOI 10.5281/zenodo.24929564
 
 **Citations**
 
-- APA 7: Spudvilas-Powell, J. (2026). *Going to a tribunal: A LightKey legal pathway* (Alpha 0.1). Zenodo. https://doi.org/10.5281/zenodo.24929564
-- AGLC4: Jayden Spudvilas-Powell, *Going to a Tribunal: A LightKey Legal Pathway* (Guide, Alpha 0.1, Zenodo, 2026) <https://doi.org/10.5281/zenodo.24929564>.
+- APA 7: Spudvilas-Powell, J. (2026). *Going to a tribunal: A LightKey legal pathway* (Alpha 0.2). Zenodo. https://doi.org/10.5281/zenodo.24929564
+- AGLC4: Jayden Spudvilas-Powell, *Going to a Tribunal: A LightKey Legal Pathway* (Guide, Alpha 0.2, Zenodo, 2026) <https://doi.org/10.5281/zenodo.24929564>.
+
+## After a Data Breach
+
+Not yet on Zenodo. Make a new upload with the fields below, then add its all-versions DOI to versions.json.
+
+**Zenodo (New upload)**
+
+- Title: After a Data Breach: A LightKey Legal Pathway
+- Version: Alpha 0.1
+- Publisher: Zenodo
+- Creator: Spudvilas-Powell, Jayden (ORCID 0009-0000-0945-0380)
+- Description, first paragraph: A plain-language pathway for people told their personal information was in a data breach: checking the notice is real, protecting each kind of information taken, banning a credit report, free help and the right to complain. Not legal advice. Live version: https://lightkey.org/pathways/after-a-data-breach/
+
+## Making a Privacy Complaint
+
+Not yet on Zenodo. Make a new upload with the fields below, then add its all-versions DOI to versions.json.
+
+**Zenodo (New upload)**
+
+- Title: Making a Privacy Complaint: A LightKey Legal Pathway
+- Version: Alpha 0.1
+- Publisher: Zenodo
+- Creator: Spudvilas-Powell, Jayden (ORCID 0009-0000-0945-0380)
+- Description, first paragraph: An interactive, plain-language pathway for complaining about how a business or government agency handled your personal information, for the federal Privacy Act and each state and territory: the organisation first, then the regulator, then a tribunal or court where one exists, with each time limit. Not legal advice. Live version: https://lightkey.org/pathways/making-a-privacy-complaint/
 
 ## Court Observation Tool
 
