@@ -438,13 +438,13 @@ def reconcile(reg, sites, ledger, online):
         if t["state"] == "changed":
             where = f"since {t['since_date']} (commit {t['since']})"
             if row.get("action") in ("new version", "first deposit"):
-                row["notes"].append(f"Page text changed {where}: {t['added']} lines added, {t['removed']} removed. "
+                row["notes"].append(f"Page text changed {where}: {t['added']} added, {t['removed']} removed (lines). "
                                     "That version is not on Zenodo yet, so the deposit will carry the current text.")
             elif row.get("action") == "not checked":
-                row["notes"].append(f"Page text changed {where}: {t['added']} lines added, {t['removed']} removed. "
+                row["notes"].append(f"Page text changed {where}: {t['added']} added, {t['removed']} removed (lines). "
                                     "Whether that needs a new version depends on what Zenodo holds, which was not checked.")
             else:
-                row["ask"].append(f"Page text changed {where} with no new version number: {t['added']} lines added, {t['removed']} removed. "
+                row["ask"].append(f"Page text changed {where} with no new version number: {t['added']} added, {t['removed']} removed (lines). "
                                   "Read the changes and record a ruling with --reviewed, or release a new version.")
 
         # DOI resolves
@@ -458,22 +458,25 @@ def reconcile(reg, sites, ledger, online):
                 row["doi_ok"] = None
 
         # where it is cited on the sites
-        needle = (it.get("doi") or it["url"]).lower()
+        needles = [x.lower() for x in (it.get("doi"), it["url"]) if x]
         cited = {}
         for name, base in sites.items():
             n = 0
             for p in base.rglob("*.html"):
                 if {"node_modules", "vendor", ".git", "templates"} & set(p.relative_to(base).parts):
                     continue
-                if needle in p.read_text(encoding="utf-8", errors="ignore").lower():
+                page = p.read_text(encoding="utf-8", errors="ignore").lower()
+                if any(x in page for x in needles):
                     n += 1
             cited[name] = n
         row["cited"] = cited
         if "jayspudvilas" in sites:
             for page in ("cv/index.html", "work/index.html"):
                 f = sites["jayspudvilas"] / page
-                if f.is_file() and needle not in f.read_text(encoding="utf-8", errors="ignore").lower():
-                    row["notes"].append(f"Not on jayspudvilas.com/{page.split('/')[0]}/.")
+                if f.is_file() and not any(x in f.read_text(encoding="utf-8", errors="ignore").lower() for x in needles):
+                    row["notes"].append(f"Not named on jayspudvilas.com/{page.split('/')[0]}/ (by DOI or address).")
+                elif f.is_file() and it.get("doi") and needles[0] not in f.read_text(encoding="utf-8", errors="ignore").lower() and page.startswith("work"):
+                    row["todo"].append("The Work page on jayspudvilas.com lists this work without its DOI. Add the DOI link.")
 
         # LinkedIn: entries hold a title and a description only
         mark = hashlib.sha256((it["title"] + "\n" + it["summary"]).encode()).hexdigest()[:16]
