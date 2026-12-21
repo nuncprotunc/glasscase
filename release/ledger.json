@@ -15,6 +15,12 @@
         "record": "24967440",
         "published": "2026-12-08",
         "source": "lightkey.org/corrections names this record for this version (8 December 2026). Entered by hand, not read from Zenodo by this script."
+      },
+      {
+        "version": "0.2.2",
+        "record": "25470214",
+        "published": "2026-12-21",
+        "source": "Read from the public Zenodo record on 21 December 2026 (9 files, all-versions record 20302674). Entered by hand, not read from Zenodo by this script."
       }
     ],
     "challenging-foi": [
@@ -23,6 +29,12 @@
         "record": "24967371",
         "published": "2026-12-08",
         "source": "lightkey.org/corrections names this record for this version (8 December 2026). Entered by hand, not read from Zenodo by this script."
+      },
+      {
+        "version": "0.1.2",
+        "record": "25470818",
+        "published": "2026-12-21",
+        "source": "Read from the public Zenodo record on 21 December 2026 (10 files, all-versions record 24931008). Entered by hand, not read from Zenodo by this script."
       }
     ],
     "going-to-tribunal": [
@@ -31,6 +43,36 @@
         "record": "24929565",
         "published": "2026-12-07",
         "source": "First deposit, from the upload pack of 7 December 2026. Record number read from the public Zenodo record on 21 December 2026 (49 files, all-versions record 24929564)."
+      },
+      {
+        "version": "0.2",
+        "record": "25470819",
+        "published": "2026-12-21",
+        "source": "Read from the public Zenodo record on 21 December 2026 (57 files, all-versions record 24929564). Entered by hand, not read from Zenodo by this script."
+      }
+    ],
+    "data-breach": [
+      {
+        "version": "0.1",
+        "record": "25470806",
+        "published": "2026-12-21",
+        "source": "Read from the public Zenodo record on 21 December 2026 (2 files, all-versions record 25470805). Entered by hand, not read from Zenodo by this script."
+      }
+    ],
+    "privacy-complaint": [
+      {
+        "version": "0.1",
+        "record": "25470810",
+        "published": "2026-12-21",
+        "source": "Read from the public Zenodo record on 21 December 2026 (10 files, all-versions record 25470809). Entered by hand, not read from Zenodo by this script."
+      }
+    ],
+    "glasscase-position-paper": [
+      {
+        "version": "1.3",
+        "record": "25473861",
+        "published": "2026-12-21",
+        "source": "Read from the public Zenodo record on 21 December 2026 (2 files, all-versions record 18814498). Entered by hand, not read from Zenodo by this script."
       }
     ]
   },
@@ -47,19 +89,5 @@
         "Rewrote generated citations and version labels on jayspudvilas."
       ]
     }
-  ],
-  "reserved": {
-    "data-breach": {
-      "draft": "25470806",
-      "version_doi": "10.5281/zenodo.25470806",
-      "all_versions_doi": "10.5281/zenodo.25470805",
-      "date": "2026-12-21"
-    },
-    "privacy-complaint": {
-      "draft": "25470810",
-      "version_doi": "10.5281/zenodo.25470810",
-      "all_versions_doi": "10.5281/zenodo.25470809",
-      "date": "2026-12-21"
-    }
-  }
+  ]
 }
