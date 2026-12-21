@@ -368,10 +368,13 @@ else document.addEventListener('DOMContentLoaded', injectComponents);
     var links = box.querySelectorAll('.law-watch__s');
     for (var i = 0; i < links.length; i++) {
       var a = links[i];
-      if (days > 7 && /law-watch--ok/.test(a.className)) {
-        a.className = a.className.replace('law-watch--ok', 'law-watch--unconfirmed');
-        a.lastChild.nodeValue = 'We could not confirm the law this week';
+      if (/law-watch--red/.test(a.className)) continue;
+      if (days > 7) {
+        a.className = a.className.replace(/law-watch--[a-z]+/, 'law-watch--unconfirmed');
+        a.lastChild.nodeValue = 'We could not confirm the law: the daily watch last ran ' + when;
+        continue;
       }
+      if (/law-watch--unconfirmed/.test(a.className)) continue;
       var w = a.querySelector('.law-watch__when') || a.appendChild(document.createElement('span'));
       w.className = 'law-watch__when';
       w.textContent = ', watched ' + when;

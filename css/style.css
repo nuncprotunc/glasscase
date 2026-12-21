@@ -1492,6 +1492,7 @@ a[href^="tel:"], .nb { white-space: nowrap; }
 .law-watch__dot { display: inline-block; width: 10px; height: 10px; margin: 0 7px 0 4px; border-radius: 50%; background: var(--lw-ok); }
 :is(.law-watch--changed, .law-watch--due, .law-watch--unconfirmed) .law-watch__dot { background: var(--lw-amber); }
 .law-watch--red .law-watch__dot { background: var(--lw-red); }
+.law-watch--reviewed .law-watch__dot { background: var(--lw-ok); }
 .law-watch--red { font-weight: 600; }
 @media (prefers-reduced-motion: no-preference) {
   :is(.law-watch--changed, .law-watch--due, .law-watch--unconfirmed) .law-watch__dot { animation: lw-pulse 1.2s ease-out 2; --lw: var(--lw-amber); }

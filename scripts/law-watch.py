@@ -10,6 +10,8 @@ Each page that people use to act on the law shows, next to the date it was check
   amber   Due for a fresh check              the check is older than reread_after_days
   amber   We could not confirm the law       a register has not been read for a week, or this watch
                                              has not run for a week (the page works that out itself)
+  green   The law has changed since.         a newer version has been read and needs no change
+          Checked: no effect on this page    to the page ("reviews" in currency.json)
   red     Out of date in part                set by hand in currency.json ("issues") after a
                                              reading finds the page wrong, until the fix is live
 
@@ -263,13 +265,14 @@ def read_all(conf):
 TEXT = {
     'ok': 'No change to the law since',
     'changed': 'The law has changed since. We are checking this page',
+    'reviewed': 'The law has changed since. Checked: no effect on this page',
     'due': 'Due for a fresh check',
     'unconfirmed': 'We could not confirm the law this week',
     'red': 'Out of date in part',
 }
 
 
-def place_status(checked, laws, status, conf, issues):
+def place_status(checked, laws, status, conf, issues, reviewed=()):
     if issues:
         return 'red', issues[0]
     watched = [k for k, reg, u in laws if reg not in BY_HAND]
@@ -285,7 +288,10 @@ def place_status(checked, laws, status, conf, issues):
             worst = 'unconfirmed' if worst == 'ok' else worst
             continue
         if rec.get('since') and dt.date.fromisoformat(rec['since']) > checked:
-            worst = 'changed'
+            if (k, rec['since']) in reviewed:      # read since, and found to need no change
+                worst = 'reviewed' if worst == 'ok' else worst
+            else:
+                worst = 'changed'
     if worst == 'ok' and (read_at - checked).days > conf.get('reread_after_days', 183):
         worst = 'due'
     return worst, None
@@ -303,7 +309,8 @@ def render(rel, entry, conf, status):
             continue
         laws = places.get(place, []) + (allp if place != 'all' else [])
         issues = [i['says'] for i in conf.get('issues', []) if i['page'] == rel and i.get('place', 'all') in (place, 'all')]
-        st, note = place_status(checked, laws, status, conf, issues)
+        reviewed = {(r['law'], r['since']) for r in conf.get('reviews', []) if r['page'] == rel}
+        st, note = place_status(checked, laws, status, conf, issues, reviewed)
         if not st:
             continue
         ds = '' if place == 'all' else f' data-s="{place}"'
