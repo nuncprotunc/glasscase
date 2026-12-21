@@ -83,12 +83,12 @@ Current: Stress Mapper Version 0.2, all-versions DOI 10.5281/zenodo.18522838, fi
 
 ## Making Integrity Visible
 
-Current: Making Integrity Visible Version 1.2, all-versions DOI 10.5281/zenodo.18814498, first released 2026-02-28.
+Current: Making Integrity Visible Version 1.3, all-versions DOI 10.5281/zenodo.18814498, first released 2026-02-28.
 
 **Zenodo (New version)**
 
 - Title: Making Integrity Visible: A Position Paper from GlassCase®
-- Version: v1.2
+- Version: v1.3
 - Publisher: Zenodo
 - Creator: Spudvilas-Powell, Jayden (ORCID 0009-0000-0945-0380)
 - Description, first paragraph: A position paper arguing that compliance reporting is not the same as accountability, and that tools can make the architecture of Australian government decisions visible to the people they affect. Live version: https://glasscase.org/position/
@@ -103,8 +103,8 @@ Current: Making Integrity Visible Version 1.2, all-versions DOI 10.5281/zenodo.1
 
 **Citations**
 
-- APA 7: Spudvilas-Powell, J. (2026). *Making integrity visible: A position paper from GlassCase* (Version 1.2). Zenodo. https://doi.org/10.5281/zenodo.18814498
-- AGLC4: Jayden Spudvilas-Powell, *Making Integrity Visible: A Position Paper from GlassCase* (Position Paper, Version 1.2, Zenodo, 2026) <https://doi.org/10.5281/zenodo.18814498>.
+- APA 7: Spudvilas-Powell, J. (2026). *Making integrity visible: A position paper from GlassCase* (Version 1.3). Zenodo. https://doi.org/10.5281/zenodo.18814498
+- AGLC4: Jayden Spudvilas-Powell, *Making Integrity Visible: A Position Paper from GlassCase* (Position Paper, Version 1.3, Zenodo, 2026) <https://doi.org/10.5281/zenodo.18814498>.
 
 ## When the Pathway Is the Barrier
 
