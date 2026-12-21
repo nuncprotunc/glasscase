@@ -656,7 +656,9 @@ footer .site-footer__top .mark { width: 84px; height: 84px; }
   align-items: end;
   gap: 24px 64px;
 }
+/* The heading starts at the top of the row. If the text beside it is taller, the space falls under the heading, not above it. */
 .page-head h1 {
+  align-self: start;
   font-size: clamp(46px, 7.4vw, 108px);
   line-height: 0.9;
   letter-spacing: -0.04em;
