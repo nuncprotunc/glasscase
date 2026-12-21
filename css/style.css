@@ -964,6 +964,11 @@ footer .site-footer__top .mark { width: 84px; height: 84px; }
    one row per item under a heavy rule */
 .page-note { max-width: 78ch; font-size: 17px; color: var(--text-soft); }
 .index { margin-top: 26px; border-top: 3px solid var(--heavy); }
+/* A note that closes the list: clear of the last rule and, on wide screens, in the same
+   column as the descriptions above it, so it does not stop short under a full-width rule */
+.index + .page-note { margin-top: 30px; max-width: 70ch; }
+.page-note__keep { white-space: nowrap; }   /* a link label, and the full stop after it, stay on one line */
+@media (min-width: 761px) { .index + .page-note { margin-left: 320px; } }
 .page-head + .wrap > .index:first-child { margin-top: 0; }
 .index__item {
   display: grid;

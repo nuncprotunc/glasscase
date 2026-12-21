@@ -353,12 +353,11 @@
       };
 
       // A step with a section is a real link (keyboard and screen readers reach it).
-      // Its description shows on hover or keyboard focus, and is always in the
-      // link's text for screen readers.
+      // Its description is always shown. It used to appear on hover or focus, which made the
+      // box grow and pushed everything under it down, and never showed on a touch screen.
       // A plain function, not a component: React keeps the same <a> element
       // across re-renders, so keyboard focus stays on it when its description opens.
       const renderStep = (step, style = {}) => {
-        const active = activeStep === step.id;
         const inner = (
           <>
             <span style={{ display: 'block', fontWeight: 600, fontSize: '14px', marginBottom: '4px' }}>
@@ -371,16 +370,15 @@
             )}
             {step.description && (
               <span
-                className={active ? undefined : 'visually-hidden'}
-                style={active ? {
+                style={{
                   display: 'block',
-                  fontSize: '12px',
+                  fontSize: '13px',
                   marginTop: '8px',
                   padding: '8px',
                   background: palette.descBg,
                   borderRadius: '4px',
                   textAlign: 'left'
-                } : undefined}
+                }}
               >
                 {' '}{step.description}
               </span>

@@ -112,7 +112,7 @@
     if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
   })();
 </script>
-<link rel="stylesheet" href="/css/style.css?v=20261221-head1">
+<link rel="stylesheet" href="/css/style.css?v=20261221-note1">
 <link rel="stylesheet" href="/css/new-tab.css?v=3" media="screen">
     
     <style>
@@ -1100,6 +1100,17 @@
 [data-theme="light"] .matrix-container svg text[fill="#22c55e"] { fill: #166534; }
 :root:not([data-theme="light"]) .matrix-container svg text[fill="#3b82f6"] { fill: #93C5FD; }
 :root:not([data-theme="light"]) .matrix-container svg text[fill="#ef4444"] { fill: #FCA5A5; }
+/* The drawing fills its frame, so its labels are read at a comfortable size, and every label
+   sits at 7:1 or better on its own quadrant in both themes. */
+.matrix-container svg { width: 100%; max-width: 900px; height: auto; }
+:root:not([data-theme="light"]) .matrix-container svg text:is([fill="#3b82f6"], [fill="#60a5fa"], [fill="#93c5fd"]) { fill: #BFDBFE; }
+:root:not([data-theme="light"]) .matrix-container svg text:is([fill="#ef4444"], [fill="#f87171"], [fill="#fca5a5"]) { fill: #FECACA; }
+:root:not([data-theme="light"]) .matrix-container svg text:is([fill="#22c55e"], [fill="#4ade80"]) { fill: #86EFAC; }
+:root:not([data-theme="light"]) .matrix-container svg text:is([fill="#94a3b8"], [fill="#64748b"]) { fill: #CBD5E1; }
+[data-theme="light"] .matrix-container svg text:is([fill="#3b82f6"], [fill="#60a5fa"], [fill="#93c5fd"]) { fill: #1E3A8A; }
+[data-theme="light"] .matrix-container svg text:is([fill="#ef4444"], [fill="#f87171"], [fill="#fca5a5"]) { fill: #7F1D1D; }
+[data-theme="light"] .matrix-container svg text:is([fill="#22c55e"], [fill="#4ade80"], [fill="#86efac"]) { fill: #14532D; }
+[data-theme="light"] .matrix-container svg text:is([fill="#94a3b8"], [fill="#64748b"], [fill="#cbd5e1"]) { fill: #334155; }
 .matrix-text-version { margin-top: 1rem; }
 .matrix-text-version summary { cursor: pointer; font-weight: 700; padding: 0.6rem 0; }
 .matrix-text-version table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.9rem; }
@@ -1555,6 +1566,6 @@
         function togglePekoDetail(btn) { toggleSection(btn, 'pekoDetailContent', 'pekoToggleText'); }
     </script>
     <script src="/js/main.js?v=20261202-links1"></script>
-    <script src="/js/components.js?v=20261207-cmt"></script>
+    <script src="/js/components.js?v=20261221-nav1"></script>
 </body>
 </html>
