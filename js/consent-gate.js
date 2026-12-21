@@ -74,7 +74,11 @@
   }
 
 
-  function loadAll() { loadGA(); }
+  function loadAll() {
+    // The page-not-found page never loads analytics: a mistyped or old address can hold something private.
+    if (document.documentElement.hasAttribute('data-gc-no-analytics')) return;
+    loadGA();
+  }
 
   /* ── banner ── */
   /* Same pattern as jayspudvilas.com, in this site's colours: 44px pill

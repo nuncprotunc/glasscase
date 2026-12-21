@@ -3,7 +3,7 @@
 <head>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-90W3IipBZjtAlgP0yEiGKxdrkFfNlV4M62sldjNL0jI=' https://www.googletagmanager.com https://giscus.app; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'self' https://giscus.app; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script src="/js/consent-gate.js?v=20261207a" defer></script>
+<script src="/js/consent-gate.js?v=20261221-notfound" defer></script>
 <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>FOI Redaction Logic Visualiser | GlassCase</title>
@@ -31,7 +31,7 @@
   <meta name="twitter:image:alt" content="FOI Redaction Logic Visualiser | GlassCase" />
   <script>try{var d=document.documentElement;if(localStorage.getItem('glasscase-theme')==='light')d.setAttribute('data-theme','light');if(localStorage.getItem('glasscase-reading')==='relaxed')d.setAttribute('data-reading','relaxed')}catch(e){}</script>
 <link rel="stylesheet" href="/fonts/fonts.css?v=20261130b" />
-<link rel="stylesheet" href="/css/style.css?v=20261221-top" />
+<link rel="stylesheet" href="/css/style.css?v=20261221-seo" />
 <link rel="stylesheet" href="/css/new-tab.css?v=3" media="screen">
 
   <script type="application/ld+json">
@@ -51,9 +51,7 @@
       "sameAs": [
         "https://linkedin.com/in/jayspudvilas",
         "https://orcid.org/0009-0000-0945-0380",
-        "https://github.com/nuncprotunc",
-        "https://substack.com/@glasscase",
-        "https://glasscase.substack.com/"
+        "https://github.com/nuncprotunc"
       ]
     },
     "publisher": {
@@ -81,11 +79,27 @@
     /* Each step box is a link to its section: show where keyboard focus is */
     .step-link:focus-visible { outline: 3px solid #F4C430; outline-offset: 3px; }
     [data-theme="light"] .step-link:focus-visible { outline-color: #1A1F2E; }
+    /* What the page says before the map loads, and when scripts are off. It keeps its own ground
+       so it reads the same on its own page and inside the Taxonomy page's frame. */
+    .viz-fallback { max-width: 44rem; margin: 0 auto; padding: 1.5rem 1.25rem 2rem; background: #FFFFFF; color: #111827; font: 1rem/1.6 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .viz-fallback h1 { margin: 0.5rem 0 0.75rem; font-size: 1.75rem; line-height: 1.2; }
+    .viz-fallback p { margin: 0 0 0.75rem; }
+    .viz-fallback a { color: #0A4A75; text-decoration: underline; text-underline-offset: 3px; }
   </style>
 </head>
 <body>
 
-  <main id="root"></main>
+  <main id="root">
+    <div class="viz-fallback">
+      <p><a href="/">GlassCase</a> / <a href="/tools">Tools</a> / <a href="/redaction-taxonomy">Redaction Taxonomy</a></p>
+      <h1>FOI Redaction Logic Visualiser</h1>
+      <p>An interactive map of the steps a decision-maker works through before redacting a document under the Commonwealth <i>Freedom of Information Act 1982</i>: the exemption tests, the public interest test for conditional exemptions, and the outcomes that follow.</p>
+      <p><strong>Covers:</strong> the Commonwealth Act only. State and territory FOI laws use different tests.</p>
+      <p><strong>Limits:</strong> the map shows the steps the Act sets out. It does not show whether a particular redaction was lawful, and it is not legal advice.</p>
+      <p>The visualiser is part of the <a href="/redaction-taxonomy">GlassCase Redaction Taxonomy</a>, which sets out the same provisions in words and gives the version, DOI and citation.</p>
+      <noscript><p>The map needs JavaScript. With JavaScript off, use the <a href="/redaction-taxonomy">Redaction Taxonomy</a>.</p></noscript>
+    </div>
+  </main>
 
   <script src="/vendor/react-18.3.1.min.js"></script>
   <script src="/vendor/react-dom-18.3.1.min.js"></script>

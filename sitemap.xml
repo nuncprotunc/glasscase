@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://glasscase.org/findings</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -50,13 +50,13 @@
   </url>
   <url>
     <loc>https://glasscase.org/articles/admin-decisions-fail</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://glasscase.org/articles/redactions-chaotic</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -86,43 +86,43 @@
   </url>
   <url>
     <loc>https://glasscase.org/commentary</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://glasscase.org/commentary/edition-1-deemed-refusals</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://glasscase.org/commentary/edition-2-reasons-decisions</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://glasscase.org/commentary/edition-3-when-review-cant-reach</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://glasscase.org/commentary/edition-4-design-missing-layer</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://glasscase.org/commentary/edition-5-record-vs-decision</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://glasscase.org/articles/stress-mapper-diagnostic</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -133,15 +133,21 @@
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://glasscase.org/position/GlassCase_Position_Paper_Dark.pdf</loc>
+    <loc>https://glasscase.org/position/GlassCase_Position_Paper_Light.pdf</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://glasscase.org/position/GlassCase_Position_Paper_Light.pdf</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://glasscase.org/ned-act-2020-review-submission-1.pdf</loc>
+    <lastmod>2026-03-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://glasscase.org/foi-amendment-bill-2025-submission-38.pdf</loc>
+    <lastmod>2025-12-31</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
   </url>
 </urlset>
