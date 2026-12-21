@@ -28,13 +28,24 @@
     "going-to-tribunal": [
       {
         "version": "0.1",
-        "record": "",
+        "record": "24929565",
         "published": "2026-12-07",
-        "source": "First deposit, from the upload pack of 7 December 2026. Its record number is not on file. Entered by hand, not read from Zenodo by this script."
+        "source": "First deposit, from the upload pack of 7 December 2026. Record number read from the public Zenodo record on 21 December 2026 (49 files, all-versions record 24929564)."
       }
     ]
   },
   "reviews": {},
   "linkedin": {},
-  "runs": []
+  "runs": [
+    {
+      "date": "2026-12-21",
+      "online": false,
+      "done": [
+        "Copied versions.json to lightkey.",
+        "Copied versions.json to jayspudvilas.",
+        "Rewrote generated citations and version labels on glasscase.",
+        "Rewrote generated citations and version labels on jayspudvilas."
+      ]
+    }
+  ]
 }
