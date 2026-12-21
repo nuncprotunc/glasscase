@@ -8,8 +8,8 @@ Each page that people use to act on the law shows, next to the date it was check
   amber   The law has changed since          a register shows a version that started or was
                                              published after the check. Someone has to read it.
   amber   Due for a fresh check              the check is older than reread_after_days
-  amber   We could not confirm the law       a register could not be read, or this watch has not
-                                             run for a week (the page works this out itself)
+  amber   We could not confirm the law       a register has not been read for a week, or this watch
+                                             has not run for a week (the page works that out itself)
   red     Out of date in part                set by hand in currency.json ("issues") after a
                                              reading finds the page wrong, until the fix is live
 
@@ -21,8 +21,8 @@ page is wrong.
 
 The laws a page relies on are the legislation links in its Sources section, for each state the
 page covers (a block marked data-s), plus any listed for it in currency.json. Two registers turn
-away automated readers (New South Wales and the ACT). Their laws are checked by hand, and a state
-whose laws are all checked by hand shows its checked date with no light.
+away automated readers (New South Wales and the ACT). This script does not try to get round that:
+a state whose laws are all on those registers shows its checked date with no light.
 
 Files
   currency.json      by hand: the pages, extra laws, the checked date of pages that do not show
@@ -59,7 +59,8 @@ REGISTERS = {'www.legislation.gov.au': 'cth', 'legislation.gov.au': 'cth', 'www.
              'legislation.nsw.gov.au': 'nsw', 'www.legislation.nsw.gov.au': 'nsw', 'www.legislation.qld.gov.au': 'qld',
              'www.legislation.wa.gov.au': 'wa', 'www.legislation.sa.gov.au': 'sa', 'www.legislation.tas.gov.au': 'tas',
              'www.legislation.act.gov.au': 'act', 'legislation.nt.gov.au': 'nt'}
-BY_HAND = {'nsw', 'act'}   # these registers turn away automated readers: checked by hand
+BY_HAND = {'nsw', 'act'}   # these registers turn away automated readers: no light, the checked date only
+STALE_DAYS = 7             # a week without a reading turns a page amber (the pages apply the same rule to the watch itself)
 START = '<!--law-->'
 END = '<!--/law-->'
 
@@ -178,15 +179,18 @@ def read_one(key, reg, url):
     if reg == 'vic':
         t = words(fetch(url))
         m = re.search(r'Version history Effective Version Status (.*?) Show all versions', t)
-        rows = re.findall(r'(\d{1,2} \w{3} \d{4}) (\d{3}) ([A-Za-z ]+?)(?= \d{1,2} \w{3} \d{4}|$)', m.group(1))
+        rows = re.findall(r'(\d{1,2} [A-Z][a-z]+ \d{4}) (\d{3}) ([A-Za-z ]+?)(?= \d{1,2} [A-Z][a-z]+ \d{4}|$)', m.group(1))
         now = next(r for r in rows if r[2].strip().lower() == 'in force')
         return f'Version {now[1]}', day(now[0])
     if reg in ('qld', 'tas'):
         b = fetch(url)
         lid = key.split(':')[1]
-        ds = re.findall(r'inforce/(\d{4}-\d{2}-\d{2})/' + re.escape(lid), b.decode('utf-8', 'replace'))
+        # Tasmania names the current version's start beside "Authorised Versions". Queensland
+        # links to it. A link dated today is the register's view of today, not a new version.
+        ds = re.findall(r'Authorised Versions (\d{4}-\d{2}-\d{2})', words(b))
         if not ds:
-            ds = re.findall(r'Authorised Versions (\d{4}-\d{2}-\d{2})', words(b))
+            ds = [x for x in re.findall(r'inforce/(\d{4}-\d{2}-\d{2})/' + re.escape(lid), b.decode('utf-8', 'replace'))
+                  if day(x) < TODAY]
         d = max(day(x) for x in ds)
         return f'Version from {d.isoformat()}', d
     if reg == 'wa':
@@ -248,15 +252,8 @@ def read_all(conf):
             rec['error'] = f'{type(e).__name__}: {e}'[:200]
             print(f'{key}: NOT READ ({rec["error"]})')
         out['laws'][key] = rec
-    # Keep the file stable when nothing but the reading day moved, unless the last saved reading is
-    # getting old: pages go amber on their own once it is 9 days old.
-    if STATUS.exists():
-        def bare(x):
-            return {k: {f: v for f, v in r.items() if f not in ('last_read',)} for k, r in x['laws'].items()}
-        last = dt.date.fromisoformat(old.get('read_at', '2000-01-01'))
-        if bare(out) == bare(old) and (TODAY - last).days < 5:
-            print('No change in any register since the last saved reading.')
-            return problems
+    # Saved every day, even when nothing changed: the pages read read_at to say when the law was
+    # last watched, and turn amber by themselves when it is more than two days old.
     STATUS.write_text(json.dumps(out, indent=1, ensure_ascii=False) + '\n')
     return problems
 
@@ -282,7 +279,9 @@ def place_status(checked, laws, status, conf, issues):
     worst = 'ok'
     for k in watched:
         rec = status['laws'].get(k)
-        if not rec or not rec.get('last_read') or rec.get('error'):
+        # One bad night is not a problem: a law counts as unconfirmed only when it has not been read
+        # for a week (a register down for maintenance, or a change to its page that needs a new reader)
+        if not rec or not rec.get('last_read') or (read_at - dt.date.fromisoformat(rec['last_read'])).days > STALE_DAYS:
             worst = 'unconfirmed' if worst == 'ok' else worst
             continue
         if rec.get('since') and dt.date.fromisoformat(rec['since']) > checked:
