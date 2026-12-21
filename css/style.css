@@ -1477,3 +1477,8 @@ a[href^="tel:"], .nb { white-space: nowrap; }
 .related-tools li + li { margin-top: 8px; }
 /* The paragraph after the licence table sits clear of the table's last rule */
 .lic-list + p { margin-top: 20px; }
+
+/* Work pages: version, DOI and the date the page last changed, in one row at the top */
+.gc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-bottom: 1rem; }
+.gc-meta > a { display: flex; align-items: center; }
+.gc-updated { font-size: 0.9375rem; line-height: 1.5; color: var(--text-soft); }
