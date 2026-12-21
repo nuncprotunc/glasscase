@@ -969,6 +969,8 @@ footer .site-footer__top .mark { width: 84px; height: 84px; }
 .index + .page-note { margin-top: 30px; max-width: 70ch; }
 .page-note__keep { white-space: nowrap; }   /* a link label, and the full stop after it, stay on one line */
 @media (min-width: 761px) { .index + .page-note { margin-left: 320px; } }
+.page-note--after { margin-top: 12px; max-width: 70ch; }
+@media (min-width: 761px) { .page-note--after { margin-left: 320px; } }
 .page-head + .wrap > .index:first-child { margin-top: 0; }
 .index__item {
   display: grid;
