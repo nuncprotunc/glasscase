@@ -85,7 +85,7 @@
     if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
   })();
 </script>
-<link rel="stylesheet" href="/css/style.css?v=20261221-space">
+<link rel="stylesheet" href="/css/style.css?v=20261221-ends">
 <link rel="stylesheet" href="/css/new-tab.css?v=3" media="screen">
     
     <style>
@@ -299,6 +299,15 @@
   .note-box { border-radius: 0; border: 0; border-left: 8px solid var(--glass-blue); }
   .method-table th { font: 700 13.5px/1.3 var(--body); letter-spacing: 0; text-transform: none; color: var(--text-soft); border-bottom: 3px solid var(--heavy); }
 }
+        /* The same version box, citation and licence as the tool pages */
+        .gc-back { margin: 0 0 12px; }
+        .category-block { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 1.5rem 2rem; margin-bottom: 1.5rem; }
+        .category-block > p:first-child { margin-top: 0; }
+        .meta-text { color: var(--slate); font-size: 0.875rem; }
+        .meta-text-top { margin-top: 1rem; }
+        .meta-text-tight { margin-top: 0.5rem; }
+        @media (max-width: 768px) { .category-block { padding: 1.25rem 1.25rem; } }
+        @media screen { .category-block { border-radius: 0; border: 2px solid var(--heavy); background: var(--card); } }
     </style>
 </head>
 <body>
@@ -307,8 +316,14 @@
     <div id="shared-mobile-menu"></div>
 
     <main id="content" data-version-history>
-        <a href="/stress-mapper" class="back-link">← Back to Stress Mapper</a>
-        <span class="pill-primary" data-version="stress-mapper">v0.2</span>
+        <p class="gc-back"><a href="/stress-mapper" class="back-link">← Back to Stress Mapper</a></p>
+        <div class="gc-meta">
+            <span class="pill-primary" data-version="stress-mapper">v0.2</span>
+            <a href="https://doi.org/10.5281/zenodo.18522838" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; align-self: flex-start;" aria-describedby="new-tab-note" title="Opens in a new tab.">
+                <img src="/badges/doi-18522838.svg" width="194" height="20" alt="DOI: 10.5281/zenodo.18522838, all versions">
+            </a>
+            <span class="gc-updated" data-updated="self">Updated 21 December 2026</span>
+        </div>
         <h1>Stress Mapper Methodology</h1>
         <p class="subtitle">Technical note on construct design, scoring logic, why the subsystems are not weighted, and limitations for the GlassCase® Institutional Stress Mapper. This note describes <span data-version="stress-mapper">v0.2</span> (December 2026). What changed from v0.1 is listed in <a href="#versions">section 9</a>.</p>
 
@@ -493,6 +508,7 @@
         </details>
 
         <h2 id="versions">9. Version history</h2>
+        <div class="category-block" data-version-history>
         <p><strong>v0.2</strong> (December 2026): revised after a full review of the tool and this note.</p>
         <p><strong>Not yet a 1.0.</strong> Before that, the band edges and the three-of-five rule need testing against real cases, and the score definitions need a check that two people scoring the same unit reach similar scores.</p>
         <details class="vh-more"><summary><span><span class="vh-more__show">Show</span><span class="vh-more__hide">Hide</span> what changed in v0.2, and the earlier version</span></summary>
@@ -508,8 +524,11 @@
         </ul>
             <p><strong>v0.1</strong> (February 2026): first release. Five subsystems, a 0–3 scale, a weighted index and four bands.</p>
         </details>
+        </div>
 
-        <p class="updated" data-version="stress-mapper" data-updated="self">Last updated: 6 December 2026 (v0.2).</p>
+        <p class="meta-text meta-text-top"><strong>Cite as:</strong> <span data-version="stress-mapper" data-cite="aglc">Jayden Spudvilas-Powell, <em>GlassCase Institutional Stress Mapper</em> (Software, Version 0.2, Zenodo, 2026) &lt;https://doi.org/10.5281/zenodo.18522838&gt;.</span></p>
+        <p class="meta-text meta-text-tight"><strong>Licence:</strong> <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">CC BY 4.0</a>. Not legal advice.</p>
+
   <span id="new-tab-note" hidden>Opens in a new tab.</span>
     </main>
 
@@ -529,6 +548,6 @@
     </footer>
 
     <script src="/js/main.js?v=20261202-links1"></script>
-    <script src="/js/components.js?v=20261221-nav1"></script>
+    <script src="/js/components.js?v=20261221-law"></script>
 </body>
 </html>

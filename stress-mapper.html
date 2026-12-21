@@ -73,7 +73,7 @@
             "description": "A diagnostic tool for mapping institutional stress signals over time using observable data and composite indicators.",
             "version": "0.2",
             "datePublished": "2026-02-07",
-            "dateModified": "2026-12-07",
+            "dateModified": "2026-12-21",
             "inLanguage": "en-AU",
             "keywords": "institutional stress, organisational health, composite indicators, diagnostic visualisation, OECD, regulatory craft",
             "author": {
@@ -113,7 +113,7 @@
     if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
   })();
 </script>
-<link rel="stylesheet" href="/css/style.css?v=20261221-space">
+<link rel="stylesheet" href="/css/style.css?v=20261221-ends">
 <link rel="stylesheet" href="/css/new-tab.css?v=3" media="screen">
     <style>
 /* ═══ STRESS MAPPER PAGE-SPECIFIC VARIABLES ═══ */
@@ -1780,11 +1780,12 @@ main {
 <main id="content">
 <!-- ═══ TOOL HEADER ═══ -->
 <header class="app-header">
-  <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+  <div class="gc-meta">
     <span class="pill-primary" data-version="stress-mapper">v0.2</span>
     <a href="https://doi.org/10.5281/zenodo.18522838" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; align-self: flex-start;" aria-describedby="new-tab-note" title="Opens in a new tab.">
       <img src="/badges/doi-18522838.svg" width="194" height="20" alt="DOI: 10.5281/zenodo.18522838, all versions">
     </a>
+            <span class="gc-updated" data-updated="self">Updated 21 December 2026</span>
   </div>
   <h1 tabindex="-1">Institutional Stress Mapper</h1>
   <p class="intro" data-version="stress-mapper">Map institutional stress signals over time using observable data. Score subsystems, detect patterns, identify where deeper inquiry may be warranted. Two input tools, one derived view, two reference demonstrations. In v0.2 every subsystem counts the same, and a subsystem you have no information on can be left not scored.</p>
@@ -1913,7 +1914,7 @@ main {
 
   <!-- ── META: Related / Version / Cite ── -->
   <div class="meta-section">
-    <h2 class="meta-heading">Related Tools</h2>
+    <h2 class="meta-heading">Related tools</h2>
     <div class="meta-card meta-card-related">
       <ul class="related-tools">
         <li><strong><a href="/consideration-matrix">Consideration Matrix</a></strong> — 2×2 diagnostic framework for administrative law decision-making.</li>
@@ -1923,7 +1924,7 @@ main {
       </ul>
     </div>
 
-    <h2 class="meta-heading meta-heading-spaced">Version History</h2>
+    <h2 class="meta-heading meta-heading-spaced">Version history</h2>
     <div class="meta-card meta-card-version" data-version-history>
       <p><strong>v0.2</strong> (December 2026): Scoring reworked, after a full review of the tool.</p>
       <p><strong>Not yet a 1.0.</strong> The band edges (2.5, 5, 7.5) and the three-of-five rule are still judgement calls. They have not been tested against real cases, and nobody has yet checked whether two people scoring the same unit reach similar scores. The DOI opens the latest copy deposited on Zenodo, which can trail the version on this page.</p>
@@ -2894,6 +2895,6 @@ switchTab('scorer');
  </script>
 
 <script src="/js/main.js?v=20261202-links1"></script>
-<script src="/js/components.js?v=20261221-nav1"></script>
+<script src="/js/components.js?v=20261221-law"></script>
 </body>
 </html>

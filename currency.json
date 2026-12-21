@@ -1,0 +1,26 @@
+{
+ "about": "The GlassCase pages that show the law-watch light (scripts/law-watch.py), the Acts each relies on and the day each was last checked against them. 'laws' lists the Acts by state ('all' for every state). 'issues' makes a page red: add one only after a reading finds the page wrong, and remove it when the fix is live. The Redaction Logic Visualiser sits inside the Redaction Taxonomy page and shares its light. 'reviews' records a newer version of a law that has been read and needs no change to the page: {\"page\", \"law\" (its key in law-status.json), \"since\" (that version's day there), \"on\" (the day it was read), \"note\"}. The page then shows green with 'Checked: no effect on this page'.",
+ "explain": "/legal#law-watch",
+ "reread_after_days": 183,
+ "pages": {
+  "redaction-taxonomy.html": {
+   "checked": "2026-12-06",
+   "laws": {
+    "all": [
+     "https://www.legislation.gov.au/C2004A02562/latest/text"
+    ]
+   }
+  },
+  "consideration-matrix.html": {
+   "checked": "2026-12-06",
+   "laws": {
+    "all": [
+     "https://www.legislation.gov.au/C2004A02562/latest/text",
+     "https://www.legislation.gov.au/C2004A01697/latest/text"
+    ]
+   }
+  }
+ },
+ "issues": [],
+ "reviews": []
+}

@@ -350,3 +350,40 @@ else document.addEventListener('DOMContentLoaded', injectComponents);
     document.addEventListener(type, run);
   });
 })();
+
+/* Law watch (scripts/law-watch.py). The light is written into the page when it changes. This adds
+   when the law was last watched, from law-status.json on this site, and turns the light amber if
+   the daily watch has not run for a week, so a stopped watch never passes for green. */
+(function () {
+  'use strict';
+  var box = document.querySelector('.law-watch');
+  if (!box) return;
+  function show(read) {
+    if (!read) return;
+    var then = new Date(read + 'T12:00:00');
+    var days = Math.round((Date.now() - then.getTime()) / 864e5);
+    if (isNaN(days)) return;
+    var when = days <= 0 ? 'today' : days === 1 ? 'yesterday'
+      : then.toLocaleDateString('en-AU', { day: 'numeric', month: 'long' });
+    var links = box.querySelectorAll('.law-watch__s');
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      if (/law-watch--red/.test(a.className)) continue;
+      if (days > 7) {
+        a.className = a.className.replace(/law-watch--[a-z]+/, 'law-watch--unconfirmed');
+        a.lastChild.nodeValue = 'We could not confirm the law: the daily watch last ran ' + when;
+        continue;
+      }
+      if (/law-watch--unconfirmed/.test(a.className)) continue;
+      var w = a.querySelector('.law-watch__when') || a.appendChild(document.createElement('span'));
+      w.className = 'law-watch__when';
+      w.textContent = ', watched ' + when;
+    }
+  }
+  var fallback = box.getAttribute('data-law-read');
+  if (!window.fetch) { show(fallback); return; }
+  fetch('/law-status.json', { cache: 'no-cache' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) { show((j && j.read_at) || fallback); })
+    .catch(function () { show(fallback); });
+})();
