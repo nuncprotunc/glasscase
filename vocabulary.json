@@ -1,0 +1,441 @@
+{
+ "about": "Decisions about the unusual words, abbreviations and specialist phrases on this site, for WCAG 2.2 success criteria 3.1.3, 3.1.4 and 3.1.5. Read by scripts/check-vocabulary.py and scripts/check-reading.py. Classes: A explained where it is used (\"near\" quotes the explaining words, which must stay on the page). B in the glossary (\"entry\" is the glossary id). E ordinary, with the reason. A word not listed here and not in the glossary fails the check until someone decides. GlassCase is built to Level AA and does not claim the Level AAA language criteria, so the word check covers the legal notice only. Abbreviations are checked on every page, because the site says its glossary explains them.",
+ "reviewed": {
+  "date": "2026-12-21",
+  "by": "Claude (an AI tool), at Jay Spudvilas's request. Not a reading test with people."
+ },
+ "scope": {
+  "words": [
+   "/legal",
+   "/404.html"
+  ]
+ },
+ "words": {
+  "A1": {
+   "class": "E",
+   "why": "a category code from the Redaction Taxonomy, given with its meaning wherever it is used"
+  },
+  "A2": {
+   "class": "E",
+   "why": "a category code from the Redaction Taxonomy, given with its meaning wherever it is used"
+  },
+  "A3": {
+   "class": "E",
+   "why": "a category code from the Redaction Taxonomy, given with its meaning wherever it is used"
+  },
+  "B1": {
+   "class": "E",
+   "why": "a category code from the Redaction Taxonomy, given with its meaning wherever it is used"
+  },
+  "B2": {
+   "class": "E",
+   "why": "a category code from the Redaction Taxonomy, given with its meaning wherever it is used"
+  },
+  "B3": {
+   "class": "E",
+   "why": "a category code from the Redaction Taxonomy, given with its meaning wherever it is used"
+  },
+  "C1": {
+   "class": "E",
+   "why": "a category code from the Redaction Taxonomy, given with its meaning wherever it is used"
+  },
+  "C2": {
+   "class": "E",
+   "why": "a category code from the Redaction Taxonomy, given with its meaning wherever it is used"
+  },
+  "C3": {
+   "class": "E",
+   "why": "a category code from the Redaction Taxonomy, given with its meaning wherever it is used"
+  },
+  "D1": {
+   "class": "E",
+   "why": "a category code from the Redaction Taxonomy, given with its meaning wherever it is used"
+  },
+  "D2": {
+   "class": "E",
+   "why": "a category code from the Redaction Taxonomy, given with its meaning wherever it is used"
+  },
+  "D3": {
+   "class": "E",
+   "why": "a category code from the Redaction Taxonomy, given with its meaning wherever it is used"
+  },
+  "E1": {
+   "class": "E",
+   "why": "a category code from the Redaction Taxonomy, given with its meaning wherever it is used"
+  },
+  "E2": {
+   "class": "E",
+   "why": "a category code from the Redaction Taxonomy, given with its meaning wherever it is used"
+  },
+  "E3": {
+   "class": "E",
+   "why": "a category code from the Redaction Taxonomy, given with its meaning wherever it is used"
+  },
+  "P1": {
+   "class": "E",
+   "why": "a category code from the Redaction Taxonomy, given with its meaning wherever it is used"
+  },
+  "P2": {
+   "class": "E",
+   "why": "a category code from the Redaction Taxonomy, given with its meaning wherever it is used"
+  },
+  "P3": {
+   "class": "E",
+   "why": "a category code from the Redaction Taxonomy, given with its meaning wherever it is used"
+  },
+  "P4": {
+   "class": "E",
+   "why": "a category code from the Redaction Taxonomy, given with its meaning wherever it is used"
+  },
+  "P5": {
+   "class": "E",
+   "why": "a category code from the Redaction Taxonomy, given with its meaning wherever it is used"
+  },
+  "P6": {
+   "class": "E",
+   "why": "a category code from the Redaction Taxonomy, given with its meaning wherever it is used"
+  },
+  "P7": {
+   "class": "E",
+   "why": "a category code from the Redaction Taxonomy, given with its meaning wherever it is used"
+  },
+  "ACCS": {
+   "class": "E",
+   "why": "a party's name in a case citation (Smeaton v ACCS)"
+  },
+  "VWA": {
+   "class": "E",
+   "why": "a party's name in a case citation (Smeaton v VWA)"
+  },
+  "BEG15": {
+   "class": "E",
+   "why": "the court's code name for a person in a case citation"
+  },
+  "CQZ15": {
+   "class": "E",
+   "why": "the court's code name for a person in a case citation"
+  },
+  "FOIREQ25": {
+   "class": "E",
+   "why": "part of the reference number of an FOI request"
+  },
+  "IIIC": {
+   "class": "E",
+   "why": "a Part number in the Privacy Act (Part IIIC), written as the Act writes it"
+  },
+  "IV": {
+   "class": "E",
+   "why": "a Roman numeral (4) in the number of a Part of an Act"
+  },
+  "Q1": {
+   "class": "E",
+   "why": "a quarter of a year, shown as an example of a label to type"
+  },
+  "Q3": {
+   "class": "E",
+   "why": "a quarter of a year, shown as an example of a label"
+  },
+  "PECR": {
+   "class": "A",
+   "near": "Privacy and Electronic Communications Regulations"
+  },
+  "CERN": {
+   "class": "A",
+   "near": "the European physics laboratory"
+  },
+  "eprivacy": {
+   "class": "A",
+   "near": "cookie rules"
+  },
+  "erasure": {
+   "class": "A",
+   "near": "have it erased"
+  },
+  "portability": {
+   "class": "A",
+   "near": "take a copy elsewhere"
+  },
+  "personalisation": {
+   "class": "A",
+   "near": "choose the ads you see"
+  },
+  "conform": {
+   "class": "B",
+   "entry": "g-conformance"
+  },
+  "encrypted": {
+   "class": "B",
+   "entry": "g-encryption"
+  },
+  "abbreviation": {
+   "class": "E",
+   "why": "taught in primary school; the glossary heading says what it lists"
+  },
+  "analyse": {
+   "class": "E",
+   "why": "British spelling of an everyday word"
+  },
+  "analysing": {
+   "class": "E",
+   "why": "British spelling of an everyday word"
+  },
+  "authoritative": {
+   "class": "E",
+   "why": "everyday word built from authority"
+  },
+  "commenters": {
+   "class": "E",
+   "why": "comment + er"
+  },
+  "completeness": {
+   "class": "E",
+   "why": "complete + ness"
+  },
+  "criterion": {
+   "class": "E",
+   "why": "everyday word: one test or rule"
+  },
+  "expire": {
+   "class": "E",
+   "why": "everyday word, as on a use-by date"
+  },
+  "familiarity": {
+   "class": "E",
+   "why": "familiar + ity"
+  },
+  "mailbox": {
+   "class": "E",
+   "why": "mail + box"
+  },
+  "mishandled": {
+   "class": "E",
+   "why": "mis + handled"
+  },
+  "misuse": {
+   "class": "E",
+   "why": "mis + use"
+  },
+  "quotation": {
+   "class": "E",
+   "why": "everyday word"
+  },
+  "readability": {
+   "class": "E",
+   "why": "read + ability"
+  },
+  "renamed": {
+   "class": "E",
+   "why": "re + named"
+  },
+  "reuse": {
+   "class": "E",
+   "why": "re + use"
+  },
+  "reworded": {
+   "class": "E",
+   "why": "re + worded"
+  },
+  "scramble": {
+   "class": "E",
+   "why": "everyday word, used as the plain explanation of encryption"
+  },
+  "shorthand": {
+   "class": "E",
+   "why": "everyday word: a short way of writing something"
+  },
+  "simplify": {
+   "class": "E",
+   "why": "everyday word"
+  },
+  "validated": {
+   "class": "E",
+   "why": "everyday word: checked"
+  }
+ },
+ "names": [
+  "Bluesky",
+  "giscus",
+  "Gmail",
+  "Mozilla",
+  "Qualys"
+ ],
+ "phrases": {
+  "local storage": {
+   "class": "B",
+   "entry": "g-local-storage"
+  },
+  "storage inspector": {
+   "class": "B",
+   "entry": "g-storage-inspector"
+  },
+  "cross-site tracking": {
+   "class": "B",
+   "entry": "g-cross-site-tracking"
+  },
+  "content blocker": {
+   "class": "B",
+   "entry": "g-content-blocker",
+   "also": [
+    "content blockers"
+   ]
+  },
+  "dashboard": {
+   "class": "B",
+   "entry": "g-dashboard"
+  },
+  "script": {
+   "class": "B",
+   "entry": "g-script",
+   "also": [
+    "scripts"
+   ]
+  },
+  "single requests": {
+   "class": "B",
+   "entry": "g-request"
+  },
+  "profiling": {
+   "class": "B",
+   "entry": "g-profiling"
+  },
+  "automated decisions": {
+   "class": "B",
+   "entry": "g-automated-decision"
+  },
+  "servers": {
+   "class": "B",
+   "entry": "g-server"
+  },
+  "JavaScript": {
+   "class": "B",
+   "entry": "g-javascript"
+  },
+  "third-party": {
+   "class": "B",
+   "entry": "g-third-party",
+   "also": [
+    "third party"
+   ]
+  },
+  "liable": {
+   "class": "B",
+   "entry": "g-liability",
+   "also": [
+    "liability"
+   ]
+  },
+  "warranty": {
+   "class": "B",
+   "entry": "g-warranty"
+  },
+  "aggregate reports": {
+   "class": "A",
+   "near": "add everyone’s visits together"
+  },
+  "re-identify": {
+   "class": "A",
+   "near": "work out who a visitor is"
+  },
+  "de-identify": {
+   "class": "A",
+   "near": "remove the details that show it is about you"
+  },
+  "legal basis": {
+   "class": "A",
+   "near": "what allows analytics"
+  },
+  "data protection authority": {
+   "class": "A",
+   "near": "the privacy regulator"
+  },
+  "digital signature": {
+   "class": "A",
+   "near": "can tell it came from"
+  },
+  "Google Analytics property": {
+   "class": "A",
+   "near": "a separate set of visit records"
+  },
+  "non-exclusive jurisdiction": {
+   "class": "A",
+   "near": "does not stop a court somewhere else"
+  },
+  "legal entity": {
+   "class": "A",
+   "near": "such as a company"
+  },
+  "cognitive fatigue": {
+   "class": "B",
+   "entry": "g-cognitive-fatigue"
+  },
+  "turnover": {
+   "class": "B",
+   "entry": "g-turnover"
+  },
+  "consumer guarantee": {
+   "class": "B",
+   "entry": "g-consumer-guarantee"
+  },
+  "fair dealing": {
+   "class": "B",
+   "entry": "g-fair-dealing"
+  },
+  "repository": {
+   "class": "B",
+   "entry": "g-repository",
+   "also": [
+    "repositories"
+   ]
+  },
+  "page address": {
+   "class": "B",
+   "entry": "g-page-address"
+  },
+  "browser history": {
+   "class": "B",
+   "entry": "g-browser-history"
+  },
+  "referrer": {
+   "class": "B",
+   "entry": "g-referrer"
+  },
+  "session storage": {
+   "class": "B",
+   "entry": "g-session-storage"
+  },
+  "self-hosted": {
+   "class": "B",
+   "entry": "g-self-hosted"
+  },
+  "express": {
+   "class": "A",
+   "near": "stated outright",
+   "pages": [
+    "/legal"
+   ]
+  },
+  "operating system": {
+   "class": "A",
+   "near": "such as Windows or iOS",
+   "pages": [
+    "/legal"
+   ]
+  },
+  "device type": {
+   "class": "A",
+   "near": "phone, tablet or computer",
+   "pages": [
+    "/legal"
+   ]
+  }
+ },
+ "senses": {
+  "IP": {
+   "only_in": {
+    "IP address": "g-ip-address",
+    "IP Australia": "g-ip-australia",
+    "Intellectual property (IP)": "g-intellectual-property-ip"
+   }
+  }
+ }
+}
