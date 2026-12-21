@@ -383,7 +383,9 @@ else document.addEventListener('DOMContentLoaded', injectComponents);
     for (var i = 0; i < links.length; i++) {
       var a = links[i];
       if (/law-watch--red/.test(a.className)) continue;
-      var keys = (a.getAttribute('data-laws') || '').split(' ').filter(Boolean);
+      // Keys are separated by spaces, but a key can contain spaces too (South Australian ones name the Act,
+      // 'sa:c/a/freedom of information act 1991'), so split only before the next register prefix
+      var keys = (a.getAttribute('data-laws') || '').split(/\s+(?=[a-z]+:)/).filter(Boolean);
       if (!keys.length) continue;
       var reads = keys.map(function (k) { return (status.laws[k] || {}).last_read || ''; });
       var day = reads.indexOf('') === -1 ? reads.sort()[0] : '';
