@@ -80,11 +80,11 @@ const COMPONENTS = {
         </a>
         <button type="button" class="toggle menu-button" aria-expanded="false" aria-controls="siteNav" data-on-click="toggleMobileMenu">Menu</button>
         <nav class="site-nav" id="siteNav" aria-label="Primary">
-          <a href="/position/" data-nav="position">Position Paper</a>
           <a href="/tools" data-nav="tools">Tools</a>
           <a href="/findings" data-nav="findings">Findings</a>
           <a href="/commentary" data-nav="commentary">Commentary</a>
           <a href="/submissions" data-nav="submissions">Submissions</a>
+          <a href="/position/" data-nav="position">Position Paper</a>
           <span class="site-nav__rule" aria-hidden="true"></span>
           <a href="https://lightkey.org">LightKey</a>
           <span class="site-nav__tools">
@@ -119,11 +119,11 @@ const COMPONENTS = {
           <div class="site-footer__col">
             <h2>Site</h2>
             <a href="/">Home</a>
-            <a href="/position/">Position Paper</a>
             <a href="/tools">Tools</a>
             <a href="/findings">Findings</a>
             <a href="/commentary">Commentary</a>
             <a href="/submissions">Submissions</a>
+            <a href="/position/">Position Paper</a>
           </div>
           <div class="site-footer__col">
             <h2>More</h2>
