@@ -1499,3 +1499,23 @@ a[href^="tel:"], .nb { white-space: nowrap; }
   .law-watch--red .law-watch__dot { animation: lw-pulse 1.2s ease-out 2; --lw: var(--lw-red); }
 }
 @keyframes lw-pulse { from { box-shadow: 0 0 0 0 var(--lw); } to { box-shadow: 0 0 0 9px transparent; } }
+
+/* Version history at the end of every tool and note: the same block as LightKey's pathways, in GlassCase's colours */
+.gc-version { margin-top: 3rem; }
+.gc-version > h2 { margin-bottom: 0; }
+.gc-version-grid { display: grid; grid-template-columns: 11rem minmax(0, 1fr); margin: 1rem 0 0; padding: 0; border-top: 3px solid var(--heavy); }
+.gc-version-grid > dt, .gc-version-grid > dd { margin: 0; padding: 12px 0 13px; border-bottom: 1px solid var(--line); }
+.gc-version-grid > dt { padding-right: 24px; font-size: 0.9375rem; font-weight: 700; line-height: 1.6; color: var(--text); }
+.gc-version-grid > dd { font-size: 1rem; line-height: 1.6; color: var(--text); overflow-wrap: anywhere; }
+.gc-version-grid > dd > * { margin: 0; }
+.gc-version-grid > dd > * + * { margin-top: 0.75rem; }
+.gc-version-grid ul { padding-left: 1.25rem; }
+.gc-version-grid li + li { margin-top: 0.4rem; }
+.gc-end { margin: 2.5rem 0 0; font-size: 0.9375rem; line-height: 1.6; color: var(--text-soft); }
+@media (max-width: 640px) {
+  .gc-version-grid { grid-template-columns: minmax(0, 1fr); }
+  .gc-version-grid > dt { padding-bottom: 0; border-bottom: 0; }
+  .gc-version-grid > dd { padding-top: 2px; }
+}
+/* An open fold keeps clear of the line that opened it */
+.vh-more[open] > summary + * { margin-top: 1rem; }
