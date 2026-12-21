@@ -250,6 +250,10 @@
   "validated": {
    "class": "E",
    "why": "everyday word: checked"
+  },
+  "bookmark": {
+   "class": "E",
+   "why": "an everyday word, or one built from an everyday word with a common beginning or ending"
   }
  },
  "names": [

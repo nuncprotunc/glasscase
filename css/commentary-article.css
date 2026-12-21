@@ -5,7 +5,7 @@
 main {
     max-width: 860px;
     margin: 0 auto;
-    padding: 5rem 2.5rem 4rem;
+    padding: 5rem 2.5rem 0;  /* the footer alone sets the space above it */
 }
 
 article {
@@ -275,7 +275,7 @@ h1 {
 
 @media (max-width: 768px) {
     main {
-        padding: 2rem 1.5rem;
+        padding: 2rem 1.5rem 0;
     }
 
     h1 {

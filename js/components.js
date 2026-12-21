@@ -87,19 +87,19 @@ const COMPONENTS = {
           <a href="/position/" data-nav="position">Position Paper</a>
           <span class="site-nav__rule" aria-hidden="true"></span>
           <a href="https://lightkey.org">LightKey</a>
-          <span class="site-nav__tools">
-            <button type="button" class="toggle" id="gcReadingToggle"
-                    aria-pressed="false"
-                    title="Wider line spacing for easier reading">
-              <b aria-hidden="true">Aa</b> Relaxed reading
-            </button>
-            <button type="button" class="toggle" id="theme-toggle" data-theme-toggle
-                    aria-pressed="false"
-                    title="Switch between the dark and light themes">
-              Light
-            </button>
-          </span>
         </nav>
+        <div class="site-header__tools">
+          <button type="button" class="toggle" id="gcReadingToggle"
+                  aria-pressed="false"
+                  title="Wider line spacing for easier reading">
+            <b aria-hidden="true">Aa</b> <span class="toggle__label">Relaxed reading</span>
+          </button>
+          <button type="button" class="toggle" id="theme-toggle" data-theme-toggle
+                  aria-pressed="false"
+                  title="Switch between the dark and light themes">
+            <svg class="toggle__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.9" fill="currentColor"/><path d="M10 1.6v2.3M10 16.1v2.3M1.6 10h2.3M16.1 10h2.3M4.1 4.1l1.6 1.6M14.3 14.3l1.6 1.6M4.1 15.9l1.6-1.6M14.3 5.7l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg><span class="toggle__label">Light</span>
+          </button>
+        </div>
       </div>
     </header>
   `,
@@ -316,6 +316,9 @@ function gcInitReadingToggle() {
   function apply(on) {
     btn.setAttribute('aria-pressed', String(on));
     document.body.classList.toggle('reading-relaxed', on);
+    // The <head> of each page sets data-reading before the first paint; this keeps it in step
+    if (on) document.documentElement.setAttribute('data-reading', 'relaxed');
+    else document.documentElement.removeAttribute('data-reading');
   }
 
   apply(gcStore('glasscase-reading') === 'relaxed');
@@ -352,38 +355,66 @@ else document.addEventListener('DOMContentLoaded', injectComponents);
 })();
 
 /* Law watch (scripts/law-watch.py). The light is written into the page when it changes. This adds
-   when the law was last confirmed, from law-status.json on this site, and turns the light amber if
-   the daily watch has not run for a week, so a stopped watch never passes for green. */
+   when the legislation behind each light was last confirmed, from law-status.json on this site: the
+   oldest last reading among that light's own laws, not the day the watch last ran. If any of them
+   has not been read for a week, the light turns amber, so a stopped or failing watch never passes
+   for green. */
 (function () {
   'use strict';
   var box = document.querySelector('.law-watch');
   if (!box) return;
-  function show(read) {
-    if (!read) return;
-    var then = new Date(read + 'T12:00:00');
-    var days = Math.round((Date.now() - then.getTime()) / 864e5);
-    if (isNaN(days)) return;
-    var when = days <= 0 ? 'today' : days === 1 ? 'yesterday'
-      : then.toLocaleDateString('en-AU', { day: 'numeric', month: 'long' });
+  var DAY = 864e5;
+  function words(day) {
+    var then = new Date(day + 'T12:00:00');
+    var days = Math.round((Date.now() - then.getTime()) / DAY);
+    if (isNaN(days)) return null;
+    return { days: days, text: days <= 0 ? 'today' : days === 1 ? 'yesterday'
+      : then.toLocaleDateString('en-AU', { day: 'numeric', month: 'long' }) };
+  }
+  function show(status) {
+    // No reading to hand (offline, or a saved copy of the page): the light stays as it was written
+    if (!status || !status.laws) return;
     var links = box.querySelectorAll('.law-watch__s');
     for (var i = 0; i < links.length; i++) {
       var a = links[i];
       if (/law-watch--red/.test(a.className)) continue;
-      if (days > 7) {
+      var keys = (a.getAttribute('data-laws') || '').split(' ').filter(Boolean);
+      if (!keys.length) continue;
+      var reads = keys.map(function (k) { return (status.laws[k] || {}).last_read || ''; });
+      var day = reads.indexOf('') === -1 ? reads.sort()[0] : '';
+      var w = day ? words(day) : null;
+      if (!w || w.days > 7) {
         a.className = a.className.replace(/law-watch--[a-z]+/, 'law-watch--unconfirmed');
-        a.lastChild.nodeValue = 'We could not confirm the law: the daily watch last ran ' + when;
+        a.lastChild.nodeValue = w ? 'We could not confirm the legislation: last confirmed ' + w.text
+          : 'We could not confirm the legislation this week';
         continue;
       }
-      if (!/law-watch--(ok|reviewed)/.test(a.className)) continue;
-      var w = a.querySelector('.law-watch__when') || a.appendChild(document.createElement('span'));
-      w.className = 'law-watch__when';
-      w.textContent = '. Confirmed ' + when;
+      if (!/law-watch--(ok|from|reviewed)/.test(a.className)) continue;
+      var s = a.querySelector('.law-watch__when') || a.appendChild(document.createElement('span'));
+      s.className = 'law-watch__when';
+      s.textContent = '. Confirmed ' + w.text;
     }
   }
-  var fallback = box.getAttribute('data-law-read');
-  if (!window.fetch) { show(fallback); return; }
+  if (!window.fetch) return;
   fetch('/law-status.json', { cache: 'no-cache' })
     .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (j) { show((j && j.read_at) || fallback); })
-    .catch(function () { show(fallback); });
+    .then(show)
+    .catch(function () { show(null); });
+})();
+
+/* The light's key on the legal page: amber and red pulse twice each time the key comes into view,
+   as they do at the top of a page, so a reader sees what the pulse means. No motion for people who
+   ask for less (the CSS keeps the dots still). */
+(function () {
+  'use strict';
+  var key = document.querySelector('.lw-key');
+  if (!key || !window.IntersectionObserver) return;
+  new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      key.classList.remove('lw-key--play');
+      void key.offsetWidth;
+      key.classList.add('lw-key--play');
+    });
+  }, { threshold: 0.6 }).observe(key);
 })();

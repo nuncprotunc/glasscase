@@ -3,10 +3,10 @@
 <head>
 <script src="/js/consent-gate.js?v=20261207a" defer></script>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Qf+nDwe810RLGVGe2U2kTpQPm0rRXrdv/RQqa6gSeMU=' https://www.googletagmanager.com https://giscus.app; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'self' https://giscus.app; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-90W3IipBZjtAlgP0yEiGKxdrkFfNlV4M62sldjNL0jI=' https://www.googletagmanager.com https://giscus.app; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'self' https://giscus.app; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Page Not Found | GlassCase</title>
+    <title>Page not found | GlassCase</title>
     <meta name="description" content="The page you're looking for doesn't exist. Navigate back to GlassCase to explore our tools for administrative law transparency.">
     <meta name="author" content="Jay Spudvilas (Jayden Spudvilas-Powell)">
     <meta name="robots" content="noindex, nofollow">
@@ -14,7 +14,7 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://glasscase.org/404.html">
-    <meta property="og:title" content="Page Not Found | GlassCase">
+    <meta property="og:title" content="Page not found | GlassCase">
     <meta property="og:description" content="The page you're looking for doesn't exist. Return to GlassCase to explore tools for administrative law transparency.">
     <meta property="og:site_name" content="GlassCase">
     <meta property="og:locale" content="en_AU">
@@ -28,13 +28,8 @@
     <link rel="stylesheet" href="/fonts/fonts.css?v=20261130b">
     
     <!-- Shared Styles -->
-    <script>
-  (function() {
-    var t = localStorage.getItem('glasscase-theme');
-    if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
-  })();
-</script>
-<link rel="stylesheet" href="/css/style.css?v=20261221-version">
+    <script>try{var d=document.documentElement;if(localStorage.getItem('glasscase-theme')==='light')d.setAttribute('data-theme','light');if(localStorage.getItem('glasscase-reading')==='relaxed')d.setAttribute('data-reading','relaxed')}catch(e){}</script>
+<link rel="stylesheet" href="/css/style.css?v=20261221-top">
 <link rel="stylesheet" href="/css/new-tab.css?v=3" media="screen">
 </head>
 <body>
@@ -43,29 +38,31 @@
     <!-- These placeholders are automatically filled by /js/components.js -->
     <div id="shared-header"></div>
 
-    <main id="content" class="nf-main">
-        <div class="nf-card">
-            <p class="nf-label">Error 404</p>
-            <h1 class="nf-title">Page Not Found</h1>
-            <p class="nf-copy">The page you're looking for doesn't exist. It may have been moved, renamed, or never existed in the first place. If a link on this site brought you here, please tell us at <a href="mailto:research@glasscase.org">research@glasscase.org</a>.</p>
-            <div class="nf-links">
-                <a href="/" class="btn btn-primary">Go to Homepage</a>
-                <a href="/" data-on-click="goBack" class="btn btn-secondary">Go Back</a>
-            </div>
-            <nav class="nf-more" aria-label="Explore GlassCase">
-                <a href="/">Home</a>
-                <a href="/tools">Tools</a>
-                <a href="/findings">Findings</a>
-                <a href="/commentary">Commentary</a>
-                <a href="/submissions">Submissions</a>
-                <a href="/position/">Position Paper</a>
-                <a href="/glossary">Glossary</a>
-                <a href="/corrections">Corrections</a>
-                <a href="/legal">Use, Privacy &amp; Legal</a>
-                <a href="https://lightkey.org">LightKey</a>
-            </nav>
-        </div>
-        <svg class="mark" viewBox="0 13 100 74" aria-hidden="true" focusable="false">
+    <main class="nf-main" id="main" aria-labelledby="nf-title">
+  <div class="nf-card">
+    <p class="nf-label">404 · Page not found</p>
+    <h1 id="nf-title" class="nf-title">This page doesn’t exist</h1>
+    <p class="nf-copy">
+      The page you’re looking for may have moved, or the address may be wrong.
+      These links go to each part of the site. If a link on this site brought you here, please tell us at <a href="mailto:research@glasscase.org">research@glasscase.org</a>.
+    </p>
+
+    <nav class="nf-links" aria-label="Helpful links">
+      <a class="btn btn-primary btn-compact" href="/">Home</a>
+      <a class="btn btn-secondary btn-compact" href="/tools">Tools</a>
+      <a class="btn btn-secondary btn-compact" href="/findings">Findings</a>
+      <a class="btn btn-secondary btn-compact" href="/commentary">Commentary</a>
+      <a class="btn btn-secondary btn-compact" href="/submissions">Submissions</a>
+      <a class="btn btn-secondary btn-compact" href="/position/">Position Paper</a>
+      <a class="btn btn-secondary btn-compact" href="/glossary">Glossary</a>
+      <a class="btn btn-secondary btn-compact" href="/corrections">Corrections</a>
+      <a class="btn btn-secondary btn-compact" href="/legal">Use, Privacy &amp; Legal</a>
+      <a class="btn btn-secondary btn-compact" href="https://lightkey.org">LightKey</a>
+    </nav>
+
+    <p class="nf-note">If you saved the old address, update your bookmark once you find the page.</p>
+  </div>
+  <svg class="mark" viewBox="0 13 100 74" aria-hidden="true" focusable="false">
             <path class="mark-beam" d="M6 50 H25" fill="none" stroke-width="9" stroke-linecap="round"/>
             <path class="mark-prism" d="M34 16 L62 50 L34 50 Z"/>
             <path class="mark-facet" d="M34 50 L62 50 L34 84 Z"/>
@@ -81,16 +78,16 @@
 
         <div class="footer-bottom">
             <div class="footer-legal-row">
-                <span class="footer-copyright">© 2025–2026 Jay Spudvilas. Built in Australia. GlassCase® is a <a href="https://search.ipaustralia.gov.au/trademarks/search/view/2622499" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">registered trade mark<span class="visually-hidden">: the GlassCase record on IP Australia</span></a> of Jayden Spudvilas-Powell.</span>
+                <span class="footer-copyright">© 2025–2026 Jay Spudvilas. Built in Australia.</span>
             </div>
             <div class="footer-disclaimer-group">
-                <p class="footer-disclaimer">Information only, not legal advice.</p>
+                <p class="footer-disclaimer">Information only, not legal advice. GlassCase® is a <a href="https://search.ipaustralia.gov.au/trademarks/search/view/2622499" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">registered trade mark<span class="visually-hidden">: the GlassCase record on IP Australia</span></a> of Jayden Spudvilas-Powell.</p>
             </div>
         </div>
     </footer>
 
     <!-- Shared Logic -->
     <script src="/js/main.js?v=20261202-links1"></script>
-    <script src="/js/components.js?v=20261221-confirmed"></script>
+    <script src="/js/components.js?v=20261221-read"></script>
 </body>
 </html>

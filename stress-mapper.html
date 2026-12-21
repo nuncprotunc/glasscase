@@ -3,7 +3,7 @@
 <head>
 <script src="/js/consent-gate.js?v=20261207a" defer></script>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Qf+nDwe810RLGVGe2U2kTpQPm0rRXrdv/RQqa6gSeMU=' 'sha256-atLV+z46VvxGLbhrVvRdtOMtzJNjqojn92P00y6hWFM=' https://www.googletagmanager.com https://giscus.app; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'self' https://giscus.app; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-90W3IipBZjtAlgP0yEiGKxdrkFfNlV4M62sldjNL0jI=' 'sha256-atLV+z46VvxGLbhrVvRdtOMtzJNjqojn92P00y6hWFM=' https://www.googletagmanager.com https://giscus.app; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'self' https://giscus.app; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Institutional Stress Mapper v0.2 | GlassCase</title>
@@ -107,13 +107,8 @@
     <link rel="icon" type="image/svg+xml" href="/favicon-512.svg">
     <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/fonts.css?v=20261130b">
-    <script>
-  (function() {
-    var t = localStorage.getItem('glasscase-theme');
-    if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
-  })();
-</script>
-<link rel="stylesheet" href="/css/style.css?v=20261221-version">
+    <script>try{var d=document.documentElement;if(localStorage.getItem('glasscase-theme')==='light')d.setAttribute('data-theme','light');if(localStorage.getItem('glasscase-reading')==='relaxed')d.setAttribute('data-reading','relaxed')}catch(e){}</script>
+<link rel="stylesheet" href="/css/style.css?v=20261221-top">
 <link rel="stylesheet" href="/css/new-tab.css?v=3" media="screen">
     <style>
 /* ═══ STRESS MAPPER PAGE-SPECIFIC VARIABLES ═══ */
@@ -367,7 +362,7 @@ main {
 
 /* ═══ TAB PANELS ═══ */
 .tab-panels {
-  padding: 2rem 0;
+  padding: 2rem 0 0;  /* the footer alone sets the space above it */
 }
 
 .tab-panel {
@@ -1780,15 +1775,14 @@ main {
 <main id="content">
 <!-- ═══ TOOL HEADER ═══ -->
 <header class="app-header">
-  <div class="gc-meta">
-    <span class="pill-primary" data-version="stress-mapper">v0.2</span>
-    <a href="https://doi.org/10.5281/zenodo.18522838" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; align-self: flex-start;" aria-describedby="new-tab-note" title="Opens in a new tab.">
-      <img src="/badges/doi-18522838.svg" width="194" height="20" alt="DOI: 10.5281/zenodo.18522838, all versions">
-    </a>
-            <span class="gc-updated" data-updated="self">Updated 21 December 2026</span>
-  </div>
+  <nav class="gc-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">GlassCase</a></li><li><a href="/tools">Tools</a></li><li aria-current="page">Institutional Stress Mapper</li></ol></nav>
+  <p class="gc-status">Tool · <span data-version="stress-mapper">v0.2</span></p>
   <h1 tabindex="-1">Institutional Stress Mapper</h1>
   <p class="intro" data-version="stress-mapper">Map institutional stress signals over time using observable data. Score subsystems, detect patterns, identify where deeper inquiry may be warranted. Two input tools, one derived view, two reference demonstrations. In v0.2 every subsystem counts the same, and a subsystem you have no information on can be left not scored.</p>
+  <div class="gc-meta">
+      <a class="doi-badge" href="https://doi.org/10.5281/zenodo.18522838" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><span class="doi-badge__k">DOI</span><span class="doi-badge__v">10.5281/zenodo.18522838</span><span class="visually-hidden">, all versions</span></a>
+      <span class="gc-updated" data-updated="self">Updated 21 December 2026</span>
+  </div>
   
   <a class="thought-piece-cta" href="/articles/stress-mapper-diagnostic">
     <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1990,13 +1984,14 @@ main {
 
     <div class="footer-bottom">
         <div class="footer-legal-row">
-            <span class="footer-copyright">© 2025–2026 Jay Spudvilas. Built in Australia. GlassCase® is a <a href="https://search.ipaustralia.gov.au/trademarks/search/view/2622499" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">registered trade mark<span class="visually-hidden">: the GlassCase record on IP Australia</span></a> of Jayden Spudvilas-Powell.</span>
+            <span class="footer-copyright">© 2025–2026 Jay Spudvilas. Built in Australia.</span>
             <a href="https://creativecommons.org/licenses/by/4.0/" class="footer-license" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">
                 <span>CC BY 4.0</span>
             </a>
         </div>
         <div class="footer-disclaimer-group">
             <p class="footer-disclaimer"><strong>Notice:</strong> This is a diagnostic tool. It is not a substitute for professional assessment or legal advice. Scores reflect user-entered assessments.</p>
+            <p class="footer-disclaimer">GlassCase® is a <a href="https://search.ipaustralia.gov.au/trademarks/search/view/2622499" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">registered trade mark<span class="visually-hidden">: the GlassCase record on IP Australia</span></a> of Jayden Spudvilas-Powell.</p>
         </div>
     </div>
 </footer>
@@ -2914,6 +2909,6 @@ switchTab('scorer');
  </script>
 
 <script src="/js/main.js?v=20261202-links1"></script>
-<script src="/js/components.js?v=20261221-confirmed"></script>
+<script src="/js/components.js?v=20261221-read"></script>
 </body>
 </html>

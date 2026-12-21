@@ -459,6 +459,7 @@ a.pill-primary:focus-visible {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  margin-left: auto;
   gap: 0 24px;
   font-size: 15px;
   font-weight: 600;
@@ -476,7 +477,9 @@ a.pill-primary:focus-visible {
   text-underline-offset: 7px;
 }
 .site-nav__rule { width: 2px; height: 18px; background: var(--heavy); }
-.site-nav__tools { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Relaxed reading and the theme switch stay in the bar at every width, as on LightKey; the menu
+   button joins them on small screens */
+.site-header__tools { display: flex; align-items: center; gap: 8px; }
 
 .toggle {
   display: inline-block;
@@ -491,15 +494,37 @@ a.pill-primary:focus-visible {
   word-spacing: normal;
   cursor: pointer;
 }
-.toggle b { margin-right: calc(6px - 0.2em); font-weight: 800; }  /* 6px with the space */
+.toggle b { font-weight: 800; }
+.toggle b + .toggle__label { margin-left: calc(6px - 0.2em); }  /* 6px with the space */
+/* The theme switch's mark: on phones it stands alone, as Aa does, and the word stays for screen readers */
+.toggle__icon { display: inline-block; width: 15px; height: 15px; vertical-align: -2px; }
+.toggle__icon + .toggle__label { margin-left: 6px; }
 .toggle[aria-pressed="true"] { background: var(--heavy); border-color: var(--heavy); color: var(--bg); font-weight: 700; }
 
 .menu-button { display: none; }
 
+/* Where the bar is tight, the two switches show only their marks, Aa and the sun; their names stay
+   for screen readers and in the tooltip. On the narrowest screens the name beside the mark goes too,
+   so the bar stays on one line (the link keeps its name). */
+@media (max-width: 639px) {
+  .toggle__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* Shown as marks alone, the two switches are 44px squares (WCAG 2.5.5), so the bar fits a phone */
+  .site-header__tools .toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; padding: 0; }
+}
+@media (max-width: 382px) {
+  .brand__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 @media (max-width: 1180px) {
-  .menu-button { display: inline-block; font-weight: 700; }
+  /* The menu button comes straight before the menu in the page, so Tab goes from the button
+     into the open menu (WCAG 2.4.3). It shows left of Aa. */
+  .site-header__inner { column-gap: 8px; }
+  .brand { margin-right: auto; }
+  .menu-button { display: inline-block; order: 1; }
+  .site-header__tools { order: 2; }
   .site-nav {
     display: none;
+    order: 3;
+    margin-left: 0;
     flex: 1 0 100%;
     flex-direction: column;
     align-items: stretch;
@@ -510,7 +535,6 @@ a.pill-primary:focus-visible {
   .site-nav.is-open { display: flex; }
   .site-nav a { padding: 13px 0; border-top: 1px solid var(--rule); }
   .site-nav__rule { display: none; }
-  .site-nav__tools { padding-top: 16px; border-top: 1px solid var(--rule); }
 }
 
 footer {
@@ -644,7 +668,7 @@ footer .site-footer__top .mark { width: 84px; height: 84px; }
 /* Centre a short label in its 44px box only in the desktop row. In the phone
    menu each link fills the width, so the text stays left-aligned. */
 @media (min-width: 1181px) { .site-nav a { text-align: center; } }
-.site-footer__col a { display: flex; align-items: center; min-width: 44px; min-height: 44px; padding-block: 0; }
+.site-footer__col a { display: block; min-width: 44px; min-height: 0; padding-block: 10px; padding-block: max(0px, calc((44px - 1lh) / 2)); }  /* 44px from padding, not a flex box: in Safari a flex link makes the new-tab arrow a box of its own, which drifts to the far edge when the words wrap */
 .site-footer__totop { min-height: 44px; padding-block: 0; }
 
 /* 5. Page heads ----------------------------------------------------------- */
@@ -1032,24 +1056,24 @@ footer .site-footer__top .mark { width: 84px; height: 84px; }
   gap: 40px 72px;
 }
 .nf-card { flex: 1.4 1 480px; min-width: 0; }
-.nf-label { margin-bottom: 14px; font: 600 15px/1.3 var(--font-mono); }
+.btn.btn-compact { min-height: 44px; padding: 0 20px; font-size: 15px; }
+.nf-label { margin: 0 0 14px; font-size: 16px; font-weight: 600; }
 .nf-title { font-size: clamp(52px, 8.6vw, 124px); line-height: 0.92; letter-spacing: -0.04em; }
 .nf-copy { margin-top: 26px; max-width: 600px; font-size: 19px; line-height: 1.5; }
 .nf-links { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; }
-.nf-more { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 0 22px; font-size: 16px; font-weight: 700; }
-.nf-more a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding-block: 0; }
+.nf-note { margin: 22px 0 0; font-size: 15px; color: var(--text-soft); }
 .nf-main .mark { flex: 1 1 260px; max-width: 420px; min-width: 0; margin: 0 auto; }
 
 .shimmer, .prism-glow { animation: none; }
 
 /* 8. Relaxed reading, motion, print -------------------------------------- */
 
-body.reading-relaxed {
+:is(body.reading-relaxed, :root[data-reading="relaxed"] body) {
   --lh-body: 1.95;
   --ls-body: 0.045em;
   --ws-body: 0.12em;
 }
-body.reading-relaxed main :is(p, li, .rows__desc) { line-height: 1.95; }
+:is(body.reading-relaxed, :root[data-reading="relaxed"] body) main :is(p, li, .rows__desc) { line-height: 1.95; }
 
 html[data-theme-transitioning] *,
 html[data-theme-transitioning] *::before,
@@ -1290,7 +1314,7 @@ html[data-theme-transitioning] *::after {
 /* The lists: each name on the left, its terms on the right, as in the site's index rows.
    The first list shown sits close under the letters; later ones keep the usual space above
    their rule. On a wide screen each list's name stays in view beside its terms. */
-.gloss-lists { padding-block: 12px 64px; }
+.gloss-lists { padding-block: 12px 0; }  /* the footer alone sets the space above it */
 .gloss-section {
   display: grid;
   grid-template-columns: minmax(180px, 280px) minmax(0, 1fr);
@@ -1479,8 +1503,21 @@ a[href^="tel:"], .nb { white-space: nowrap; }
 .lic-list + p { margin-top: 20px; }
 
 /* Work pages: version, DOI and the date the page last changed, in one row at the top */
-.gc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-bottom: 1rem; }
-.gc-meta > a { display: flex; align-items: center; }
+/* Tool pages open the way LightKey's pathways do: where you are, what this is and its version, the
+   title, what it does, then its DOI and the day it was checked with the law-watch light */
+.gc-crumbs { margin: 0 0 10px; font-size: 16px; line-height: 1.5; }
+.gc-crumbs ol { display: flex; flex-wrap: wrap; gap: 0 8px; margin: 0; padding: 0; list-style: none; }
+.gc-crumbs li { margin: 0; padding: 0; }
+.gc-crumbs li + li::before { content: "/"; margin-right: 8px; }
+.gc-crumbs a { position: relative; }
+.gc-crumbs a::after { content: ""; position: absolute; inset: -12px 0; }
+.gc-status { margin: 0 0 12px; font-size: 14px; font-weight: 700; line-height: 1.5; color: var(--text-soft); }
+.gc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 18px 0 28px; }
+.doi-badge { display: inline-flex; align-items: center; min-height: 44px; font: 600 12px/1 var(--body); letter-spacing: 0.02em; word-spacing: normal; text-decoration: none; }
+.doi-badge > span:not(.visually-hidden) { padding: 5px 8px 6px; color: #FFFFFF; }
+.doi-badge__k { border-radius: 3px 0 0 3px; background: #4A4A4A; }
+.doi-badge__v { border-radius: 0 3px 3px 0; background: #0A5585; }
+.doi-badge:hover .doi-badge__v { text-decoration: underline; text-underline-offset: 2px; }
 .gc-updated { font-size: 0.9375rem; line-height: 1.5; color: var(--text-soft); }
 .gc-checked { font-size: 0.9375rem; line-height: 1.5; color: var(--text-soft); }
 
@@ -1490,15 +1527,27 @@ a[href^="tel:"], .nb { white-space: nowrap; }
 [data-theme="light"] { --lw-ok: #1E7B3A; --lw-amber: #9A5B00; --lw-red: #B3261E; }
 .law-watch__s { color: var(--text); }
 .law-watch__dot { display: inline-block; width: 10px; height: 10px; margin: 0 7px 0 4px; border-radius: 50%; background: var(--lw-ok); }
-:is(.law-watch--changed, .law-watch--due, .law-watch--unconfirmed) .law-watch__dot { background: var(--lw-amber); }
+:is(.law-watch--changed, .law-watch--due, .law-watch--unconfirmed, .law-watch--yearly) .law-watch__dot { background: var(--lw-amber); }
 .law-watch--red .law-watch__dot { background: var(--lw-red); }
 .law-watch--reviewed .law-watch__dot { background: var(--lw-ok); }
 .law-watch--red { font-weight: 600; }
 @media (prefers-reduced-motion: no-preference) {
-  :is(.law-watch--changed, .law-watch--due, .law-watch--unconfirmed) .law-watch__dot { animation: lw-pulse 1.2s ease-out 2; --lw: var(--lw-amber); }
+  :is(.law-watch--changed, .law-watch--due, .law-watch--unconfirmed, .law-watch--yearly) .law-watch__dot { animation: lw-pulse 1.2s ease-out 2; --lw: var(--lw-amber); }
   .law-watch--red .law-watch__dot { animation: lw-pulse 1.2s ease-out 2; --lw: var(--lw-red); }
 }
 @keyframes lw-pulse { from { box-shadow: 0 0 0 0 var(--lw); } to { box-shadow: 0 0 0 9px transparent; } }
+
+/* The light's key on the legal page: each state beside its own light. Amber and red pulse twice
+   when the key comes into view (js/components.js), as they do at the top of a page */
+.lw-key { list-style: none; margin: 16px 0 20px; padding: 0; }
+.lw-key > li { display: grid; grid-template-columns: 22px minmax(0, 1fr); align-items: start; margin: 0; }
+.lw-key > li + li { margin-top: 12px; }
+.lw-key .law-watch__dot { margin: calc((1lh - 10px) / 2) 0 0 2px; animation: none; }
+.lw-key.law-watch--red, .lw-key .law-watch--red { font-weight: inherit; }
+@media (prefers-reduced-motion: no-preference) {
+  .lw-key--play :is(.law-watch--changed, .law-watch--yearly, .law-watch--unconfirmed, .law-watch--due) .law-watch__dot { animation: lw-pulse 1.2s ease-out 2; --lw: var(--lw-amber); }
+  .lw-key--play .law-watch--red .law-watch__dot { animation: lw-pulse 1.2s ease-out 2; --lw: var(--lw-red); }
+}
 
 /* Version history at the end of every tool and note: the same block as LightKey's pathways, in GlassCase's colours */
 .gc-version { margin-top: 3rem; }
@@ -1519,3 +1568,5 @@ a[href^="tel:"], .nb { white-space: nowrap; }
 }
 /* An open fold keeps clear of the line that opened it */
 .vh-more[open] > summary + * { margin-top: 1rem; }
+/* The line under a tool's title sits close to the DOI row that follows it */
+main:has(> .gc-meta) > .subtitle, .app-header:has(.gc-meta) > .intro { margin-bottom: 0; }
