@@ -1,5 +1,5 @@
 {
-  "about": "Release history for the works in versions.json, kept by scripts/reconcile-publications.py. deposits: each Zenodo version the script has seen on the public record, by record number (a version's DOI is 10.5281/zenodo. followed by that number), plus any entered by hand, which say so in \"source\". reviews: rulings that changes to a work's text need no new version. linkedin: when a LinkedIn entry was last checked by hand. packs: how upload files are named when the Zenodo record does not use the site's file names. runs: what each --apply run changed. No passwords, keys or tokens belong in this file.",
+  "about": "Release history for the works in versions.json, kept by scripts/reconcile-publications.py. deposits: each Zenodo version the script has seen on the public record, by record number (a version's DOI is 10.5281/zenodo. followed by that number), plus any entered by hand, which say so in \"source\". reviews: rulings that changes to a work's text need no new version. linkedin: when a LinkedIn entry was last checked by hand. packs: how upload files are named when the Zenodo record does not use the site's file names. runs: what each --apply run changed. No passwords, keys or tokens belong in this file. \"reserved\" lists first deposits whose DOI is reserved on a Zenodo draft and not yet published.",
   "packs": {
     "foi-request": {
       "rename": "LightKey_FOI_Pathway_Alpha_{version}_{STEM}.pdf"
@@ -15,6 +15,12 @@
         "record": "24967440",
         "published": "2026-12-08",
         "source": "lightkey.org/corrections names this record for this version (8 December 2026). Entered by hand, not read from Zenodo by this script."
+      },
+      {
+        "version": "0.2.2",
+        "record": "25470214",
+        "published": "2026-12-21",
+        "source": "Read from the public Zenodo record on 21 December 2026 (9 files, all-versions record 20302674). Entered by hand, not read from Zenodo by this script."
       }
     ],
     "challenging-foi": [
@@ -23,18 +29,65 @@
         "record": "24967371",
         "published": "2026-12-08",
         "source": "lightkey.org/corrections names this record for this version (8 December 2026). Entered by hand, not read from Zenodo by this script."
+      },
+      {
+        "version": "0.1.2",
+        "record": "25470818",
+        "published": "2026-12-21",
+        "source": "Read from the public Zenodo record on 21 December 2026 (10 files, all-versions record 24931008). Entered by hand, not read from Zenodo by this script."
       }
     ],
     "going-to-tribunal": [
       {
         "version": "0.1",
-        "record": "",
+        "record": "24929565",
         "published": "2026-12-07",
-        "source": "First deposit, from the upload pack of 7 December 2026. Its record number is not on file. Entered by hand, not read from Zenodo by this script."
+        "source": "First deposit, from the upload pack of 7 December 2026. Record number read from the public Zenodo record on 21 December 2026 (49 files, all-versions record 24929564)."
+      },
+      {
+        "version": "0.2",
+        "record": "25470819",
+        "published": "2026-12-21",
+        "source": "Read from the public Zenodo record on 21 December 2026 (57 files, all-versions record 24929564). Entered by hand, not read from Zenodo by this script."
+      }
+    ],
+    "data-breach": [
+      {
+        "version": "0.1",
+        "record": "25470806",
+        "published": "2026-12-21",
+        "source": "Read from the public Zenodo record on 21 December 2026 (2 files, all-versions record 25470805). Entered by hand, not read from Zenodo by this script."
+      }
+    ],
+    "privacy-complaint": [
+      {
+        "version": "0.1",
+        "record": "25470810",
+        "published": "2026-12-21",
+        "source": "Read from the public Zenodo record on 21 December 2026 (10 files, all-versions record 25470809). Entered by hand, not read from Zenodo by this script."
+      }
+    ],
+    "glasscase-position-paper": [
+      {
+        "version": "1.3",
+        "record": "25473861",
+        "published": "2026-12-21",
+        "source": "Read from the public Zenodo record on 21 December 2026 (2 files, all-versions record 18814498). Entered by hand, not read from Zenodo by this script."
       }
     ]
   },
   "reviews": {},
   "linkedin": {},
-  "runs": []
+  "runs": [
+    {
+      "date": "2026-12-21",
+      "online": false,
+      "done": [
+        "Copied versions.json to lightkey.",
+        "Copied versions.json to jayspudvilas.",
+        "Rewrote generated citations and version labels on glasscase.",
+        "Rewrote generated citations and version labels on jayspudvilas."
+      ]
+    }
+  ]
 }

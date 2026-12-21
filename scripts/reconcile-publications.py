@@ -395,7 +395,14 @@ def reconcile(reg, sites, ledger, online):
                                     + " and the ledger has no deposit on record.")
             row["zenodo_latest"] = latest
             row["zenodo_all"] = versions
-            if latest is None:
+            reserved = ledger.get("reserved", {}).get(key)
+            if latest is None and reserved:
+                # A first deposit whose DOI is reserved on a Zenodo draft: nothing is published yet, so it still needs its pack
+                row["zenodo"] = f"DOI reserved on draft {reserved.get('draft', '?')}, not published"
+                row["action"] = "first deposit"
+                row["todo"].append(f"First Zenodo deposit of {row['label']}: the DOI is reserved (draft {reserved.get('draft', '?')}). "
+                                   "Upload the pack, then publish with Jay's approval.")
+            elif latest is None:
                 row["zenodo"], row["action"] = "not checked", "not checked"
             else:
                 row["zenodo"] = f"{vnum(latest['version'])} ({latest.get('published', '?')}, record {latest.get('record') or '?'})"

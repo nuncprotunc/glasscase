@@ -45,6 +45,12 @@ def record(key, rid, version, date, files, title=None, orcid=rp.ORCID):
             "files": [{"key": n, "checksum": "md5:" + m} for n, m in files.items()]}
 
 
+# Two first deposits, whatever versions.json holds today: one work with no DOI yet,
+# and one whose DOI is reserved on a Zenodo draft with nothing published
+items["data-breach"].pop("doi", None)
+items["privacy-complaint"]["doi"] = "10.5281/zenodo.777"
+RESERVED = {"reserved": {"privacy-complaint": {"draft": "778"}}}
+
 # One situation for each work that has a DOI
 CASES = {
     "foi-request": [record("foi-request", 111, "Alpha 0.2.1", "2026-12-08", {"x.pdf": "0" * 32})],              # behind the site
@@ -61,6 +67,8 @@ CASES = {
 def fake_fetch(url, accept="application/json"):
     if "zenodo.org/api/records?q=" in url:
         concept = url.split(":", 2)[2].split("&")[0]
+        if concept == "777":
+            return {"hits": {"hits": []}}, None                          # reserved, nothing published
         for key, recs in CASES.items():
             if items[key]["doi"].endswith("." + concept):
                 return {"hits": {"hits": recs}}, None
@@ -75,6 +83,8 @@ def fake_fetch(url, accept="application/json"):
         groups.append({"external-ids": {"external-id": [{"external-id-type": "doi", "external-id-value": "10.5281/zenodo.111"}]},
                        "work-summary": [{"title": {"title": {"value": "A single version"}}, "type": "report"}]})
         return {"group": groups}, None
+    if url.endswith("/api/records/777"):
+        return None, "404"
     if "doi.org/api/handles" in url:
         return {"values": [{"type": "URL", "data": {"value": "https://zenodo.org/records/1"}}]}, None
     if url.endswith("/versions.json"):
@@ -84,7 +94,7 @@ def fake_fetch(url, accept="application/json"):
 
 rp.fetch = fake_fetch
 online = rp.gather_online(reg, sites)
-rows, extra, checks = rp.reconcile(reg, sites, {}, online)
+rows, extra, checks = rp.reconcile(reg, sites, RESERVED, online)
 text = rp.report(reg, rows, extra, checks, online, [], "test")
 
 expect = [
@@ -96,6 +106,8 @@ expect = [
     (any("title differs" in a for a in rows["consideration-matrix"]["ask"]), "a different Zenodo title is flagged"),
     (any("ORCID iD" in a for a in rows["consideration-matrix"]["ask"]), "a record without the ORCID iD is flagged"),
     (rows["data-breach"]["action"] == "first deposit", "a work with no DOI needs a first deposit"),
+    (rows["privacy-complaint"]["action"] == "first deposit" and "reserved" in rows["privacy-complaint"]["zenodo"],
+     "a reserved DOI with nothing published is still a first deposit"),
     (rows["redaction-taxonomy"]["orcid"] == "missing", "a work missing from ORCID is reported"),
     (any("10.5281/zenodo.111" in e and "all-versions" in e for e in extra), "a single version's DOI on ORCID is reported"),
     (all(r.get("doi_ok") for r in rows.values() if r["doi"]), "DOIs that open Zenodo pass"),
