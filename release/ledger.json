@@ -1,5 +1,5 @@
 {
-  "about": "Release history for the works in versions.json, kept by scripts/reconcile-publications.py. deposits: each Zenodo version the script has seen on the public record, by record number (a version's DOI is 10.5281/zenodo. followed by that number), plus any entered by hand, which say so in \"source\". reviews: rulings that changes to a work's text need no new version. linkedin: when a LinkedIn entry was last checked by hand. packs: how upload files are named when the Zenodo record does not use the site's file names. runs: what each --apply run changed. No passwords, keys or tokens belong in this file.",
+  "about": "Release history for the works in versions.json, kept by scripts/reconcile-publications.py. deposits: each Zenodo version the script has seen on the public record, by record number (a version's DOI is 10.5281/zenodo. followed by that number), plus any entered by hand, which say so in \"source\". reviews: rulings that changes to a work's text need no new version. linkedin: when a LinkedIn entry was last checked by hand. packs: how upload files are named when the Zenodo record does not use the site's file names. runs: what each --apply run changed. No passwords, keys or tokens belong in this file. \"reserved\" lists first deposits whose DOI is reserved on a Zenodo draft and not yet published.",
   "packs": {
     "foi-request": {
       "rename": "LightKey_FOI_Pathway_Alpha_{version}_{STEM}.pdf"
@@ -47,5 +47,19 @@
         "Rewrote generated citations and version labels on jayspudvilas."
       ]
     }
-  ]
+  ],
+  "reserved": {
+    "data-breach": {
+      "draft": "25470806",
+      "version_doi": "10.5281/zenodo.25470806",
+      "all_versions_doi": "10.5281/zenodo.25470805",
+      "date": "2026-12-21"
+    },
+    "privacy-complaint": {
+      "draft": "25470810",
+      "version_doi": "10.5281/zenodo.25470810",
+      "all_versions_doi": "10.5281/zenodo.25470809",
+      "date": "2026-12-21"
+    }
+  }
 }
