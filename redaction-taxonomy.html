@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en-AU">
 <head>
-<script src="/js/consent-gate.js?v=20261207a" defer></script>
+<script src="/js/consent-gate.js?v=20261221-notfound" defer></script>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-90W3IipBZjtAlgP0yEiGKxdrkFfNlV4M62sldjNL0jI=' 'sha256-XsooJ55+VmMtT9/R7QXy6R9Mlo2j/J9OtJNOTyqOfRk=' https://www.googletagmanager.com https://giscus.app; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'self' https://giscus.app; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FOI Redaction Taxonomy (Australia) v0.3.1 | GlassCase</title>
+    <title>FOI Redaction Taxonomy: a coding scheme for Australian FOI releases | GlassCase</title>
     <meta name="description" content="Practical coding scheme for analysing FOI redactions across Australian jurisdictions and tracking transparency trends.">
     <meta name="keywords" content="FOI, freedom of information, redaction analysis, transparency, administrative law, GlassCase, Jay Spudvilas, Australia">
     <meta name="author" content="Jay Spudvilas (Jayden Spudvilas-Powell)">
@@ -84,9 +84,7 @@
               "sameAs": [
                 "https://linkedin.com/in/jayspudvilas",
                 "https://orcid.org/0009-0000-0945-0380",
-                "https://github.com/nuncprotunc",
-                "https://substack.com/@glasscase",
-                "https://glasscase.substack.com/"
+                "https://github.com/nuncprotunc"
               ]
             },
             "publisher": {
@@ -109,7 +107,7 @@
     <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/fonts.css?v=20261130b">
     <script>try{var d=document.documentElement;if(localStorage.getItem('glasscase-theme')==='light')d.setAttribute('data-theme','light');if(localStorage.getItem('glasscase-reading')==='relaxed')d.setAttribute('data-reading','relaxed')}catch(e){}</script>
-<link rel="stylesheet" href="/css/style.css?v=20261221-top">
+<link rel="stylesheet" href="/css/style.css?v=20261221-seo">
 <link rel="stylesheet" href="/css/new-tab.css?v=3" media="screen">
     <style>
         /* Page-specific styles for Redaction Taxonomy */
@@ -516,6 +514,8 @@
             min-width: 560px;
         }
 
+        /* The link under the map: clear of the map above and the download button below */
+        .visualiser-open { margin: 14px 0 22px; font-size: 0.9375rem; }
         .visualiser-embed {
             margin-top: 2rem;
             margin-bottom: 2rem;
@@ -770,6 +770,7 @@
                 style="height: 860px;"
             ></iframe>
         </div>
+        <p class="visualiser-open"><a href="/redaction-logic-visualiser">Open the FOI Redaction Logic Visualiser on its own page</a></p>
 
         <div class="download-links">
             <a href="glasscase-redaction-coding-sheet.csv" download class="download-btn">

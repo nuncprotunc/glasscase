@@ -1,0 +1,14 @@
+{
+  "not_in_sitemap": {
+    "position/GlassCase_Position_Paper_Dark.pdf": "the same paper as the light edition; its header names the light edition as the one to index",
+    "glasscase-redaction-coding-sheet.csv": "a data file to download, not a page to read"
+  },
+  "not_linked": {
+    "404.html": "the page-not-found page",
+    "template.html": "a template for new pages",
+    "templates/": "templates for new pages",
+    "commentary/template-edition.html": "a template for new editions",
+    "print/": "print sources",
+    "_layouts/": "page layouts"
+  }
+}
