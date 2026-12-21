@@ -320,6 +320,8 @@ def main():
         print(f'{n} law(s) could not be read.' if n else 'Every watched register was read.')
     status = json.loads(STATUS.read_text()) if STATUS.exists() else {'laws': {}}
     write = '--write' in sys.argv
+    if '--read' in sys.argv and not write:
+        return
     problems = []
     for rel, entry in conf['pages'].items():
         f = ROOT / rel
