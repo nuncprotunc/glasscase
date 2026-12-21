@@ -72,7 +72,7 @@
     if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
   })();
 </script>
-<link rel="stylesheet" href="/css/style.css?v=20261221-ends">
+<link rel="stylesheet" href="/css/style.css?v=20261221-version">
 <link rel="stylesheet" href="/css/new-tab.css?v=3" media="screen">
     <style>
         /* Use, Privacy & Legal ---------------------------------------------
@@ -278,6 +278,7 @@
         .legal-more[open] > summary::before { content: "\2212"; }
         .legal-more > summary:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
         .legal-more > .legal-table-wrap { margin-top: 10px; }
+        .legal-more[open] > summary + * { margin-top: 16px; }
         .legal-more code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; overflow-wrap: anywhere; }
         .legal-fold[open] > summary::after { background: linear-gradient(currentColor, currentColor) center / 14px 2px no-repeat; }
         .legal-fold > summary:hover h2 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }

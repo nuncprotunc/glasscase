@@ -114,7 +114,7 @@
     if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
   })();
 </script>
-<link rel="stylesheet" href="/css/style.css?v=20261221-ends">
+<link rel="stylesheet" href="/css/style.css?v=20261221-version">
 <link rel="stylesheet" href="/css/new-tab.css?v=3" media="screen">
     <style>
         /* Page-specific styles for Redaction Taxonomy */
@@ -1097,24 +1097,42 @@
             </ul>
         </div>
 
-        <h2 id="version-history">Version history</h2>
-        
-        <div class="category-block" style="margin-bottom: 1rem;" data-version-history>
-            <p style="margin: 0 0 0.75rem;"><strong>v0.3.1</strong> (December 2026): Corrections, after a full review against the Act.</p>
-            <p style="margin: 0 0 0.75rem;"><strong>Not yet a 1.0.</strong> The codes have not been tested for whether two people code the same document the same way, and the section mapping covers the Commonwealth Act only. The DOI opens the latest copy deposited on Zenodo, which can trail the version on this page.</p>
-            <details class="vh-more"><summary><span><span class="vh-more__show">Show</span><span class="vh-more__hide">Hide</span> what changed in v0.3.1, and the 3 earlier versions</span></summary>
+        <section class="gc-version" aria-labelledby="version-history">
+
+          <h2 id="version-history">Version history</h2>
+
+          <dl class="gc-version-grid">
+
+            <dt>Tool</dt><dd>Redaction Taxonomy, with the Redaction Logic Visualiser</dd>
+
+            <dt>Status</dt><dd><span data-version="redaction-taxonomy">v0.3.1</span>. <strong>Not yet a 1.0.</strong> The codes have not been tested for whether two people code the same document the same way, and the section mapping covers the Commonwealth Act only.</dd>
+
+            <dt>Last updated</dt><dd data-updated="self">21 December 2026</dd>
+
+            <dt>What changed</dt><dd data-version-history><p><strong>v0.3.1</strong> (December 2026): Corrections, after a full review against the Act.</p>
+
+                <details class="vh-more"><summary><span><span class="vh-more__show">Show</span><span class="vh-more__hide">Hide</span> what changed in v0.3.1, and the 3 earlier versions</span></summary>
                 <p><strong>v0.3.1 in detail.</strong> Flag P7 now cites s 26(1)(aa) with s 11A(5): s 11A(5) sets the public interest test, and s 26(1)(aa) is the provision that requires the reasons to state the public interest factors. The Redaction Logic Visualiser now ends in two outcomes, an edited copy (ss 11A(3), 22) or refusal (ss 11A(4), 26); before, it showed only the first. The CSV coding sheet carries the same P7 correction. No code or category has changed, which is why this is a third-digit release.</p>
                 <p><strong>v0.3</strong> (March 2026): Doctrinal refinements — D2 sub-codes for deliberative material (s 47C), E category expanded to cover operational methods (s 47E), new pattern flags P6 (factual material under deliberative exemption) and P7 (public interest test absent).</p>
                 <p><strong>v0.2</strong> (December 2025): Added FOI Redaction Logic Visualiser and improved mobile usability (embedded visualiser + scrollable tables).</p>
                 <p><strong>v0.1</strong> (December 2025): Initial release. Commonwealth FOI Act mapping only.</p>
             </details>
-        </div>
 
-        <div style="height: 1.5rem;"></div>
-        <p class="meta-text meta-text-top" data-updated="self"><strong>Last updated:</strong> 21 December 2026</p>
-        <p class="meta-text meta-text-tight"><strong>Cite as:</strong> <span data-version="redaction-taxonomy" data-cite="aglc">Jayden Spudvilas-Powell, <em>GlassCase FOI Redaction Taxonomy</em> (Report, Version 0.3.1, Zenodo, 2026) &lt;https://doi.org/10.5281/zenodo.18062442&gt;.</span></p>
-        <p class="meta-text meta-text-tight"><strong>CSV coding sheet available:</strong> <a href="glasscase-redaction-coding-sheet.csv" download>Download CSV</a></p>
-        <p class="meta-text meta-text-tight"><strong>Licence:</strong> <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">CC BY 4.0</a>. Not legal advice.</p>
+                <p class="gc-version__more">Every version is archived on Zenodo: <a href="https://doi.org/10.5281/zenodo.18062442" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">all versions</a>. The DOI opens the latest copy deposited on Zenodo, which can trail the version on this page. <a href="/corrections">What we have corrected</a>.</p></dd>
+
+            <dt>Coding sheet</dt><dd><a href="glasscase-redaction-coding-sheet.csv" download>Download the CSV coding sheet</a></dd>
+
+            <dt>Cite as</dt><dd><span data-version="redaction-taxonomy" data-cite="aglc">Jayden Spudvilas-Powell, <em>GlassCase FOI Redaction Taxonomy</em> (Report, Version 0.3.1, Zenodo, 2026) &lt;https://doi.org/10.5281/zenodo.18062442&gt;.</span></dd>
+
+            <dt>Licence</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">CC BY 4.0</a>. Not legal advice.</dd>
+
+            <dt>ORCID</dt><dd><a href="https://orcid.org/0009-0000-0945-0380" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">0009-0000-0945-0380</a></dd>
+
+          </dl>
+
+          <p class="gc-end">Something wrong or out of date? <a href="mailto:research@glasscase.org?subject=Redaction%20Taxonomy">Tell us<span class="visually-hidden"> by email</span></a>.</p>
+
+        </section>
   <span id="new-tab-note" hidden>Opens in a new tab.</span>
     </main>
 
