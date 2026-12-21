@@ -228,7 +228,7 @@ Not yet on Zenodo. Make a new upload with the fields below, then add its all-ver
 - Version: Alpha 0.1
 - Publisher: Zenodo
 - Creator: Spudvilas-Powell, Jayden (ORCID 0009-0000-0945-0380)
-- Description, first paragraph: An interactive, plain-language pathway for complaining about how a business or government agency handled your personal information, for the federal Privacy Act and each state and territory: the organisation first, then the regulator, then a tribunal or court where one exists, with each time limit. Not legal advice. Live version: https://lightkey.org/pathways/making-a-privacy-complaint/
+- Description, first paragraph: An interactive, plain-language pathway for complaining about how a business or government agency handled your personal information. It covers the federal Privacy Act and each state and territory. You start with the organisation, then go to the regulator, then to a tribunal or court where one exists. Each step shows its time limit. Not legal advice. Live version: https://lightkey.org/pathways/making-a-privacy-complaint/
 
 ## Court Observation Tool
 

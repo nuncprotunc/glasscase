@@ -44,6 +44,8 @@ const SITE = {
     :root .ev-box, :root .ev-box p { font-size: 12.5px; line-height: 1.5; }
     :root .s { padding-bottom: 0; }
     .pre-footer-meta { break-before: avoid; }
+    /* Reading aids were added to the web page after the paper was published. The PDF stays as published. */
+    .plain-summary, .reading-aid { display: none !important; }
   `,
 };
 
