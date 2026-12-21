@@ -1,0 +1,39 @@
+name: Law watch
+
+# Once a day: reads the official legislation register for each law the watched pages rely on,
+# saves what it found in law-status.json and updates each page's light. See scripts/law-watch.py
+# and currency.json. It reads only public pages, holds no keys and changes nothing but those files.
+# Run it by hand from the Actions tab (Law watch > Run workflow) or: gh workflow run law-watch.yml
+on:
+  schedule:
+    - cron: '17 19 * * *'   # 6:17 am in Melbourne in summer, 5:17 am in winter
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: law-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    name: Read the registers and update the lights
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read the registers
+        run: python3 scripts/law-watch.py --read --write
+      - name: Save what changed
+        run: |
+          git config user.name 'Law watch'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          pages=$(python3 -c "import json; print(' '.join(json.load(open('currency.json'))['pages']))")
+          git add law-status.json $pages
+          if git diff --cached --quiet; then echo 'Nothing changed.'; exit 0; fi
+          git commit -q -m "Law watch: $(TZ=Australia/Melbourne date +%F)"
+          git push
