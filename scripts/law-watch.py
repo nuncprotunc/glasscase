@@ -10,8 +10,8 @@ Each page that people use to act on the law shows, next to the date it was check
   amber   Due for a fresh check              the check is older than reread_after_days
   amber   We could not confirm the law       a register has not been read for a week, or this watch
                                              has not run for a week (the page works that out itself)
-  green   The law has changed since.         a newer version has been read and needs no change
-          Checked: no effect on this page    to the page ("reviews" in currency.json)
+  green   The law has changed since, with    a newer version has been read and needs no change
+          no effect on this page             to the page ("reviews" in currency.json)
   red     Out of date in part                set by hand in currency.json ("issues") after a
                                              reading finds the page wrong, until the fix is live
 
@@ -265,7 +265,7 @@ def read_all(conf):
 TEXT = {
     'ok': 'No change to the law since',
     'changed': 'The law has changed since. We are checking this page',
-    'reviewed': 'The law has changed since. Checked: no effect on this page',
+    'reviewed': 'The law has changed since, with no effect on this page',
     'due': 'Due for a fresh check',
     'unconfirmed': 'We could not confirm the law this week',
     'red': 'Out of date in part',

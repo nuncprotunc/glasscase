@@ -352,7 +352,7 @@ else document.addEventListener('DOMContentLoaded', injectComponents);
 })();
 
 /* Law watch (scripts/law-watch.py). The light is written into the page when it changes. This adds
-   when the law was last watched, from law-status.json on this site, and turns the light amber if
+   when the law was last confirmed, from law-status.json on this site, and turns the light amber if
    the daily watch has not run for a week, so a stopped watch never passes for green. */
 (function () {
   'use strict';
@@ -374,10 +374,10 @@ else document.addEventListener('DOMContentLoaded', injectComponents);
         a.lastChild.nodeValue = 'We could not confirm the law: the daily watch last ran ' + when;
         continue;
       }
-      if (/law-watch--unconfirmed/.test(a.className)) continue;
+      if (!/law-watch--(ok|reviewed)/.test(a.className)) continue;
       var w = a.querySelector('.law-watch__when') || a.appendChild(document.createElement('span'));
       w.className = 'law-watch__when';
-      w.textContent = ', watched ' + when;
+      w.textContent = '. Confirmed ' + when;
     }
   }
   var fallback = box.getAttribute('data-law-read');
