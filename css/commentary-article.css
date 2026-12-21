@@ -425,6 +425,8 @@ article h1,
 .text-version summary { cursor: pointer; padding: 0.5rem 0; font: 700 15px/1.4 var(--body); color: var(--text); }
 .text-version__body { padding: 0.25rem 0 0.5rem; }
 .text-version__body > :first-child { margin-top: 0; }
+/* A sentence after a table in the text version sits clear of the table's last rule */
+.text-version__body table + * { margin-top: 14px; }
 .text-version table { width: 100%; margin: 0.5rem 0 1rem; border-collapse: collapse; font-size: 0.95rem; }
 /* On a narrow phone the columns share the width and long entries wrap, so the page never scrolls sideways (WCAG 1.4.10) */
 @media (max-width: 420px) { .text-version table { table-layout: fixed; } .text-version :is(th, td) { overflow-wrap: anywhere; } }

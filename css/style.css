@@ -1358,7 +1358,8 @@ main table:not(.stress-grid):not(.legal-table) thead :is(th, td) { padding-top: 
 main table:not(.stress-grid):not(.legal-table):not(:has(thead)) { border-top: 3px solid var(--heavy); }
 main table:not(.stress-grid):not(.legal-table) tbody th { font-weight: 700; color: var(--text); }
 main table:not(.stress-grid):not(.legal-table) tr:hover :is(th, td) { background: none; }
-main :is(.table-scroll, .method-scroll) { margin-block: 14px 0; border: 0; border-radius: 0; }
+/* Text after a table sits clear of its last rule (scripts/check-spacing.js) */
+main :is(.table-scroll, .method-scroll) { margin-block: 14px 18px; border: 0; border-radius: 0; }
 
 /* Label-and-value lists */
 main :is(.gloss, .score-guide dl) { margin: 0; padding: 0; max-width: none; border-top: 3px solid var(--heavy); }
@@ -1470,3 +1471,9 @@ main .gloss-section:has(~ .gloss-section:not([hidden])) .gloss > div:not([hidden
 p, li, dd, dt { text-wrap: pretty; }
 h1, h2, h3, h4, summary, figcaption { text-wrap: balance; }
 a[href^="tel:"], .nb { white-space: nowrap; }
+
+/* Related Tools: one tool to a line, with air between them */
+.related-tools { list-style: none; margin: 0; padding: 0; line-height: 1.6; }
+.related-tools li + li { margin-top: 8px; }
+/* The paragraph after the licence table sits clear of the table's last rule */
+.lic-list + p { margin-top: 20px; }
