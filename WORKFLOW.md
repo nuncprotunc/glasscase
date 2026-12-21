@@ -52,7 +52,7 @@ Every new page or element reuses what the site already has, so the sites look an
 
 ## Version history
 
-- On a tool page the latest version, and the "Not yet a 1.0" note, stay in view. Every earlier version goes in one `<details class="vh-more">` under them, with the summary "Show the N earlier versions" (or "the earlier version" for one). The style is in `css/style.css`; on paper the whole record prints.
+- On a tool page the latest version, and the status line ("An early version" and its limits), stay in view. Every earlier version goes in one `<details class="vh-more">` under them, with the summary "Show the N earlier versions" (or "the earlier version" for one). The style is in `css/style.css`; on paper the whole record prints.
 
 ## Corrections
 
@@ -136,7 +136,7 @@ Do these in order, for every release (a corrections release such as Alpha 0.1.1 
 
 ## Folding secondary material
 
-Most readers skip references, source lists, citation lists, methodology detail and the detail of version changes. Keep them, but fold them so they don't push the main content down: use `details.vh-more` (with `vh-more__show` / `vh-more__hide` spans in the summary). Keep in view what a reader needs to trust the page: the current version and its caveats ("Not yet a 1.0"), when the information was last checked, and any limitation that changes how to use the tool. A fold's summary says what is inside and how many ("Show the 9 sources"). Folded content must print: the print styles hide the summary and show the contents.
+Most readers skip references, source lists, citation lists, methodology detail and the detail of version changes. Keep them, but fold them so they don't push the main content down: use `details.vh-more` (with `vh-more__show` / `vh-more__hide` spans in the summary). Keep in view what a reader needs to trust the page: the current version and its caveats (the "An early version" status line and its limits), when the information was last checked, and any limitation that changes how to use the tool. A fold's summary says what is inside and how many ("Show the 9 sources"). Folded content must print: the print styles hide the summary and show the contents.
 
 ## Tables, lists and grids
 
@@ -263,3 +263,5 @@ GlassCase is built to Level AA and does not claim the Level AAA language criteri
 - **The page-not-found page never loads analytics and does not pass its address on.** Its `<html>` carries the site's `data-…-no-analytics` mark, and its referrer policy is `no-referrer`. The privacy notice says so; keep the two in step.
 - **The legal page shows its latest real change above the folded history.** The line marked `data-latest-change` is a copy of the newest "do changed" entry. After adding a history entry, run `python3 scripts/check-latest-change.py --write`; the plain command fails when the two differ.
 - **Search titles say what the page covers.** The `<title>` is written for someone who has never heard of the site. The heading on the page keeps its formal name, edition and version.
+
+- Status wording: never "Not yet a 1.0". A tool or guide that is not final says "An early version" in its Status row, then its limits in plain words.
