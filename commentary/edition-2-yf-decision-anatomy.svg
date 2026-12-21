@@ -15,12 +15,12 @@
       .agency { font-family: 'Manrope', sans-serif; font-size: 17px; fill: #B6C5D8; }
       .law { font-family: 'Manrope', sans-serif; font-size: 17px; font-weight: 600; fill: #E8F4F8; }
       .arrow { fill: #3ABEF9; font-family: 'Manrope', sans-serif; font-size: 17px; font-weight: 600; }
-      .ref { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.5px; fill: #64748B; }
+      .ref { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.5px; fill: #8B9DB8; }
       .callout-mark { font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; fill: #3ABEF9; }
       .callout-body { font-family: 'Manrope', sans-serif; font-size: 19px; font-weight: 600; fill: #E8F4F8; }
       .callout-ref { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.5px; fill: #8B9DB8; }
-      .caption-line { font-family: 'Manrope', sans-serif; font-size: 13px; letter-spacing: 0; fill: #5B7C99; font-weight: 700; }
-      .footer { font-family: 'Manrope', sans-serif; font-size: 13px; letter-spacing: 0; fill: #5B7C99; font-weight: 700; }
+      .caption-line { font-family: 'Manrope', sans-serif; font-size: 13px; letter-spacing: 0; fill: #8B9DB8; font-weight: 700; }
+      .footer { font-family: 'Manrope', sans-serif; font-size: 13px; letter-spacing: 0; fill: #8B9DB8; font-weight: 700; }
     ]]></style>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#1A1F2E" stop-opacity="0.55"/>

@@ -14,7 +14,7 @@
       .subtitle { font-family: 'Manrope', -apple-system, 'Helvetica Neue', Arial, sans-serif; font-size: 18px; fill: #8B9DB8; }
       .seclabel { font-family: 'Manrope', sans-serif; font-size: 14px; letter-spacing: 0; fill: #8B9DB8; font-weight: 700; }
       .cite { font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: 1.5px; fill: #3ABEF9; }
-      .cite-dim { font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: 1.5px; fill: #64748B; }
+      .cite-dim { font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: 1.5px; fill: #8B9DB8; }
       .ch { font-family: 'Manrope', sans-serif; font-size: 20px; letter-spacing: 0;  fill: #3ABEF9; font-weight: 700; }
       .ch-dim { font-family: 'Manrope', sans-serif; font-size: 20px; letter-spacing: 0;  fill: #8B9DB8; font-weight: 700; }
       .csub { font-family: 'Manrope', -apple-system, 'Helvetica Neue', Arial, sans-serif; font-size: 15px; font-weight: 600; fill: #E8F4F8; }
@@ -27,7 +27,7 @@
       .callout-lbl { font-family: 'Manrope', sans-serif; font-size: 14px; letter-spacing: 0; fill: #8B9DB8; font-weight: 700; }
       .callout-body { font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; fill: #E8F4F8;  font-weight: 600; letter-spacing: -0.02em; }
       .accent { fill: #3ABEF9; }
-      .footer { font-family: 'Manrope', sans-serif; font-size: 13px; letter-spacing: 0; fill: #5B7C99; font-weight: 700; }
+      .footer { font-family: 'Manrope', sans-serif; font-size: 13px; letter-spacing: 0; fill: #8B9DB8; font-weight: 700; }
     ]]></style>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#1A1F2E" stop-opacity="0.55"/>

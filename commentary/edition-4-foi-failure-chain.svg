@@ -14,16 +14,16 @@
       .seclabel { font-family: 'Manrope', sans-serif; font-size: 13px; letter-spacing: 0; fill: #8B9DB8; font-weight: 700; }
       .chip-on { font-family: 'Manrope', sans-serif; font-size: 13px; letter-spacing: 0; fill: #3ABEF9; font-weight: 700; }
       .chip { font-family: 'Manrope', sans-serif; font-size: 13px; letter-spacing: 0; fill: #8B9DB8; font-weight: 700; }
-      .chip-dim { font-family: 'Manrope', sans-serif; font-size: 13px; letter-spacing: 0; fill: #64748B; font-weight: 700; }
+      .chip-dim { font-family: 'Manrope', sans-serif; font-size: 13px; letter-spacing: 0; fill: #8B9DB8; font-weight: 700; }
       .stage-name-on { font-family: 'Manrope', sans-serif; font-size: 22px; font-weight: 700; fill: #3ABEF9; }
       .stage-name { font-family: 'Manrope', sans-serif; font-size: 22px; font-weight: 700; fill: #8B9DB8; }
-      .stage-name-dim { font-family: 'Manrope', sans-serif; font-size: 22px; font-weight: 700; fill: #64748B; }
+      .stage-name-dim { font-family: 'Manrope', sans-serif; font-size: 22px; font-weight: 700; fill: #8B9DB8; }
       .stage-desc { font-family: 'Manrope', sans-serif; font-size: 14px; fill: #8B9DB8; }
-      .arrow { fill: #64748B; font-family: 'Manrope', sans-serif; font-size: 22px; }
+      .arrow { fill: #8B9DB8; font-family: 'Manrope', sans-serif; font-size: 22px; }
       .callout-lbl { font-family: 'Manrope', sans-serif; font-size: 14px; letter-spacing: 0; fill: #8B9DB8; font-weight: 700; }
       .callout-body { font-family: 'Manrope', sans-serif; font-size: 19px; font-weight: 600; fill: #E8F4F8; }
       .accent { fill: #3ABEF9; }
-      .footer { font-family: 'Manrope', sans-serif; font-size: 13px; letter-spacing: 0; fill: #5B7C99; font-weight: 700; }
+      .footer { font-family: 'Manrope', sans-serif; font-size: 13px; letter-spacing: 0; fill: #8B9DB8; font-weight: 700; }
     ]]></style>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#1A1F2E" stop-opacity="0.55"/>
