@@ -412,8 +412,7 @@
      "https://www.cambridge.org/core/books/full-disclosure/9B7CB449268A9F314347062EAC6D6248"
     ]
    ],
-   "state": "moved",
-   "why": "moved for good to https://www.cambridge.org/core/books/full-disclosure/9B7CB449268A9F314347062EAC6D6248",
+   "state": "ok",
    "pages": [
     "position/index.html"
    ],
@@ -436,8 +435,7 @@
      "https://zenodo.org/records/24890424"
     ]
    ],
-   "state": "moved",
-   "why": "redirects to https://zenodo.org/records/24890424",
+   "state": "ok",
    "pages": [
     "index.html",
     "position/index.html",
@@ -462,8 +460,7 @@
      "https://zenodo.org/records/24889938"
     ]
    ],
-   "state": "moved",
-   "why": "redirects to https://zenodo.org/records/24889938",
+   "state": "ok",
    "pages": [
     "consideration-matrix.html",
     "index.html",
@@ -488,8 +485,7 @@
      "https://zenodo.org/records/24890195"
     ]
    ],
-   "state": "moved",
-   "why": "redirects to https://zenodo.org/records/24890195",
+   "state": "ok",
    "pages": [
     "index.html",
     "position/index.html",
@@ -515,8 +511,7 @@
      "https://zenodo.org/records/25473861"
     ]
    ],
-   "state": "moved",
-   "why": "redirects to https://zenodo.org/records/25473861",
+   "state": "ok",
    "pages": [
     "index.html",
     "position/index.html"
@@ -540,8 +535,7 @@
      "https://zenodo.org/records/24891379"
     ]
    ],
-   "state": "moved",
-   "why": "redirects to https://zenodo.org/records/24891379",
+   "state": "ok",
    "pages": [
     "index.html"
    ],
@@ -925,8 +919,10 @@
   },
   "https://www.art.gov.au/": {
    "url": "https://www.art.gov.au/",
+   "code": 403,
+   "final": "https://www.art.gov.au/",
    "state": "unread",
-   "why": "the site did not answer in time",
+   "why": "the site answered 403",
    "pages": [
     "commentary/edition-3-when-review-cant-reach.html"
    ],
