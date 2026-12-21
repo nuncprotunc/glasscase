@@ -3,8 +3,10 @@
 
 Each page that people use to act on the law shows, next to the date it was checked, one of:
 
-  green   No change to the law since        every law it relies on is still the version in force
-                                             when the page was checked
+  green   No change to the legislation it    every law it relies on is still the version in force
+          relies on                          when the page was checked. Where a register shows only a
+                                             label and no date, and was first read after the check,
+                                             the light says "since" that first reading instead
   amber   The law has changed since          a register shows a version that started or was
                                              published after the check. Someone has to read it.
   amber   Due for a fresh check              the check is older than reread_after_days
@@ -12,6 +14,8 @@ Each page that people use to act on the law shows, next to the date it was check
                                              has not run for a week (the page works that out itself)
   green   The law has changed since, with    a newer version has been read and needs no change
           no effect on this page             to the page ("reviews" in currency.json)
+  amber   The fee changes each 1 July...  set_each_year in currency.json: the page gives an amount that
+                                             is set again on that day each year, and was checked before it
   red     Out of date in part                set by hand in currency.json ("issues") after a
                                              reading finds the page wrong, until the fix is live
 
@@ -64,6 +68,8 @@ REGISTERS = {'www.legislation.gov.au': 'cth', 'legislation.gov.au': 'cth', 'www.
 BY_HAND = {'nsw', 'act'}   # these registers turn away automated readers: no light, the checked date only
 STALE_DAYS = 7             # a week without a reading turns a page amber (the pages apply the same rule to the watch itself)
 START = '<!--law-->'
+ALIASES = {}       # from currency.json: a second address for a law already watched (a PDF of it)
+BASELINES = {}     # from currency.json: the day a version started, where the register shows only its label
 END = '<!--/law-->'
 
 
@@ -127,6 +133,7 @@ def page_laws(rel, entry):
         seen = {}
         for u in urls:
             key, reg = law_key(html.unescape(u))
+            key = ALIASES.get(key, key)
             if key and key not in seen:
                 seen[key] = (key, reg, html.unescape(u).split('#')[0])
         res[place] = list(seen.values())
@@ -240,8 +247,11 @@ def read_all(conf):
         try:
             label, since = read_one(key, reg, url)
             rec.update(label=label, last_read=TODAY.isoformat())
+            base = BASELINES.get(key, {})
             if since:
                 rec['since'] = since.isoformat()
+            elif base.get('label') == label:              # its start day is on record (currency.json)
+                rec['since'] = base['since']
             elif prev.get('label') and prev['label'] != label:
                 rec['since'] = TODAY.isoformat()          # a new version, first seen today
             else:
@@ -263,11 +273,13 @@ def read_all(conf):
 # ── The light on each page ──────────────────────────────────────────────────
 
 TEXT = {
-    'ok': 'No change to the law since',
-    'changed': 'The law has changed since. We are checking this page',
-    'reviewed': 'The law has changed since, with no effect on this page',
+    'ok': 'No change to the legislation it relies on',
+    'from': 'No change to the legislation it relies on since {note}',
+    'changed': 'The legislation it relies on has changed. We are checking this page',
+    'reviewed': 'The legislation has changed, with no effect on this page',
     'due': 'Due for a fresh check',
-    'unconfirmed': 'We could not confirm the law this week',
+    'unconfirmed': 'We could not confirm the legislation this week',
+    'yearly': '{note}',
     'red': 'Out of date in part',
 }
 
@@ -279,7 +291,7 @@ def place_status(checked, laws, status, conf, issues, reviewed=()):
     if not watched:
         return None, None
     read_at = dt.date.fromisoformat(status.get('read_at', '2000-01-01'))
-    worst = 'ok'
+    worst, from_day = 'ok', None
     for k in watched:
         rec = status['laws'].get(k)
         # One bad night is not a problem: a law counts as unconfirmed only when it has not been read
@@ -287,13 +299,20 @@ def place_status(checked, laws, status, conf, issues, reviewed=()):
         if not rec or not rec.get('last_read') or (read_at - dt.date.fromisoformat(rec['last_read'])).days > STALE_DAYS:
             worst = 'unconfirmed' if worst == 'ok' else worst
             continue
-        if rec.get('since') and dt.date.fromisoformat(rec['since']) > checked:
-            if (k, rec['since']) in reviewed:      # read since, and found to need no change
+        since = rec.get('since') or (BASELINES.get(k, {}).get('since') if BASELINES.get(k, {}).get('label') == rec.get('label') else None)
+        if not since and rec.get('watched_from') and dt.date.fromisoformat(rec['watched_from']) > checked:
+            # a register with no dates, first read after the check: the light can speak only from that day
+            d = dt.date.fromisoformat(rec['watched_from']); from_day = max(from_day, d) if from_day else d
+            continue
+        if since and dt.date.fromisoformat(since) > checked:
+            if (k, since) in reviewed:      # read since, and found to need no change
                 worst = 'reviewed' if worst == 'ok' else worst
             else:
                 worst = 'changed'
     if worst == 'ok' and (read_at - checked).days > conf.get('reread_after_days', 183):
         worst = 'due'
+    if worst == 'ok' and from_day:
+        return 'from', f'{from_day.day} {from_day.strftime("%B")}'
     return worst, None
 
 
@@ -313,15 +332,31 @@ def render(rel, entry, conf, status):
         st, note = place_status(checked, laws, status, conf, issues, reviewed)
         if not st:
             continue
+        # Amounts set again on the same day each year (fees indexed each 1 July): no register shows
+        # them, so the light turns amber on that day if the page was checked before it
+        yr = entry.get('set_each_year')
+        if yr and place in yr['places'] and st in ('ok', 'from', 'reviewed', 'due'):
+            today = dt.date.fromisoformat(status.get('read_at', '2000-01-01'))
+            m, d = map(int, yr['on'].split('-'))
+            last = dt.date(today.year, m, d) if dt.date(today.year, m, d) <= today else dt.date(today.year - 1, m, d)
+            if last > checked:
+                st, note = 'yearly', yr['says']
         ds = '' if place == 'all' else f' data-s="{place}"'
-        words_ = TEXT[st] + (f': {note}' if note else '')
+        words_ = TEXT[st].format(note=note) if st in ('from', 'yearly') else TEXT[st] + (f': {note}' if note else '')
+        # which laws stand behind this light. The page reads law-status.json and says "Confirmed" from
+        # the oldest day any of them was last read, not from the day the watch last ran. No date is
+        # written into the page, so a daily reading changes law-status.json and leaves the page alone
+        keys = [k for k, reg, u in laws if reg not in BY_HAND]
+        ds += f' data-laws="{" ".join(keys)}"'
         spans.append(f'<a class="law-watch__s law-watch--{st}"{ds} href="{explain}">'
                      f'<span class="law-watch__dot" aria-hidden="true"></span>{words_}</a>')
-    return (f'{START}<span class="law-watch" data-law-read="{status.get("read_at", "")}">' + ''.join(spans) + f'</span>{END}') if spans else f'{START}{END}'
+    return (f'{START}<span class="law-watch">' + ''.join(spans) + f'</span>{END}') if spans else f'{START}{END}'
 
 
 def main():
     conf = json.loads(CONF.read_text())
+    ALIASES.update(conf.get('aliases', {}))
+    BASELINES.update(conf.get('baselines', {}))
     if '--read' in sys.argv:
         n = read_all(conf)
         print(f'{n} law(s) could not be read.' if n else 'Every watched register was read.')
