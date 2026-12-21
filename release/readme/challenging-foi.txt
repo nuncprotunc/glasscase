@@ -17,10 +17,10 @@ WHAT THIS IS
 A plain-language pathway for having a freedom of information (FOI) decision
 looked at again, for each of Australia's nine governments: the Commonwealth,
 the six states and the two territories. It covers decisions that refuse or
-partly refuse access, and requests with no decision in time. It goes from
-reading the decision and its deadlines, through internal review and review
-by an information commissioner or ombudsman, to the outcome and any tribunal
-or court that comes next.
+partly refuse access, and requests with no decision in time. It covers
+reading the decision and its deadlines, internal review where there is one,
+review by an information commissioner or ombudsman, the outcome and any
+tribunal or court that comes next. The order differs between governments.
 
 This deposit holds the printable copies: one PDF for each government
 ({{count}} files). Each holds the seven steps for that government, what to do
