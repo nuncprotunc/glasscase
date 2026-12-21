@@ -301,6 +301,11 @@ function gcInitThemeToggle() {
   const initial = saved === 'light' || (saved === null && document.documentElement.getAttribute('data-theme') === 'light') ? 'light' : 'dark';
   applyTheme(initial, false);
 
+  // Until someone picks a theme, the page follows the device's light or dark setting (the
+  // <head> applies it before the first paint) and keeps following it if the setting changes.
+  const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+  if (mq && mq.addEventListener) mq.addEventListener('change', function(e) { if (gcStore('glasscase-theme') === null) applyTheme(e.matches ? 'light' : 'dark', false); });
+
   btns.forEach(function(btn) {
     btn.addEventListener('click', function() {
       const current = document.documentElement.getAttribute('data-theme');

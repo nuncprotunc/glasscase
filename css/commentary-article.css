@@ -433,3 +433,13 @@ article h1,
 .text-version caption { padding-bottom: 0.5rem; text-align: left; font-weight: 600; }
 .text-version :is(th, td) { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
 .text-version :is(ol, ul) { padding-left: 1.25rem; }
+
+/* The Victorian FOI Special pill centres its trimmed label in both themes, as every other pill does
+   (css/style.css, "Pill labels: optical centring"). The light-theme rule above is more specific than
+   that section, so it is repeated here. */
+@media screen {
+  @supports (text-box: trim-both cap alphabetic) {
+    :root .pill-vic,
+    :root[data-theme="light"] .pill-vic { display: inline-block; align-content: center; text-align: center; text-box: trim-both cap alphabetic; }
+  }
+}
