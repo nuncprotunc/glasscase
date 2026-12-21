@@ -352,13 +352,9 @@
    "class": "A",
    "near": "can tell it came from"
   },
-  "Google Analytics property": {
-   "class": "A",
-   "near": "a separate set of visit records"
-  },
   "non-exclusive jurisdiction": {
    "class": "A",
-   "near": "does not stop a court somewhere else"
+   "near": "Other courts may also hear them"
   },
   "legal entity": {
    "class": "A",
@@ -427,6 +423,10 @@
    "pages": [
     "/legal"
    ]
+  },
+  "different property": {
+   "class": "A",
+   "near": "each separate collection of data"
   }
  },
  "senses": {
