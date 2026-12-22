@@ -8,15 +8,15 @@ version comes out.
 
 ## Consideration Matrix
 
-Current: Consideration Matrix Version 0.4, all-versions DOI 10.5281/zenodo.18087523, first released 2025-12-29.
+Current: Consideration Matrix Version 0.5, all-versions DOI 10.5281/zenodo.18087523, first released 2025-12-29.
 
 **Zenodo (New version)**
 
 - Title: GlassCase® Consideration Matrix: A Diagnostic Framework for Administrative Decision-Making
-- Version: v0.4
+- Version: v0.5
 - Publisher: Zenodo
 - Creator: Spudvilas-Powell, Jayden (ORCID 0009-0000-0945-0380)
-- Description, first paragraph: A diagnostic framework that maps the considerations an Australian administrative decision-maker must or may take into account against whether the decision addressed them, with a worked example on Peko-Wallsend. Not legal advice. Live version: https://glasscase.org/consideration-matrix
+- Description, first paragraph: A framework for examining an Australian administrative decision. It sorts what the decision-maker must, may and must not consider against what the record shows they did, with worked examples on FOI and Peko-Wallsend and a worksheet. Not legal advice. Live version: https://glasscase.org/consideration-matrix
 
 **LinkedIn Publications and ORCID Works**
 
@@ -24,12 +24,12 @@ Current: Consideration Matrix Version 0.4, all-versions DOI 10.5281/zenodo.18087
 - Publisher (LinkedIn) / Journal or publisher (ORCID): Zenodo (CERN / DataCite · DOI 10.5281/zenodo.18087523)
 - Date: 2025-12-29
 - URL: https://doi.org/10.5281/zenodo.18087523
-- Description: A diagnostic framework that maps the considerations an Australian administrative decision-maker must or may take into account against whether the decision addressed them, with a worked example on Peko-Wallsend. Not legal advice. Live version: https://glasscase.org/consideration-matrix
+- Description: A framework for examining an Australian administrative decision. It sorts what the decision-maker must, may and must not consider against what the record shows they did, with worked examples on FOI and Peko-Wallsend and a worksheet. Not legal advice. Live version: https://glasscase.org/consideration-matrix
 
 **Citations**
 
-- APA 7: Spudvilas-Powell, J. (2026). *GlassCase Consideration Matrix: A diagnostic framework for administrative decision-making* (Version 0.4). Zenodo. https://doi.org/10.5281/zenodo.18087523
-- AGLC4: Jayden Spudvilas-Powell, *GlassCase Consideration Matrix: A Diagnostic Framework for Administrative Decision-Making* (Report, Version 0.4, Zenodo, 2026) <https://doi.org/10.5281/zenodo.18087523>.
+- APA 7: Spudvilas-Powell, J. (2026). *GlassCase Consideration Matrix: A diagnostic framework for administrative decision-making* (Version 0.5). Zenodo. https://doi.org/10.5281/zenodo.18087523
+- AGLC4: Jayden Spudvilas-Powell, *GlassCase Consideration Matrix: A Diagnostic Framework for Administrative Decision-Making* (Report, Version 0.5, Zenodo, 2026) <https://doi.org/10.5281/zenodo.18087523>.
 
 ## Redaction Taxonomy
 

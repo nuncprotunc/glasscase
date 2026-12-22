@@ -3,19 +3,19 @@
 <head>
 <script src="/js/consent-gate.js?v=20261221-notfound" defer></script>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ChyC+JZY9BXb06hLFv/EJhme/0pfu5AH2Z7C5kH5NaU=' 'sha256-w2IxIM24VX/g3dX1arrmoVaQ9pZIRpx5YXa3FTRqwjA=' https://www.googletagmanager.com https://giscus.app; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'self' https://giscus.app; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ChyC+JZY9BXb06hLFv/EJhme/0pfu5AH2Z7C5kH5NaU=' https://www.googletagmanager.com https://giscus.app; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'self' https://giscus.app; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Consideration Matrix: mandatory considerations and reviewable error | GlassCase</title>
-    <meta name="description" content="Diagnostic tool for mapping mandatory considerations, discretion and reviewable error in Australian administrative law.">
+    <title>Consideration Matrix: did the decision-maker consider what the law required? | GlassCase</title>
+    <meta name="description" content="A free tool for Australian administrative law. Work out what a decision-maker had to consider, could consider and could not consider, then check what they did.">
     <meta name="author" content="Jay Spudvilas (Jayden Spudvilas-Powell)">
     <link rel="canonical" href="https://glasscase.org/consideration-matrix">
     <link rel="me" href="https://substack.com/@glasscase" />
     <link rel="me" href="https://glasscase.substack.com/" />
     
     <!-- Open Graph -->
-    <meta property="og:title" content="Consideration Matrix v0.4 | GlassCase">
-    <meta property="og:description" content="Diagnostic tool for mapping mandatory considerations, discretion and reviewable error in Australian administrative law.">
+    <meta property="og:title" content="Consideration Matrix v0.5 | GlassCase">
+    <meta property="og:description" content="A free tool for Australian administrative law. Work out what a decision-maker had to consider, could consider and could not consider, then check what they did.">
     <meta property="og:site_name" content="GlassCase">
     <meta property="og:locale" content="en_AU">
     <meta property="og:type" content="website">
@@ -27,8 +27,8 @@
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Consideration Matrix v0.4 | GlassCase">
-    <meta name="twitter:description" content="Diagnostic tool for mapping mandatory considerations, discretion and reviewable error in Australian administrative law.">
+    <meta name="twitter:title" content="Consideration Matrix v0.5 | GlassCase">
+    <meta name="twitter:description" content="A free tool for Australian administrative law. Work out what a decision-maker had to consider, could consider and could not consider, then check what they did.">
     <meta name="twitter:image" content="https://glasscase.org/og-image.png?v=20261201">
     
     <!-- Schema.org JSON-LD -->
@@ -40,8 +40,8 @@
           "@type": "WebPage",
           "@id": "https://glasscase.org/consideration-matrix",
           "url": "https://glasscase.org/consideration-matrix",
-          "name": "Consideration Matrix v0.4",
-          "description": "Diagnostic tool for mapping mandatory considerations, discretionary weighting, and reviewable error in Australian administrative law. Applies to FOI, migration, licensing, and disciplinary decisions.",
+          "name": "Consideration Matrix v0.5",
+          "description": "A free tool for Australian administrative law. Work out what a decision-maker had to consider, could consider and could not consider, then check what they did. Built on Commonwealth law, with worked examples and a worksheet that stays in your browser.",
           "inLanguage": "en-AU",
           "isPartOf": {
             "@type": "WebSite",
@@ -68,13 +68,13 @@
           },
           "about": {
             "@type": "CreativeWork",
-            "name": "GlassCase Consideration Matrix v0.4",
-            "description": "A diagnostic tool for Australian administrative law. It synthesises established principles on mandatory considerations, discretionary weighting, and the ground of review for failing to consider a mandatory matter.",
-            "version": "0.4",
+            "name": "GlassCase Consideration Matrix v0.5",
+            "description": "A free tool for Australian administrative law. Work out what a decision-maker had to consider, could consider and could not consider, then check what they did.",
+            "version": "0.5",
             "datePublished": "2024-12-20",
-            "dateModified": "2026-12-21",
+            "dateModified": "2026-12-22",
             "inLanguage": "en-AU",
-            "keywords": "mandatory considerations, jurisdictional error, administrative law, FOI, migration law, licensing decisions, discretion, Australian law",
+            "keywords": "mandatory considerations, irrelevant considerations, jurisdictional error, administrative law, FOI, migration law, licensing decisions, discretion, Australian law",
             "author": {
               "@type": "Person",
               "name": "Jay Spudvilas",
@@ -105,1014 +105,205 @@
     <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/fonts.css?v=20261130b">
     <script>(function(){var d=document.documentElement,g=function(k){try{return localStorage.getItem(k)}catch(e){return null}},t=g('glasscase-theme');if(t==='light'||(t!=='dark'&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches))d.setAttribute('data-theme','light');if(g('glasscase-reading')==='relaxed')d.setAttribute('data-reading','relaxed')})()</script>
-<link rel="stylesheet" href="/css/style.css?v=20261221-find">
+<link rel="stylesheet" href="/css/style.css?v=20261222-matrix">
 <link rel="stylesheet" href="/css/new-tab.css?v=3" media="screen">
     
     <style>
-        /* Page-specific styles for Consideration Matrix */
-        main {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 4rem 2rem;
-        }
+        /* Consideration Matrix. Page styles. Colours, type and buttons come from css/style.css.
+           The results carry no traffic-light colours: those belong to the law-watch light. A potential
+           error is shown by a solid block and its words. */
+        .mx-lede { max-width: 62ch; margin: 0 0 22px; font-size: clamp(17px, 1.35vw, 19px); line-height: 1.6; }
+        main > .btn-row { margin-bottom: 8px; }
+        .mx-text { max-width: 68ch; margin: 0 0 14px; font-size: 17px; line-height: 1.65; }
+        .mx-text:last-child { margin-bottom: 0; }
 
-        .pill-primary {
-            margin-bottom: 1rem;
-        }
-
-        h1 {
-            font-size: 2.5rem;
+        main { max-width: var(--max); margin: 0 auto; padding: 40px var(--gutter) 0; }
+        :root main h1 { margin-bottom: 18px; font-family: var(--display); font-weight: 800; font-size: clamp(44px, 6.6vw, 96px); line-height: 0.92; letter-spacing: -0.04em; color: var(--text); }
+        .subtitle { max-width: 40ch; font-size: clamp(20px, 2vw, 27px); font-weight: 600; line-height: 1.35; color: var(--text); }
+        :root main h2 {
+            margin: clamp(48px, 6vw, 76px) 0 18px;
+            padding: 20px 0 0;
+            border-top: 3px solid var(--heavy);
+            border-bottom: 0;
+            font-family: var(--display);
             font-weight: 800;
-            letter-spacing: -0.5px;
-            margin-bottom: 0.75rem;
-            color: var(--text-primary);
+            font-size: clamp(28px, 3vw, 40px);
+            line-height: 1.08;
+            letter-spacing: -0.03em;
+            color: var(--text);
+        }
+        :root main h3 { font-family: var(--display); font-weight: 700; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.25; letter-spacing: -0.02em; margin: 0 0 10px; color: var(--text); }
+        :root main h4 { font-family: var(--display); font-weight: 700; font-size: 18px; line-height: 1.3; letter-spacing: -0.01em; margin: 26px 0 8px; color: var(--text); }
+
+        /* Four steps, in order */
+        .mx-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 36px; margin: 6px 0 22px; padding: 0; list-style: none; counter-reset: step; }
+        .mx-steps > li { margin: 0; padding: 0; counter-increment: step; }
+        .mx-steps > li::before { content: counter(step); display: block; margin-bottom: 10px; font: 800 52px/1 var(--display); letter-spacing: -0.04em; color: var(--text); }
+        .mx-steps b { display: block; margin-bottom: 6px; font-family: var(--display); font-size: 21px; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; }
+        .mx-steps span { display: block; font-size: 16px; line-height: 1.6; color: var(--text); }
+        @media (max-width: 1000px) { .mx-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 600px) {
+            .mx-steps { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+            .mx-steps > li { display: grid; grid-template-columns: 44px minmax(0, 1fr); }
+            .mx-steps > li::before { grid-row: span 2; margin: 0; font-size: 38px; }
+        }
+
+        /* The matrix */
+        :root main table.mx-table { table-layout: fixed; margin: 4px 0 0; }
+        :root main table.mx-table :is(th, td) { padding: 18px 20px 20px; }
+        :root main table.mx-table thead :is(th, td) { padding: 0 20px 14px; border-bottom: 3px solid var(--heavy); color: var(--text); vertical-align: bottom; }
+        :root main table.mx-table thead th b { display: block; font-family: var(--display); font-size: clamp(22px, 2.1vw, 30px); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; }
+        :root main table.mx-table thead th span { display: block; margin-top: 5px; font-size: 14px; font-weight: 500; line-height: 1.4; color: var(--text-soft); }
+        :root main table.mx-table :is(thead td, tbody th) { width: 17%; padding-left: 0; }
+        :root main table.mx-table tbody th { font-family: var(--display); font-size: clamp(18px, 1.5vw, 21px); line-height: 1.25; letter-spacing: -0.015em; }
+        :root main table.mx-table tbody td { height: 118px; border-left: 1px solid var(--rule); font-size: 15px; line-height: 1.45; color: var(--text); }
+        :root main table.mx-table tbody td b { display: block; margin-bottom: 4px; font-family: var(--display); font-size: clamp(20px, 1.75vw, 25px); font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; }
+        :root main table.mx-table tbody td.is-error { background: var(--heavy); color: var(--bg); }
+        :root main table.mx-table tbody tr.is-unsure > * { background: var(--tint); }
+        :root main table.mx-table tbody tr.is-unsure > th { padding-left: 16px; }
+        :root main table.mx-table tbody tr.is-unsure > td { height: auto; }
+        @media (max-width: 760px) {
+            /* One group for each column. The rows stay rows in the markup, so a screen reader still
+               reads a table; order only moves them on screen. */
+            :root main table.mx-table { display: grid; grid-template-columns: minmax(0, 1fr); }
+            :root main table.mx-table :is(thead, tbody, tr) { display: contents; }
+            :root main table.mx-table thead td { display: none; }
+            :root main table.mx-table tbody th { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); border: 0; white-space: nowrap; }
+            :root main table.mx-table thead th { width: auto; padding: 0 0 12px; }
+            :root main table.mx-table thead th:not(:nth-child(2)) { padding-top: 34px; }
+            :root main table.mx-table tbody td { display: grid; grid-template-columns: 8.2rem minmax(0, 1fr); column-gap: 12px; align-items: baseline; height: auto; padding: 14px 14px 15px; border-left: 0; }
+            :root main table.mx-table tbody td::before { content: attr(data-label) / ""; grid-row: span 2; font-size: 15px; font-weight: 600; line-height: 1.4; }
+            :root main table.mx-table tbody td b { margin: 0; font-size: 20px; }
+            :root main table.mx-table tbody td > span { grid-column: 2; margin-top: 3px; }
+            .mx-table .c1 { order: 1; } .mx-table .c2 { order: 2; } .mx-table .c3 { order: 3; }
+        }
+
+        .mx-note { margin: 26px 0 0; padding: 20px 24px 22px; border-left: 8px solid var(--glass-blue); background: var(--card); }
+        .mx-note h3 { margin-bottom: 8px; }
+
+        .mx-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 56px; }
+        .mx-pair .mx-text { margin: 0; }
+        @media (max-width: 760px) { .mx-pair { grid-template-columns: minmax(0, 1fr); } }
+
+        /* Two-column tables that stack on a phone */
+        :root main table.mx-says :is(th, td) { padding: 16px 28px 17px 0; font-size: 17px; line-height: 1.55; color: var(--text); }
+        :root main table.mx-says thead th { padding: 0 28px 10px 0; font-size: 15px; color: var(--text-soft); }
+        :root main table.mx-says tbody th { width: 40%; font-family: var(--display); font-weight: 600; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.3; letter-spacing: -0.015em; }
+        @media (max-width: 700px) {
+            :root main table.mx-says, :root main table.mx-says tbody, :root main table.mx-says tr, :root main table.mx-says :is(tbody th, tbody td) { display: block; width: 100%; }
+            :root main table.mx-says { border-top: 1px solid var(--rule); }
+            :root main table.mx-says thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+            :root main table.mx-says tr { padding: 16px 0 17px; border-bottom: 1px solid var(--rule); }
+            :root main table.mx-says :is(tbody th, tbody td) { padding: 0; border: 0; }
+            :root main table.mx-says tbody td { margin-top: 6px; }
+        }
+
+        .mx-fold__body > table { margin-bottom: 22px !important; }
+
+        /* Practice: a situation, then its answer */
+        .mx-try { margin: 18px 0 40px; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+        .mx-try > li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 6px 48px; margin: 0; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+        .mx-try > li > p { margin: 0; padding-top: 9px; font-size: 17px; line-height: 1.55; }
+        .mx-try .vh-more { margin: 0; }
+        .mx-try .vh-more > p { max-width: 60ch; margin-bottom: 8px; font-size: 16px; line-height: 1.6; }
+        @media (max-width: 760px) { .mx-try > li { grid-template-columns: minmax(0, 1fr); } }
+
+        /* Folds */
+        .mx-folds { margin: 0; border-top: 1px solid var(--rule); }
+        .mx-fold { border-bottom: 1px solid var(--rule); scroll-margin-top: 24px; }
+        .mx-fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 60px; padding: 12px 0; list-style: none; cursor: pointer; }
+        .mx-fold > summary::-webkit-details-marker { display: none; }
+        .mx-fold > summary::after { content: "+" / ""; flex: none; width: 28px; height: 28px; border: 2px solid currentColor; font-size: 20px; font-weight: 700; line-height: 23px; text-align: center; }
+        .mx-fold[open] > summary::after { content: "\2212" / ""; }
+        .mx-fold > summary :is(h3, h4) { margin: 0; font-size: clamp(18px, 1.5vw, 21px); }
+        .mx-fold > summary:hover :is(h3, h4) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+        .mx-fold__body { padding: 6px 0 30px; }
+        .mx-fold__body ul { margin: 0 0 14px; padding-left: 1.2rem; font-size: 17px; line-height: 1.6; }
+        .mx-fold__body li { max-width: 68ch; margin: 0 0 10px; }
+        .mx-quote { max-width: 66ch; margin: 18px 0; padding: 2px 0 2px 20px; border-left: 3px solid var(--glass-blue); font-size: 17px; line-height: 1.6; }
+        .mx-quote p { margin: 0; }
+        .mx-quote cite { display: block; margin-top: 6px; font-size: 15px; font-style: normal; color: var(--text-soft); }
+        .mx-stages { margin: 0 0 6px; padding: 0 0 0 1.3rem; font-size: 17px; line-height: 1.6; }
+        .mx-stages li { max-width: 70ch; margin: 0 0 12px; padding-left: 4px; }
+
+        /* The worksheet */
+        .ws { margin-top: 22px; padding: clamp(18px, 2.6vw, 36px); border: 2px solid var(--heavy); background: var(--card); }
+        .ws[hidden], .ws [hidden] { display: none !important; }
+        .ws-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 40px; }
+        .ws-wide { grid-column: 1 / -1; }
+        @media (max-width: 820px) { .ws-grid { grid-template-columns: minmax(0, 1fr); } }
+        .ws-field > label, .ws-choice > legend { display: block; padding: 0; font-size: 17px; font-weight: 700; line-height: 1.4; color: var(--text); }
+        .ws-hint { display: block; margin: 2px 0 8px; font-size: 15px; font-weight: 400; line-height: 1.5; color: var(--text-soft); }
+        .ws input[type="text"], .ws textarea { display: block; width: 100%; min-height: 48px; padding: 10px 14px; border: 2px solid var(--heavy); border-radius: 0; background: var(--bg); color: var(--text); font: inherit; font-size: 17px; line-height: 1.5; -webkit-appearance: none; appearance: none; }
+        .ws textarea { min-height: 78px; resize: vertical; }
+        .ws-matter { min-width: 0; margin: 34px 0 0; padding: 20px 0 0; border-top: 3px solid var(--heavy); }
+        .ws-matter__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; margin-bottom: 12px; }
+        :root main .ws-matter__top h3 { margin: 0; }
+        .ws-link { min-height: 44px; padding: 0 2px; border: 0; background: none; color: var(--text); font: 600 16px/1.3 var(--body); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--link-line); cursor: pointer; }
+        .ws-link:hover { text-decoration-color: currentColor; }
+        .ws-choice { min-width: 0; margin: 0; padding: 0; border: 0; }
+        .ws-choice > legend { margin-bottom: 6px; }
+        .ws-choice label { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; padding: 9px 0; font-size: 17px; line-height: 1.45; cursor: pointer; }
+        .ws :is(input[type="radio"], input[type="checkbox"]) { flex: none; width: 24px; height: 24px; margin: 0; border: 2px solid var(--heavy); border-radius: 0; background: var(--bg); -webkit-appearance: none; appearance: none; cursor: pointer; }
+        .ws input[type="radio"] { border-radius: 50%; }
+        .ws input[type="radio"]:checked { background: radial-gradient(circle, var(--heavy) 0 5.5px, var(--bg) 6.5px); }
+        .ws input[type="checkbox"]:checked { background: linear-gradient(var(--heavy), var(--heavy)) center / 12px 12px no-repeat var(--bg); }
+        @media (forced-colors: active) { .ws :is(input[type="radio"], input[type="checkbox"]) { -webkit-appearance: auto; appearance: auto; } }
+        .ws-result { margin: 22px 0 0; padding: 18px 22px 20px; border: 2px solid var(--heavy); background: var(--bg); color: var(--text); }
+        .ws-result.is-error { background: var(--heavy); color: var(--bg); }
+        .ws-result p { max-width: 68ch; margin: 0; font-size: 17px; line-height: 1.6; }
+        .ws-result p + p { margin-top: 8px; }
+        .ws-result .ws-result__pre { font-size: 15px; font-weight: 600; }
+        .ws-result .ws-result__title { margin: 2px 0 6px; font-family: var(--display); font-size: clamp(22px, 2vw, 28px); font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; }
+        .ws-foot { margin-top: 30px; }
+        .ws-sum { margin-top: 38px; padding-top: 20px; border-top: 3px solid var(--heavy); }
+        .ws-keep { display: flex; align-items: flex-start; gap: 12px; margin: 26px 0 0; padding: 9px 0; font-size: 17px; font-weight: 600; line-height: 1.45; cursor: pointer; }
+        .ws-status { margin: 10px 0 0; font-size: 16px; line-height: 1.5; }
+        .ws-status:empty { display: none; }
+        .ws-confirm { margin-top: 18px; padding: 16px 20px 18px; border-left: 8px solid var(--glass-blue); background: var(--bg); }
+        .ws-confirm p { margin: 0 0 12px; font-size: 17px; font-weight: 600; }
+        :root main table.mx-rows { table-layout: fixed; }
+        :root main table.mx-rows :is(th, td) { padding: 13px 18px 14px 0; font-size: 16px; line-height: 1.5; color: var(--text); overflow-wrap: anywhere; }
+        :root main table.mx-rows thead th { padding: 0 18px 10px 0; font-size: 14px; color: var(--text-soft); overflow-wrap: normal; }
+        @media (max-width: 860px) {
+            :root main table.mx-rows, :root main table.mx-rows tbody, :root main table.mx-rows tr { display: block; width: 100%; }
+            :root main table.mx-rows { border-top: 3px solid var(--heavy); }
+            :root main table.mx-rows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+            :root main table.mx-rows tr { padding: 14px 0 15px; border-bottom: 1px solid var(--rule); }
+            :root main table.mx-rows :is(tbody th, tbody td) { display: block; width: 100%; padding: 0; border: 0; }
+            :root main table.mx-rows tbody th { font-size: 18px; }
+            :root main table.mx-rows tbody td { margin-top: 8px; }
+            :root main table.mx-rows tbody td::before { content: attr(data-label) / ""; display: block; font-size: 14px; font-weight: 600; color: var(--text-soft); }
+        }
+
+        .mx-limits { margin: 0; padding-left: 1.2rem; font-size: 17px; line-height: 1.6; }
+        .mx-limits li { max-width: 68ch; margin: 0 0 8px; }
+
+        #ws-print { display: none; }
+        @media print {
+            main { padding-top: 0; }
+            .mx-fold > summary::after, main > .btn-row, .ws-foot, .ws-keep, .ws-status { display: none !important; }
+            .mx-fold::details-content { content-visibility: visible; display: block; }
+            .mx-note, .mx-try > li, .ws-matter { break-inside: avoid; }
+            :root main :is(h2, h3, h4) { break-after: avoid; }
+            :root main table.mx-table tbody td.is-error, .ws-result.is-error { background: #000; color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            :root main table.mx-table tbody tr.is-unsure > * { background: #eee; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            /* A worksheet prints on its own: the button fills #ws-print and marks the page */
+            html[data-print] body > :not(main), html[data-print] main > :not(#ws-print) { display: none !important; }
+            html[data-print] main { max-width: none; margin: 0; padding: 0; }
+            html[data-print] #ws-print { display: block; page: worksheet; color: #000; font: 10.5pt/1.45 var(--body); }
+            #ws-print .p-title { margin: 0 0 2mm; font: 800 20pt/1.1 var(--display); letter-spacing: -0.02em; }
+            #ws-print .p-line { margin: 0 0 1.5mm; }
+            #ws-print .p-line b { display: inline-block; min-width: 46mm; }
+            #ws-print .p-fill { display: inline-block; width: 60%; border-bottom: 1px solid #000; }
+            :root main #ws-print table { width: 100%; margin: 5mm 0 4mm; table-layout: fixed; border-collapse: collapse; border-top: 1.5pt solid #000; }
+            :root main #ws-print table :is(th, td) { padding: 2mm 3mm 2.4mm 0; border: 0; border-bottom: 0.5pt solid #000; font-size: 9.5pt; line-height: 1.4; text-align: left; vertical-align: top; color: #000; }
+            :root main #ws-print tr { break-inside: avoid; }
+            #ws-print .p-tick { display: block; white-space: nowrap; }
+            #ws-print .p-blank td { height: 27mm; }
+            #ws-print .p-small { margin: 0 0 1.5mm; font-size: 8.5pt; line-height: 1.45; }
+            @page worksheet { size: A4 landscape; margin: 13mm; }
         }
-
-        .subtitle {
-            font-size: 1.25rem;
-            color: var(--slate);
-            margin-bottom: 2.5rem;
-            max-width: 900px;
-        }
-
-        .thought-piece-cta {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.45rem 0.9rem;
-            margin: 0.5rem 0 1.5rem;
-            background: rgba(58, 190, 249, 0.06);
-            border: 1px solid rgba(58, 190, 249, 0.22);
-            border-radius: 9999px;
-            color: var(--ice-blue);
-            text-decoration: none;
-            font-size: 0.875rem;
-            font-weight: 600;
-            letter-spacing: 0.01em;
-            transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
-        }
-
-        .thought-piece-cta:hover {
-            background: rgba(58, 190, 249, 0.12);
-            border-color: rgba(58, 190, 249, 0.35);
-            transform: translateY(-1px);
-        }
-
-        .thought-piece-cta svg {
-            width: 16px;
-            height: 16px;
-            opacity: 0.9;
-        }
-
-        .matrix-shell .pill-primary {
-            margin-bottom: 16px;
-            opacity: 0.9;
-        }
-
-        .page-intro {
-            background: var(--panel);
-            border: 1px solid var(--line);
-            border-radius: 12px;
-            padding: 1.5rem 2rem;
-            margin-bottom: 1.5rem;
-            color: #6C7A8F;
-            line-height: 1.6;
-            font-size: 1rem;
-        }
-
-        .page-intro p {
-            margin: 0;
-            color: var(--text-secondary);
-        }
-
-        .page-intro strong {
-            color: var(--text-primary);
-            font-weight: 700;
-        }
-
-        .where-fits {
-            background: rgba(34, 197, 94, 0.1);
-            border: 1px solid rgba(34, 197, 94, 0.3);
-            border-radius: 12px;
-            padding: 1rem 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .where-fits-title {
-            color: var(--accent-primary);
-            font-weight: 600;
-            font-size: 0.875rem;
-            letter-spacing: 0.02em;
-            margin-bottom: 0.35rem;
-        }
-
-        .where-fits p {
-            margin: 0;
-            color: var(--text-primary);
-            font-size: 0.975rem;
-        }
-
-        .matrix-shell {
-            background: var(--panel);
-            border: 1px solid var(--line);
-            border-radius: 14px;
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-            overflow: hidden;
-        }
-
-        .matrix-key {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1.5rem;
-            padding: 1rem 1.25rem;
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            margin-bottom: 1.25rem;
-            font-size: 0.875rem;
-        }
-
-        .matrix-key-item {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: #97A1B6;
-        }
-
-        .matrix-key-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            flex-shrink: 0;
-        }
-
-        .matrix-key-dot.green {
-            background: #22c55e;
-        }
-
-        .matrix-key-dot.blue {
-            background: #3abef9;
-        }
-
-        .matrix-key-dot.red {
-            background: #ef4444;
-        }
-
-        .matrix-key-dot.grey {
-            background: #64748b;
-        }
-
-        .matrix-container {
-            overflow-x: auto;
-            border-radius: 12px;
-            border: 1px solid var(--line);
-            background: rgba(255, 255, 255, 0.02);
-            padding: 1.25rem;
-            line-height: 1 !important;
-            letter-spacing: 0 !important;
-            word-spacing: 0 !important;
-        }
-
-        .matrix-container svg {
-            display: block;
-            margin: 0 auto;
-            min-width: 540px;
-        }
-
-        @media (forced-colors: active) {
-            .matrix-container .new-tab-mark { stroke: LinkText !important; }
-        }
-
-        .matrix-container svg text {
-            line-height: 1 !important;
-            letter-spacing: 0 !important;
-            word-spacing: 0 !important;
-        }
-
-        .legend-card,
-        .example-card,
-        .limitations {
-            background: var(--panel);
-            border: 1px solid var(--line);
-            border-radius: 12px;
-            padding: 1.25rem 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .legend-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            cursor: pointer;
-            padding: 0.75rem 1rem;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            -webkit-user-select: none;
-            user-select: none;
-        }
-
-        .legend-header h3 {
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: var(--white);
-        }
-
-        .legend-toggle {
-            font-size: 0.85rem;
-            color: var(--transparency-cyan);
-            font-weight: 600;
-        }
-
-        .legend-content {
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            border-top: none;
-            margin-top: -10px;
-            overflow: hidden;
-        }
-
-        .legend-content.collapsed {
-            display: none;
-        }
-
-        .legend-item {
-            padding: 1.25rem 1.5rem;
-            border-bottom: 1px solid var(--line);
-            display: grid;
-            grid-template-columns: 180px 1fr;
-            gap: 1.25rem;
-            font-size: 0.95rem;
-            color: var(--slate);
-            align-items: start;
-        }
-
-        .legend-item:last-child {
-            border-bottom: none;
-        }
-
-        .quadrant-label {
-            font-weight: 700;
-            color: var(--white);
-            padding-top: 0.15rem;
-        }
-
-        .quadrant-label.green { color: #34d399; }
-        .quadrant-label.blue { color: var(--transparency-cyan); }
-        .quadrant-label.red { color: #f87171; }
-        .quadrant-label.muted { color: var(--slate); }
-
-        .legend-item .authority {
-            line-height: 1.6;
-        }
-
-        .legend-item .authority em {
-            color: var(--white);
-            font-style: normal;
-            font-weight: 600;
-        }
-
-        .example-card h3 {
-            font-size: 1rem;
-            font-weight: 700;
-            margin-bottom: 0.75rem;
-            color: var(--white);
-        }
-
-        .example-context {
-            font-size: 0.95rem;
-            color: var(--slate);
-            margin-bottom: 1rem;
-            padding-bottom: 0.75rem;
-            border-bottom: 1px solid var(--line);
-        }
-
-        .example-items {
-            display: grid;
-            gap: 0.5rem;
-        }
-
-        .example-item {
-            display: grid;
-            grid-template-columns: auto 1fr auto;
-            gap: 0.75rem;
-            align-items: center;
-            font-size: 0.95rem;
-            padding: 0.5rem 0.75rem;
-            background: rgba(255, 255, 255, 0.03);
-            border-radius: 8px;
-            border: 1px solid var(--line);
-        }
-
-        .example-item .dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-        }
-
-        .example-item .dot.green { background: #22c55e; }
-        .example-item .dot.blue { background: var(--transparency-cyan); }
-        .example-item .dot.red { background: #ef4444; }
-        .example-item .dot.muted { background: var(--slate); }
-
-        .example-item .description {
-            color: var(--white);
-            line-height: 1.5;
-        }
-
-        .example-item .quadrant {
-            font-size: 0.8rem;
-            padding: 2px 8px;
-            border-radius: 6px;
-            font-weight: 600;
-        }
-
-        .example-item .quadrant.green { background: rgba(34,197,94,0.18); color: #22c55e; }
-        .example-item .quadrant.blue { background: rgba(58,190,249,0.18); color: var(--transparency-cyan); }
-        .example-item .quadrant.red { background: rgba(239,68,68,0.18); color: #ef4444; }
-        .example-item .quadrant.muted { background: rgba(148,163,184,0.15); color: var(--slate); }
-
-        .example-card h4 {
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: var(--white);
-            margin: 1.25rem 0 0.5rem;
-        }
-
-        .case-citation {
-            display: grid;
-            grid-template-columns: 58px 1fr;
-            gap: 0.75rem;
-            align-items: center;
-            padding: 0.75rem 1rem;
-            background: rgba(58, 190, 249, 0.06);
-            border: 1px solid rgba(58, 190, 249, 0.2);
-            border-radius: 10px;
-            margin: 0.75rem 0 1rem;
-            font-size: 0.9rem;
-        }
-
-        .case-citation-icon {
-            width: 58px;
-            height: 58px;
-            border-radius: 10px;
-            border: 1px solid rgba(58, 190, 249, 0.22);
-            background: rgba(58, 190, 249, 0.06);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .case-citation-icon svg {
-            width: 28px;
-            height: 28px;
-            stroke: var(--transparency-cyan);
-            opacity: 0.9;
-        }
-
-        .case-citation-title {
-            font-style: italic;
-            color: var(--text-primary);
-            margin-bottom: 0.35rem;
-        }
-
-        .case-citation-ref {
-            color: var(--text-secondary);
-            font-size: 0.875rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .case-citation-link {
-            /* inline, so the new-tab arrow stays with the last word in Safari */
-            display: inline-block;
-            padding-block: 10px;
-            padding-block: max(0px, calc((44px - 1lh) / 2));
-            color: var(--ice-blue);
-            text-decoration: none;
-            font-size: 0.875rem;
-            font-weight: 500;
-            transition: opacity 0.2s ease;
-        }
-
-        .case-citation-link:hover {
-            opacity: 0.8;
-            text-decoration: underline;
-        }
-
-
-        .diagnostic-result {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            padding: 0.75rem 1rem;
-            background: rgba(239, 68, 68, 0.08);
-            border: 1px solid rgba(239, 68, 68, 0.25);
-            border-radius: 10px;
-            margin: 1rem 0;
-            font-size: 0.95rem;
-            color: #f87171;
-            font-weight: 600;
-        }
-
-        .diagnostic-result .result-label {
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            color: #ef4444;
-            white-space: nowrap;
-        }
-
-        .diagnostic-result .result-text {
-            color: var(--text-primary);
-            font-weight: 500;
-        }
-
-        .reasoning-steps {
-            display: grid;
-            gap: 0.5rem;
-            margin: 0.75rem 0;
-        }
-
-        .reasoning-step {
-            display: grid;
-            grid-template-columns: auto 1fr;
-            gap: 0.75rem;
-            padding: 0.75rem 1rem;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--line);
-            border-radius: 8px;
-            font-size: 0.925rem;
-            color: var(--slate);
-            line-height: 1.5;
-        }
-
-        .reasoning-step .step-num {
-            font-size: 0.75rem;
-            font-weight: 700;
-            color: var(--transparency-cyan);
-            padding-top: 0.15rem;
-            white-space: nowrap;
-        }
-
-        .reasoning-step strong {
-            color: var(--text-primary);
-        }
-
-        .doctrinal-insight {
-            padding: 1rem 1.25rem;
-            background: rgba(58, 190, 249, 0.06);
-            border: 1px solid rgba(58, 190, 249, 0.18);
-            border-radius: 10px;
-            margin: 1rem 0;
-            font-size: 0.925rem;
-            color: var(--slate);
-            line-height: 1.6;
-        }
-
-        .doctrinal-insight strong {
-            color: var(--text-primary);
-        }
-
-        .quote-block {
-            border-left: 3px solid var(--transparency-cyan);
-            padding: 0.75rem 1.25rem;
-            margin: 1rem 0;
-            font-size: 0.9rem;
-            color: var(--slate);
-            line-height: 1.6;
-            font-style: italic;
-        }
-
-        .quote-block .quote-attr {
-            display: block;
-            margin-top: 0.5rem;
-            font-style: normal;
-            font-size: 0.825rem;
-            font-weight: 600;
-            color: var(--transparency-cyan);
-        }
-
-        .expand-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            cursor: pointer;
-            padding: 0.6rem 0.9rem;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--line);
-            border-radius: 8px;
-            margin: 1rem 0 0;
-            -webkit-user-select: none;
-            user-select: none;
-        }
-
-        .expand-header h4 {
-            font-size: 0.875rem;
-            font-weight: 600;
-            color: var(--white);
-            margin: 0;
-        }
-
-        .expand-toggle {
-            font-size: 0.8rem;
-            color: var(--transparency-cyan);
-            font-weight: 600;
-        }
-
-        .expand-content {
-            border: 1px solid var(--line);
-            border-radius: 0 0 8px 8px;
-            border-top: none;
-            margin-top: -8px;
-            padding: 1.25rem 1.5rem;
-            font-size: 0.9rem;
-            color: var(--slate);
-            line-height: 1.6;
-        }
-
-        .expand-content.collapsed {
-            display: none;
-        }
-
-        .expand-content p {
-            margin: 0 0 0.75rem;
-        }
-
-        .expand-content p:last-child {
-            margin-bottom: 0;
-        }
-
-        .expand-content strong {
-            color: var(--text-primary);
-        }
-
-        .expand-content em {
-            color: var(--text-primary);
-            font-style: italic;
-        }
-
-        .expand-content a em {
-            color: inherit;
-        }
-
-        .matrix-takeaway {
-            padding: 0.75rem 1rem;
-            background: rgba(34, 197, 94, 0.06);
-            border: 1px solid rgba(34, 197, 94, 0.2);
-            border-radius: 8px;
-            margin-top: 1rem;
-            font-size: 0.9rem;
-            color: var(--slate);
-            line-height: 1.5;
-        }
-
-        .matrix-takeaway strong {
-            color: var(--text-primary);
-        }
-
-        [data-theme="light"] .diagnostic-result {
-            background: rgba(239, 68, 68, 0.06);
-            border-color: rgba(239, 68, 68, 0.2);
-        }
-
-        [data-theme="light"] .diagnostic-result .result-text {
-            color: var(--text-primary);
-        }
-
-        [data-theme="light"] .reasoning-step .step-num {
-            color: #0369a1;
-        }
-
-        [data-theme="light"] .reasoning-step strong {
-            color: var(--text-primary);
-        }
-
-        [data-theme="light"] .doctrinal-insight {
-            background: rgba(58, 190, 249, 0.04);
-            border-color: rgba(58, 190, 249, 0.15);
-        }
-
-        [data-theme="light"] .doctrinal-insight strong {
-            color: var(--text-primary);
-        }
-
-        [data-theme="light"] .quote-block {
-            border-left-color: #0369a1;
-        }
-
-        [data-theme="light"] .quote-block .quote-attr {
-            color: #0369a1;
-        }
-
-        [data-theme="light"] .expand-header h4 {
-            color: var(--text-primary);
-        }
-
-        [data-theme="light"] .expand-toggle {
-            color: #0369a1;
-        }
-
-        [data-theme="light"] .expand-content strong {
-            color: var(--text-primary);
-        }
-
-        [data-theme="light"] .matrix-takeaway {
-            background: rgba(34, 197, 94, 0.04);
-            border-color: rgba(34, 197, 94, 0.15);
-        }
-
-        [data-theme="light"] .matrix-takeaway strong {
-            color: var(--text-primary);
-        }
-
-        [data-theme="light"] .example-card h4 {
-            color: var(--text-primary);
-        }
-
-        .limitations h4 {
-            font-size: 1rem;
-            font-weight: 700;
-            color: var(--white);
-            margin-bottom: 0.75rem;
-        }
-
-        .limitations ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            color: var(--slate);
-        }
-
-        .limitations li {
-            padding: 0.4rem 0;
-            padding-left: 1.25rem;
-            position: relative;
-        }
-
-        [data-theme="light"] .quadrant-label.green {
-            color: #15803d;
-        }
-
-        [data-theme="light"] .quadrant-label.blue {
-            color: #1e40af;
-        }
-
-        [data-theme="light"] .quadrant-label.red {
-            color: #b91c1c;
-        }
-
-        [data-theme="light"] .quadrant-label.muted {
-            color: var(--text-primary);
-        }
-
-        [data-theme="light"] .example-card h3,
-        [data-theme="light"] .limitations h4 {
-            color: var(--text-primary);
-        }
-
-        [data-theme="light"] .example-item .description {
-            color: var(--text-primary);
-        }
-
-        [data-theme="light"] .example-item .quadrant.green {
-            background: #d1fae5;
-            color: #065f46;
-        }
-
-        [data-theme="light"] .example-item .quadrant.blue {
-            background: #dbeafe;
-            color: #1e40af;
-        }
-
-        [data-theme="light"] .example-item .quadrant.red {
-            background: #fde8e8;
-            color: #991b1b;
-        }
-
-        [data-theme="light"] .example-item .quadrant.muted {
-            background: #f3f4f6;
-            color: #374151;
-        }
-
-        [data-theme="light"] .legend-item .authority em {
-            color: var(--text-primary);
-        }
-
-        [data-theme="light"] .matrix-container svg rect[x="60"][y="60"] {
-            fill: #d1fae5;
-        }
-
-        [data-theme="light"] .matrix-container svg rect[x="200"][y="60"] {
-            fill: #dbeafe;
-        }
-
-        [data-theme="light"] .matrix-container svg rect[x="60"][y="230"] {
-            fill: #fde8e8;
-        }
-
-        [data-theme="light"] .matrix-container svg rect[x="200"][y="230"] {
-            fill: #f3f4f6;
-        }
-
-        [data-theme="light"] .matrix-container svg text[fill="#22c55e"] {
-            fill: #15803d;
-        }
-
-        [data-theme="light"] .matrix-container svg text[fill="#3b82f6"] {
-            fill: #1d4ed8;
-        }
-
-        [data-theme="light"] .matrix-container svg text[fill="#ef4444"] {
-            fill: #b91c1c;
-        }
-        [data-theme="light"] .new-tab-mark[stroke="#ef4444"] { stroke: #b91c1c; }
-
-        [data-theme="light"] .matrix-container svg text[fill="#94a3b8"] {
-            fill: #64748b;
-        }
-
-        [data-theme="light"] .matrix-container svg text[fill="#4ade80"],
-        [data-theme="light"] .matrix-container svg text[fill="#86efac"] {
-            fill: #166534;
-        }
-
-        [data-theme="light"] .matrix-container svg text[fill="#60a5fa"],
-        [data-theme="light"] .matrix-container svg text[fill="#93c5fd"] {
-            fill: #1e40af;
-        }
-
-        [data-theme="light"] .matrix-container svg text[fill="#f87171"],
-        [data-theme="light"] .matrix-container svg text[fill="#fca5a5"] {
-            fill: #991b1b;
-        }
-        [data-theme="light"] .new-tab-mark[stroke="#fca5a5"] { stroke: #991b1b; }
-
-        [data-theme="light"] .matrix-container svg text[fill="#cbd5e1"] {
-            fill: #475569;
-        }
-
-        .limitations li::before {
-            content: "×";
-            position: absolute;
-            left: 0;
-            color: var(--slate);
-            font-weight: 700;
-        }
-
-        .meta-note {
-            color: var(--slate);
-            font-size: 0.9375rem;
-            margin-top: 0.5rem;
-        }
-
-        .meta-note strong {
-            color: var(--white);
-        }
-
-        h2 {
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-top: 3rem;
-            margin-bottom: 1.5rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 1px solid var(--line);
-            color: var(--transparency-cyan);
-        }
-
-        [data-theme="light"] h2 {
-            color: var(--text-primary);
-        }
-
-        [data-theme="light"] .legend-toggle {
-            color: #0369a1;
-        }
-
-        [data-theme="light"] .legend-header h3 {
-            color: var(--text-primary);
-        }
-
-        [data-theme="light"] .use-list li {
-            color: var(--text-secondary);
-        }
-
-        [data-theme="light"] .use-list li strong {
-            color: var(--text-primary);
-        }
-
-        [data-theme="light"] .use-note {
-            color: var(--text-secondary);
-        }
-
-        [data-theme="light"] .meta-note {
-            color: var(--text-secondary);
-        }
-
-        [data-theme="light"] .meta-note strong {
-            color: var(--text-primary);
-        }
-
-        .use-list {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-        }
-
-        .use-list li {
-            padding: 0.75rem 0;
-            padding-left: 1.5rem;
-            border-left: 2px solid var(--glass-blue);
-            margin-bottom: 0.75rem;
-            color: var(--slate);
-        }
-
-        .use-list li strong {
-            color: var(--white);
-        }
-
-        .use-note {
-            font-size: 0.9375rem;
-            color: var(--slate);
-            margin-top: 1rem;
-        }
-
-        .meta-text {
-            color: var(--slate);
-            font-size: 0.875rem;
-        }
-
-        .meta-text-top {
-            margin-top: 1rem;
-        }
-
-        .meta-text-tight {
-            margin-top: 0.5rem;
-        }
-
-        .category-block {
-            background: var(--panel);
-            border: 1px solid var(--line);
-            border-radius: 12px;
-            padding: 1.5rem 2rem;
-            margin-bottom: 1.5rem;
-        }
-
-        @media (max-width: 768px) {
-            main {
-                padding: 2.5rem 1.5rem;
-            }
-
-            h1 {
-                font-size: 1.85rem;
-            }
-
-            .legend-item {
-                grid-template-columns: 1fr;
-            }
-
-            .example-item {
-                grid-template-columns: 12px 1fr;
-                grid-template-areas:
-                    "dot desc"
-                    ". tag";
-                gap: 0.35rem 0.6rem;
-                align-items: start;
-            }
-
-            .case-citation {
-                grid-template-columns: 1fr;
-            }
-
-            .case-citation-icon {
-                width: 46px;
-                height: 46px;
-            }
-
-            .example-item .description {
-                grid-area: desc;
-                line-height: 1.5;
-                min-width: 0;
-            }
-            .example-item .quadrant { grid-area: tag; justify-self: flex-start; }
-        }
-    
-/* ─── Shared design layer (December 2026) ─────────────────────────────
-   Brings this page into the design shared by glasscase.org, lightkey.org
-   and jayspudvilas.com: display type, square panels, heavy rules, pill
-   buttons. Presentation only: no element, script, data or wording on
-   this page changes. Screen only, so printing is exactly as before. */
-@media screen {
-  :root { --font-display: var(--display); }
-  main { max-width: var(--max); padding: 40px var(--gutter) 0; }
-  :root main h1 {
-    font-family: var(--display);
-    font-weight: 800;
-    font-size: clamp(44px, 6.6vw, 96px);
-    line-height: 0.92;
-    letter-spacing: -0.04em;
-    color: var(--text);
-    margin-bottom: 18px;
-  }
-  .subtitle { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.45; color: var(--text); max-width: 62ch; }
-  :root main h2 {
-    font-family: var(--display);
-    font-weight: 800;
-    font-size: clamp(28px, 3vw, 40px);
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-    color: var(--text);
-    margin-top: clamp(48px, 6vw, 72px);
-    padding: 22px 0 0;
-    border-top: 3px solid var(--heavy);
-    border-bottom: 0;
-  }
-  :root main h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; }
-  .thought-piece-cta {
-    gap: 8px;
-    min-height: 44px;
-    padding: 0 20px;
-    border: 2px solid var(--heavy);
-    border-radius: 999px;
-    background: transparent;
-    color: var(--text);
-    font: 700 15px/1.2 var(--body);
-    letter-spacing: 0;
-    text-decoration: none;
-  }
-  .thought-piece-cta:hover { background: var(--heavy); border-color: var(--heavy); color: var(--bg); transform: none; }
-  .thought-piece-cta svg { stroke: currentColor; }
-}
-@media screen {
-  /* Panels: square, with the heavy line */
-  .page-intro, .matrix-shell, .legend-card, .example-card, .limitations, .category-block {
-    border-radius: 0;
-    border: 2px solid var(--heavy);
-    background: var(--card);
-  }
-  /* Pieces inside a panel: square, hairline */
-  .matrix-key, .matrix-container, .legend-header, .legend-content, .example-item,
-  .case-citation, .case-citation-icon, .reasoning-step, .expand-header, .expand-content { border-radius: 0; }
-  /* Callouts: a thick bar in the colour that carries the meaning */
-  .where-fits, .diagnostic-result, .doctrinal-insight, .matrix-takeaway {
-    border-radius: 0;
-    border: 0;
-    border-left: 8px solid var(--callout, var(--glass-blue));
-  }
-  .where-fits, .matrix-takeaway { --callout: #22c55e; }
-  .diagnostic-result { --callout: #ef4444; }
-  .doctrinal-insight { --callout: var(--glass-blue); }
-  .where-fits-title, .diagnostic-result .result-label {
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 0;
-    text-transform: none;
-  }
-  .where-fits-title { color: var(--text); }
-  .example-item .quadrant { border-radius: 999px; }
-  .legend-header h3, .example-card h3, .limitations h4, .example-card h4 { font-family: var(--display); letter-spacing: -0.015em; }
-  /* The axis title is drawn in a fixed pale colour; in light mode it needs the ink colour to be readable */
-  [data-theme="light"] .matrix-container svg text[fill="#e2e8f0"] { fill: var(--text); }
-  [data-theme="light"] .matrix-key-item { color: var(--text-soft); }
-}
-
-/* ─── Accessibility layer (WCAG 2.2 AA, December 2026) ─────────────── */
-/* Show/hide buttons fill their header, so the whole bar is the control */
-.legend-header, .expand-header { padding: 0; }
-.legend-header h3, .expand-header h4 { margin: 0; width: 100%; }
-.disclose-btn {
-  -webkit-appearance: none; appearance: none;
-  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  width: 100%; margin: 0; padding: 0.75rem 1rem;
-  background: transparent; border: 0; border-radius: inherit;
-  font: inherit; color: inherit; text-align: left; cursor: pointer;
-}
-.expand-header .disclose-btn { padding: 0.6rem 0.9rem; }
-/* Diagram labels measured against their quadrant fills */
-[data-theme="light"] .matrix-container svg text[fill="#94a3b8"] { fill: #475569; }
-[data-theme="light"] .matrix-container svg text[fill="#22c55e"] { fill: #166534; }
-:root:not([data-theme="light"]) .matrix-container svg text[fill="#3b82f6"] { fill: #93C5FD; }
-:root:not([data-theme="light"]) .matrix-container svg text[fill="#ef4444"] { fill: #FCA5A5; }
-/* The drawing fills its frame, so its labels are read at a comfortable size, and every label
-   sits at 7:1 or better on its own quadrant in both themes. */
-.matrix-container svg { width: 100%; max-width: 900px; height: auto; }
-:root:not([data-theme="light"]) .matrix-container svg text:is([fill="#3b82f6"], [fill="#60a5fa"], [fill="#93c5fd"]) { fill: #BFDBFE; }
-:root:not([data-theme="light"]) .matrix-container svg text:is([fill="#ef4444"], [fill="#f87171"], [fill="#fca5a5"]) { fill: #FECACA; }
-:root:not([data-theme="light"]) .matrix-container svg text:is([fill="#22c55e"], [fill="#4ade80"]) { fill: #86EFAC; }
-:root:not([data-theme="light"]) .matrix-container svg text:is([fill="#94a3b8"], [fill="#64748b"]) { fill: #CBD5E1; }
-[data-theme="light"] .matrix-container svg text:is([fill="#3b82f6"], [fill="#60a5fa"], [fill="#93c5fd"]) { fill: #1E3A8A; }
-[data-theme="light"] .matrix-container svg text:is([fill="#ef4444"], [fill="#f87171"], [fill="#fca5a5"]) { fill: #7F1D1D; }
-[data-theme="light"] .matrix-container svg text:is([fill="#22c55e"], [fill="#4ade80"], [fill="#86efac"]) { fill: #14532D; }
-[data-theme="light"] .matrix-container svg text:is([fill="#94a3b8"], [fill="#64748b"], [fill="#cbd5e1"]) { fill: #334155; }
-.matrix-text-version { margin-top: 1rem; }
-.matrix-text-version summary { cursor: pointer; font-weight: 700; padding: 0.6rem 0; }
-.matrix-text-version table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.9rem; }
-.matrix-text-version :is(th, td) { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border: 1px solid var(--line); overflow-wrap: anywhere; hyphens: auto; }
-.matrix-text-version table { table-layout: fixed; }
-.matrix-text-version thead td, .matrix-text-version tbody th { width: 24%; }
-.legend-header, .expand-header { cursor: auto; }
-.matrix-text-version ul { margin: 0.35rem 0 0; padding-left: 1.1rem; }
     </style>
 </head>
 <body>
@@ -1123,386 +314,303 @@
 
     <main id="content">
         <nav class="gc-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">GlassCase</a></li><li><a href="/tools">Tools</a></li><li aria-current="page">Consideration Matrix</li></ol></nav>
-        <p class="gc-status">Tool · <span data-version="consideration-matrix">v0.4</span></p>
+        <p class="gc-status">Tool · <span data-version="consideration-matrix">v0.5</span></p>
         <h1>Consideration Matrix</h1>
-        <p class="subtitle">Mapping what must be considered against what was actually considered</p>
+        <p class="subtitle">Did the decision-maker consider what the law required?</p>
         <div class="gc-meta">
             <a class="doi-badge" href="https://doi.org/10.5281/zenodo.18087523" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><span class="doi-badge__k">DOI</span><span class="doi-badge__v">10.5281/zenodo.18087523</span><span class="visually-hidden">, all versions</span></a>
-            <span class="gc-checked"><span class="gc-checked__date">Checked 6 December 2026</span> <!--law--><span class="law-watch"><a class="law-watch__s law-watch--ok" data-laws="cth:C2004A02562 cth:C2004A01697" href="/legal#law-watch"><span class="law-watch__dot" aria-hidden="true"></span>No change to the legislation it relies on</a></span><!--/law--></span>
+            <span class="gc-checked"><span class="gc-checked__date">Checked 22 December 2026</span> <!--law--><span class="law-watch"><a class="law-watch__s law-watch--ok" data-laws="cth:C2004A02562 cth:C2004A01697" href="/legal#law-watch"><span class="law-watch__dot" aria-hidden="true"></span>No change to the legislation it relies on</a></span><!--/law--></span>
         </div>
 
-        <a class="thought-piece-cta" href="/articles/admin-decisions-fail">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M6 4h9l3 3v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-                <path d="M15 4v4h4" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-                <path d="M8 12h8M8 16h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
-            <span>Read the Findings</span>
-        </a>
+        <p class="mx-lede">Use this tool to examine a government decision, find possible consideration errors and tell them apart from disagreements about weight. It is built on Commonwealth law.</p>
+        <div class="btn-row"><a class="btn btn-primary" href="#worksheet">Start an assessment</a><a class="btn btn-secondary" href="#law">See the law behind it</a></div>
 
-        <div class="page-intro">
-            <p><strong data-version="consideration-matrix">GlassCase® Consideration Matrix v0.4</strong> is a diagnostic tool for Australian administrative law. It synthesises established principles on mandatory considerations, discretionary weighting, and the ground of review for failing to consider a mandatory matter. The matrix applies wherever a statute binds a decision-maker to consider specified matters (FOI, migration, licensing, disciplinary regimes). Placement reflects legal characterisation, not subjective belief.</p>
+        <h2 id="how">How to use it</h2>
+        <ol class="mx-steps">
+          <li><b>Find the power</b><span>Which law lets them make this decision? Read that section and any conditions attached to it.</span></li>
+          <li><b>Name the matter</b><span>What fact, circumstance or issue are you asking about? Take one at a time.</span></li>
+          <li><b>Classify it</b><span>Does the law say they must consider it, may consider it or must not consider it?</span></li>
+          <li><b>Check the evidence</b><span>What do the reasons and records show they did with it?</span></li>
+        </ol>
+        <p class="mx-text">Step 3 picks the heading in the matrix. Step 4 picks the result under it.</p>
+
+        <section id="matrix-visual" aria-labelledby="matrix-title">
+          <h2 id="matrix-title">The matrix</h2>
+          <table class="mx-table" role="table">
+            <caption class="visually-hidden">The Consideration Matrix. Columns: what the law says about a matter. Rows: what happened to it.</caption>
+            <thead role="rowgroup"><tr role="row"><td role="cell"></td><th scope="col" role="columnheader" class="c1"><b>Must consider</b><span>Mandatory consideration</span></th><th scope="col" role="columnheader" class="c2"><b>May consider</b><span>Permissible consideration</span></th><th scope="col" role="columnheader" class="c3"><b>Must not consider</b><span>Prohibited, or legally irrelevant</span></th></tr></thead>
+            <tbody role="rowgroup">
+              <tr role="row"><th scope="row" role="rowheader">Considered</th><td role="cell" class="c1" data-label="Considered"><b>Requirement met</b></td><td role="cell" class="c2" data-label="Considered"><b>Permitted</b></td><td role="cell" class="c3 is-error" data-label="Considered"><b>Potential error</b><span>Took account of a matter the law rules out</span></td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Not considered</th><td role="cell" class="c1 is-error" data-label="Not considered"><b>Potential error</b><span>Left out a matter the law requires</span></td><td role="cell" class="c2" data-label="Not considered"><b>Permitted</b></td><td role="cell" class="c3" data-label="Not considered"><b>Requirement met</b></td></tr>
+              <tr role="row" class="is-unsure"><th scope="row" role="rowheader">Can&rsquo;t tell</th><td role="cell" class="c1" data-label="Can&rsquo;t tell"><b>Look further</b></td><td role="cell" class="c2" data-label="Can&rsquo;t tell"><b>No issue</b><span>Either way was open to them</span></td><td role="cell" class="c3" data-label="Can&rsquo;t tell"><b>Look further</b></td></tr>
+            </tbody>
+          </table>
+          <div class="mx-note">
+            <h3>If you can&rsquo;t tell what happened</h3>
+            <p class="mx-text">Don&rsquo;t guess. A matter can be considered without being mentioned, and leaving it out of the reasons can still be significant. Find out what the decision-maker had in front of them.</p>
+            <p class="mx-text">You can often ask for written reasons. For decisions the <a href="/glossary#g-adjr-act">ADJR Act</a> covers, ask within 28 days of getting the decision in writing (<a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/adra1977396/s13.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">s&nbsp;13</a>). A notice refusing FOI access must already give its reasons (<a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/foia1982222/s26.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">FOI Act s&nbsp;26</a>).</p>
+          </div>
+        </section>
+
+        <h2>Two things to remember</h2>
+        <div class="mx-pair">
+          <div><h3>Consideration and weight are different</h3><p class="mx-text">A decision-maker may have to consider something without having to give it much weight. Disagreeing with the weight they gave it does not, by itself, show a legal error.</p></div>
+          <div><h3>A potential error is a starting point</h3><p class="mx-text">What it leads to depends on the law, on whether the error could have changed the decision and on <a href="#review-kinds">which kind of review</a> you use. Time limits can be as short as 28 days, so check yours first.</p></div>
         </div>
 
-        <div class="where-fits">
-            <div class="where-fits-title">Where this fits</div>
-            <p>Use it to sort mandatory from discretionary considerations, spot a failure to consider a mandatory matter, and frame a ground of judicial review. In merits review (internal review, a tribunal, the Information Commissioner) you do not have to show an error, but the same map shows the reviewer what the first decision left out. See <a href="#review-kinds">which kind of review</a>.</p>
-        </div>
+        <h2 id="mistakes">Common mistakes</h2>
+          <table class="mx-says" role="table">
+            <caption class="visually-hidden">Common mistakes, and what the law asks instead</caption>
+            <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">What people assume</th><th scope="col" role="columnheader">What the law asks</th></tr></thead>
+            <tbody role="rowgroup">
+              <tr role="row"><th scope="row" role="rowheader">&ldquo;It mattered to me, so they had to consider it.&rdquo;</th><td role="cell">Only the law can make a matter mandatory, by its words or by implication. How much it matters to you does not decide that.</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">&ldquo;They didn&rsquo;t mention it, so they ignored it.&rdquo;</th><td role="cell">Silence can support that conclusion. How strongly depends on whether they had to give reasons and on what the rest of the record shows.</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">&ldquo;They mentioned it, so they considered it.&rdquo;</th><td role="cell">A bare mention may not be enough. The question is whether they understood the matter and dealt with it.</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">&ldquo;They gave it little weight, so they broke the law.&rdquo;</th><td role="cell">Weight is generally for the decision-maker, unless the law sets it or the decision is legally unreasonable.</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">&ldquo;I found an error, so the decision is invalid.&rdquo;</th><td role="cell">Not every error undoes a decision. That depends on the law, on whether the error could have changed the result and on the kind of review.</td></tr>
+            </tbody>
+          </table>
 
-        <h2 class="visually-hidden">The matrix</h2>
-        <div class="matrix-shell" id="matrix-visual">
-            <a class="pill-primary" href="#matrix-visual">2×2 Matrix</a>
-            <div class="matrix-key">
-                <div class="matrix-key-item">
-                    <span class="matrix-key-dot green"></span>
-                    <span>Mandatory consideration</span>
-                </div>
-                <div class="matrix-key-item">
-                    <span class="matrix-key-dot blue"></span>
-                    <span>Discretionary consideration</span>
-                </div>
-                <div class="matrix-key-item">
-                    <span class="matrix-key-dot red"></span>
-                    <span>Reviewable error</span>
-                </div>
-                <div class="matrix-key-item">
-                    <span class="matrix-key-dot grey"></span>
-                    <span>No duty to consider</span>
-                </div>
+        <h2 id="examples">See it applied</h2>
+        <h3>Try it: a licence application</h3>
+        <p class="mx-text">Suppose an Act says a licensing authority must consider an applicant&rsquo;s criminal history. That never changes below. Only the evidence does. Choose a cell before you open each answer.</p>
+        <ol class="mx-try">
+            <li><p>The reasons discuss a past conviction and say why it matters.</p>
+              <details class="vh-more"><summary><span><span class="vh-more__show">Show</span><span class="vh-more__hide">Hide</span> the answer</span></summary><p><strong>Requirement met.</strong> The Act required it, and the reasons show the authority dealt with it.</p></details></li>
+            <li><p>The reasons say criminal history was put aside as irrelevant.</p>
+              <details class="vh-more"><summary><span><span class="vh-more__show">Show</span><span class="vh-more__hide">Hide</span> the answer</span></summary><p><strong>Potential error.</strong> The Act required it, and the authority refused to consider it. That is a possible failure to consider.</p></details></li>
+            <li><p>The reasons discuss the conviction but give it little weight because it is ten years old.</p>
+              <details class="vh-more"><summary><span><span class="vh-more__show">Show</span><span class="vh-more__hide">Hide</span> the answer</span></summary><p><strong>Requirement met.</strong> It was considered. How much it counts for is a question of weight, and that is generally for the authority.</p></details></li>
+            <li><p>The reasons say only that the authority &ldquo;had regard to&rdquo; criminal history.</p>
+              <details class="vh-more"><summary><span><span class="vh-more__show">Show</span><span class="vh-more__hide">Hide</span> the answer</span></summary><p><strong>Look further.</strong> Those words do not settle it. Find out whether the authority had the record in front of it and dealt with what it said.</p></details></li>
+            <li><p>The reasons say nothing about criminal history.</p>
+              <details class="vh-more"><summary><span><span class="vh-more__show">Show</span><span class="vh-more__hide">Hide</span> the answer</span></summary><p><strong>Look further.</strong> Was the authority required to give reasons and set out its findings? If so, silence says more. Check the file before you call it an error.</p></details></li>
+        </ol>
+        <h3>Worked examples</h3>
+        <div class="mx-folds" data-width-ignore>
+          <details class="mx-fold" id="foi-example">
+            <summary><h3>FOI: one section, all three columns</h3></summary>
+            <div class="mx-fold__body">
+              <p class="mx-text">When a document is only conditionally exempt, an agency must release it unless giving access would, on balance, be contrary to the <a href="/glossary#g-public-interest-test">public interest</a> (<a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/foia1982222/s11a.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">FOI Act s&nbsp;11A(5)</a>). <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/foia1982222/s11b.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">Section 11B</a> then sorts what the agency can weigh.</p>
+              <table class="mx-says" role="table">
+            <caption class="visually-hidden">Where section 11B puts each matter</caption>
+            <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Column</th><th scope="col" role="columnheader">What the Act says</th></tr></thead>
+            <tbody role="rowgroup">
+              <tr role="row"><th scope="row" role="rowheader">Must consider</th><td role="cell">The Information Commissioner&rsquo;s guidelines. An agency &ldquo;must have regard to&rdquo; them (s&nbsp;11B(5)).</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">May consider</th><td role="cell">Usually, matters the section does not name, such as harm to someone&rsquo;s privacy. The Act lists no factors against access (<a href="https://www.oaic.gov.au/freedom-of-information/freedom-of-information-guidance-for-government-agencies/foi-guidelines/part-6-conditional-exemptions" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">FOI Guidelines</a> [6.232]).</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Must not consider</th><td role="cell">Embarrassment to the Commonwealth Government, and the three other matters in s&nbsp;11B(4). They &ldquo;must not be taken into account&rdquo;.</td></tr>
+            </tbody>
+          </table>
+              <p class="mx-text">The four factors in favour of access need care. Section 11B(3) lists them without saying that each must be discussed. The Commissioner&rsquo;s guidelines say they must be considered if relevant ([6.229]).</p>
+              <h4>Three ways it can go</h4>
+              <table class="mx-says" role="table">
+            <caption class="visually-hidden">Three FOI situations and their results</caption>
+            <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">What happened</th><th scope="col" role="columnheader">Result</th></tr></thead>
+            <tbody role="rowgroup">
+              <tr role="row"><th scope="row" role="rowheader">The agency refused access partly because release would embarrass the Government.</th><td role="cell"><strong>Potential error.</strong> It took account of a matter the Act rules out.</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">The agency named embarrassment only to say it had ignored it.</th><td role="cell"><strong>Requirement met.</strong> Naming a matter is not the same as relying on it.</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">The reasons list public interest factors and stop there.</th><td role="cell"><strong>Look further.</strong> The reasons must include the public interest factors taken into account (<a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/foia1982222/s26.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">s&nbsp;26(1)(aa)</a>). The guidelines say a bare list is not enough: the reasons should explain why each factor is relevant and its weight ([6.237]).</td></tr>
+            </tbody>
+          </table>
+              <p class="mx-text">You do not have to prove an error to have an FOI refusal looked at again. On internal review, someone else makes a fresh decision (s&nbsp;54C). Point the error out anyway: it shows the reviewer what to leave out this time.</p>
+              <p class="mx-text">To sort the reasons an agency gave for blacking text out, use the <a href="/redaction-taxonomy">FOI Redaction Taxonomy</a>.</p>
             </div>
-            <div class="matrix-container" tabindex="0" role="region" aria-label="Consideration Matrix diagram (scrolls sideways on small screens)">
-                <svg width="672" height="528" viewBox="0 0 560 440" aria-labelledby="matrix-title">
-                    <title id="matrix-title">Consideration Matrix</title>
-                    <defs>
-                        <symbol id="matrix-new-tab" viewBox="0 0 8 8">
-                            <path d="M1.5 6.5l5-5m-4.5 0h4.5V6" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-                        </symbol>
-                    </defs>
-
-                    <!-- Grid structure -->
-                    <line x1="200" y1="60" x2="200" y2="400" stroke="#334155" stroke-width="2"/>
-                    <line x1="60" y1="230" x2="500" y2="230" stroke="#334155" stroke-width="2"/>
-                    
-                    <!-- Quadrant backgrounds -->
-                    <rect x="60" y="60" width="140" height="170" fill="rgba(34,197,94,0.12)"/>
-                    <rect x="200" y="60" width="300" height="170" fill="rgba(58,190,249,0.12)"/>
-                    <rect x="60" y="230" width="140" height="170" fill="rgba(239,68,68,0.15)"/>
-                    <rect x="200" y="230" width="300" height="170" fill="rgba(148,163,184,0.12)"/>
-                    
-                    <!-- Axis labels -->
-                    <text x="350" y="40" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="600">CONSIDERATION TYPE</text>
-                    <text x="130" y="52" text-anchor="middle" fill="#94a3b8" font-size="10">MANDATORY</text>
-                    <text x="350" y="52" text-anchor="middle" fill="#94a3b8" font-size="10">PERMISSIBLE / DISCRETIONARY</text>
-                    
-                    <!-- Y-axis labels -->
-                    <text x="35" y="145" fill="#22c55e" font-size="10" writing-mode="vertical-rl" text-anchor="middle" font-weight="500">CONSIDERED</text>
-                    <text x="35" y="315" fill="#ef4444" font-size="10" writing-mode="vertical-rl" text-anchor="middle" font-weight="500">NOT CONSIDERED</text>
-                    
-                    <!-- Quadrant labels and descriptions -->
-                    <text x="130" y="88" text-anchor="middle" fill="#22c55e" font-size="11" font-weight="600">LAWFUL</text>
-                    <text x="130" y="102" text-anchor="middle" fill="#22c55e" font-size="11" font-weight="600">COMPLIANCE</text>
-                    <text x="130" y="120" text-anchor="middle" fill="#4ade80" font-size="8">Statutory requirements met</text>
-                    
-                    <text x="350" y="88" text-anchor="middle" fill="#3b82f6" font-size="11" font-weight="600">LAWFUL</text>
-                    <text x="350" y="102" text-anchor="middle" fill="#3b82f6" font-size="11" font-weight="600">DISCRETION</text>
-                    <text x="350" y="120" text-anchor="middle" fill="#60a5fa" font-size="8">Weighting and balancing space</text>
-                    
-                    <text x="130" y="258" text-anchor="middle" fill="#ef4444" font-size="11" font-weight="600">REVIEWABLE</text>
-                    <text x="130" y="272" text-anchor="middle" fill="#ef4444" font-size="11" font-weight="600">ERROR</text>
-                    <text x="130" y="290" text-anchor="middle" fill="#f87171" font-size="8">Failure to consider</text>
-                    <text x="130" y="302" text-anchor="middle" fill="#f87171" font-size="8">mandatory relevant matter</text>
-                    
-                    <text x="350" y="258" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="600">NO DUTY TO</text>
-                    <text x="350" y="272" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="600">CONSIDER</text>
-                    <text x="350" y="302" text-anchor="middle" fill="#cbd5e1" font-size="8">Permissible omission</text>
-                    <text x="350" y="314" text-anchor="middle" fill="#cbd5e1" font-size="8">or irrelevant matter</text>
-                    
-                    <!-- Example items in each quadrant -->
-                    <circle cx="75" cy="145" r="4" fill="#22c55e"/>
-                    <text x="85" y="148" fill="#86efac" font-size="9">Statutory criteria</text>
-                    <circle cx="75" cy="165" r="4" fill="#22c55e"/>
-                    <text x="85" y="168" fill="#86efac" font-size="9">Factors the Act lists</text>
-                    <circle cx="75" cy="185" r="4" fill="#22c55e"/>
-                    <text x="85" y="188" fill="#86efac" font-size="9">Binding directions</text>
-                    <circle cx="75" cy="205" r="4" fill="#22c55e"/>
-                    <text x="85" y="208" fill="#86efac" font-size="9">Corrections and updates</text>
-                    
-                    <circle cx="215" cy="145" r="4" fill="#3b82f6"/>
-                    <text x="225" y="148" fill="#93c5fd" font-size="9">Policy guidance</text>
-                    <circle cx="215" cy="165" r="4" fill="#3b82f6"/>
-                    <text x="225" y="168" fill="#93c5fd" font-size="9">Mitigating circumstances</text>
-                    <circle cx="215" cy="185" r="4" fill="#3b82f6"/>
-                    <text x="225" y="188" fill="#93c5fd" font-size="9">Public interest factors</text>
-                    <circle cx="375" cy="145" r="4" fill="#3b82f6"/>
-                    <text x="385" y="148" fill="#93c5fd" font-size="9">Comparable decisions</text>
-                    <circle cx="375" cy="165" r="4" fill="#3b82f6"/>
-                    <text x="385" y="168" fill="#93c5fd" font-size="9">Proportionality</text>
-                    <circle cx="375" cy="185" r="4" fill="#3b82f6"/>
-                    <text x="385" y="188" fill="#93c5fd" font-size="9">Aggravating factors</text>
-                    
-                    <circle cx="75" cy="330" r="4" fill="#ef4444"/>
-                    <text x="85" y="333" fill="#fca5a5" font-size="9">Correction ignored</text>
-                    <circle cx="75" cy="350" r="4" fill="#ef4444"/>
-                    <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/foia1982222/s11b.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab." aria-labelledby="matrix-foi-link">
-                        <title>Skipped s 11B factors (opens in a new tab)</title>
-                        <text id="matrix-foi-link" textLength="85.6" x="85" y="353" fill="#fca5a5" font-size="9" style="cursor: pointer; text-decoration: underline;">Skipped s 11B factors</text>
-                        <use class="new-tab-mark" href="#matrix-new-tab" x="171.6" y="347" width="6" height="6" stroke="#fca5a5" aria-hidden="true"/>
-                    </a>
-                    <circle cx="75" cy="370" r="4" fill="#ef4444"/>
-                    <text x="85" y="373" fill="#fca5a5" font-size="9">Detriment left out</text>
-                    
-                    <circle cx="215" cy="330" r="4" fill="#64748b"/>
-                    <text x="225" y="333" fill="#94a3b8" font-size="9">Irrelevant material</text>
-                    <circle cx="215" cy="350" r="4" fill="#64748b"/>
-                    <text x="225" y="353" fill="#94a3b8" font-size="9">Prohibited considerations</text>
-                    <circle cx="375" cy="330" r="4" fill="#64748b"/>
-                    <text x="385" y="333" fill="#94a3b8" font-size="9">Embarrassment to govt</text>
-                    <circle cx="375" cy="350" r="4" fill="#64748b"/>
-                    <text x="385" y="353" fill="#94a3b8" font-size="9">Unrelated precedent</text>
-                    
-                    <rect x="62" y="232" width="136" height="166" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="5,3" rx="2"/>
-                    <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/adra1977396/s5.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab." aria-labelledby="matrix-adjr-link">
-                        <title>↑ Reviewable under ADJR s 5(1)(e), (2)(b) (opens in a new tab)</title>
-                        <text id="matrix-adjr-link" textLength="171.2" x="130" y="418" text-anchor="middle" fill="#ef4444" font-size="9" font-weight="500" style="cursor: pointer; text-decoration: underline;">↑ Reviewable under ADJR s 5(1)(e), (2)(b)</text>
-                        <use class="new-tab-mark" href="#matrix-new-tab" x="216.6" y="412" width="6" height="6" stroke="#ef4444" aria-hidden="true"/>
-                    </a>
-                </svg>
+          </details>
+          <details class="mx-fold" id="peko-example">
+            <summary><h3><em>Peko-Wallsend</em>: the High Court case behind the Matrix</h3></summary>
+            <div class="mx-fold__body">
+              <p class="mx-text">In 1983 the Minister for Aboriginal Affairs decided that land in the Northern Territory should be granted to a Land Trust. The Aboriginal Land Commissioner had reported on the claim and commented on the detriment to others. He did not know that a uranium deposit called Ranger 68, valued at about $280 million, lay entirely inside the land he recommended. The mining companies later told an earlier Minister. The department&rsquo;s summary for the new Minister left that out (<a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/1986/40.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><em>Minister for Aboriginal Affairs v Peko-Wallsend Ltd</em> (1986) 162 CLR 24</a>).</p>
+              <table class="mx-says" role="table">
+            <caption class="visually-hidden">Peko-Wallsend on the Matrix</caption>
+            <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">The matter</th><th scope="col" role="columnheader">Where it falls</th></tr></thead>
+            <tbody role="rowgroup">
+              <tr role="row"><th scope="row" role="rowheader">Where the deposit lay, which bore on how much the companies stood to lose</th><td role="cell"><strong>Must consider, not considered: potential error.</strong> This is the failure the Court found.</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">The Commissioner&rsquo;s own comments on detriment</th><td role="cell"><strong>Must consider, considered: requirement met.</strong> The Minister had the report.</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Arguments that did not correct, update or clarify those comments</th><td role="cell"><strong>May consider: permitted either way.</strong> He was not bound to deal with every argument put to him (Gibbs CJ, 30).</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">How far the companies&rsquo; loss should count against the claim of the traditional owners</th><td role="cell"><strong>A question of weight</strong>, for the Minister.</td></tr>
+            </tbody>
+          </table>
+              <h4>How the Court got there</h4>
+              <ol class="mx-stages">
+                <li><strong>Was it mandatory?</strong> The Act did not say so in words. It did require the Commissioner to comment on detriment (<a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/alrta1976444/s50.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">Aboriginal Land Rights (Northern Territory) Act 1976 (Cth) s&nbsp;50(3)</a>), and an earlier case held that he could not weigh it himself (<a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/1982/69.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><em>R v Toohey; Ex parte Meneling Station Pty Ltd</em> (1982) 158 CLR 327</a>). That left the Minister as the only person who could. Mason J found the duty by implication from the Act&rsquo;s subject matter, scope and purpose. It covered material that would &ldquo;correct, update or elucidate&rdquo; the Commissioner&rsquo;s comments.</li>
+                <li><strong>Was it considered?</strong> No. The Minister relied on a summary that did not mention it.</li>
+                <li><strong>Did it matter?</strong> Yes. It could not be called so insignificant that leaving it out made no difference.</li>
+                <li><strong>What followed?</strong> The decision was set aside and sent back to the Minister to make again. He could still reach the same result, but only as an informed decision (Brennan J).</li>
+              </ol>
+              <blockquote class="mx-quote"><p>&ldquo;The ground of failure to take into account a relevant consideration can only be made out if a decision-maker fails to take into account a consideration which he is bound to take into account in making that decision.&rdquo;</p><cite><em>Peko-Wallsend</em>, 39 (Mason J)</cite></blockquote>
+              <p class="mx-text"><strong>The judges took two paths.</strong> Mason J, with Gibbs CJ and Dawson J agreeing, held that the Minister had to consider the correcting material. Brennan and Deane JJ held that he could have chosen to put it aside, for example because the companies had kept it from the Commissioner without a good reason. What he could not do was decide without knowing it was there.</p>
+              <p class="mx-text">This was an ADJR Act case. The words &ldquo;jurisdictional error&rdquo; do not appear in it.</p>
             </div>
-            <details class="matrix-text-version">
-                <summary>Text version of the matrix</summary>
-                <table>
-                    <caption class="visually-hidden">Consideration Matrix: whether a matter was considered, by the type of consideration</caption>
-                    <thead>
-                        <tr><td></td><th scope="col">Mandatory</th><th scope="col">Permissible / discretionary</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <th scope="row">Considered</th>
-                            <td><strong>Lawful compliance.</strong> Statutory requirements met. For example:
-                                <ul><li>Statutory criteria</li><li>Factors the Act lists</li><li>Binding directions</li><li>Submissions that correct or update the record</li></ul></td>
-                            <td><strong>Lawful discretion.</strong> The space for weighting and balancing. For example:
-                                <ul><li>Policy guidance</li><li>Mitigating circumstances</li><li>Public interest factors</li><li>Comparable decisions</li><li>Proportionality</li><li>Aggravating factors</li></ul></td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Not considered</th>
-                            <td><strong>Reviewable error.</strong> Failure to consider a mandatory relevant matter. Reviewable under <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/adra1977396/s5.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">ADJR Act s 5(1)(e), (2)(b)</a>. For example:
-                                <ul><li>A correction to the record, ignored</li><li>Skipped <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/foia1982222/s11b.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">s 11B factors</a></li><li>Detriment left out</li></ul></td>
-                            <td><strong>No duty to consider.</strong> A permissible omission or an irrelevant matter. For example:
-                                <ul><li>Irrelevant material</li><li>Prohibited considerations</li><li>Embarrassment to government</li><li>Unrelated precedent</li></ul></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </details>
+          </details>
         </div>
 
-        <div class="legend-card">
-            <div class="legend-header">
-                <h3><button type="button" class="disclose-btn" aria-expanded="false" aria-controls="legendContent" data-on-click="toggleLegend"><span>Doctrinal basis (non-exhaustive)</span><span class="legend-toggle" id="toggleText">Show <span aria-hidden="true">▼</span></span></button></h3>
+        <section id="worksheet" aria-labelledby="worksheet-title">
+          <h2 id="worksheet-title">Assess a decision</h2>
+          <p class="mx-text">Work through one decision, one matter at a time. The result tells you what to look at next. It can&rsquo;t tell you whether the decision was lawful.</p>
+          <p class="mx-text">What you type stays in your browser. It is not sent to us or to anyone else, and it goes when you close or reload the page unless you choose to keep it.</p>
+          <div class="mx-folds" data-width-ignore>
+          <details class="mx-fold" id="worksheet-example">
+            <summary><h3>A filled-in example</h3></summary>
+            <div class="mx-fold__body">
+              <p class="mx-text">This example uses a made-up Act.</p>
+              <table class="mx-rows" role="table">
+                <caption class="visually-hidden">A filled-in example, about a made-up Act</caption>
+                <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Matter</th><th scope="col" role="columnheader">Source in the law</th><th scope="col" role="columnheader">What the law says</th><th scope="col" role="columnheader">What the record shows</th><th scope="col" role="columnheader">Possible issue</th></tr></thead>
+                <tbody role="rowgroup">
+                <tr role="row"><th scope="row" role="rowheader">Criminal history</th><td role="cell" data-label="Source in the law">Section 12(2)(a)</td><td role="cell" data-label="What the law says">Must consider</td><td role="cell" data-label="What the record shows">Left out. The reasons call it irrelevant</td><td role="cell" data-label="Possible issue"><strong>Potential error:</strong> left out a matter the law requires</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Political affiliation</th><td role="cell" data-label="Source in the law">Section 14, which rules it out</td><td role="cell" data-label="What the law says">Must not consider</td><td role="cell" data-label="What the record shows">Taken into account. Given as a reason for refusal</td><td role="cell" data-label="Possible issue"><strong>Potential error:</strong> took account of a matter the law rules out</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Rehabilitation</th><td role="cell" data-label="Source in the law">Not named, and nothing rules it out</td><td role="cell" data-label="What the law says">May consider</td><td role="cell" data-label="What the record shows">Taken into account, but given little weight</td><td role="cell" data-label="Possible issue"><strong>A question of weight.</strong> Not an error on its own</td></tr>
+                </tbody>
+              </table>
             </div>
-            <div class="legend-content collapsed" id="legendContent">
-                <div class="legend-item">
-                    <div class="quadrant-label green">Lawful Compliance</div>
-                    <div class="authority">
-                        Matters the statute binds the decision-maker to take into account, expressly or by implication: statutory criteria, listed factors, and directions the statute makes binding. <em>Minister for Aboriginal Affairs v Peko-Wallsend Ltd</em> (1986) 162 CLR 24, 39–40 (Mason J) (what is mandatory is found by construing the statute: its subject matter, scope and purpose). Procedural fairness and jurisdictional fact are separate grounds of review, not considerations, and are not charted here.
-                    </div>
-                </div>
-                <div class="legend-item">
-                    <div class="quadrant-label blue">Lawful Discretion</div>
-                    <div class="authority">
-                        Weighting and proportionality within bounds of legal reasonableness. <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2013/18.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><em>Minister for Immigration and Citizenship v Li</em> (2013) 249 CLR 332</a> (discretion must have "evident and intelligible justification"; decision within bounds cannot be impugned on weight alone).
-                    </div>
-                </div>
-                <div class="legend-item">
-                    <div class="quadrant-label red">Reviewable Error</div>
-                    <div class="authority">
-                        Failure to take into account a consideration the decision-maker was bound to consider. <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/adra1977396/s5.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><em>Administrative Decisions (Judicial Review) Act 1977</em> (Cth) s 5(1)(e), (2)(b)</a>; <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/1986/40.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><em>Minister for Aboriginal Affairs v Peko-Wallsend Ltd</em> (1986) 162 CLR 24, 39–40 (Mason J)</a>. Under the ADJR Act this is a ground of review in its own right. Not every omission counts: a factor may be “so insignificant that the failure to take it into account could not have materially affected the decision” (Mason J, 40). Where relief depends on jurisdictional error, the failure must also be material: the decision could realistically have been different without it (<a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2024/12.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><em>LPDT v Minister for Immigration, Citizenship, Migrant Services and Multicultural Affairs</em> [2024] HCA 12; (2024) 98 ALJR 610</a>). See <a href="#review-kinds">which kind of review</a>.
-                    </div>
-                </div>
-                <div class="legend-item">
-                    <div class="quadrant-label muted">No Duty to Consider</div>
-                    <div class="authority">
-                        No general common law duty to consider irrelevant matters or give reasons for not considering them. <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/1986/7.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><em>Public Service Board (NSW) v Osmond</em> (1986) 159 CLR 656</a> (no duty to give reasons absent statutory requirement or exceptional circumstances); <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2013/43.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><em>Wingfoot Australia Partners Pty Ltd v Kocak</em> (2013) 252 CLR 480</a> (standard of reasons depends on statutory context). A matter the decision-maker may consider but is not bound to consider can be left out without error (<em>Peko-Wallsend</em>, 39 (Mason J)). Prohibited considerations under <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/foia1982222/s11b.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">s 11B(4) FOI Act</a> must not be taken into account. Taking one into account is a different ground (<a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/adra1977396/s5.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">ADJR Act s 5(2)(a)</a>) and the matrix has no cell for it.
-                    </div>
-                </div>
-                <div class="legend-item" style="background: rgba(148,163,184,0.08);">
-                    <div class="quadrant-label muted">Note: Inferred consideration</div>
-                    <div class="authority">
-                        Consideration may be inferred from context even where reasons do not explicitly address a matter. Silence in reasons may still reveal failure to consider a relevant matter: <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2001/30.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><em>Minister for Immigration and Multicultural Affairs v Yusuf</em> (2001) 206 CLR 323, [69], [82]–[91] (McHugh, Gummow and Hayne JJ)</a>. The question is whether the matter was in fact considered, not merely mentioned.
-                    </div>
-                </div>
-                <div class="legend-item" style="border-top: 1px solid var(--line);">
-                    <div class="quadrant-label muted" style="font-size: 0.9rem;">Further reading</div>
-                    <div class="authority" style="font-size: 0.9rem;">
-                        M Aronson, M Groves &amp; G Weeks, <em>Judicial Review of Administrative Action and Government Liability</em> (7th ed, 2022) ch 5; L McDonald, K Rundle &amp; E Hammond, <em>Principles of Administrative Law</em> (4th ed, 2023).
-                    </div>
-                </div>
+          </details>
+          </div>
+          <noscript><p class="mx-text">The worksheet needs JavaScript. Without it, use the four steps and the matrix above, and copy the headings from the example.</p></noscript>
+          <div class="ws" id="ws" hidden>
+            <div class="ws-grid">
+              <div class="ws-field"><label for="ws-decision">Which decision are you looking at?</label><span class="ws-hint" id="ws-decision-h">For example, refusal of a licence on 3 March.</span><input type="text" id="ws-decision" aria-describedby="ws-decision-h" autocomplete="off"></div>
+              <div class="ws-field"><label for="ws-power">Which law gives the power to make it?</label><span class="ws-hint" id="ws-power-h">The Act and the section.</span><input type="text" id="ws-power" aria-describedby="ws-power-h" autocomplete="off"></div>
             </div>
+            <div id="ws-matters"></div>
+            <div class="ws-foot btn-row"><button type="button" class="btn btn-secondary" id="ws-add">Add another matter</button></div>
+            <div class="ws-sum" id="ws-sum" hidden>
+              <h3 id="ws-sum-title">Your assessment</h3>
+              <table class="mx-rows" role="table" aria-labelledby="ws-sum-title">
+                <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Matter</th><th scope="col" role="columnheader">Source in the law</th><th scope="col" role="columnheader">What the law says</th><th scope="col" role="columnheader">What the record shows</th><th scope="col" role="columnheader">Possible issue</th></tr></thead>
+                <tbody role="rowgroup" id="ws-rows"></tbody>
+              </table>
+            </div>
+            <label class="ws-keep"><input type="checkbox" id="ws-keep" aria-describedby="ws-keep-h"><span>Keep this worksheet on this device</span></label>
+            <span class="ws-hint" id="ws-keep-h">Off unless you tick it. Leave it off on a shared computer.</span>
+            <div class="ws-foot btn-row"><button type="button" class="btn btn-primary" id="ws-printit">Print or save as PDF</button><button type="button" class="btn btn-secondary" id="ws-blank">Print a blank worksheet</button><button type="button" class="ws-link" id="ws-clear">Clear the worksheet</button></div>
+            <div class="ws-confirm" id="ws-confirm" hidden><p id="ws-confirm-t" tabindex="-1">Clear everything you have entered? You can&rsquo;t undo this.</p><div class="btn-row"><button type="button" class="btn btn-primary" id="ws-clear-yes">Yes, clear it</button><button type="button" class="btn btn-secondary" id="ws-clear-no">Keep it</button></div></div>
+            <p class="ws-status" id="ws-status" role="status"></p>
+          </div>
+          <template id="ws-matter">
+            <div class="ws-matter" role="group">
+              <div class="ws-matter__top"><h3></h3><button type="button" class="ws-link" data-remove>Remove</button></div>
+              <div class="ws-grid">
+                <div class="ws-field"><label data-for="matter">Which matter are you asking about?</label><span class="ws-hint" data-hint="matter">One fact, circumstance or issue.</span><input type="text" data-f="matter" autocomplete="off"></div>
+                <div class="ws-field"><label data-for="source">Where does the law deal with it?</label><span class="ws-hint" data-hint="source">The section, or the case that says so.</span><input type="text" data-f="source" autocomplete="off"></div>
+                <fieldset class="ws-choice"><legend>What does the law say about it?</legend>
+                  <label><input type="radio" name="law" value="must"><span>They must consider it</span></label>
+                  <label><input type="radio" name="law" value="may"><span>They may consider it</span></label>
+                  <label><input type="radio" name="law" value="not"><span>They must not consider it</span></label>
+                  <label><input type="radio" name="law" value="unsure"><span>I&rsquo;m not sure yet</span></label>
+                </fieldset>
+                <fieldset class="ws-choice"><legend>What happened to it?</legend>
+                  <label><input type="radio" name="ev" value="yes"><span>They took it into account</span></label>
+                  <label><input type="radio" name="ev" value="weight"><span>They took it into account, but I disagree with the weight</span></label>
+                  <label><input type="radio" name="ev" value="mention"><span>They mentioned it, and that is all</span></label>
+                  <label><input type="radio" name="ev" value="no"><span>They left it out</span></label>
+                  <label><input type="radio" name="ev" value="cant"><span>I can&rsquo;t tell</span></label>
+                </fieldset>
+                <div class="ws-field ws-wide"><label data-for="where">What shows that?</label><span class="ws-hint" data-hint="where">The page or paragraph of the reasons, or the document.</span><textarea rows="2" data-f="where"></textarea></div>
+              </div>
+              <div role="status"><div class="ws-result" hidden></div></div>
+            </div>
+          </template>
+        </section>
+
+        <h2 id="law">The law behind it</h2>
+        <p class="mx-text">The two potential errors are separate grounds in the <em>Administrative Decisions (Judicial Review) Act 1977</em> (Cth), called the ADJR Act: taking an irrelevant consideration into account, and failing to take a relevant one into account (<a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/adra1977396/s5.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">s&nbsp;5(1)(e), (2)(a) and (b)</a>). The leading case is <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/1986/40.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><em>Minister for Aboriginal Affairs v Peko-Wallsend Ltd</em> (1986) 162 CLR 24</a>.</p>
+        <div class="mx-folds" data-width-ignore>
+          <details class="mx-fold">
+            <summary><h3>How the law makes a matter mandatory</h3></summary>
+            <div class="mx-fold__body">
+              <p class="mx-text">Start with the Act, not with how important the matter seems. If the Act lists what to consider, ask whether the list is complete or only a beginning. If it does not, the mandatory matters are found by implication from the Act&rsquo;s subject matter, scope and purpose (<a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/1986/40.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><em>Minister for Aboriginal Affairs v Peko-Wallsend Ltd</em> (1986) 162 CLR 24</a>, 39&ndash;40 (Mason J)). Where the Act leaves the power open, a court will not call a matter mandatory unless that implication is there (40).</p>
+              <p class="mx-text">What people put to the decision-maker can count too. Some Acts make the matters raised during the process relevant considerations (<a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2001/30.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><em>Minister for Immigration and Multicultural Affairs v Yusuf</em> (2001) 206 CLR 323</a>, [74] (McHugh, Gummow and Hayne JJ)). That does not turn every statement in a submission into one (<a href="https://www.hcourt.gov.au/showCase/2022/HCA/17" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><em>Plaintiff M1/2021 v Minister for Home Affairs</em> (2022) 275 CLR 582</a>, [23] (Kiefel CJ, Keane, Gordon and Steward JJ)).</p>
+            </div>
+          </details>
+          <details class="mx-fold">
+            <summary><h3>Matters the decision-maker must not consider</h3></summary>
+            <div class="mx-fold__body">
+              <p class="mx-text">Some Acts say it outright, as <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/foia1982222/s11b.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">s&nbsp;11B(4) of the FOI Act</a> does. Others rule a matter out by implication. Even an open power has limits, found in the Act&rsquo;s subject matter, scope and purpose (<em>Peko-Wallsend</em>, 40 (Mason J)).</p>
+              <p class="mx-text">Taking such a matter into account is a ground of its own (<a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/adra1977396/s5.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">ADJR Act s&nbsp;5(2)(a)</a>). The Act calls it an &ldquo;irrelevant consideration&rdquo;. That means legally irrelevant. It does not mean unhelpful, unfair or unwelcome. Mason J noted that a trivial one may make no difference, as with a trivial omission (40).</p>
+            </div>
+          </details>
+          <details class="mx-fold">
+            <summary><h3>What counts as considering something</h3></summary>
+            <div class="mx-fold__body">
+              <p class="mx-text">In <em>Plaintiff M1/2021</em>, a visa case, the High Court said a decision-maker had to &ldquo;read, identify, understand and evaluate&rdquo; what the person had put forward ([24]). How much effort that takes depends on its length, clarity and relevance ([25]).</p>
+              <p class="mx-text">The Court also gave a warning. Phrases such as &ldquo;active intellectual process&rdquo; should not become a way to argue the merits again ([26]). So a bare mention may be too little, and a short treatment may be enough.</p>
+            </div>
+          </details>
+          <details class="mx-fold">
+            <summary><h3>Weight and legal unreasonableness</h3></summary>
+            <div class="mx-fold__body">
+              <p class="mx-text">Where the Act does not say how much a matter should count, that is generally for the decision-maker and not the court (<em>Peko-Wallsend</em>, 41 (Mason J)). &ldquo;Generally&rdquo; has limits. A court may step in where a decision gave too little weight to a relevant factor of great importance, or too much to one of no great importance. Mason J said the better ground for that is unreasonableness, not a failure to consider (41&ndash;2).</p>
+              <p class="mx-text">Unreasonableness is a separate ground (<a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/adra1977396/s5.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">ADJR Act s&nbsp;5(2)(g)</a>). It is not limited to bizarre decisions, and it may be found where a decision lacks an &ldquo;evident and intelligible justification&rdquo; (<a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2013/18.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><em>Minister for Immigration and Citizenship v Li</em> (2013) 249 CLR 332</a>, [68], [76] (Hayne, Kiefel and Bell JJ)). It does not let a court swap in its own view of how the power should have been used ([66]).</p>
+            </div>
+          </details>
+          <details class="mx-fold" id="silence">
+            <summary><h3>What silence in the reasons can show</h3></summary>
+            <div class="mx-fold__body">
+              <p class="mx-text">In <em>Yusuf</em>, the Act required a tribunal to set out its findings on material questions of fact. That let a court infer that a matter left out was one the tribunal did not consider material (<a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2001/30.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><em>Minister for Immigration and Multicultural Affairs v Yusuf</em> (2001) 206 CLR 323</a>, [69] (McHugh, Gummow and Hayne JJ)). Two limits follow.</p>
+              <ul>
+                <li><strong>The inference comes from the duty to give reasons.</strong> There is no general common law duty to give them (<a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/1986/7.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><em>Public Service Board (NSW) v Osmond</em> (1986) 159 CLR 656</a>; <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2013/43.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><em>Wingfoot Australia Partners Pty Ltd v Kocak</em> (2013) 252 CLR 480</a>, [43]). Without a duty, silence says less.</li>
+                <li><strong>What is inferred is that the matter was not thought material.</strong> That is not the same as never having seen it. If the law made the matter mandatory, either one can point to an error.</li>
+              </ul>
+              <p class="mx-text">Two federal Acts put this to work. A statement under <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/adra1977396/s13.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">s&nbsp;13 of the ADJR Act</a> must set out the findings on material questions of fact, the evidence for them and the reasons. So must a notice refusing FOI access (<a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/foia1982222/s26.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">FOI Act s&nbsp;26(1)(a)</a>), which is why s&nbsp;13 does not apply to it (s&nbsp;26(1A)).</p>
+            </div>
+          </details>
+          <details class="mx-fold">
+            <summary><h3>What the department knew</h3></summary>
+            <div class="mx-fold__body">
+              <p class="mx-text">Material held by a department is treated as being in the Minister&rsquo;s possession (<em>Peko-Wallsend</em>, 31 (Gibbs CJ)). That does not mean a Minister must read every page, or that a department must pass every fact on. A Minister can rely on a summary. The risk is what the summary leaves out. If it omits a material fact the Minister is bound to consider, the Minister has not considered it (30&ndash;1 (Gibbs CJ); 65&ndash;6 (Brennan J)).</p>
+              <p class="mx-text">The High Court returned to this in 2024. It was lawful to rely only on a summary, so long as the summary was accurate and gave a full account of the essential content (<a href="https://www.hcourt.gov.au/showCase/2024/HCA/11" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><em>Minister for Immigration, Citizenship and Multicultural Affairs v McQueen</em> [2024] HCA 11</a>, [28], [36]).</p>
+              <p class="mx-text">So the question is not whether the Minister read the file. Ask whether the brief left out something the law required the Minister to consider.</p>
+            </div>
+          </details>
+          <details class="mx-fold">
+            <summary><h3>Materiality and jurisdictional error</h3></summary>
+            <div class="mx-fold__body">
+              <p class="mx-text">A <a href="/glossary#g-jurisdictional-error">jurisdictional error</a> is a breach of a condition the Act places on the power to decide. The first job is to read the Act: was considering this matter a condition of a valid decision? Acts are then ordinarily read as adding a second question, <a href="/glossary#g-materiality">materiality</a>: could the decision realistically have been different without the error (<a href="https://www.hcourt.gov.au/showCase/2024/HCA/12" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><em>LPDT v Minister for Immigration, Citizenship, Migrant Services and Multicultural Affairs</em> [2024] HCA 12</a>, [2]&ndash;[7], [14])?</p>
+              <p class="mx-text">That threshold is not demanding ([14]), and a few errors, such as bias, need no separate proof of materiality ([6]). The line of cases runs from <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2018/34.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><em>Hossain v Minister for Immigration and Border Protection</em> [2018] HCA 34</a> through <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2019/3.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><em>Minister for Immigration and Border Protection v SZMTA</em> [2019] HCA 3</a> to <em>LPDT</em>.</p>
+              <p class="mx-text">Under the ADJR Act you do not have to show jurisdictional error. The question is Mason J&rsquo;s: was the matter &ldquo;so insignificant that the failure to take it into account could not have materially affected the decision&rdquo; (<em>Peko-Wallsend</em>, 40)?</p>
+            </div>
+          </details>
+          <details class="mx-fold" id="review-kinds">
+            <summary><h3>Which kind of review applies</h3></summary>
+            <div class="mx-fold__body">
+              <ul>
+                <li><strong>Judicial review under the ADJR Act.</strong> Both potential errors are grounds in their own right (<a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/adra1977396/s5.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">s&nbsp;5(1)(e), (2)(a) and (b)</a>). The court has a discretion over what to order (s&nbsp;16). The Act does not cover every decision: Schedule 1 leaves out most migration decisions, among others. An application is usually due within 28 days of getting the decision with its reasons, or of getting the reasons separately (s&nbsp;11(3)). The court can allow more time.</li>
+                <li><strong>Judicial review for jurisdictional error.</strong> This is the usual question in the High Court under s&nbsp;75(v) of the Constitution, in the Federal Court under s&nbsp;39B of the <em>Judiciary Act 1903</em> (Cth) and for most migration decisions under pt&nbsp;8 of the <em>Migration Act 1958</em> (Cth).</li>
+                <li><strong>Merits review.</strong> You do not need an error. The reviewer makes the decision again and asks what the correct or preferable decision is (<em>Drake v Minister for Immigration and Ethnic Affairs</em> (1979) 46 FLR 409; 24 ALR 577, 589). The Matrix still helps: it shows the reviewer what the first decision left out or should have left out. For FOI, ask for internal review within 30 days (s&nbsp;54B) or Information Commissioner review of a refusal within 60 days (s&nbsp;54S).</li>
+                <li><strong>State and Territory decisions.</strong> Each place has its own judicial review law. Queensland, Tasmania and the ACT have Acts modelled on the ADJR Act. Elsewhere review is mainly at common law. The Matrix is built on Commonwealth law, so check the local position.</li>
+              </ul>
+            </div>
+          </details>
+          <details class="mx-fold" id="further-reading">
+            <summary><h3>What commentators say</h3></summary>
+            <div class="mx-fold__body">
+              <ul>
+                <li>On silence and the duty to give reasons: Leighton McDonald, <a href="https://classic.austlii.edu.au/au/journals/SydLawRw/2015/22.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">&lsquo;Reasons, Reasonableness and Intelligible Justification in Judicial Review&rsquo;</a> (2015) 37(4) <em>Sydney Law Review</em> 467.</li>
+                <li>On weight after <em>Li</em>: Janina Boughey, <a href="https://www.unsw.edu.au/content/dam/pdfs/law/unsw-law-journal/2020-2029/2022/Issue-451-Boughey.pdf" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">&lsquo;Legal Unreasonableness: In Need of a New Justification?&rsquo;</a> (2022) 45(1) <em>University of New South Wales Law Journal</em> 113. She argues that courts now look at how factors were balanced in some settings, and that this can blur the line between legality and merits.</li>
+                <li>On summaries prepared by departments: Janina Boughey, <a href="https://www.auspublaw.org/blog/2024/5/departmental-advice-in-ministerial-decision-making-minister-for-immigration-citizenship-and-multicultural-affairs-v-mcqueen-2024-hca-11" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">&lsquo;Departmental Advice in Ministerial Decision-Making&rsquo;</a>, <em>AUSPUBLAW</em> (22 May 2024). For a critical view of the same case, see Thomas McClure and Riki Theodorakakos, <a href="https://law.adelaide.edu.au/ua/media/3542/alr_46-1_13_mcclure_theodorakakos.pdf" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">&lsquo;To Cut a Long Story Short&rsquo;</a> in volume 46(1) of the <em>Adelaide Law Review</em>.</li>
+                <li>On materiality where many factors are weighed: Douglas McDonald-Norman, <a href="https://auspublaw.org/blog/2024/4/what-if-lpdt-v-micmsma-2024-hca-12" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">&lsquo;What If?: <em>LPDT v MICMSMA</em> [2024] HCA 12&rsquo;</a>, <em>AUSPUBLAW</em> (22 April 2024).</li>
+                <li>On why the ground is hard to use when an Act sets out broad principles: Andrew Edgar, <a href="https://ses.library.usyd.edu.au/handle/2123/33330" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">&lsquo;Between Rules and Discretion&rsquo;</a> (2013) 20 <em>Australian Journal of Administrative Law</em> 132.</li>
+                <li>Textbooks: M Aronson, M Groves and G Weeks, <em>Judicial Review of Administrative Action and Government Liability</em> (7th ed, 2022) ch 5; L McDonald, K Rundle and E Hammond, <em>Principles of Administrative Law</em> (4th ed, 2023).</li>
+              </ul>
+            </div>
+          </details>
         </div>
 
-        <h2 id="review-kinds">Which kind of review</h2>
-        <p class="use-note" style="margin: 0 0 1rem;">The bottom-left quadrant is called &ldquo;reviewable error&rdquo; because what a failure to consider leads to depends on where the decision is challenged. Work out which of these you are in before you rely on the matrix.</p>
-        <ul class="use-list">
-            <li><strong>Judicial review under the ADJR Act.</strong> Failing to take a relevant consideration into account is a ground of review in its own right (<a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/adra1977396/s5.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">s 5(1)(e), (2)(b)</a>). You do not have to show jurisdictional error. <em>Peko-Wallsend</em> was this kind of case: the Minister&rsquo;s decision was set aside and sent back to be made again. The Act does not reach every decision. Schedule 1 excludes most migration decisions, among others.</li>
-            <li><strong>Judicial review for jurisdictional error.</strong> In the High Court under s 75(v) of the Constitution, in the Federal Court under s 39B of the <em>Judiciary Act 1903</em> (Cth), and for most migration decisions under pt 8 of the <em>Migration Act 1958</em> (Cth), relief generally depends on jurisdictional error. A failure to consider a mandatory matter is a jurisdictional error if it is material: the decision could realistically have been different without it (<a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2024/12.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><em>LPDT v Minister for Immigration, Citizenship, Migrant Services and Multicultural Affairs</em> [2024] HCA 12; (2024) 98 ALJR 610</a>; <em>Hossain v Minister for Immigration and Border Protection</em> [2018] HCA 34).</li>
-            <li><strong>Merits review.</strong> Internal review and Information Commissioner review under the FOI Act, and review by the Administrative Review Tribunal, do not need an error at all. The reviewer makes the decision again and asks what the correct or preferable decision is (<em>Drake v Minister for Immigration and Ethnic Affairs</em> (1979) 46 FLR 409; 24 ALR 577, 589). The matrix still helps: it shows the reviewer which mandatory matters the first decision left out.</li>
-            <li><strong>State and Territory decisions.</strong> Each State and Territory has its own judicial review law. Queensland, Tasmania and the ACT have statutes modelled on the ADJR Act. Elsewhere review is mainly at common law. This matrix is built on Commonwealth law, so check the local position.</li>
+        <h2>What this tool does not do</h2>
+        <ul class="mx-limits">
+          <li>Decide whether a decision was lawful, right or fair.</li>
+          <li>Find the considerations for you. That means reading the Act.</li>
+          <li>Cover the other grounds of review, such as procedural fairness, improper purpose or jurisdictional fact.</li>
+          <li>Cover State or Territory law.</li>
+          <li>Give legal advice. For advice about your own decision, speak to a lawyer or a community legal centre.</li>
         </ul>
 
-        <h2 class="visually-hidden">Worked examples</h2>
-        <div class="example-card">
-            <h3>Worked example: Licensing decision</h3>
-            <div class="example-context">
-                A statute requires the decision-maker to consider an applicant's criminal history before granting a licence. The decision-maker approves the application. Nothing in the reasons or on the file shows the history was looked at.
-            </div>
-            <div class="example-items">
-                <div class="example-item">
-                    <span class="dot red"></span>
-                    <span class="description">Criminal history (the Act says it must be considered) — nothing shows it was considered</span>
-                    <span class="quadrant red">Reviewable error</span>
-                </div>
-                <div class="example-item">
-                    <span class="dot green"></span>
-                    <span class="description">Whether the applicant is a fit and proper person (statutory criterion) — addressed in reasons</span>
-                    <span class="quadrant green">Lawful compliance</span>
-                </div>
-                <div class="example-item">
-                    <span class="dot blue"></span>
-                    <span class="description">Weight given to minor 10-year-old offence — low weight assigned</span>
-                    <span class="quadrant blue">Lawful discretion</span>
-                </div>
-                <div class="example-item">
-                    <span class="dot muted"></span>
-                    <span class="description">Applicant's political donations — not considered</span>
-                    <span class="quadrant muted">No duty</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="example-card">
-            <h3>Worked example: <em>Peko-Wallsend</em> (Mandatory consideration failure)</h3>
-            <div class="example-context">
-                The Minister for Aboriginal Affairs decided to grant land to a Land Trust without considering material showing that a $280 million uranium deposit lay within the grant area — contrary to the factual assumption in the Commissioner's report. The Minister relied on a departmental brief that omitted this information.
-            </div>
-            <div class="case-citation">
-                <div class="case-citation-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="3" width="7" height="7" rx="1"/>
-                        <rect x="14" y="3" width="7" height="7" rx="1"/>
-                        <rect x="3" y="14" width="7" height="7" rx="1"/>
-                        <rect x="14" y="14" width="7" height="7" rx="1"/>
-                    </svg>
-                </div>
-                <div class="case-citation-body">
-                    <div class="case-citation-title">Minister for Aboriginal Affairs v Peko-Wallsend Ltd</div>
-                    <div class="case-citation-ref">(1986) 162 CLR 24</div>
-                    <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/1986/40.html" target="_blank" rel="noopener noreferrer" class="case-citation-link" aria-describedby="new-tab-note" title="Opens in a new tab.">
-                        <span>Read the judgment on AustLII</span>
-                    </a>
-                </div>
-            </div>
-            <div class="example-items">
-                <div class="example-item">
-                    <span class="dot red"></span>
-                    <span class="description">Correct location of Ranger 68 deposit (material fact affecting detriment assessment) — not considered</span>
-                    <span class="quadrant red">Reviewable error</span>
-                </div>
-                <div class="example-item">
-                    <span class="dot green"></span>
-                    <span class="description">Commissioner's report and recommendation received — considered</span>
-                    <span class="quadrant green">Lawful compliance</span>
-                </div>
-                <div class="example-item">
-                    <span class="dot blue"></span>
-                    <span class="description">Policy judgment that traditional owners' entitlement outweighs detriment — weighed</span>
-                    <span class="quadrant blue">Lawful discretion</span>
-                </div>
-                <div class="example-item">
-                    <span class="dot muted"></span>
-                    <span class="description">Arguments not correcting factual assumptions in the report — not required</span>
-                    <span class="quadrant muted">No duty</span>
-                </div>
-            </div>
-
-            <div class="diagnostic-result">
-                <span class="result-label">Result</span>
-                <span class="result-text">Decision set aside and sent back to the Minister to make again — a material fact bearing on detriment, which he was bound to consider, was not considered.</span>
-            </div>
-
-            <h4>Reasoning chain</h4>
-            <div class="reasoning-steps">
-                <div class="reasoning-step">
-                    <span class="step-num">STEP 1</span>
-                    <span><strong>Identify mandatory consideration.</strong> The statute required the Commissioner to comment on detriment (<a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/alrta1976444/s50.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">Aboriginal Land Rights (Northern Territory) Act 1976 (Cth) s 50(3)</a>). Since the Commissioner cannot weigh detriment, the Minister is the sole forum — making detriment a mandatory consideration derived from the statutory scheme and purpose.</span>
-                </div>
-                <div class="reasoning-step">
-                    <span class="step-num">STEP 2</span>
-                    <span><strong>Was it considered?</strong> The departmental brief omitted the respondents' submissions showing the Commissioner's factual assumption was wrong. The Minister never saw this material. Where a Minister relies entirely on a departmental brief that omits a material fact he is bound to consider, the omission amounts to failure to consider that fact.</span>
-                </div>
-                <div class="reasoning-step">
-                    <span class="step-num">STEP 3</span>
-                    <span><strong>Was the omission material?</strong> The whole deposit, valued at some $280 million, lay inside the land recommended for grant. The Commissioner had commented on detriment without knowing that. This was not "so insignificant" that it could not have affected the decision.</span>
-                </div>
-            </div>
-
-            <div class="doctrinal-insight">
-                <strong>Key distinction:</strong> The court does not review the <em>weight</em> given to a consideration. That is for the decision-maker, unless the result is legally unreasonable. The court asks whether a mandatory consideration was <em>considered at all</em>. The Minister could have reached the same decision, but had to do so as an informed decision. Failure to consider a mandatory matter is a reviewable error. Disagreement over weight is not. A note on terms: <em>Peko-Wallsend</em> was decided under the ADJR Act (s 5(2)(b)), and the Court did not use the words “jurisdictional error”. Where relief depends on jurisdictional error, the same failure qualifies if it is material (see <a href="#review-kinds">which kind of review</a>).
-            </div>
-
-            <div class="quote-block">
-                "The ground of failure to take into account a relevant consideration can only be made out if a decision-maker fails to take into account a consideration which he is bound to take into account in making that decision."
-                <span class="quote-attr"><em>Minister for Aboriginal Affairs v Peko-Wallsend Ltd</em> (1986) 162 CLR 24, 39 (Mason J)</span>
-            </div>
-            <div class="quote-block">
-                "If the Minister relies entirely on a departmental summary which fails to bring to his attention a material fact which he is bound to consider, and which cannot be dismissed as insignificant or insubstantial, the consequence will be that he will have failed to take that material fact into account."
-                <span class="quote-attr"><em>Minister for Aboriginal Affairs v Peko-Wallsend Ltd</em> (1986) 162 CLR 24, 30 (Gibbs CJ)</span>
-            </div>
-
-            <div class="expand-header">
-                <h4><button type="button" class="disclose-btn" aria-expanded="false" aria-controls="pekoDetailContent" data-on-click="togglePekoDetail"><span>Legal reasoning</span><span class="expand-toggle" id="pekoToggleText">Show <span aria-hidden="true">▼</span></span></button></h4>
-            </div>
-            <div class="expand-content collapsed" id="pekoDetailContent">
-                <p><strong>Statutory construction.</strong> Whether a consideration is mandatory depends on the statutory scheme and purpose. <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/alrta1976444/s50.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">Section 50(3)</a> required the Commissioner to comment on detriment. <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/1982/69.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><em>R v Toohey; Ex parte Meneling Station Pty Ltd</em> [1982] HCA 69; (1982) 158 CLR 327</a> held the Commissioner must comment on detriment but cannot weigh it in deciding whether to recommend a grant. This made the Minister the only decision-maker who could balance detriment against the claims of traditional owners. If the Minister were merely entitled — not bound — to consider detriment, affected parties would have no forum in which their interests could compel consideration.</p>
-                <p><strong>Departmental knowledge.</strong> Material in the possession of the Department is treated as being in the possession of the Minister (<a href="https://www.lawreports.nz/daganayasi-v-minister-of-immigration-1980-2-nzlr-130/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><em>Daganayasi v Minister of Immigration</em> [1980] 2 NZLR 130 (CA)</a>). Where the Minister relies entirely on a departmental brief that omits a material fact he is bound to consider, and which cannot be dismissed as insignificant or insubstantial, the consequence is that the Minister has failed to take that fact into account.</p>
-                <p><strong>Materiality.</strong> An omitted consideration must not be "so insignificant that the failure to take it into account could not have materially affected the decision" (<em>Minister for Aboriginal Affairs v Peko-Wallsend Ltd</em> (1986) 162 CLR 24, 40 (Mason J)). Later cases formalise this as an interpretive presumption: <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2018/34.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><em>Hossain v Minister for Immigration and Border Protection</em> [2018] HCA 34</a> held that jurisdictional error requires materiality unless the statute indicates otherwise; <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2019/3.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><em>Minister for Immigration and Border Protection v SZMTA; CQZ15 v Minister for Immigration and Border Protection; BEG15 v Minister for Immigration and Border Protection</em> [2019] HCA 3</a> applied this to procedural fairness; <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2024/12.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><em>LPDT v Minister for Immigration, Citizenship, Migrant Services and Multicultural Affairs</em> [2024] HCA 12; (2024) 98 ALJR 610</a> restated the test: an error is material if the decision could realistically have been different had it not been made. These are cases about jurisdictional error. Under the ADJR Act the question remains Mason J&rsquo;s: whether the factor was too insignificant to have affected the decision.</p>
-                <p><strong>Limitation.</strong> The Minister is not required to consider every argument advanced in submissions. He was bound to consider submissions that “correct, update or elucidate” the Commissioner's comments on detriment (Mason J), not every legal or rhetorical argument received.</p>
-            </div>
-
-            <div class="matrix-takeaway">
-                <strong>Matrix diagnostic:</strong> The Consideration Matrix distinguishes mandatory considerations (must be addressed), discretionary weighting (for the decision-maker), and reviewable error (failure to consider a mandatory matter). <em>Peko-Wallsend</em> is the foundational authority for this analytical model.
-            </div>
-        </div>
-
-        <div class="limitations">
-            <h4>What this matrix does not do</h4>
-            <ul>
-                <li>Determine the merits of a decision</li>
-                <li>Assess whether the weight given was correct</li>
-                <li>Replace statutory interpretation or legal advice</li>
-                <li>Identify all considerations (that requires reading the empowering statute)</li>
-                <li>Chart the other grounds of review: procedural fairness, jurisdictional fact, improper purpose, unreasonableness</li>
-                <li>Chart a prohibited consideration that <em>was</em> taken into account (ADJR Act s 5(2)(a)). The matrix has no cell for it</li>
-                <li>Tell you which kind of review applies, or what a court or tribunal will order</li>
-            </ul>
-        </div>
-
-        <h2>How to Use This Matrix</h2>
-        
-        <ul class="use-list">
-            <li><strong>Audit decisions:</strong> Map considerations from reasons documents or decision records against the matrix to find mandatory matters that were not addressed. Reliance on a prohibited matter is a separate ground the matrix does not chart.</li>
-            <li><strong>Review preparation:</strong> Use the matrix to frame a ground of judicial review, or to show a merits reviewer what the first decision left out. The bottom-left quadrant (reviewable error) is the ground in <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/adra1977396/s5.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><em>Administrative Decisions (Judicial Review) Act 1977</em> (Cth) s 5(1)(e), (2)(b)</a>. Check <a href="#review-kinds">which kind of review</a> you are in first.</li>
-            <li><strong>Training and education:</strong> Teach decision-makers and law students how to distinguish mandatory from discretionary considerations and recognise when silence in reasons may show that a mandatory matter was not considered.</li>
+        <h2>Related reading and tools</h2>
+        <ul class="related-tools">
+          <li><strong><a href="/articles/admin-decisions-fail">Why administrative decisions fail</a></strong>: the essay that led to the first version of the Matrix.</li>
+          <li><strong><a href="/redaction-taxonomy">FOI Redaction Taxonomy</a></strong>: sort the reasons agencies give for blacking out text in FOI releases.</li>
+          <li><strong><a href="/glossary">Glossary</a></strong>: the legal and technical words this site uses, in plain language.</li>
         </ul>
-        
-        <p class="use-note">This matrix is a diagnostic tool, not a substitute for reading the empowering statute or obtaining legal advice. It applies across administrative regimes wherever a statute binds the decision-maker to consider specified matters.</p>
-
-        <h2>Related tools</h2>
-        <div class="category-block" style="margin-bottom: 2rem;">
-            <ul class="related-tools">
-                <li><strong><a href="/redaction-taxonomy">FOI Redaction Taxonomy</a></strong> — Practical coding scheme for analysing FOI redactions across Australian jurisdictions.</li>
-                <li><strong><a href="/stress-mapper">Institutional Stress Mapper</a></strong> — Map institutional stress signals over time using observable data.</li>
-                <li><strong><a href="/legal">Use, Privacy &amp; Legal</a></strong> — How GlassCase works, data practices and legal information.</li>
-            </ul>
-        </div>
 
         <section class="gc-version" aria-labelledby="version-title">
 
@@ -1514,15 +622,29 @@
 
             <dt>Covers</dt><dd>Commonwealth law only</dd>
 
-            <dt>Status</dt><dd><span data-version="consideration-matrix">v0.4</span>. An early version. It has not been reviewed by a practising administrative lawyer or tested with users.</dd>
+            <dt>Status</dt><dd><span data-version="consideration-matrix">v0.5</span>. An early version. It has not been reviewed by a practising administrative lawyer or tested with users.</dd>
 
-            <dt>Last updated</dt><dd data-updated="self">21 December 2026</dd>
+            <dt>Last updated</dt><dd data-updated="self">22 December 2026</dd>
 
-            <dt>What changed</dt><dd data-version-history><p><strong>v0.4</strong> (December 2026): Terms and scope tightened, after a full review of the tool against the authorities.</p>
+            <dt>What changed</dt><dd data-version-history><p><strong>v0.5</strong> (December 2026): A third column for matters the decision-maker must not consider, a row for when you can&rsquo;t tell, and a worksheet for your own decision.</p>
 
-                <details class="vh-more"><summary><span><span class="vh-more__show">Show</span><span class="vh-more__hide">Hide</span> what changed in v0.4, and the 3 earlier versions</span></summary>
-                <p><strong>v0.4 in detail</strong></p>
-                <ul style="margin: 0 0 0.75rem; padding-left: 1.25rem; line-height: 1.6;">
+                <details class="vh-more"><summary><span><span class="vh-more__show">Show</span><span class="vh-more__hide">Hide</span> what changed in v0.5, and the 4 earlier versions</span></summary>
+                <p><strong>v0.5 in detail</strong></p>
+                <ul>
+                <li><strong>New column: must not consider.</strong> v0.4 put prohibited matters beside matters the decision-maker could take or leave, and had no place for one that was taken into account. That is a separate ground of review (ADJR Act s 5(2)(a)) and now has its own cell.</li>
+                <li><strong>New row: can&rsquo;t tell.</strong> Silence in the reasons is no longer something the reader has to force into &ldquo;considered&rdquo; or &ldquo;not considered&rdquo;.</li>
+                <li><strong>Results renamed.</strong> &ldquo;Reviewable error&rdquo; is now &ldquo;Potential error&rdquo;, &ldquo;Lawful compliance&rdquo; is &ldquo;Requirement met&rdquo; and &ldquo;Lawful discretion&rdquo; is &ldquo;Permitted&rdquo;. The old names said more about the whole decision than one matter can show.</li>
+                <li><strong>Weight taken out of the grid.</strong> v0.4 placed weighing only in the discretionary cell. A mandatory matter is weighed too, so weight now has its own explanation.</li>
+                <li><strong>Licensing example replaced.</strong> It said nothing showed the criminal history was considered, and then said an old offence had been given low weight. Both could not be true. The new example keeps the law the same and changes only the evidence.</li>
+                <li><strong>FOI example added,</strong> using s 11B of the FOI Act. v0.4 listed any skipped s 11B factor as an error. The Act does not say that each factor favouring access must be discussed.</li>
+                <li><strong>Silence in reasons.</strong> The note on <em>Yusuf</em> now gives the limits of the inference: it comes from a duty to give reasons, and it shows that a matter was not thought material.</li>
+                <li><strong>Department and Minister.</strong> The rule that a department&rsquo;s material is treated as the Minister&rsquo;s was cited only to a New Zealand case. It is now cited to Gibbs CJ in <em>Peko-Wallsend</em>, with Brennan J&rsquo;s limits and <em>McQueen</em> [2024] HCA 11.</li>
+                <li><strong>Jurisdictional error.</strong> v0.4 said a material failure to consider a mandatory matter is a jurisdictional error. Reading the Act comes first: the matter has to be a condition of a valid decision.</li>
+                <li><strong><em>Peko-Wallsend</em>.</strong> The example now says that the judges took two different paths to the same result.</li>
+                <li><strong>New: four steps, common mistakes, practice questions, a worksheet and academic commentary.</strong> The longer legal discussion opens when you select it.</li>
+                </ul>
+                <p><strong>v0.4</strong> (December 2026): Terms and scope tightened, after a full review of the tool against the authorities.</p>
+                <ul>
                 <li><strong>Quadrant renamed.</strong> &ldquo;Jurisdictional error&rdquo; is now &ldquo;Reviewable error&rdquo;. <em>Peko-Wallsend</em> was an ADJR Act case and the Court did not use the words &ldquo;jurisdictional error&rdquo;. Whether a failure to consider is a jurisdictional error depends on the kind of review.</li>
                 <li><strong>New section: which kind of review.</strong> Sets out what the failure leads to under the ADJR Act, in review for jurisdictional error, in merits review, and for State and Territory decisions. Adds <em>LPDT</em> [2024] HCA 12 on materiality and <em>Drake</em> on merits review.</li>
                 <li><strong>Examples in the matrix changed.</strong> &ldquo;Natural justice&rdquo; and &ldquo;Jurisdictional facts&rdquo; are removed: they are separate grounds of review, not considerations. &ldquo;Applicant submissions&rdquo; is narrowed to submissions that correct or update the record, which is what <em>Peko-Wallsend</em> supports.</li>
@@ -1537,7 +659,7 @@
 
                 <p class="gc-version__more">Every version is archived on Zenodo: <a href="https://doi.org/10.5281/zenodo.18087523" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">all versions</a>. <a href="/corrections">What we have corrected</a>.</p></dd>
 
-            <dt>Cite as</dt><dd><span data-version="consideration-matrix" data-cite="aglc">Jayden Spudvilas-Powell, <em>GlassCase Consideration Matrix: A Diagnostic Framework for Administrative Decision-Making</em> (Report, Version 0.4, Zenodo, 2026) &lt;https://doi.org/10.5281/zenodo.18087523&gt;.</span></dd>
+            <dt>Cite as</dt><dd><span data-version="consideration-matrix" data-cite="aglc">Jayden Spudvilas-Powell, <em>GlassCase Consideration Matrix: A Diagnostic Framework for Administrative Decision-Making</em> (Report, Version 0.5, Zenodo, 2026) &lt;https://doi.org/10.5281/zenodo.18087523&gt;.</span></dd>
 
             <dt>Licence</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">CC BY 4.0</a>. Not legal advice.</dd>
 
@@ -1549,6 +671,7 @@
 
         </section>
   <span id="new-tab-note" hidden>Opens in a new tab.</span>
+        <div id="ws-print" aria-hidden="true"></div>
     </main>
 
     <footer>
@@ -1562,25 +685,14 @@
                 </a>
             </div>
             <div class="footer-disclaimer-group">
-                <p class="footer-disclaimer"><strong>Notice:</strong> This matrix is a diagnostic tool, not a substitute for statutory interpretation or legal advice. It synthesises established administrative law principles for educational and analytical purposes.</p>
+                <p class="footer-disclaimer"><strong>Notice:</strong> The Matrix helps you examine a decision. It is not legal advice, and it does not replace reading the Act.</p>
                 <p class="footer-disclaimer">GlassCase® is a <a href="https://search.ipaustralia.gov.au/trademarks/search/view/2622499" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">registered trade mark<span class="visually-hidden">: the GlassCase record on IP Australia</span></a> of Jayden Spudvilas-Powell.</p>
             </div>
         </div>
     </footer>
 
-    <script>
-        // Show/hide buttons: the button says whether its section is open (aria-expanded)
-        function toggleSection(btn, contentId, textId) {
-            const content = document.getElementById(contentId);
-            const open = content.classList.contains('collapsed');
-            content.classList.toggle('collapsed', !open);
-            if (btn) btn.setAttribute('aria-expanded', String(open));
-            document.getElementById(textId).innerHTML = open ? 'Hide <span aria-hidden="true">▲</span>' : 'Show <span aria-hidden="true">▼</span>';
-        }
-        function toggleLegend(btn) { toggleSection(btn, 'legendContent', 'toggleText'); }
-        function togglePekoDetail(btn) { toggleSection(btn, 'pekoDetailContent', 'pekoToggleText'); }
-    </script>
     <script src="/js/main.js?v=20261202-links1"></script>
     <script src="/js/components.js?v=20261222-lawkeys"></script>
+    <script src="/js/matrix-worksheet.js?v=20261222-v05"></script>
 </body>
 </html>
