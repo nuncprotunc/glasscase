@@ -1133,6 +1133,11 @@ html[data-theme-transitioning] *::after {
   .vh-more::details-content { content-visibility: visible; display: block; }
 }
 
+/* Source lists: the title is the link on screen. Paper has no links, so there the web address follows
+   in angle brackets, before the full stop (AGLC4 rule 7.15). */
+.cite-url { display: none; }
+@media print { .cite-url { display: inline; overflow-wrap: anywhere; } }
+
 @media print {
   /* Paper is white in the dark theme too: Chrome colours the page margins from the colour scheme */
   html:root { color-scheme: light; }
