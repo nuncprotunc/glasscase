@@ -196,7 +196,8 @@
       var r = el('tr'); r.appendChild(el('td')); r.appendChild(el('td'));
       var c = el('td'), e = el('td');
       ticks(c, LAW);
-      ticks(e, { a: 'Taken into account', b: 'Mentioned only', c: 'Left out', d: 'Can’t tell', e: 'Page or document:' });
+      ticks(e, { a: 'Taken into account', b: 'Mentioned only', c: 'Left out', d: 'Can’t tell' });
+      e.appendChild(el('span', 'Page or document:', 'p-tick'));
       r.appendChild(c); r.appendChild(e); r.appendChild(el('td')); b.appendChild(r);
     }
     else all.forEach(function (m) {

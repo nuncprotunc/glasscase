@@ -288,6 +288,8 @@
             :root main :is(h2, h3, h4) { break-after: avoid; }
             :root main table.mx-table tbody td.is-error, .ws-result.is-error { background: #000; color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             :root main table.mx-table tbody tr.is-unsure > * { background: #eee; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .mx-says thead, .mx-rows thead { break-after: avoid; }
+            html:not([data-print]) .ws { display: none; }  /* an empty form is no use on paper: it has its own print button */
             /* A worksheet prints on its own: the button fills #ws-print and marks the page */
             html[data-print] body > :not(main), html[data-print] main > :not(#ws-print) { display: none !important; }
             html[data-print] main { max-width: none; margin: 0; padding: 0; }
