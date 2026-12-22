@@ -1,0 +1,60 @@
+name: Search watch
+
+# Once a week: reads what Google's own records say about glasscase.org, lightkey.org and
+# jayspudvilas.com, and saves it in search-status.json with every change of state dated. It looks at
+# the daily law watch on GlassCase and LightKey too, because a job that has stopped cannot report
+# itself. It only reads. See scripts/search-watch.py. Run it by hand from the Actions tab.
+# No stored keys: the same sign-in as the sitemap job, asking for permission to read only.
+on:
+  schedule:
+    - cron: '41 20 * * 1'   # Tuesday, 7:41 am in Melbourne in summer, 6:41 am in winter
+  push:
+    branches: [main]
+    paths: [scripts/search-watch.py, .github/workflows/search-watch.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+  issues: write
+
+concurrency:
+  group: search-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    name: Read Google's records for the three sites
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        id: auth
+        with:
+          workload_identity_provider: projects/924536965414/locations/global/workloadIdentityPools/github/providers/nuncprotunc
+          service_account: sitemap-submit@site-sitemaps.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/webmasters.readonly
+      - name: Read Google's records
+        env:
+          TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: python3 scripts/search-watch.py --read
+      # Runs even if something needs fixing: the reading is saved, and the step above stays red
+      - name: Save the reading
+        if: ${{ !cancelled() && steps.auth.outcome == 'success' }}
+        run: |
+          git config user.name 'Search watch'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 -c "import json; json.load(open('search-status.json'))"
+          git add search-status.json
+          # may pass: Google's records were read and nothing had changed
+          if git diff --cached --quiet; then echo 'Nothing changed.'; exit 0; fi
+          git commit -q -m "Search watch: $(TZ=Australia/Melbourne date +%F)"
+          git pull -q --rebase origin main
+          git push
+      - name: Open, update or close the "needs a person" issue
+        if: ${{ !cancelled() && steps.auth.outcome == 'success' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/search-watch.py --issue
