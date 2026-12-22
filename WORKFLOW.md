@@ -60,6 +60,19 @@ Default rule for this repo: whenever a change is made, commit and push immediate
 - **An exception needs a reason.** A page that cannot meet the limit gets its own `max` and a `why` in `page-order.json`. Move, fold or shorten first. Never raise a limit just to make the check pass.
 - **Check it:** `node scripts/check-depth.js` measures every page in the sitemap and fails if one is over its limit, is missing from `page-order.json`, or jumps back up for a keyboard. `--list` prints every figure: run it before and after a change of order and put both in the pull request. It also runs on GitHub on every pull request. It measures distance, not whether the right thing comes first: a person judges that.
 
+## One order everywhere (22 December 2026)
+
+Every menu, footer and list of guides or tools follows `site-order.json`. The three sites hold the same copy.
+
+- **What it covers.** The header menu; the footer's columns; the three-sites strip; the page-not-found page's list; the backup menu for a browser without JavaScript; cards and lists of guides or tools; the list that search engines read; jump menus; the numbered parts of the legal notice; and lists that run by date (newest first). The same page has the same name in all of them (WCAG 3.2.3 and 3.2.4).
+- **LightKey's guides go by topic:** freedom of information, then privacy, then the tribunal guide, because both topics can lead to it. A new guide joins its topic. It does not go at the end because it is new.
+- **To add, rename or move something,** change `site-order.json` first, copy it to the other two sites, then fix what `python3 scripts/check-order.py` lists. It fails on every pull request until the pages agree, and it fails if a guide exists that no list shows.
+- **Every page keeps a backup menu** inside the empty header: `<noscript><nav class="nav-fallback" aria-label="Site links">` with Home, the header's pages, Glossary, Corrections, Use, Privacy & Legal and the sister sites. `js/components.js` replaces it with the full header.
+- **Sentences are left alone.** A list in its own order for a reason, such as the steps of a process, is named with that reason under `own_order`.
+- **Never loosen the check to get past it.** `scripts/test-check-order.py` breaks each rule on purpose and proves that the check notices. If a rule is wrong, change `site-order.json` and say why.
+
+Once a week the search watch on GlassCase compares the three sites' copies of `site-order.json`, `versions.json` and `shared-text.json`, and fails if they differ.
+
 ## Consistency for new pages and elements
 
 Every new page or element reuses what the site already has, so the sites look and behave the same everywhere.
