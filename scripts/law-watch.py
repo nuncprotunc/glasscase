@@ -39,6 +39,8 @@ Usage
   python3 scripts/law-watch.py --read    read every register (needs the internet; the daily job
                                          .github/workflows/law-watch.yml runs it)
   python3 scripts/law-watch.py --write   write each page's light from the two files
+  python3 scripts/law-watch.py --issue   open, update or close the "needs a person" issue on GitHub
+  python3 scripts/law-watch.py --stale   fail if nothing was read, the watch has stopped or a law is a week overdue
   python3 scripts/law-watch.py           check that every page shows what the two files say
 """
 import datetime as dt
@@ -223,7 +225,11 @@ def read_one(key, reg, url):
         m = re.search(r'Reprint: (REP[A-Z0-9]+)', t)
         return f'Reprint {m.group(1)}', None
     # a file with no version on its page: watch its contents
-    return 'File ' + hashlib.sha256(fetch(url)).hexdigest()[:12], None
+    # It has to be a file: an error page sent with a normal answer is not a new version of the law
+    b = fetch(url)
+    if not b.startswith(b'%PDF'):
+        raise ValueError('the address did not return a PDF')
+    return 'File ' + hashlib.sha256(b).hexdigest()[:12], None
 
 
 def read_all(conf):
@@ -258,7 +264,7 @@ def read_all(conf):
                 rec['since'] = prev.get('since')
                 rec['watched_from'] = prev.get('watched_from') or TODAY.isoformat()
             print(f'{key}: {label}' + (f', since {rec["since"]}' if rec.get('since') else ''))
-        except Exception as e:                            # keep what was known, and say it was not read
+        except Exception as e:                            # keep what was known (last_read does not move), and say it was not read
             problems += 1
             rec.update({k: prev[k] for k in ('label', 'since', 'last_read', 'watched_from') if k in prev})
             rec['error'] = f'{type(e).__name__}: {e}'[:200]
@@ -268,6 +274,92 @@ def read_all(conf):
     # last watched, and turn amber by themselves when it is more than two days old.
     STATUS.write_text(json.dumps(out, indent=1, ensure_ascii=False) + '\n')
     return problems
+
+
+# ── What needs a person ─────────────────────────────────────────────────────
+
+def review(conf, status):
+    """What each law's last reading means, in five separate groups."""
+    read_at = dt.date.fromisoformat(status.get('read_at', '2000-01-01'))
+    g = {'read': [], 'failed': [], 'overdue': [], 'by_hand': [], 'changed': [], 'stopped': (TODAY - read_at).days > 2, 'read_at': read_at}
+    for key, rec in sorted(status.get('laws', {}).items()):
+        if rec.get('by_hand'):
+            g['by_hand'].append(key)
+            continue
+        if rec.get('error') or not rec.get('last_read'):
+            g['failed'].append((key, rec.get('last_read', 'never'), rec.get('error', 'no reading recorded')))
+        else:
+            g['read'].append(key)
+        if not rec.get('last_read') or (read_at - dt.date.fromisoformat(rec['last_read'])).days > STALE_DAYS:
+            g['overdue'].append(key)
+    for rel, entry in conf['pages'].items():              # a newer version that nobody has read against the page yet
+        checked = page_checked(rel, entry)
+        reviewed = {(r['law'], r['since']) for r in conf.get('reviews', []) if r['page'] == rel}
+        for place, laws in page_laws(rel, entry).items():
+            for key, reg, url in laws:
+                rec = status.get('laws', {}).get(key, {})
+                since = rec.get('since')
+                if reg not in BY_HAND and since and dt.date.fromisoformat(since) > checked and (key, since) not in reviewed:
+                    line = f"{rel}: `{key}`, {rec.get('label')}, since {since}. {url}"
+                    if line not in g['changed']:
+                        g['changed'].append(line)
+    return g
+
+
+ISSUE = 'Law watch: needs a person'
+
+
+def github(method, path, data=None):
+    import os
+    req = urllib.request.Request('https://api.github.com/repos/' + os.environ['GITHUB_REPOSITORY'] + path, method=method,
+                                 data=json.dumps(data).encode() if data is not None else None,
+                                 headers={'Authorization': 'Bearer ' + os.environ['GITHUB_TOKEN'], 'Accept': 'application/vnd.github+json'})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return json.loads(resp.read() or b'null')
+
+
+def issue_body(g):
+    """The issue's text, or None when nothing needs a person."""
+    if not (g['failed'] or g['changed'] or g['overdue'] or g['stopped']):
+        return None
+    total = len(g['read']) + len(g['failed'])
+    out = [f"As at {g['read_at']}: {len(g['read'])} of {total} watched laws read, {len(g['failed'])} not read, {len(g['by_hand'])} checked by hand.", '']
+    if g['stopped']:
+        out += [f"**The watch has stopped.** It last ran on {g['read_at']}. The lights turn amber by themselves seven days after the last reading.", '']
+    if g['changed']:
+        out += ['**A law has changed. Read it against the page:**', *[f'- {c}' for c in g['changed']], '']
+    if g['failed']:
+        out += [('**No register could be read.**' if not g['read'] else '**Not read today.** The other readings were saved.')
+                + ' The last good reading still stands, and its date has not moved.',
+                *[f'- `{k}`: last read {last}. {err}' for k, last, err in g['failed']], '']
+    if g['overdue']:
+        out += [f"**Not read for more than {STALE_DAYS} days, so the light on the page is amber:** " + ', '.join(f'`{k}`' for k in g['overdue']), '']
+    return '\n'.join(out) + '\nThis issue updates itself every day, and closes when nothing needs a person.'
+
+
+def update_issue(conf, status):
+    """One GitHub issue, opened the day something goes wrong. GitHub emails the owner when it opens or gets a comment."""
+    g = review(conf, status)
+    body = issue_body(g)
+    now = json.dumps([sorted(k for k, *_ in g['failed']), sorted(g['changed']), sorted(g['overdue']), g['stopped']])
+    found = [i for i in github('GET', '/issues?state=open&per_page=100') if i['title'] == ISSUE and 'pull_request' not in i]
+    if body is None:
+        for i in found:
+            github('POST', f"/issues/{i['number']}/comments", {'body': f'Everything is read and nothing has changed ({TODAY}).'})
+            github('PATCH', f"/issues/{i['number']}", {'state': 'closed'})
+        print('Nothing needs a person.' + (' Closed the open issue.' if found else ''))
+        return
+    body += f'\n<!-- state: {now} -->'
+    if not found:
+        github('POST', '/issues', {'title': ISSUE, 'body': body})
+        print('Opened the issue.')
+        return
+    i = found[0]
+    was = re.search(r'<!-- state: (.*?) -->', i.get('body') or '', re.S)
+    github('PATCH', f"/issues/{i['number']}", {'body': body})
+    if not was or was.group(1) != now:                    # say so only when something is different
+        github('POST', f"/issues/{i['number']}/comments", {'body': 'What needs a person has changed. The list above is up to date.'})
+    print('Updated the issue.')
 
 
 # ── The light on each page ──────────────────────────────────────────────────
@@ -350,6 +442,8 @@ def render(rel, entry, conf, status):
         ds += f' data-laws="{" ".join(keys)}"'
         spans.append(f'<a class="law-watch__s law-watch--{st}"{ds} href="{explain}">'
                      f'<span class="law-watch__dot" aria-hidden="true"></span>{words_}</a>')
+    if spans:
+        spans.append('<noscript> (when last published: today’s reading needs JavaScript)</noscript>')
     return (f'{START}<span class="law-watch">' + ''.join(spans) + f'</span>{END}') if spans else f'{START}{END}'
 
 
@@ -362,18 +456,17 @@ def main():
         print(f'{n} law(s) could not be read.' if n else 'Every watched register was read.')
     status = json.loads(STATUS.read_text()) if STATUS.exists() else {'laws': {}}
     write = '--write' in sys.argv
+    if '--issue' in sys.argv:
+        return update_issue(conf, status)
     if '--stale' in sys.argv:
-        # One bad night is not a problem, so the reading itself does not fail. A week without a
-        # reading is: this turns the job red as well as turning the page amber.
-        read_at = dt.date.fromisoformat(status.get('read_at', '2000-01-01'))
-        late = [f'{k}: last read {r.get("last_read", "never")} ({r.get("error", "no reason recorded")})' for k, r in status['laws'].items()
-                if not r.get('by_hand') and (not r.get('last_read') or (read_at - dt.date.fromisoformat(r['last_read'])).days > STALE_DAYS)]
-        if (TODAY - read_at).days > 2:
-            late.insert(0, f'The watch itself last ran on {read_at}.')
-        if late:
-            print('\n'.join(late))
-            sys.exit(f'::error::{len(late)} register(s) not read for more than {STALE_DAYS} days.')
-        print(f'Every watched register was read in the last {STALE_DAYS} days (as at {read_at}).')
+        # A single failed reading opens an issue the same day. This turns the job itself red: when
+        # nothing at all could be read, when the watch has stopped, or after a week without a reading
+        g = review(conf, status)
+        if g['stopped'] or g['overdue'] or (g['failed'] and not g['read']):
+            print(issue_body(g))
+            sys.exit('::error::' + ('The watch has stopped.' if g['stopped'] else 'No register could be read.' if not g['read'] else
+                                     f"{len(g['overdue'])} law(s) not read for more than {STALE_DAYS} days."))
+        print(f"{len(g['read'])} read, {len(g['failed'])} not read today, {len(g['by_hand'])} checked by hand (as at {g['read_at']}).")
         return
     if '--read' in sys.argv and not write:
         return
