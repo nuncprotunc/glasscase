@@ -362,6 +362,19 @@ def main():
         print(f'{n} law(s) could not be read.' if n else 'Every watched register was read.')
     status = json.loads(STATUS.read_text()) if STATUS.exists() else {'laws': {}}
     write = '--write' in sys.argv
+    if '--stale' in sys.argv:
+        # One bad night is not a problem, so the reading itself does not fail. A week without a
+        # reading is: this turns the job red as well as turning the page amber.
+        read_at = dt.date.fromisoformat(status.get('read_at', '2000-01-01'))
+        late = [f'{k}: last read {r.get("last_read", "never")} ({r.get("error", "no reason recorded")})' for k, r in status['laws'].items()
+                if not r.get('by_hand') and (not r.get('last_read') or (read_at - dt.date.fromisoformat(r['last_read'])).days > STALE_DAYS)]
+        if (TODAY - read_at).days > 2:
+            late.insert(0, f'The watch itself last ran on {read_at}.')
+        if late:
+            print('\n'.join(late))
+            sys.exit(f'::error::{len(late)} register(s) not read for more than {STALE_DAYS} days.')
+        print(f'Every watched register was read in the last {STALE_DAYS} days (as at {read_at}).')
+        return
     if '--read' in sys.argv and not write:
         return
     problems = []
