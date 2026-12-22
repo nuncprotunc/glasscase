@@ -177,7 +177,9 @@ function measure() {
       else if (cs.textWrapStyle === 'balance' || /balance/.test(cs.textWrap || '')) out.push(`${name(t)}: running text balanced into short lines (text-wrap: balance): "${words.slice(0, 40)}"`);
     }
     for (const h of main.querySelectorAll('h2, h3')) {
-      if (h.offsetParent && parseFloat(getComputedStyle(h).borderTopWidth) >= 2) out.push(`${name(h)}: a heavy bar above a section heading: "${h.textContent.trim().slice(0, 40)}"`);
+      // a heading at the top of one column in a row opens that column's list
+      let inRow = false; for (let x = h; x !== main && x.parentElement; x = x.parentElement) if (/grid|flex/.test(getComputedStyle(x.parentElement).display) && x.parentElement.children.length > 1 && x.getBoundingClientRect().width < main.getBoundingClientRect().width * 0.6) inRow = true;
+      if (!inRow && h.offsetParent && parseFloat(getComputedStyle(h).borderTopWidth) >= 2) out.push(`${name(h)}: a heavy bar above a section heading: "${h.textContent.trim().slice(0, 40)}"`);
     }
   }
   return [...new Set(out)];
