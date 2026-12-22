@@ -115,23 +115,20 @@
         /* The text font draws (c) as a copyright sign. Section numbers such as s 11(1)(c) must stay as typed,
            here, in the worksheet and on paper. */
         main, main :is(input, textarea) { font-variant-ligatures: no-common-ligatures; }
-        .mx-lede, .mx-even { text-wrap: balance; }
-        .mx-lede { max-width: 62ch; margin: 0 0 22px; font-size: clamp(17px, 1.35vw, 19px); line-height: 1.6; }
+        .mx-lede { margin: 0 0 22px; font-size: clamp(17px, 1.35vw, 19px); line-height: 1.6; }
         .mx-first { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 40px; margin: 26px 0 0; padding-top: 18px; border-top: 1px solid var(--rule); }
         .mx-first p { margin: 0; }
         @media (max-width: 760px) { .mx-first { grid-template-columns: minmax(0, 1fr); } }
         main > .btn-row { margin-bottom: 8px; }
-        .mx-text { max-width: 68ch; margin: 0 0 14px; font-size: 17px; line-height: 1.65; }
+        .mx-text { margin: 0 0 14px; font-size: 17px; line-height: 1.65; }
         .mx-text:last-child { margin-bottom: 0; }
 
         main { max-width: var(--max); margin: 0 auto; padding: 40px var(--gutter) 0; }
         :root main h1 { margin-bottom: 18px; font-family: var(--display); font-weight: 800; font-size: clamp(44px, 6.6vw, 96px); line-height: 0.92; letter-spacing: -0.04em; color: var(--text); }
-        .subtitle { max-width: 40ch; font-size: clamp(20px, 2vw, 27px); font-weight: 600; line-height: 1.35; color: var(--text); }
+        .subtitle { font-size: clamp(20px, 2vw, 27px); font-weight: 600; line-height: 1.35; color: var(--text); }
         :root main h2 {
-            margin: clamp(48px, 6vw, 76px) 0 18px;
-            padding: 20px 0 0;
-            border-top: 3px solid var(--heavy);
-            border-bottom: 0;
+            margin: clamp(56px, 6.6vw, 84px) 0 18px; padding: 0;
+            border: 0;
             font-family: var(--display);
             font-weight: 800;
             font-size: clamp(28px, 3vw, 40px);
@@ -166,7 +163,6 @@
         :root main table.mx-table tbody td { height: 118px; border-left: 1px solid var(--rule); font-size: 15px; line-height: 1.45; color: var(--text); }
         :root main table.mx-table tbody td b { display: block; margin-bottom: 4px; font-family: var(--display); font-size: clamp(20px, 1.75vw, 25px); font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; }
         :root main table.mx-table tbody td:last-child { padding-right: 16px; }
-        :root main table.mx-table tbody td span { text-wrap: balance; }
         :root main table.mx-table tbody td.is-error { background: var(--heavy); color: var(--bg); }
         :root main table.mx-table tbody tr.is-unsure > * { background: var(--tint); }
         :root main table.mx-table tbody tr.is-unsure > th { padding-left: 16px; }
@@ -214,7 +210,7 @@
         .mx-try > li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 6px 48px; margin: 0; padding: 14px 0; border-bottom: 1px solid var(--rule); }
         .mx-try > li > p { margin: 0; padding-top: 9px; font-size: 17px; line-height: 1.55; }
         .mx-try .vh-more { margin: 0; }
-        .mx-try .vh-more > p { max-width: 60ch; margin-bottom: 8px; font-size: 16px; line-height: 1.6; }
+        .mx-try .vh-more > p { margin-bottom: 8px; font-size: 16px; line-height: 1.6; }
         @media (max-width: 760px) { .mx-try > li { grid-template-columns: minmax(0, 1fr); } }
 
         /* Folds */
@@ -226,14 +222,17 @@
         .mx-fold[open] > summary::after { content: "\2212" / ""; }
         .mx-fold > summary :is(h3, h4) { margin: 0; font-size: clamp(18px, 1.5vw, 21px); }
         .mx-fold > summary:hover :is(h3, h4) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+        /* Straight above the worksheet box, the box's own edge is the only line needed */
+        #worksheet > .mx-folds, #worksheet > .mx-folds > .mx-fold { border: 0; }
+        #worksheet > .mx-folds > .mx-fold > summary { flex-direction: row-reverse; justify-content: flex-end; gap: 12px; }
         .mx-fold__body { padding: 6px 0 30px; }
         .mx-fold__body ul { margin: 0 0 14px; padding-left: 1.2rem; font-size: 17px; line-height: 1.6; }
-        .mx-fold__body li { max-width: 68ch; margin: 0 0 10px; }
-        .mx-quote { max-width: 66ch; margin: 18px 0; padding: 2px 0 2px 20px; border-left: 3px solid var(--glass-blue); font-size: 17px; line-height: 1.6; }
+        .mx-fold__body li { margin: 0 0 10px; }
+        .mx-quote { margin: 18px 0; padding: 2px 0 2px 20px; border-left: 3px solid var(--glass-blue); font-size: 17px; line-height: 1.6; }
         .mx-quote p { margin: 0; }
         .mx-quote cite { display: block; margin-top: 6px; font-size: 15px; font-style: normal; color: var(--text-soft); }
         .mx-stages { margin: 0 0 6px; padding: 0 0 0 1.3rem; font-size: 17px; line-height: 1.6; }
-        .mx-stages li { max-width: 70ch; margin: 0 0 12px; padding-left: 4px; }
+        .mx-stages li { margin: 0 0 12px; padding-left: 4px; }
 
         /* The worksheet */
         .ws { margin-top: 22px; padding: clamp(18px, 2.6vw, 36px); border: 2px solid var(--heavy); background: var(--card); }
@@ -245,7 +244,7 @@
         .ws-hint { display: block; margin: 2px 0 8px; font-size: 15px; font-weight: 400; line-height: 1.5; color: var(--text-soft); }
         .ws input[type="text"], .ws textarea { display: block; width: 100%; min-height: 48px; padding: 10px 14px; border: 2px solid var(--heavy); border-radius: 0; background: var(--bg); color: var(--text); font: inherit; font-size: 17px; line-height: 1.5; -webkit-appearance: none; appearance: none; }
         .ws textarea { min-height: 78px; resize: vertical; }
-        .ws-matter { min-width: 0; margin: 34px 0 0; padding: 20px 0 0; border-top: 3px solid var(--heavy); }
+        .ws-matter { min-width: 0; margin: 30px 0 0; padding: 24px 0 0; border-top: 1px solid var(--rule); }
         .ws-matter__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; margin-bottom: 12px; }
         :root main .ws-matter__top h3 { margin: 0; }
         .ws-link { min-height: 44px; padding: 0 2px; border: 0; background: none; color: var(--text); font: 600 16px/1.3 var(--body); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--link-line); cursor: pointer; }
@@ -260,7 +259,7 @@
         @media (forced-colors: active) { .ws :is(input[type="radio"], input[type="checkbox"]) { -webkit-appearance: auto; appearance: auto; } }
         .ws-result { margin: 22px 0 0; padding: 18px 22px 20px; border: 2px solid var(--heavy); background: var(--bg); color: var(--text); }
         .ws-result.is-error { background: var(--heavy); color: var(--bg); }
-        .ws-result p { max-width: 68ch; margin: 0; font-size: 17px; line-height: 1.6; }
+        .ws-result p { margin: 0; font-size: 17px; line-height: 1.6; }
         .ws-result p + p { margin-top: 8px; }
         .ws-result .ws-result__pre { font-size: 15px; font-weight: 600; }
         .ws-result .ws-result__title { margin: 2px 0 6px; font-family: var(--display); font-size: clamp(22px, 2vw, 28px); font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; }
@@ -286,7 +285,7 @@
         }
 
         .mx-limits { margin: 0; padding-left: 1.2rem; font-size: 17px; line-height: 1.6; }
-        .mx-limits li { max-width: 68ch; margin: 0 0 8px; }
+        .mx-limits li { margin: 0 0 8px; }
 
         #ws-print { display: none; }
         @media print {
@@ -365,12 +364,12 @@
           <div class="mx-note">
             <h3>If you can&rsquo;t tell what happened</h3>
             <p class="mx-text">Don&rsquo;t guess. A matter can be considered without being mentioned, and leaving it out of the reasons can still be significant. Find out what the decision-maker had in front of them.</p>
-            <p class="mx-text mx-even">You can often ask for written reasons, and there may be a time limit for asking (<a href="#review-kinds">which kind of review applies</a>). A notice refusing FOI access must already give its reasons (<a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/foia1982222/s26.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">FOI Act s&nbsp;26</a>).</p>
+            <p class="mx-text">You can often ask for written reasons, and there may be a time limit for asking (<a href="#review-kinds">which kind of review applies</a>). A notice refusing FOI access must already give its reasons (<a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/foia1982222/s26.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">FOI Act s&nbsp;26</a>).</p>
           </div>
         </section>
 
         <h2 id="try">Try it: a licence application</h2>
-        <p class="mx-text mx-even">Suppose an Act says a licensing authority must consider an applicant&rsquo;s criminal history. That never changes below. Only the evidence does. Predict the result before you open each answer.</p>
+        <p class="mx-text">Suppose an Act says a licensing authority must consider an applicant&rsquo;s criminal history. That never changes below. Only the evidence does. Predict the result before you open each answer.</p>
         <ol class="mx-try">
             <li><p>The reasons discuss a past conviction and say why it matters.</p>
               <details class="vh-more"><summary><span><span class="vh-more__show">Show</span><span class="vh-more__hide">Hide</span> the answer</span></summary><p><strong>Requirement appears met.</strong> The Act required it, and the reasons show the authority dealt with it.</p></details></li>
@@ -405,7 +404,7 @@
           </table>
 
         <h2 id="examples">Worked examples</h2>
-        <div class="mx-folds" data-width-ignore>
+        <div class="mx-folds">
           <details class="mx-fold" id="foi-example">
             <summary><h3>FOI: one section, all three columns</h3></summary>
             <div class="mx-fold__body">
@@ -419,7 +418,7 @@
               <tr role="row"><th scope="row" role="rowheader">Must not consider</th><td role="cell">Embarrassment to the Commonwealth Government, and the three other matters in s&nbsp;11B(4). They &ldquo;must not be taken into account&rdquo;.</td></tr>
             </tbody>
           </table>
-              <p class="mx-text mx-even">The four factors in favour of access need care. Section 11B(3) lists them without saying that each must be discussed. The Commissioner&rsquo;s guidelines say they must be considered if relevant ([6.229]).</p>
+              <p class="mx-text">The four factors in favour of access need care. Section 11B(3) lists them without saying that each must be discussed. The Commissioner&rsquo;s guidelines say they must be considered if relevant ([6.229]).</p>
               <h4>Three ways it can go</h4>
               <table class="mx-says" role="table">
             <caption class="visually-hidden">Three FOI situations and their results</caption>
@@ -469,7 +468,7 @@
           <h2 id="worksheet-title">Assess a decision</h2>
           <p class="mx-text">Work through one decision, one matter at a time. The result tells you what to look at next. It can&rsquo;t tell you whether the decision was lawful.</p>
           <p class="mx-text">What you type stays in your browser. It is not sent to us or to anyone else, and it goes when you close or reload the page unless you choose to keep it.</p>
-          <div class="mx-folds" data-width-ignore>
+          <div class="mx-folds">
           <details class="mx-fold" id="worksheet-example">
             <summary><h3>A filled-in example</h3></summary>
             <div class="mx-fold__body">
@@ -536,7 +535,7 @@
 
         <h2 id="law">The law behind it</h2>
         <p class="mx-text">The two potential errors are separate grounds in the <em>Administrative Decisions (Judicial Review) Act 1977</em> (Cth), called the ADJR Act: taking an irrelevant consideration into account, and failing to take a relevant one into account (<a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/adra1977396/s5.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">s&nbsp;5(1)(e), (2)(a) and (b)</a>). The leading case is <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/1986/40.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><em>Minister for Aboriginal Affairs v Peko-Wallsend Ltd</em> (1986) 162 CLR 24</a>.</p>
-        <div class="mx-folds" data-width-ignore>
+        <div class="mx-folds">
           <details class="mx-fold">
             <summary><h3>How the law makes a matter mandatory</h3></summary>
             <div class="mx-fold__body">

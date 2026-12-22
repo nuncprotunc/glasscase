@@ -353,7 +353,6 @@ a.pill-primary:focus-visible {
 .section-head a { padding: 12px 0; font-size: 16px; font-weight: 700; }
 .section-lead {
   margin-top: 18px;
-  max-width: 68ch;
   font-size: clamp(18px, 1.5vw, 20px);
   line-height: 1.55;
   color: var(--text-soft);
@@ -412,7 +411,7 @@ a.pill-primary:focus-visible {
   line-height: 1.2;
   letter-spacing: -0.02em;
 }
-.rows .rows__desc { display: block; margin-top: 4px; max-width: 62ch; font-size: 16px; color: var(--text-soft); }
+.rows .rows__desc { display: block; margin-top: 4px; font-size: 16px; color: var(--text-soft); }
 .rows .rows__for { font-size: 15px; font-weight: 700; }
 @media (max-width: 760px) {
   .rows > li { grid-template-columns: minmax(0, 1fr); }
@@ -986,14 +985,14 @@ footer .site-footer__top .mark { width: 84px; height: 84px; }
 
 /* Index pages (Tools, Findings, Commentary, Submissions): a page head, then
    one row per item under a heavy rule */
-.page-note { max-width: 78ch; font-size: 17px; color: var(--text-soft); }
+.page-note { font-size: 17px; color: var(--text-soft); }
 .index { margin-top: 26px; border-top: 3px solid var(--heavy); }
 /* A note that closes the list: clear of the last rule and, on wide screens, in the same
    column as the descriptions above it, so it does not stop short under a full-width rule */
-.index + .page-note { margin-top: 30px; max-width: 70ch; }
+.index + .page-note { margin-top: 30px; }
 .page-note__keep { white-space: nowrap; }   /* a link label, and the full stop after it, stay on one line */
 @media (min-width: 761px) { .index + .page-note { margin-left: 320px; } }
-.page-note--after { margin-top: 12px; max-width: 70ch; }
+.page-note--after { margin-top: 12px; }
 @media (min-width: 761px) { .page-note--after { margin-left: 320px; } }
 .page-head + .wrap > .index:first-child { margin-top: 0; }
 .index__item {
@@ -1010,7 +1009,7 @@ footer .site-footer__top .mark { width: 84px; height: 84px; }
 .index__topic { font-size: 14px; font-weight: 700; }
 .index__date { font-size: 14px; color: var(--text-soft); font-variant-numeric: tabular-nums; }
 .index__main h2 { font-weight: 800; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.05; }
-.index__main p { margin-top: 10px; max-width: 70ch; color: var(--text-soft); }
+.index__main p { margin-top: 10px; color: var(--text-soft); }
 .index__go {
   display: inline-block;
   margin-top: 12px;
@@ -1210,7 +1209,7 @@ html[data-theme-transitioning] *::after {
 :root iframe:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 /* Comments: a short notice above the giscus box, at the point of collection */
-.comments-note { max-width: 70ch; margin: 0 0 1.25rem; font-size: 0.95rem; line-height: 1.55; color: var(--text-soft); }
+.comments-note { margin: 0 0 1.25rem; font-size: 0.95rem; line-height: 1.55; color: var(--text-soft); }
 .comments-note a { color: var(--text); }
 
 /* WCAG conformance: W3C's logo (a local copy, as W3C allows) beside the
