@@ -266,6 +266,10 @@
    "class": "E",
    "why": "the name of a public law blog, given in a citation"
   },
+  "FCR": {
+   "class": "E",
+   "why": "the Federal Court Reports, a series of law reports, given in a citation. The glossary explains how such citations work (Law report citation)"
+  },
   "MZZZW": {
    "class": "E",
    "why": "part of a case name. The court gives refugee cases a letter code in place of the person's name"

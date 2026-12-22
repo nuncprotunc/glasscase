@@ -15,6 +15,20 @@
    "label": "Compilation 122",
    "last_read": "2026-12-22",
    "since": "2026-10-02"
+  },
+  "qld:act-2009-013": {
+   "register": "qld",
+   "url": "https://www.legislation.qld.gov.au/view/html/inforce/current/act-2009-013",
+   "label": "Version from 2026-10-29",
+   "last_read": "2026-12-22",
+   "since": "2026-10-29"
+  },
+  "vic:freedom-information-act-1982": {
+   "register": "vic",
+   "url": "https://www.legislation.vic.gov.au/in-force/acts/freedom-information-act-1982",
+   "label": "Version 115",
+   "last_read": "2026-12-22",
+   "since": "2026-09-01"
   }
  }
 }

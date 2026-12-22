@@ -16,7 +16,9 @@
    "laws": {
     "all": [
      "https://www.legislation.gov.au/C2004A02562/latest/text",
-     "https://www.legislation.gov.au/C2004A01697/latest/text"
+     "https://www.legislation.gov.au/C2004A01697/latest/text",
+     "https://www.legislation.vic.gov.au/in-force/acts/freedom-information-act-1982",
+     "https://www.legislation.qld.gov.au/view/html/inforce/current/act-2009-013"
     ]
    }
   }

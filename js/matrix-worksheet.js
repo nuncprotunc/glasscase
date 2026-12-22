@@ -169,7 +169,7 @@
   });
   keep.addEventListener('change', function () {
     if (keep.checked) { save(); if (keep.checked) status.textContent = 'Saved on this device. It saves again as you type.'; }
-    else status.textContent = forget() ? 'No longer saved on this device.' : 'This browser would not remove the saved copy, so it may still be on this device. Clear this site’s data in your browser settings to remove it.';
+    else status.textContent = forget() ? 'The copy saved in this browser has been removed.' : 'This browser would not remove the saved copy, so it may still be on this device. Clear this site’s data in your browser settings to remove it.';
   });
   $('ws-add').addEventListener('click', function () { add().querySelector('[data-f="matter"]').focus(); save(); });
   list.addEventListener('click', function (e) {
@@ -185,7 +185,7 @@
   $('ws-clear-yes').addEventListener('click', function () {
     $('ws-decision').value = ''; $('ws-power').value = '';
     list.textContent = ''; keep.checked = false; var gone = forget(); add(); showSummary();
-    confirmBox.hidden = true; status.textContent = gone ? 'Worksheet cleared. Nothing is saved on this device.' : 'Worksheet cleared on this page. This browser would not remove the saved copy, so if you kept one it may still be on this device. Clear this site’s data in your browser settings to remove it.';
+    confirmBox.hidden = true; status.textContent = gone ? 'Worksheet cleared. No copy is saved in this browser.' : 'Worksheet cleared on this page. This browser would not remove the saved copy, so if you kept one it may still be on this device. Clear this site’s data in your browser settings to remove it.';
     $('ws-decision').focus();
   });
 
