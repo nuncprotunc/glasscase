@@ -1,0 +1,102 @@
+{
+ "about": "What each page is for, and how far down a phone screen that part may start. Read by scripts/check-depth.js. See WORKFLOW.md, \"The main part comes first\". 'main' finds the part, 'what' names it in plain words. A page over the limit has its own 'max' and a 'why'.",
+ "limit": 1.5,
+ "pages": {
+  "/": {
+   "main": "#available-title",
+   "what": "the tools"
+  },
+  "/tools": {
+   "main": "main h2",
+   "what": "the first tool"
+  },
+  "/consideration-matrix": {
+   "main": "#worksheet-title",
+   "what": "the worksheet",
+   "max": 3.8,
+   "why": "The matrix has to come first: without must, may and must not, the worksheet is guesswork. A button in the first screen goes straight to the worksheet."
+  },
+  "/redaction-taxonomy": {
+   "main": "h2:has-text(\"Substantive Categories\")",
+   "what": "the codes"
+  },
+  "/redaction-logic-visualiser": {
+   "main": "text=/Document requested/",
+   "what": "the diagram"
+  },
+  "/stress-mapper": {
+   "main": "h2:has-text(\"Scorer\")",
+   "what": "the scorer",
+   "max": 1.8,
+   "why": "The unit, the sector and the privacy line sit above the scorer because they are part of filling it in."
+  },
+  "/stress-mapper-methodology": {
+   "main": "main h2",
+   "what": "section 1"
+  },
+  "/findings": {
+   "main": "main h2",
+   "what": "the first essay"
+  },
+  "/articles/admin-decisions-fail": {
+   "main": "main article p:text-matches(\".{90,}\"), main p:text-matches(\".{90,}\")",
+   "what": "the essay"
+  },
+  "/articles/redactions-chaotic": {
+   "main": "main article p:text-matches(\".{90,}\"), main p:text-matches(\".{90,}\")",
+   "what": "the essay"
+  },
+  "/articles/stress-mapper-diagnostic": {
+   "main": "main article p:text-matches(\".{90,}\"), main p:text-matches(\".{90,}\")",
+   "what": "the essay"
+  },
+  "/commentary": {
+   "main": "main h2",
+   "what": "the newest edition"
+  },
+  "/commentary/edition-1-deemed-refusals": {
+   "main": "main h2",
+   "what": "the edition"
+  },
+  "/commentary/edition-2-reasons-decisions": {
+   "main": "main h2",
+   "what": "the edition"
+  },
+  "/commentary/edition-3-when-review-cant-reach": {
+   "main": "main h2",
+   "what": "the edition"
+  },
+  "/commentary/edition-4-design-missing-layer": {
+   "main": "main article p:text-matches(\".{90,}\"), main p:text-matches(\".{90,}\")",
+   "what": "the edition"
+  },
+  "/commentary/edition-5-record-vs-decision": {
+   "main": "main article p:text-matches(\".{90,}\"), main p:text-matches(\".{90,}\")",
+   "what": "the edition"
+  },
+  "/submissions": {
+   "main": "main h2",
+   "what": "the first submission"
+  },
+  "/position/": {
+   "main": "main h2",
+   "what": "the argument"
+  },
+  "/corrections": {
+   "main": "#log",
+   "what": "the corrections"
+  },
+  "/glossary": {
+   "main": "main input",
+   "what": "the search box"
+  },
+  "/legal": {
+   "main": "h2:has-text(\"At a glance\")",
+   "what": "the summary"
+  },
+  "/404.html": {
+   "main": "main a",
+   "what": "a way back"
+  }
+ }
+}

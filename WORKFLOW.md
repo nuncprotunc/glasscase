@@ -31,6 +31,18 @@ Default rule for this repo: whenever a change is made, commit and push immediate
 - **The law-watch light.** Pages listed in `currency.json` show, beside their checked date, whether a law they rely on has a newer version (`scripts/law-watch.py`; the job `.github/workflows/law-watch.yml` reads the registers each day and commits `law-status.json` and any page whose light changed). Green never means accurate: only that no watched law has changed. When a page is checked again, change its checked date and run `python3 scripts/law-watch.py --write`. When a reading finds a page wrong, add an issue to `currency.json` (the page turns red) and remove it when the fix is live. Do not try to get round a register that turns automated readers away (NSW and the ACT do): those places show the date with no light. Added 21 December 2026.
 - **Punctuation after a no-wrap run goes inside it.** A phone number, or a link or phrase set not to wrap, keeps its comma or full stop with it: `<span class="nb"><a href="/corrections">All corrections</a>.</span>`. Left outside, the mark can start the next line, because the site lets a long word break anywhere. `node scripts/check-fit.js` fails on it.
 
+## The main part comes first (22 December 2026)
+
+**Standing rule (Jay, 22 December 2026):** Every page gets a reader to its main part quickly on a phone. The main part is what the page is for: the worksheet, the first step, the search box, the list, the essay. The aim is within **one phone screen** (390 × 844px). The limit is **one and a half**. It applies to every new page and every change that adds something above the main part. Added after Jay found the Consideration Matrix worksheet seven phone screens down, under 743 words.
+
+- **Name the main part before laying the page out.** Add the page to `page-order.json` with `main` (how to find that part) and `what` (its name in plain words). If the main part is hard to name, the page is trying to do too much.
+- **Only four things may come before it:** the title, a sentence or two on what the page is, a warning the reader needs before they act (a deadline, a cost, a risk), and a choice that changes what they see (such as the state picker). Keep each one short.
+- **Everything else comes after it:** how it was made, who made it, definitions, policy, limits, sources, related pages and version history. If it has to be near the top, fold it or link to it.
+- **Order it in the page, never with CSS.** `order`, `row-reverse` and absolute positioning move what people see but not what a keyboard or screen reader follows. Three LightKey pathways did this: on a phone, Tab went to step 7 and then jumped about 1,400px back up (WCAG 1.3.2 and 2.4.3, both Level A).
+- **Never bury a warning to win a number.** A deadline someone could miss stays above the steps, even if the steps start lower.
+- **An exception needs a reason.** A page that cannot meet the limit gets its own `max` and a `why` in `page-order.json`. Move, fold or shorten first. Never raise a limit just to make the check pass.
+- **Check it:** `node scripts/check-depth.js` measures every page in the sitemap and fails if one is over its limit, is missing from `page-order.json`, or jumps back up for a keyboard. `--list` prints every figure: run it before and after a change of order and put both in the pull request. It also runs on GitHub on every pull request. It measures distance, not whether the right thing comes first: a person judges that.
+
 ## Consistency for new pages and elements
 
 Every new page or element reuses what the site already has, so the sites look and behave the same everywhere.
@@ -39,7 +51,7 @@ Every new page or element reuses what the site already has, so the sites look an
 - Use the shared components in `css/style.css` instead of page-only styles: buttons are `.btn` with `.btn-primary` or `.btn-secondary`; pills, tags and status labels are `.pill` (the same look as `.pill-primary`) or `.chip`.
 - Never centre pill text by nudging padding or line-height. The "Pill labels: optical centring" part of `css/style.css` (section 9) trims every pill label to its cap height and centres it. If a page really needs a new pill class, add it there.
 - Use regular same-tab links within and between jayspudvilas.com, glasscase.org and lightkey.org. Keep email, phone and download links native. For a link to another website, use `target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."`. The WCAG badge in the footer is the one exception: it links to W3C's explanation in the same tab, so no arrow sits beside the logo. Each page keeps one hidden `<span id="new-tab-note" hidden>Opens in a new tab.</span>`, and `css/new-tab.css` draws the arrow from `fonts/link-mark.woff2`; the accessibility statement explains the arrow, so pages carry no visible key. Apply the same rule to links created by scripts. Markdown files are served as plain text, not as web pages, so keep reader-facing content in HTML. Run `python3 scripts/check-link-targets.py` after editing links.
-- Add every new page to `sitemap.xml`.
+- Add every new page to `sitemap.xml` and to `page-order.json` (see "The main part comes first").
 - Share image: every page points to `og-image.png?v=<date>` in `og:image`, `twitter:image` and its structured data. When the image changes, change that date on every page. LinkedIn and other sites keep their copy of an image under its address for months, so a new picture at the same address never reaches their link previews. After the change, ask LinkedIn's Post Inspector to read each page again.
 - Menus: every site menu follows one order on all three sites: Home, then the header's pages in the header's order, then Glossary, Corrections and Use, Privacy & Legal, then the sister sites in the header's order. A site menu is the footer in `js/components.js` or any `<nav>` in a page that repeats two or more header links (the 404 page, a no-script menu), and it must hold every header link. Other links (a home-page section, a pathway, a social site) can sit anywhere. When a page is added to the header, add it to the footer, the 404 page and any no-script menu. `python3 scripts/check-link-targets.py` fails if a menu is out of order or missing a link. The header itself follows one pattern on all three sites, so a visitor can predict it: the site's own content sections first, then Position Paper (where the site has one), then Contact (where it has one), then the sister sites after the divider.
 - Sitemap: `sitemap.xml` lists every page that is not marked noindex, and each `<lastmod>` is no earlier than the last change to that page. Change the date when you change a page. The same check fails if a page is missing or a date is stale.
@@ -206,6 +218,20 @@ Pages explain how a process generally works. They never apply the law to a
 reader's own facts or tell a reader what to do in their own case. If a
 statement of law turns out to be wrong in a way that could change what a
 reader did, it goes on the corrections page with the date.
+
+## Citing cases and law (22 December 2026)
+
+The house style is the *Australian Guide to Legal Citation*, 4th edition (AGLC4). It applies to the tools, the position paper and Governance by Design.
+
+- **Read the judgment before citing a paragraph.** Never take a page or paragraph from memory, a search result or an automated summary. If a page cannot be confirmed, leave it out and record it under `unresolved` in `citations.json`.
+- **The authorised report comes first.** Cite the Commonwealth Law Reports (CLR) or Federal Court Reports (FCR) where the case is reported, not the court's own number (`[2013] HCA 18`). Use the court's number only for a case that is not reported.
+- **Give the page, then the paragraph:** `(2013) 249 CLR 332, 364 [68] (Hayne, Kiefel and Bell JJ)`. For a case that is not reported, the paragraph alone is enough.
+- **Every case is in `citations.json` once.** Add a new case there first, with what was read and when. The copy in the glasscase repository is the master: copy the file to the other two sites when it changes.
+- **The title is the link.** Web addresses show only on paper, after the citation.
+- **Case names and Acts are in italics.** The jurisdiction after an Act, such as (Cth), is not. Bills are not in italics.
+- **Leave alone** submissions as they were lodged, titles as they were published, and correction notes that repeat what was first printed. Education research on jayspudvilas.com stays in APA 7.
+- **A fifth edition of the guide is coming, with no date announced.** When it is published, change the parts in `citations.json` and make one pass over the pages. Do not guess at its rules.
+- **Check it:** `python3 scripts/check-citations.py` compares every citation with the register: the year, volume, report, first page, case name, paragraph and page. It runs on GitHub with the other checks. Passing means the citations are consistent. It never means that a case supports the point, or that a lawyer has reviewed the page.
 
 ## Privacy notice and practice
 
