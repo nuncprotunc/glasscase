@@ -44,6 +44,7 @@ jobs:
       - name: Reconcile (dry run)
         working-directory: glasscase
         run: |
+          # may pass: the result is kept and used at the end of this step, after the report is printed
           set +e
           python3 scripts/reconcile-publications.py --dry-run --report "$RUNNER_TEMP/report.md" --json "$RUNNER_TEMP/reconciliation.json" > /dev/null
           status=$?

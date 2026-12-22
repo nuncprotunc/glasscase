@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: law-watch
@@ -23,17 +24,28 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # the date check compares pages with their history
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Read the registers
         run: python3 scripts/law-watch.py --read --write
-      - name: Save what changed
+      - name: Sign the commits
         run: |
           git config user.name 'Law watch'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          pages=$(python3 -c "import json; print(' '.join(json.load(open('currency.json'))['pages']))")
-          git add law-status.json $pages
-          if git diff --cached --quiet; then echo 'Nothing changed.'; exit 0; fi
-          git commit -q -m "Law watch: $(TZ=Australia/Melbourne date +%F)"
-          git push
+      # First and by themselves, so nothing that fails later can lose a good reading. The script
+      # refuses to save if anything but the readings and the lights has changed
+      - name: Save the readings and the lights
+        if: ${{ !cancelled() }}
+        run: python3 scripts/save-law-watch.py --readings
+      # A register that could not be read, or a law that has changed, opens an issue the same day
+      - name: Open, update or close the "needs a person" issue
+        if: ${{ !cancelled() }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/law-watch.py --issue
+      - name: Fail if nothing was read, the watch has stopped or a law is a week overdue
+        if: ${{ !cancelled() }}
+        run: python3 scripts/law-watch.py --stale
