@@ -136,34 +136,8 @@
             font-weight: 400;
         }
 
-        .thought-piece-cta {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.45rem 0.9rem;
-            margin: 0.5rem 0 1.5rem;
-            background: rgba(58, 190, 249, 0.06);
-            border: 1px solid rgba(58, 190, 249, 0.22);
-            border-radius: 9999px;
-            color: var(--ice-blue);
-            text-decoration: none;
-            font-size: 0.875rem;
-            font-weight: 600;
-            letter-spacing: 0.01em;
-            transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
-        }
 
-        .thought-piece-cta:hover {
-            background: rgba(58, 190, 249, 0.12);
-            border-color: rgba(58, 190, 249, 0.35);
-            transform: translateY(-1px);
-        }
 
-        .thought-piece-cta svg {
-            width: 16px;
-            height: 16px;
-            opacity: 0.9;
-        }
 
         .intro {
             background: var(--panel);
@@ -661,20 +635,6 @@
     border: 0;
   }
   :root main h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; }
-  .thought-piece-cta {
-    gap: 8px;
-    min-height: 44px;
-    padding: 0 20px;
-    border: 2px solid var(--heavy);
-    border-radius: 999px;
-    background: transparent;
-    color: var(--text);
-    font: 700 15px/1.2 var(--body);
-    letter-spacing: 0;
-    text-decoration: none;
-  }
-  .thought-piece-cta:hover { background: var(--heavy); border-color: var(--heavy); color: var(--bg); transform: none; }
-  .thought-piece-cta svg { stroke: currentColor; }
 }
 @media screen {
   .intro, .category-block, .worked-example {
@@ -716,29 +676,11 @@
             <span class="gc-checked"><span class="gc-checked__date">Checked 6 December 2026</span> <!--law--><span class="law-watch"><a class="law-watch__s law-watch--ok" data-laws="cth:C2004A02562" href="/legal#law-watch"><span class="law-watch__dot" aria-hidden="true"></span>No change to the legislation it relies on</a></span><!--/law--></span>
         </div>
 
-        <a class="thought-piece-cta" href="/articles/redactions-chaotic">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M6 4h9l3 3v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-                <path d="M15 4v4h4" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-                <path d="M8 12h8M8 16h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
-            <span>Read the Findings</span>
-        </a>
-
         <div class="intro">
             <p><strong data-version="redaction-taxonomy">GlassCase® Redaction Taxonomy v0.3.1</strong> is a practical coding scheme for analysing FOI releases across Australian jurisdictions. It is designed for comparative analysis of redaction patterns and decision quality, not as a substitute for statutory exemption categories.</p>
             <p>Optional statutory mapping is provided for Commonwealth FOI to support jurisdiction-specific reporting (see the <a href="#statutory-mapping">Statutory Mapping</a> and the <a href="#logic-visualiser">Redaction Logic Visualiser</a> below).</p>
             <p><strong>Diagnostic tool.</strong> This taxonomy is an analyst's coding scheme, not a substitute for statutory interpretation or legal advice. Codes reflect analytical categories, not legal findings. Output should not be treated as evidence of exemption validity or agency conduct.</p>
         </div>
-
-        <h2>How to Use This Taxonomy</h2>
-        
-        <ul class="use-list">
-            <li><strong>Audit:</strong> Code releases to compare patterns across agencies or time. Identify which categories cluster, which flags recur, and where practice diverges from OAIC guidance or FOI Act s 26 decision-letter obligations.</li>
-            <li><strong>Review:</strong> Use flags to identify over-redaction or inconsistency for internal review requests or OAIC IC review preparation. Flags P3 (mosaic risk without explanation), P4 (category drift), P6 (factual material under deliberative exemption) and P7 (public interest test absent) are particularly useful for challenging weak decisions.</li>
-        </ul>
-        
-        <p class="use-note">This taxonomy is also suitable for training FOI officers and law students—it provides a shared vocabulary for discussing redaction practice across jurisdictions.</p>
 
         <div class="download-links">
             <a href="glasscase-redaction-coding-sheet.csv" download class="download-btn">
@@ -868,6 +810,15 @@
             </div>
             <p class="pattern-flag-example">Decision states document is conditionally exempt but no public interest balancing reasoning appears, as required by FOI Act ss 11A(5) and 26(1)(aa).</p>
         </div>
+
+        <h2>How to Use This Taxonomy</h2>
+        
+        <ul class="use-list">
+            <li><strong>Audit:</strong> Code releases to compare patterns across agencies or time. Identify which categories cluster, which flags recur, and where practice diverges from OAIC guidance or FOI Act s 26 decision-letter obligations.</li>
+            <li><strong>Review:</strong> Use flags to identify over-redaction or inconsistency for internal review requests or OAIC IC review preparation. Flags P3 (mosaic risk without explanation), P4 (category drift), P6 (factual material under deliberative exemption) and P7 (public interest test absent) are particularly useful for challenging weak decisions.</li>
+        </ul>
+        
+        <p class="use-note">This taxonomy is also suitable for training FOI officers and law students—it provides a shared vocabulary for discussing redaction practice across jurisdictions.</p>
 
         <h2>Worked Example</h2>
 
@@ -1059,6 +1010,7 @@
         <h2>Related tools</h2>
         <div class="category-block" style="margin-bottom: 2rem;">
             <ul class="related-tools">
+                <li><strong><a href="/articles/redactions-chaotic">Why Redactions Look Chaotic When They’re Not</a></strong> — the essay behind this tool.</li>
                 <li><strong><a href="/consideration-matrix">Consideration Matrix</a></strong> — check whether a decision-maker considered what the law required.</li>
                 <li><strong><a href="/stress-mapper">Institutional Stress Mapper</a></strong> — Map institutional stress signals over time using observable data.</li>
                 <li><strong><a href="/legal">Use, Privacy &amp; Legal</a></strong> — How GlassCase works, data practices and legal information.</li>
