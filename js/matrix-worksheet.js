@@ -202,7 +202,14 @@
     var d = data(), all = blank ? [] : d.matters.filter(used);
     var version = (doc.querySelector('.gc-status [data-version]') || {}).textContent || '';
     paper.textContent = '';
-    paper.appendChild(el('p', 'Consideration Matrix worksheet', 'p-title'));
+    var head = el('div', null, 'p-head'), brand = el('div', null, 'p-brand');
+    var mark = doc.querySelector('#shared-header .brand .mark');
+    var name = doc.querySelector('#shared-header .brand__name');
+    if (mark) brand.appendChild(mark.cloneNode(true));
+    brand.appendChild(name ? name.cloneNode(true) : el('span', 'GlassCase'));
+    head.appendChild(brand);
+    head.appendChild(el('h1', 'Consideration Matrix worksheet', 'p-title'));
+    paper.appendChild(head);
     line('Decision', blank ? '' : d.decision); line('Law that gives the power', blank ? '' : d.power);
     if (!blank) line('Printed', new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' }));
     var t = el('table', null, blank ? 'p-wide' : ''), h = el('thead'), hr = el('tr'), b = el('tbody', null, blank ? 'p-blank' : '');
@@ -223,7 +230,11 @@
     });
     paper.appendChild(t);
     if (blank) paper.appendChild(el('p', 'Potential error: the law says must consider and it was left out, or the law says must not consider and it was taken into account. Mentioned only, or can’t tell: look further. May consider: permitted either way, if the law really leaves the choice open. Disagreeing with the weight is not, by itself, an error. If you can’t name a section or a case, check the law before you rely on any result.', 'p-small'));
-    paper.appendChild(el('p', 'Made with the GlassCase Consideration Matrix' + (version ? ' ' + version : '') + ', glasscase.org/consideration-matrix. It lists possible issues to look into. It does not decide whether a decision was lawful, and it is not legal advice.', 'p-small'));
+    var credit = el('div', null, 'p-credit');
+    credit.appendChild(el('b', 'GlassCase Consideration Matrix' + (version ? ' ' + version : '')));
+    credit.appendChild(el('span', 'glasscase.org/consideration-matrix'));
+    paper.appendChild(credit);
+    paper.appendChild(el('p', 'This worksheet lists possible issues to look into. It does not decide whether a decision was lawful, and it is not legal advice.', 'p-small'));
     doc.documentElement.setAttribute('data-print', blank ? 'blank' : 'worksheet');
     window.print();
   }
