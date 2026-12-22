@@ -58,3 +58,13 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/search-watch.py --issue
+
+  copies:
+    name: The three sites hold the same order, versions and shared wording
+    # Not on a push: a change reaches the three sites one at a time, so they differ for a few minutes
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/check-order.py --copies
