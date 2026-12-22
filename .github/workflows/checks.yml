@@ -24,6 +24,8 @@ jobs:
         run: python3 scripts/redirects.py --check
       - name: The law watch reports every failed reading
         run: python3 scripts/test-law-watch.py
+      - name: The law watch never publishes a page change that failed its check
+        run: python3 scripts/test-save-law-watch.py
       - name: No automatic job hides its own failure
         run: python3 scripts/check-jobs.py
       - name: The sitemap job fails on every kind of refusal
@@ -44,6 +46,8 @@ jobs:
         run: npm install -g playwright@1.63.0 && playwright install --with-deps chromium
       - name: The page-not-found page never passes a missing address on
         run: node scripts/check-404.js
+      - name: Google Analytics is never told a private part of an address
+        run: node scripts/check-analytics.js
       - name: Phone screens to the main part, and keyboard order
         run: node scripts/check-depth.js --list
       - name: The law-watch light is never green when nobody can confirm it
