@@ -1612,7 +1612,7 @@ main {
 /* Panel headings and labels use the body face, not the page's display h3 */
 :root main :is(.dash-h, .breakdown-title, .note-list-title, .sig-label) { font-family: var(--body); letter-spacing: 0; }
 .scorer-help { margin: 0 0 1.25rem; font-size: 0.9rem; line-height: 1.55; color: var(--text-soft); }
-.sm-storage-note { margin: 0.75rem 0 0; font-size: 0.85rem; line-height: 1.55; color: var(--text-soft); }
+.sm-storage-note { margin: 0 0 16px; font-size: 0.85rem; line-height: 1.55; color: var(--text-soft); }
 .sm-storage-note a { color: var(--text); }
 
 /* Tabs wrap instead of scrolling sideways on narrow screens */
@@ -1742,6 +1742,7 @@ main {
 
 <!-- ═══ UNIT BAR ═══ -->
 <section class="unit-bar">
+  <p class="sm-storage-note">What you enter is saved in this browser only, and it stays after you close the tab. Nothing is sent to GlassCase. On a shared computer, select Reset when you finish. <a href="/legal#storage">Privacy: saved in your browser</a>.</p>
   <div class="unit-bar-inner">
     <div class="unit-field" style="flex:2">
       <label for="unit-name">Unit / Organisation Name</label>
@@ -1767,7 +1768,6 @@ main {
       <button type="button" class="btn btn-small btn-accent" data-on-click="exportJSON" title="Export data as JSON">Export <span aria-hidden="true">↓</span></button>
     </div>
   </div>
-  <p class="sm-storage-note">What you enter is saved in this browser only, and it stays after you close the tab. Nothing is sent to GlassCase. On a shared computer, select Reset when you finish. <a href="/legal#storage">Privacy: saved in your browser</a>.</p>
 </section>
 
 <!-- ═══ TABS ═══ -->
