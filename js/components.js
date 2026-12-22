@@ -377,12 +377,18 @@ else document.addEventListener('DOMContentLoaded', injectComponents);
       : then.toLocaleDateString('en-AU', { day: 'numeric', month: 'long' }) };
   }
   function show(status) {
-    // No reading to hand (offline, or a saved copy of the page): the light stays as it was written
-    if (!status || !status.laws) return;
+    // No reading to hand (the file is missing or broken, or this is a saved copy): never green. A
+    // light that cannot be confirmed says so
+    var none = !status || !status.laws;
     var links = box.querySelectorAll('.law-watch__s');
     for (var i = 0; i < links.length; i++) {
       var a = links[i];
       if (/law-watch--red/.test(a.className)) continue;
+      if (none) {
+        a.className = a.className.replace(/law-watch--[a-z]+/, 'law-watch--unconfirmed');
+        a.lastChild.nodeValue = 'We could not load today’s reading of the legislation';
+        continue;
+      }
       // Keys are separated by spaces, but a key can contain spaces too (South Australian ones name the Act,
       // 'sa:c/a/freedom of information act 1991'), so split only before the next register prefix
       var keys = (a.getAttribute('data-laws') || '').split(/\s+(?=[a-z]+:)/).filter(Boolean);
@@ -402,7 +408,7 @@ else document.addEventListener('DOMContentLoaded', injectComponents);
       s.textContent = '. Confirmed ' + w.text;
     }
   }
-  if (!window.fetch) return;
+  if (!window.fetch) return show(null);
   fetch('/law-status.json', { cache: 'no-cache' })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(show)
