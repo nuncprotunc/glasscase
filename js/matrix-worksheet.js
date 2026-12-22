@@ -29,34 +29,38 @@
       keep = $('ws-keep'), confirmBox = $('ws-confirm'), count = 0;
 
   var LAW = { must: 'Must consider', may: 'May consider', not: 'Must not consider', unsure: 'Not sure yet' };
-  var EV = { yes: 'Taken into account', weight: 'Taken into account. I disagree with the weight', mention: 'Mentioned only',
+  var EV = { yes: 'Taken into account', weight: 'Taken into account, weight disputed', mention: 'Mentioned only',
              no: 'Left out', cant: 'Can’t tell' };
   var NEXT = 'Ask whether it could have changed the decision. Then check which kind of review applies to you, and its time limit.';
+  var OPEN = 'if the law leaves the choice open', EVIDENCE = 'more evidence needed';
+  /* Each result: title, why, what next, and the few words that go with the title in the table and on paper */
   var RESULT = {
     must: {
-      yes: ['Requirement met', 'The law required this matter to be considered, and it was.', 'It raises no consideration error. The decision could still be open to challenge for another reason.'],
-      weight: ['A question of weight', 'It was considered, so this is not a failure to consider. How much it counts is generally for the decision-maker.', 'Check whether the Act says how much it must count. If it does not, the separate question is whether the decision is legally unreasonable.'],
-      mention: ['Look further', 'A mention does not settle it. The question is whether they understood the matter and dealt with it.', 'Read what the reasons do with it. Do they answer the point, or only list it?'],
-      no: ['Potential error', 'The law required this matter to be considered, and it was left out.', NEXT, 'left out a matter the law requires'],
-      cant: ['Look further', 'You can’t tell yet whether the requirement was met.', 'Find out what the decision-maker had in front of them. Ask for written reasons if you can. Silence says more where the law required reasons.']
+      yes: ['Requirement appears met', 'The law required this matter to be considered, and the record suggests it was.', 'On its own, this raises no consideration error. The decision could still be open to challenge for another reason.', 'on this matter only'],
+      weight: ['A question of weight', 'It was considered, so this is not a failure to consider. How much it counts is generally for the decision-maker.', 'Check whether the Act says how much it must count. If it does not, the separate question is whether the decision is legally unreasonable.', 'not an error on its own'],
+      mention: ['Look further', 'A mention does not settle it. The question is whether they understood the matter and dealt with it.', 'Read what the reasons do with it. Do they answer the point, or only list it?', 'a mention may not be enough'],
+      no: ['Potential error', 'The law required this matter to be considered, and it appears to have been left out.', NEXT, 'left out a matter the law requires'],
+      cant: ['Look further', 'You can’t tell yet whether the requirement was met.', 'Find out what the decision-maker had in front of them. Ask for written reasons if you can. Silence says more where the law required reasons.', EVIDENCE]
     },
     may: {
-      yes: ['Permitted', 'The law let them consider this matter. It did not require them to.', 'It raises no consideration error.'],
-      weight: ['A question of weight', 'The law let them consider this matter. How much it counts is generally for the decision-maker.', 'The separate question is whether the decision is legally unreasonable. Disagreeing with the weight is not enough.'],
-      mention: ['Permitted', 'The law let them consider this matter or leave it out, so a bare mention is not an error.', 'It raises no consideration error.'],
-      no: ['Permitted', 'The decision-maker was free to leave this matter out.', 'If it seems too important to leave out, go back to the Act. Ask whether the Act requires it, by its words or by implication.'],
-      cant: ['No issue', 'The law let them consider this matter or leave it out. There is no consideration error, whichever happened.', 'You can move on to the next matter.']
+      yes: ['Permitted', 'If the law let them consider this matter without requiring it, they could take it into account.', 'On its own, this raises no consideration error.', OPEN],
+      weight: ['A question of weight', 'If the law let them consider this matter, how much it counts is generally for the decision-maker.', 'The separate question is whether the decision is legally unreasonable. Disagreeing with the weight is not enough.', 'not an error on its own'],
+      mention: ['Permitted', 'If the law let them consider this matter or leave it out, a bare mention is not an error.', 'On its own, this raises no consideration error.', OPEN],
+      no: ['Permitted', 'If the law left the choice open, they were free to leave this matter out.', 'If it seems too important to leave out, go back to the Act. Ask whether the Act requires it, by its words or by implication.', OPEN],
+      cant: ['Permitted either way', 'If the law allows either course, it makes no difference here whether the matter was considered.', 'Check that the law really leaves the choice open. Silence in the Act does not make a matter optional.', OPEN]
     },
     not: {
-      yes: ['Potential error', 'The law ruled this matter out, and it was taken into account.', NEXT, 'took account of a matter the law rules out'],
+      yes: ['Potential error', 'The law ruled this matter out, and it appears to have been taken into account.', NEXT, 'took account of a matter the law rules out'],
       weight: ['Potential error', 'The law ruled this matter out, so it should not have counted at all, not even a little.', NEXT, 'took account of a matter the law rules out'],
-      mention: ['Look further', 'Naming a matter is not the same as relying on it. They may have named it to say they put it aside.', 'Look at whether it did any work in the reasons.'],
-      no: ['Requirement met', 'The law ruled this matter out, and it was left out.', 'It raises no consideration error.'],
-      cant: ['Look further', 'You can’t tell yet whether this matter played a part.', 'Look for signs in the reasons and in what was put to the decision-maker. Ask for written reasons if you can.']
+      mention: ['Look further', 'Naming a matter is not the same as relying on it. They may have named it to say they put it aside.', 'Look at whether it did any work in the reasons.', 'naming a matter is not relying on it'],
+      no: ['Requirement appears met', 'The law ruled this matter out, and the record suggests it was left out.', 'On its own, this raises no consideration error.', 'on this matter only'],
+      cant: ['Look further', 'You can’t tell yet whether this matter played a part.', 'Look for signs in the reasons and in what was put to the decision-maker. Ask for written reasons if you can.', EVIDENCE]
     }
   };
   var UNSURE = ['Start with the law', 'You can’t judge what happened until you know what the law says about this matter.',
-    'Read the section that gives the power. Look for words such as “must have regard to”, “may” or “must not be taken into account”. If it says nothing, the answer depends on what the Act is about and what it is for.'];
+    'Read the section that gives the power. Look for words such as “must have regard to”, “may” or “must not be taken into account”. If it says nothing, don’t assume the matter was optional. The answer then depends on what the Act is about and what it is for.',
+    'find out what the law says about this matter'];
+  var NO_SOURCE = 'You have not said where the law says this. Check the Act and the relevant cases before you rely on this result.';
 
   function el(tag, text, cls) {
     var n = doc.createElement(tag);
@@ -74,11 +78,12 @@
     if (m.law === 'unsure') return UNSURE;
     return m.law && m.ev ? RESULT[m.law][m.ev] : null;
   }
+  function noSource(m) { return !!RESULT[m.law] && !m.source; }   // must, may or must not, with no section or case
   function used(m) { return !!(m.matter || m.source || m.where || m.law || m.ev); }
 
   function showResult(box) {
     var m = read(box), r = find(m), out = box.querySelector('.ws-result');
-    var need = r && (m.law === 'must' || m.law === 'not') && !m.source;
+    var need = r && noSource(m);
     var key = r ? [m.law, m.ev, need].join() : '';
     if (out.getAttribute('data-key') === key) return;         // say it once, not on every keystroke
     out.setAttribute('data-key', key);
@@ -90,9 +95,12 @@
     out.appendChild(el('p', r[0], 'ws-result__title'));
     out.appendChild(el('p', r[1]));
     out.appendChild(el('p', r[2]));
-    if (need) out.appendChild(el('p', 'You have not said where the law says this. Without a section or a case, it is only a view about what should have mattered.'));
+    if (need) out.appendChild(el('p', NO_SOURCE, 'ws-result__need'));
   }
-  function issue(r) { return r ? r[0] + (r[3] ? ': ' + r[3] : '') : 'Not finished'; }
+  function issue(m) {
+    var r = find(m);
+    return r ? r[0] + ': ' + r[3] + '.' + (noSource(m) ? ' ' + NO_SOURCE : '') : 'Not finished';
+  }
   function evidence(m) { return [EV[m.ev] || 'Not answered', m.where].filter(Boolean).join('. '); }
 
   function showSummary() {
@@ -102,7 +110,7 @@
       var tr = el('tr'); tr.setAttribute('role', 'row');
       var th = el('th', m.matter || 'Not named'); th.scope = 'row'; th.setAttribute('role', 'rowheader'); tr.appendChild(th);
       [['Source in the law', m.source || 'Not given'], ['What the law says', LAW[m.law] || 'Not answered'],
-       ['What the record shows', evidence(m)], ['Possible issue', issue(find(m))]].forEach(function (c) {
+       ['What the record shows', evidence(m)], ['Possible issue', issue(m)]].forEach(function (c) {
         var td = el('td', c[1]); td.setAttribute('role', 'cell'); td.setAttribute('data-label', c[0]); tr.appendChild(td);
       });
       rows.appendChild(tr);
@@ -140,9 +148,17 @@
   function save() {
     if (!keep.checked) return;
     try { localStorage.setItem(STORE, JSON.stringify(data())); }
-    catch (e) { keep.checked = false; status.textContent = 'This browser would not save the worksheet. Print it or save it as a PDF instead.'; }
+    catch (e) {
+      keep.checked = false;
+      status.textContent = 'This browser would not save the worksheet. Print it or save it as a PDF instead.' + (forget() ? '' : ' ' + LEFT);
+    }
   }
-  function forget() { try { localStorage.removeItem(STORE); } catch (e) { /* nothing was saved */ } }
+  /* True only when the browser confirms that no copy is left */
+  var LEFT = 'It also would not confirm that an earlier copy is gone. If you kept one, clear this site’s data in your browser settings.';
+  function forget() {
+    try { localStorage.removeItem(STORE); return localStorage.getItem(STORE) === null; }
+    catch (e) { return false; }
+  }
 
   ws.addEventListener('input', function (e) {
     if (e.target === keep) return;
@@ -153,7 +169,7 @@
   });
   keep.addEventListener('change', function () {
     if (keep.checked) { save(); if (keep.checked) status.textContent = 'Saved on this device. It saves again as you type.'; }
-    else { forget(); status.textContent = 'No longer saved on this device.'; }
+    else status.textContent = forget() ? 'No longer saved on this device.' : 'This browser would not remove the saved copy, so it may still be on this device. Clear this site’s data in your browser settings to remove it.';
   });
   $('ws-add').addEventListener('click', function () { add().querySelector('[data-f="matter"]').focus(); save(); });
   list.addEventListener('click', function (e) {
@@ -168,8 +184,8 @@
   $('ws-clear-no').addEventListener('click', function () { confirmBox.hidden = true; $('ws-clear').focus(); });
   $('ws-clear-yes').addEventListener('click', function () {
     $('ws-decision').value = ''; $('ws-power').value = '';
-    list.textContent = ''; keep.checked = false; forget(); add(); showSummary();
-    confirmBox.hidden = true; status.textContent = 'Worksheet cleared. Nothing is saved on this device.';
+    list.textContent = ''; keep.checked = false; var gone = forget(); add(); showSummary();
+    confirmBox.hidden = true; status.textContent = gone ? 'Worksheet cleared. Nothing is saved on this device.' : 'Worksheet cleared on this page. This browser would not remove the saved copy, so if you kept one it may still be on this device. Clear this site’s data in your browser settings to remove it.';
     $('ws-decision').focus();
   });
 
@@ -189,24 +205,24 @@
     paper.appendChild(el('p', 'Consideration Matrix worksheet', 'p-title'));
     line('Decision', blank ? '' : d.decision); line('Law that gives the power', blank ? '' : d.power);
     if (!blank) line('Printed', new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' }));
-    var t = el('table'), h = el('thead'), hr = el('tr'), b = el('tbody', null, blank ? 'p-blank' : '');
+    var t = el('table', null, blank ? 'p-wide' : ''), h = el('thead'), hr = el('tr'), b = el('tbody', null, blank ? 'p-blank' : '');
     ['Matter', 'Source in the law', 'What the law says', 'What the record shows', 'Possible issue'].forEach(function (x) { var th = el('th', x); th.scope = 'col'; hr.appendChild(th); });
     h.appendChild(hr); t.appendChild(h); t.appendChild(b);
     if (blank) for (var i = 0; i < 4; i++) {
       var r = el('tr'); r.appendChild(el('td')); r.appendChild(el('td'));
       var c = el('td'), e = el('td');
       ticks(c, LAW);
-      ticks(e, { a: 'Taken into account', b: 'Mentioned only', c: 'Left out', d: 'Can’t tell' });
+      ticks(e, EV);
       e.appendChild(el('span', 'Page or document:', 'p-tick'));
       r.appendChild(c); r.appendChild(e); r.appendChild(el('td')); b.appendChild(r);
     }
     else all.forEach(function (m) {
       var r = el('tr');
-      [m.matter || 'Not named', m.source || 'Not given', LAW[m.law] || 'Not answered', evidence(m), issue(find(m))].forEach(function (x) { r.appendChild(el('td', x)); });
+      [m.matter || 'Not named', m.source || 'Not given', LAW[m.law] || 'Not answered', evidence(m), issue(m)].forEach(function (x) { r.appendChild(el('td', x)); });
       b.appendChild(r);
     });
     paper.appendChild(t);
-    if (blank) paper.appendChild(el('p', 'Potential error: the law says must consider and it was left out, or the law says must not consider and it was taken into account. Mentioned only, or can’t tell: look further. May consider: permitted either way. Disagreeing with the weight is not, by itself, an error.', 'p-small'));
+    if (blank) paper.appendChild(el('p', 'Potential error: the law says must consider and it was left out, or the law says must not consider and it was taken into account. Mentioned only, or can’t tell: look further. May consider: permitted either way, if the law really leaves the choice open. Disagreeing with the weight is not, by itself, an error. If you can’t name a section or a case, check the law before you rely on any result.', 'p-small'));
     paper.appendChild(el('p', 'Made with the GlassCase Consideration Matrix' + (version ? ' ' + version : '') + ', glasscase.org/consideration-matrix. It lists possible issues to look into. It does not decide whether a decision was lawful, and it is not legal advice.', 'p-small'));
     doc.documentElement.setAttribute('data-print', blank ? 'blank' : 'worksheet');
     window.print();

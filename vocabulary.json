@@ -266,6 +266,10 @@
    "class": "E",
    "why": "the name of a public law blog, given in a citation"
   },
+  "MZZZW": {
+   "class": "E",
+   "why": "part of a case name. The court gives refugee cases a letter code in place of the person's name"
+  },
   "MICMSMA": {
    "class": "E",
    "why": "part of the title of a cited blog post. The case's full name is given on the same page"
