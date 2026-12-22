@@ -107,7 +107,7 @@
     <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/fonts.css?v=20261130b">
     <script>(function(){var d=document.documentElement,g=function(k){try{return localStorage.getItem(k)}catch(e){return null}},t=g('glasscase-theme');if(t==='light'||(t!=='dark'&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches))d.setAttribute('data-theme','light');if(g('glasscase-reading')==='relaxed')d.setAttribute('data-reading','relaxed')})()</script>
-<link rel="stylesheet" href="/css/style.css?v=20261222-lines">
+<link rel="stylesheet" href="/css/style.css?v=20261222-cites">
 <link rel="stylesheet" href="/css/new-tab.css?v=3" media="screen">
     <style>
         /* Page-specific styles for Redaction Taxonomy */
@@ -136,34 +136,8 @@
             font-weight: 400;
         }
 
-        .thought-piece-cta {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.45rem 0.9rem;
-            margin: 0.5rem 0 1.5rem;
-            background: rgba(58, 190, 249, 0.06);
-            border: 1px solid rgba(58, 190, 249, 0.22);
-            border-radius: 9999px;
-            color: var(--ice-blue);
-            text-decoration: none;
-            font-size: 0.875rem;
-            font-weight: 600;
-            letter-spacing: 0.01em;
-            transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
-        }
 
-        .thought-piece-cta:hover {
-            background: rgba(58, 190, 249, 0.12);
-            border-color: rgba(58, 190, 249, 0.35);
-            transform: translateY(-1px);
-        }
 
-        .thought-piece-cta svg {
-            width: 16px;
-            height: 16px;
-            opacity: 0.9;
-        }
 
         .intro {
             background: var(--panel);
@@ -188,32 +162,11 @@
             font-weight: 700;
         }
 
-        .where-fits {
-            background: rgba(34, 197, 94, 0.1);
-            border: 1px solid rgba(34, 197, 94, 0.3);
-            border-radius: 12px;
-            padding: 1rem 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .where-fits-title {
-            color: var(--accent-primary);
-            font-weight: 600;
-            font-size: 0.875rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-bottom: 0.5rem;
-        }
-
-        .where-fits p {
-            color: var(--text-primary);
-            margin: 0;
-        }
 
         .download-links {
             display: flex;
             gap: 12px;
-            margin-bottom: 3rem;
+            margin: 24px 0 3rem;
             flex-wrap: wrap;
         }
 
@@ -682,20 +635,6 @@
     border: 0;
   }
   :root main h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; }
-  .thought-piece-cta {
-    gap: 8px;
-    min-height: 44px;
-    padding: 0 20px;
-    border: 2px solid var(--heavy);
-    border-radius: 999px;
-    background: transparent;
-    color: var(--text);
-    font: 700 15px/1.2 var(--body);
-    letter-spacing: 0;
-    text-decoration: none;
-  }
-  .thought-piece-cta:hover { background: var(--heavy); border-color: var(--heavy); color: var(--bg); transform: none; }
-  .thought-piece-cta svg { stroke: currentColor; }
 }
 @media screen {
   .intro, .category-block, .worked-example {
@@ -705,15 +644,13 @@
   }
   .visualiser-frame { border-radius: 0; border: 2px solid var(--heavy); }
   .table-scroll, .mapping-procedural-summary, .mapping-table code { border-radius: 0; }
-  .where-fits, .pattern-flag, .mapping-note {
+  .pattern-flag, .mapping-note {
     border-radius: 0;
     border: 0;
     border-left: 8px solid var(--callout, var(--glass-blue));
   }
-  .where-fits { --callout: #22c55e; }
   .pattern-flag { --callout: #ef4444; }
   .mapping-note { --callout: var(--glass-blue); }
-  .where-fits-title { font-size: 15px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--text); }
   /* Category codes sit in square blocks of glass blue */
   .category-code { border-radius: 0; color: var(--midnight); }
   .example-table th { text-transform: none; letter-spacing: 0; }
@@ -739,37 +676,11 @@
             <span class="gc-checked"><span class="gc-checked__date">Checked 6 December 2026</span> <!--law--><span class="law-watch"><a class="law-watch__s law-watch--ok" data-laws="cth:C2004A02562" href="/legal#law-watch"><span class="law-watch__dot" aria-hidden="true"></span>No change to the legislation it relies on</a></span><!--/law--></span>
         </div>
 
-        <a class="thought-piece-cta" href="/articles/redactions-chaotic">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M6 4h9l3 3v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-                <path d="M15 4v4h4" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-                <path d="M8 12h8M8 16h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
-            <span>Read the Findings</span>
-        </a>
-
         <div class="intro">
             <p><strong data-version="redaction-taxonomy">GlassCase® Redaction Taxonomy v0.3.1</strong> is a practical coding scheme for analysing FOI releases across Australian jurisdictions. It is designed for comparative analysis of redaction patterns and decision quality, not as a substitute for statutory exemption categories.</p>
-            <p>Optional statutory mapping is provided for Commonwealth FOI to support jurisdiction-specific reporting (see <a href="#statutory-mapping">Statutory Mapping</a> below).</p>
+            <p>Optional statutory mapping is provided for Commonwealth FOI to support jurisdiction-specific reporting (see the <a href="#statutory-mapping">Statutory Mapping</a> and the <a href="#logic-visualiser">Redaction Logic Visualiser</a> below).</p>
             <p><strong>Diagnostic tool.</strong> This taxonomy is an analyst's coding scheme, not a substitute for statutory interpretation or legal advice. Codes reflect analytical categories, not legal findings. Output should not be treated as evidence of exemption validity or agency conduct.</p>
         </div>
-
-        <div class="where-fits">
-            <div class="where-fits-title">Where this fits</div>
-            <p>Use it to code FOI redactions, compare patterns across agencies, and flag decision-quality issues for review.</p>
-        </div>
-
-        <div class="visualiser-embed">
-            <iframe
-                id="redaction-logic-visualiser"
-                class="visualiser-frame"
-                title="FOI Redaction Logic Visualiser"
-                loading="lazy"
-                src="/redaction-logic-visualiser?v=0.3.1"
-                style="height: 860px;"
-            ></iframe>
-        </div>
-        <p class="visualiser-open"><a href="/redaction-logic-visualiser">Open the FOI Redaction Logic Visualiser on its own page</a></p>
 
         <div class="download-links">
             <a href="glasscase-redaction-coding-sheet.csv" download class="download-btn">
@@ -777,38 +688,6 @@
                 <span>Download coding sheet (CSV)</span>
             </a>
         </div>
-
-        <script>
-            (function() {
-                const iframe = document.getElementById('redaction-logic-visualiser');
-                if (!iframe) return;
-
-                function setHeight(h) {
-                    const px = Math.max(520, Math.min(2400, Number(h) || 0));
-                    if (px) iframe.style.height = px + 'px';
-                }
-
-                function postTheme() {
-                    if (!iframe.contentWindow) return;
-                    const theme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-                    iframe.contentWindow.postMessage({ type: 'glasscaseTheme', theme: theme }, '*');
-                }
-
-                window.addEventListener('message', (event) => {
-                    if (!event || !event.data) return;
-                    if (event.data.type === 'visualiserHeight') {
-                        setHeight(event.data.height);
-                    }
-                });
-
-                iframe.addEventListener('load', postTheme);
-
-                const observer = new MutationObserver(postTheme);
-                observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-
-                setTimeout(postTheme, 80);
-            })();
-        </script>
 
         <h2>Substantive Categories</h2>
 
@@ -932,75 +811,14 @@
             <p class="pattern-flag-example">Decision states document is conditionally exempt but no public interest balancing reasoning appears, as required by FOI Act ss 11A(5) and 26(1)(aa).</p>
         </div>
 
-        <h2 id="statutory-mapping">Statutory Mapping (Commonwealth)</h2>
-
-        <div class="mapping-note">
-            <h3><em>Freedom of Information Act 1982</em> (Cth) — Section Reference</h3>
-            <p class="mapping-intro">This table maps taxonomy categories to the most commonly invoked exemption sections. The FOI Act distinguishes between absolute exemptions (Division 2, pt IV) and conditional exemptions (Division 3, pt IV). Conditional exemptions require a public interest test under <code>FOI Act ss 11A(5), 11B</code>.</p>
-
-            <div class="table-scroll">
-            <table class="mapping-table">
-                <thead>
-                    <tr>
-                        <th>Category</th>
-                        <th>Typical FOI Act Section(s)</th>
-                        <th>Notes</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>A — Personal Privacy</td>
-                        <td><a href="http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s47f.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><code>FOI Act s 47F</code></a></td>
-                        <td>Conditional; requires "unreasonable disclosure" test + public interest balance</td>
-                    </tr>
-                    <tr>
-                        <td>B — Safety &amp; Security</td>
-                        <td><a href="http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s33.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><code>FOI Act ss 33, 37</code></a></td>
-                        <td>Absolute exemptions for national security (FOI Act s 33) and law enforcement/public safety (FOI Act s 37)</td>
-                    </tr>
-                    <tr>
-                        <td>C — Confidentiality</td>
-                        <td><a href="http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s45.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><code>FOI Act ss 45, 47G</code></a></td>
-                        <td>Breach of confidence (FOI Act s 45, absolute); business affairs (FOI Act s 47G, conditional)</td>
-                    </tr>
-                    <tr>
-                        <td>D — Decision-process</td>
-                        <td><a href="http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s47c.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><code>FOI Act ss 47C, 42</code></a></td>
-                        <td>Deliberative processes (FOI Act s 47C, conditional); legal professional privilege (FOI Act s 42, absolute)</td>
-                    </tr>
-                    <tr>
-                        <td>E — Enforcement and Operations</td>
-                        <td><a href="http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s37.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><code>FOI Act ss 37</code></a>, <a href="http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s47e.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><code>47E</code></a></td>
-                        <td>Law enforcement (FOI Act s 37, absolute); operations of agencies including testing, auditing, personnel and operational methods (FOI Act s 47E, conditional)</td>
-                    </tr>
-                </tbody>
-            </table>
-            </div>
-
-            <div class="mapping-procedural">
-                <p class="mapping-procedural-title">Key procedural sections</p>
-                <p class="mapping-procedural-summary">
-                    <strong>Redaction logic in practice:</strong> apply an exemption under <em>Freedom of Information Act 1982</em> (Cth) <a href="http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/index.html#p4" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">pt IV</a>, apply the public interest test for conditional exemptions (<a href="http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s11a.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">ss 11A(5), 11B</a>), then provide an edited copy where reasonably practicable (<a href="http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s22.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">s 22</a>) with reasons for decision (<a href="http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s26.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">s 26</a>).
-                </p>
-                <p class="mapping-procedural-item">
-                    <a href="http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s11a.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><code>FOI Act s 11A</code></a> — Mandatory access rule. Conditionally exempt documents must be released unless access would be "contrary to the public interest."
-                </p>
-                <p class="mapping-procedural-item">
-                    <a href="http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s11b.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><code>FOI Act ss 11A(5), 11B</code></a> — Public interest test for conditional exemptions.
-                </p>
-                <p class="mapping-procedural-item">
-                    <a href="http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s22.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><code>FOI Act s 22</code></a> — Access to edited copies with exempt matter deleted. Agencies must provide edited copies where reasonably practicable, with notice of grounds for deletion.
-                </p>
-                <p class="mapping-procedural-item">
-                    <a href="http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s26.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><code>FOI Act s 26</code></a> — Reasons for decision. Refusals must state findings on material questions of fact and reasons, including public interest factors for conditional exemptions.
-                </p>
-                <p class="mapping-procedural-item">
-                    <a href="http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s47.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><code>FOI Act s 47</code></a> — Trade secrets and commercially valuable information. Commonly invoked alongside FOI Act s 47G for commercial matters; FOI Act s 47 is an absolute exemption while FOI Act s 47G is conditional.
-                </p>
-            </div>
-
-            <p class="mapping-footnote"><strong>Victoria mapping:</strong> State jurisdiction adapter coming in a future release.</p>
-        </div>
+        <h2>How to Use This Taxonomy</h2>
+        
+        <ul class="use-list">
+            <li><strong>Audit:</strong> Code releases to compare patterns across agencies or time. Identify which categories cluster, which flags recur, and where practice diverges from OAIC guidance or FOI Act s 26 decision-letter obligations.</li>
+            <li><strong>Review:</strong> Use flags to identify over-redaction or inconsistency for internal review requests or OAIC IC review preparation. Flags P3 (mosaic risk without explanation), P4 (category drift), P6 (factual material under deliberative exemption) and P7 (public interest test absent) are particularly useful for challenging weak decisions.</li>
+        </ul>
+        
+        <p class="use-note">This taxonomy is also suitable for training FOI officers and law students—it provides a shared vocabulary for discussing redaction practice across jurisdictions.</p>
 
         <h2>Worked Example</h2>
 
@@ -1073,18 +891,126 @@
             </div>
         </div>
 
-        <h2>How to Use This Taxonomy</h2>
-        
-        <ul class="use-list">
-            <li><strong>Audit:</strong> Code releases to compare patterns across agencies or time. Identify which categories cluster, which flags recur, and where practice diverges from OAIC guidance or FOI Act s 26 decision-letter obligations.</li>
-            <li><strong>Review:</strong> Use flags to identify over-redaction or inconsistency for internal review requests or OAIC IC review preparation. Flags P3 (mosaic risk without explanation), P4 (category drift), P6 (factual material under deliberative exemption) and P7 (public interest test absent) are particularly useful for challenging weak decisions.</li>
-        </ul>
-        
-        <p class="use-note">This taxonomy is also suitable for training FOI officers and law students—it provides a shared vocabulary for discussing redaction practice across jurisdictions.</p>
+        <h2 id="statutory-mapping">Statutory Mapping (Commonwealth)</h2>
+
+        <div class="mapping-note">
+            <h3><em>Freedom of Information Act 1982</em> (Cth) — Section Reference</h3>
+            <p class="mapping-intro">This table maps taxonomy categories to the most commonly invoked exemption sections. The FOI Act distinguishes between absolute exemptions (Division 2, pt IV) and conditional exemptions (Division 3, pt IV). Conditional exemptions require a public interest test under <code>FOI Act ss 11A(5), 11B</code>.</p>
+
+            <div class="table-scroll">
+            <table class="mapping-table">
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Typical FOI Act Section(s)</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>A — Personal Privacy</td>
+                        <td><a href="http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s47f.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><code>FOI Act s 47F</code></a></td>
+                        <td>Conditional; requires "unreasonable disclosure" test + public interest balance</td>
+                    </tr>
+                    <tr>
+                        <td>B — Safety &amp; Security</td>
+                        <td><a href="http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s33.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><code>FOI Act ss 33, 37</code></a></td>
+                        <td>Absolute exemptions for national security (FOI Act s 33) and law enforcement/public safety (FOI Act s 37)</td>
+                    </tr>
+                    <tr>
+                        <td>C — Confidentiality</td>
+                        <td><a href="http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s45.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><code>FOI Act ss 45, 47G</code></a></td>
+                        <td>Breach of confidence (FOI Act s 45, absolute); business affairs (FOI Act s 47G, conditional)</td>
+                    </tr>
+                    <tr>
+                        <td>D — Decision-process</td>
+                        <td><a href="http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s47c.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><code>FOI Act ss 47C, 42</code></a></td>
+                        <td>Deliberative processes (FOI Act s 47C, conditional); legal professional privilege (FOI Act s 42, absolute)</td>
+                    </tr>
+                    <tr>
+                        <td>E — Enforcement and Operations</td>
+                        <td><a href="http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s37.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><code>FOI Act ss 37</code></a>, <a href="http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s47e.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><code>47E</code></a></td>
+                        <td>Law enforcement (FOI Act s 37, absolute); operations of agencies including testing, auditing, personnel and operational methods (FOI Act s 47E, conditional)</td>
+                    </tr>
+                </tbody>
+            </table>
+            </div>
+
+            <div class="mapping-procedural">
+                <p class="mapping-procedural-title">Key procedural sections</p>
+                <p class="mapping-procedural-summary">
+                    <strong>Redaction logic in practice:</strong> apply an exemption under <em>Freedom of Information Act 1982</em> (Cth) <a href="http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/index.html#p4" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">pt IV</a>, apply the public interest test for conditional exemptions (<a href="http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s11a.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">ss 11A(5), 11B</a>), then provide an edited copy where reasonably practicable (<a href="http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s22.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">s 22</a>) with reasons for decision (<a href="http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s26.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">s 26</a>).
+                </p>
+                <p class="mapping-procedural-item">
+                    <a href="http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s11a.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><code>FOI Act s 11A</code></a> — Mandatory access rule. Conditionally exempt documents must be released unless access would be "contrary to the public interest."
+                </p>
+                <p class="mapping-procedural-item">
+                    <a href="http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s11b.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><code>FOI Act ss 11A(5), 11B</code></a> — Public interest test for conditional exemptions.
+                </p>
+                <p class="mapping-procedural-item">
+                    <a href="http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s22.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><code>FOI Act s 22</code></a> — Access to edited copies with exempt matter deleted. Agencies must provide edited copies where reasonably practicable, with notice of grounds for deletion.
+                </p>
+                <p class="mapping-procedural-item">
+                    <a href="http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s26.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><code>FOI Act s 26</code></a> — Reasons for decision. Refusals must state findings on material questions of fact and reasons, including public interest factors for conditional exemptions.
+                </p>
+                <p class="mapping-procedural-item">
+                    <a href="http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s47.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><code>FOI Act s 47</code></a> — Trade secrets and commercially valuable information. Commonly invoked alongside FOI Act s 47G for commercial matters; FOI Act s 47 is an absolute exemption while FOI Act s 47G is conditional.
+                </p>
+            </div>
+
+            <p class="mapping-footnote"><strong>Victoria mapping:</strong> State jurisdiction adapter coming in a future release.</p>
+        </div>
+
+        <h2 id="logic-visualiser">Redaction Logic Visualiser</h2>
+        <div class="visualiser-embed">
+            <iframe
+                id="redaction-logic-visualiser"
+                class="visualiser-frame"
+                title="FOI Redaction Logic Visualiser"
+                loading="lazy"
+                src="/redaction-logic-visualiser?v=0.3.1"
+                style="height: 860px;"
+            ></iframe>
+        </div>
+        <p class="visualiser-open"><a href="/redaction-logic-visualiser">Open the FOI Redaction Logic Visualiser on its own page</a></p>
+
+
+        <script>
+            (function() {
+                const iframe = document.getElementById('redaction-logic-visualiser');
+                if (!iframe) return;
+
+                function setHeight(h) {
+                    const px = Math.max(520, Math.min(2400, Number(h) || 0));
+                    if (px) iframe.style.height = px + 'px';
+                }
+
+                function postTheme() {
+                    if (!iframe.contentWindow) return;
+                    const theme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+                    iframe.contentWindow.postMessage({ type: 'glasscaseTheme', theme: theme }, '*');
+                }
+
+                window.addEventListener('message', (event) => {
+                    if (!event || !event.data) return;
+                    if (event.data.type === 'visualiserHeight') {
+                        setHeight(event.data.height);
+                    }
+                });
+
+                iframe.addEventListener('load', postTheme);
+
+                const observer = new MutationObserver(postTheme);
+                observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+                setTimeout(postTheme, 80);
+            })();
+        </script>
 
         <h2>Related tools</h2>
         <div class="category-block" style="margin-bottom: 2rem;">
             <ul class="related-tools">
+                <li><strong><a href="/articles/redactions-chaotic">Why Redactions Look Chaotic When They’re Not</a></strong> — the essay behind this tool.</li>
                 <li><strong><a href="/consideration-matrix">Consideration Matrix</a></strong> — check whether a decision-maker considered what the law required.</li>
                 <li><strong><a href="/stress-mapper">Institutional Stress Mapper</a></strong> — Map institutional stress signals over time using observable data.</li>
                 <li><strong><a href="/legal">Use, Privacy &amp; Legal</a></strong> — How GlassCase works, data practices and legal information.</li>

@@ -106,7 +106,7 @@
     <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/fonts.css?v=20261130b">
     <script>(function(){var d=document.documentElement,g=function(k){try{return localStorage.getItem(k)}catch(e){return null}},t=g('glasscase-theme');if(t==='light'||(t!=='dark'&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches))d.setAttribute('data-theme','light');if(g('glasscase-reading')==='relaxed')d.setAttribute('data-reading','relaxed')})()</script>
-<link rel="stylesheet" href="/css/style.css?v=20261222-lines">
+<link rel="stylesheet" href="/css/style.css?v=20261222-cites">
 <link rel="stylesheet" href="/css/new-tab.css?v=3" media="screen">
     <style>
 /* ═══ STRESS MAPPER PAGE-SPECIFIC VARIABLES ═══ */
@@ -121,34 +121,8 @@
 }
 
 /* ═══ FINDINGS CTA PILL ═══ */
-.thought-piece-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.45rem 0.9rem;
-  margin: 1.25rem 0 1.5rem;
-  background: rgba(58, 190, 249, 0.06);
-  border: 1px solid rgba(58, 190, 249, 0.22);
-  border-radius: 9999px;
-  color: var(--ice-blue);
-  text-decoration: none;
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
-}
 
-.thought-piece-cta:hover {
-  background: rgba(58, 190, 249, 0.12);
-  border-color: rgba(58, 190, 249, 0.35);
-  transform: translateY(-1px);
-}
 
-.thought-piece-cta svg {
-  width: 16px;
-  height: 16px;
-  opacity: 0.9;
-}
 
 /* ═══ VERSION TAG ═══ */
 .app-header .pill-primary {
@@ -1577,20 +1551,6 @@ main {
     border: 0;
   }
   :root main h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; }
-  .thought-piece-cta {
-    gap: 8px;
-    min-height: 44px;
-    padding: 0 20px;
-    border: 2px solid var(--heavy);
-    border-radius: 999px;
-    background: transparent;
-    color: var(--text);
-    font: 700 15px/1.2 var(--body);
-    letter-spacing: 0;
-    text-decoration: none;
-  }
-  .thought-piece-cta:hover { background: var(--heavy); border-color: var(--heavy); color: var(--bg); transform: none; }
-  .thought-piece-cta svg { stroke: currentColor; }
 }
 @media screen {
   .app-header .intro { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.45; color: var(--text); }
@@ -1778,19 +1738,6 @@ main {
       <a class="doi-badge" href="https://doi.org/10.5281/zenodo.18522838" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><span class="doi-badge__k">DOI</span><span class="doi-badge__v">10.5281/zenodo.18522838</span><span class="visually-hidden">, all versions</span></a>
       <span class="gc-updated" data-updated="self">Updated 22 December 2026</span>
   </div>
-  
-  <a class="thought-piece-cta" href="/articles/stress-mapper-diagnostic">
-    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M6 4h9l3 3v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M15 4v4h4" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M8 12h8M8 16h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-    </svg>
-    <span>Read the Findings</span>
-  </a>
-  <div class="meta">
-    <span>Methodology: OECD/JRC composite indicators · Informed by Reason, Vaughan, Westrum, Sparrow, Braithwaite · <a href="/stress-mapper-methodology">Read methodology note</a></span>
-    <span>Diagnostic. Forward-looking.</span>
-  </div>
 </header>
 
 <!-- ═══ UNIT BAR ═══ -->
@@ -1906,9 +1853,10 @@ main {
     <h2 class="meta-heading">Related tools</h2>
     <div class="meta-card meta-card-related">
       <ul class="related-tools">
+        <li><strong><a href="/articles/stress-mapper-diagnostic">When Institutions Are Under Stress, the Signals Are Already There</a></strong> — the essay behind this tool.</li>
         <li><strong><a href="/consideration-matrix">Consideration Matrix</a></strong> — check whether a decision-maker considered what the law required.</li>
         <li><strong><a href="/redaction-taxonomy">FOI Redaction Taxonomy</a></strong> — Practical coding scheme for analysing FOI redactions across Australian jurisdictions.</li>
-        <li><strong><a href="/stress-mapper-methodology">Stress Mapper Methodology</a></strong> — Technical note on construct design, scoring logic, why the subsystems are not weighted, and limitations.</li>
+        <li><strong><a href="/stress-mapper-methodology">Stress Mapper Methodology</a></strong> — Technical note on construct design, scoring logic, why the subsystems are not weighted, and limitations. It uses the OECD/JRC approach to composite indicators and draws on Reason, Vaughan, Westrum, Sparrow and Braithwaite.</li>
         <li><strong><a href="/legal">Use, Privacy &amp; Legal</a></strong> — How GlassCase® works, data practices and legal information.</li>
       </ul>
     </div>

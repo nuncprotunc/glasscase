@@ -107,14 +107,6 @@
    "class": "E",
    "why": "a party's name in a case citation (Smeaton v VWA)"
   },
-  "BEG15": {
-   "class": "E",
-   "why": "the court's code name for a person in a case citation"
-  },
-  "CQZ15": {
-   "class": "E",
-   "why": "the court's code name for a person in a case citation"
-  },
   "FOIREQ25": {
    "class": "E",
    "why": "part of the reference number of an FOI request"
@@ -281,6 +273,10 @@
   "M1": {
    "class": "E",
    "why": "part of a High Court case name, Plaintiff M1/2021"
+  },
+  "RNTBC": {
+   "class": "E",
+   "why": "part of a party’s registered name in a case name (registered native title body corporate); the case is named for its citation only"
   }
  },
  "names": [
