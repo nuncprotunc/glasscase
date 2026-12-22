@@ -165,7 +165,7 @@ function measure() {
   // empty page beside it. And a heavy bar above an ordinary section heading (a bar only opens a list or table).
   // Neither can be switched off with data-width-ignore. The short line under a page title is display copy.
   if (window.innerWidth >= 1024) {
-    for (const t of main.querySelectorAll('p, li, dd, blockquote')) {
+    for (const t of main.querySelectorAll('p, li, dd, blockquote, figcaption')) {
       if (!t.offsetParent || t.closest('.page-head, .home-hero, .hero, .nf-main, .visually-hidden, [role="img"]')) continue;
       const words = t.textContent.replace(/\s+/g, ' ').trim(); if (words.length < 70) continue;
       const cs = getComputedStyle(t), par = t.parentElement, ps = getComputedStyle(par);

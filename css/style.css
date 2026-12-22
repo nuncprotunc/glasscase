@@ -1498,7 +1498,7 @@ main .gloss-section:has(~ .gloss-section:not([hidden])) .gloss > div:not([hidden
    short display copy wraps into even lines; a phone number never splits across two lines. */
 p, li, dd, dt { text-wrap: pretty; }
 .gc-version-grid > dd { text-wrap: wrap; }
-h1, h2, h3, h4, summary, figcaption { text-wrap: balance; }
+h1, h2, h3, h4, summary { text-wrap: balance; }
 a[href^="tel:"], .nb { white-space: nowrap; }
 
 /* Related Tools: one tool to a line, with air between them */
