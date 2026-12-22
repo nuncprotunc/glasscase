@@ -175,9 +175,11 @@
   list.addEventListener('click', function (e) {
     var b = e.target.closest('[data-remove]');
     if (!b) return;
+    var gone = matters().indexOf(b.closest('.ws-matter')) + 1;
     b.closest('.ws-matter').remove();
     number(); showSummary(); save();
-    status.textContent = 'Matter removed.';
+    var left = matters().length;   // the count keeps each message different, so a second removal is announced too
+    status.textContent = 'Matter ' + gone + ' removed. ' + (left === 1 ? '1 matter' : left + ' matters') + ' left.';
     $('ws-add').focus();
   });
   $('ws-clear').addEventListener('click', function () { confirmBox.hidden = false; $('ws-confirm-t').focus(); });
@@ -192,38 +194,67 @@
   /* Printing. The worksheet is written into #ws-print, which only shows on paper, and the page is
      marked while it prints so that nothing else does. */
   var paper = $('ws-print');
-  function line(name, value) {
-    var p = el('p', null, 'p-line'); p.appendChild(el('b', name + ' '));
-    p.appendChild(value ? doc.createTextNode(value) : el('span', '\u00a0', 'p-fill'));
-    paper.appendChild(p);
+  /* The paper sheet. It is built only when someone prints, and emptied afterwards. */
+  function say(td, title, text) {
+    td.appendChild(el('b', title));
+    if (text) td.appendChild(el('span', text, 'p-more'));
+    return td;
   }
-  function ticks(td, map) { Object.keys(map).forEach(function (k) { td.appendChild(el('span', '\u2610 ' + map[k], 'p-tick')); }); }
+  function capital(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  function fact(box, name, value, blank) {
+    var d = el('div'); d.appendChild(el('dt', name));
+    d.appendChild(el('dd', blank ? '\u00a0' : (value || 'Not given'), blank ? 'p-write' : ''));
+    box.appendChild(d);
+  }
+  function ticks(td, map) { Object.keys(map).forEach(function (k) { td.appendChild(el('span', map[k], 'p-tick')); }); }
   function print(blank) {
     var d = data(), all = blank ? [] : d.matters.filter(used);
     var version = (doc.querySelector('.gc-status [data-version]') || {}).textContent || '';
     paper.textContent = '';
-    paper.appendChild(el('p', 'Consideration Matrix worksheet', 'p-title'));
-    line('Decision', blank ? '' : d.decision); line('Law that gives the power', blank ? '' : d.power);
-    if (!blank) line('Printed', new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' }));
-    var t = el('table', null, blank ? 'p-wide' : ''), h = el('thead'), hr = el('tr'), b = el('tbody', null, blank ? 'p-blank' : '');
+    var head = el('div', null, 'p-head'), brand = el('div', null, 'p-brand');
+    head.appendChild(el('h1', 'Consideration Matrix worksheet', 'p-title'));
+    ['.brand .mark', '.brand__name'].forEach(function (s) { var n = doc.querySelector(s); if (n) brand.appendChild(n.cloneNode(true)); });
+    if (!brand.textContent.trim()) brand.appendChild(el('span', 'GlassCase'));
+    head.appendChild(brand); paper.appendChild(head);
+    var facts = el('dl', null, 'p-facts');
+    fact(facts, 'Decision', d.decision, blank); fact(facts, 'Law that gives the power', d.power, blank);
+    fact(facts, blank ? 'Date' : 'Printed', new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' }), blank);
+    paper.appendChild(facts);
+    var t = el('table', null, blank ? 'p-table p-blank' : 'p-table'), h = el('thead'), hr = el('tr'), b = el('tbody');
     ['Matter', 'Source in the law', 'What the law says', 'What the record shows', 'Possible issue'].forEach(function (x) { var th = el('th', x); th.scope = 'col'; hr.appendChild(th); });
     h.appendChild(hr); t.appendChild(h); t.appendChild(b);
-    if (blank) for (var i = 0; i < 4; i++) {
-      var r = el('tr'); r.appendChild(el('td')); r.appendChild(el('td'));
+    if (blank) for (var i = 1; i < 5; i++) {
+      var r = el('tr'), n = el('th', String(i), 'p-num'); n.scope = 'row';
       var c = el('td'), e = el('td');
-      ticks(c, LAW);
-      ticks(e, EV);
-      e.appendChild(el('span', 'Page or document:', 'p-tick'));
-      r.appendChild(c); r.appendChild(e); r.appendChild(el('td')); b.appendChild(r);
+      ticks(c, LAW); ticks(e, EV); e.appendChild(el('span', 'Page or document', 'p-where'));
+      [n, el('td', '\u00a0'), c, e, el('td', '\u00a0')].forEach(function (x) { r.appendChild(x); });
+      b.appendChild(r);
     }
     else all.forEach(function (m) {
-      var r = el('tr');
-      [m.matter || 'Not named', m.source || 'Not given', LAW[m.law] || 'Not answered', evidence(m), issue(m)].forEach(function (x) { r.appendChild(el('td', x)); });
-      b.appendChild(r);
+      var r = el('tr'), n = el('th', m.matter || 'Not named'), f = find(m), q = el('td'); n.scope = 'row';
+      r.appendChild(n); r.appendChild(el('td', m.source || 'Not given')); r.appendChild(el('td', LAW[m.law] || 'Not answered'));
+      r.appendChild(say(el('td'), EV[m.ev] || 'Not answered', m.where));
+      if (f) say(q, f[0], capital(f[3]) + '.' + (noSource(m) ? ' ' + NO_SOURCE : '')); else say(q, 'Not finished');
+      if (f && /^Potential error/.test(f[0])) q.className = 'p-flag';
+      r.appendChild(q); b.appendChild(r);
     });
     paper.appendChild(t);
-    if (blank) paper.appendChild(el('p', 'Potential error: the law says must consider and it was left out, or the law says must not consider and it was taken into account. Mentioned only, or can’t tell: look further. May consider: permitted either way, if the law really leaves the choice open. Disagreeing with the weight is not, by itself, an error. If you can’t name a section or a case, check the law before you rely on any result.', 'p-small'));
-    paper.appendChild(el('p', 'Made with the GlassCase Consideration Matrix' + (version ? ' ' + version : '') + ', glasscase.org/consideration-matrix. It lists possible issues to look into. It does not decide whether a decision was lawful, and it is not legal advice.', 'p-small'));
+    if (blank) {
+      var key = el('dl', null, 'p-key');
+      [['Potential error', 'The law says must consider and it was left out, or the law says must not consider and it was taken into account.'],
+       ['Look further', 'It was only mentioned, or you can\u2019t tell what happened.'],
+       ['Permitted either way', 'The law says may consider, and really leaves the choice open.'],
+       ['Not an error on its own', 'You disagree with how much weight it was given.']].forEach(function (x) {
+        var d = el('div'); d.appendChild(el('dt', x[0])); d.appendChild(el('dd', x[1])); key.appendChild(d);
+      });
+      paper.appendChild(key);
+    }
+    var foot = el('div', null, 'p-foot'), credit = el('p');
+    foot.appendChild(el('p', 'This worksheet lists possible issues to look into. It does not decide whether a decision was lawful, and it is not legal advice.'
+      + (blank ? ' If you can\u2019t name a section or a case, check the law before you rely on any result.' : '')));
+    credit.appendChild(el('b', 'GlassCase Consideration Matrix' + (version ? ' ' + version : '')));
+    credit.appendChild(el('span', 'glasscase.org/consideration-matrix'));
+    foot.appendChild(credit); paper.appendChild(foot);
     doc.documentElement.setAttribute('data-print', blank ? 'blank' : 'worksheet');
     window.print();
   }

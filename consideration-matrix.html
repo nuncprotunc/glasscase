@@ -105,7 +105,7 @@
     <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/fonts.css?v=20261130b">
     <script>(function(){var d=document.documentElement,g=function(k){try{return localStorage.getItem(k)}catch(e){return null}},t=g('glasscase-theme');if(t==='light'||(t!=='dark'&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches))d.setAttribute('data-theme','light');if(g('glasscase-reading')==='relaxed')d.setAttribute('data-reading','relaxed')})()</script>
-<link rel="stylesheet" href="/css/style.css?v=20261222-matrix">
+<link rel="stylesheet" href="/css/style.css?v=20261222-lines">
 <link rel="stylesheet" href="/css/new-tab.css?v=3" media="screen">
     
     <style>
@@ -115,23 +115,20 @@
         /* The text font draws (c) as a copyright sign. Section numbers such as s 11(1)(c) must stay as typed,
            here, in the worksheet and on paper. */
         main, main :is(input, textarea) { font-variant-ligatures: no-common-ligatures; }
-        .mx-lede, .mx-even { text-wrap: balance; }
-        .mx-lede { max-width: 62ch; margin: 0 0 22px; font-size: clamp(17px, 1.35vw, 19px); line-height: 1.6; }
+        .mx-lede { margin: 0 0 22px; font-size: clamp(17px, 1.35vw, 19px); line-height: 1.6; }
         .mx-first { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 40px; margin: 26px 0 0; padding-top: 18px; border-top: 1px solid var(--rule); }
         .mx-first p { margin: 0; }
         @media (max-width: 760px) { .mx-first { grid-template-columns: minmax(0, 1fr); } }
         main > .btn-row { margin-bottom: 8px; }
-        .mx-text { max-width: 68ch; margin: 0 0 14px; font-size: 17px; line-height: 1.65; }
+        .mx-text { margin: 0 0 14px; font-size: 17px; line-height: 1.65; }
         .mx-text:last-child { margin-bottom: 0; }
 
         main { max-width: var(--max); margin: 0 auto; padding: 40px var(--gutter) 0; }
         :root main h1 { margin-bottom: 18px; font-family: var(--display); font-weight: 800; font-size: clamp(44px, 6.6vw, 96px); line-height: 0.92; letter-spacing: -0.04em; color: var(--text); }
-        .subtitle { max-width: 40ch; font-size: clamp(20px, 2vw, 27px); font-weight: 600; line-height: 1.35; color: var(--text); }
+        .subtitle { font-size: clamp(20px, 2vw, 27px); font-weight: 600; line-height: 1.35; color: var(--text); }
         :root main h2 {
-            margin: clamp(48px, 6vw, 76px) 0 18px;
-            padding: 20px 0 0;
-            border-top: 3px solid var(--heavy);
-            border-bottom: 0;
+            margin: clamp(56px, 6.6vw, 84px) 0 18px; padding: 0;
+            border: 0;
             font-family: var(--display);
             font-weight: 800;
             font-size: clamp(28px, 3vw, 40px);
@@ -166,7 +163,6 @@
         :root main table.mx-table tbody td { height: 118px; border-left: 1px solid var(--rule); font-size: 15px; line-height: 1.45; color: var(--text); }
         :root main table.mx-table tbody td b { display: block; margin-bottom: 4px; font-family: var(--display); font-size: clamp(20px, 1.75vw, 25px); font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; }
         :root main table.mx-table tbody td:last-child { padding-right: 16px; }
-        :root main table.mx-table tbody td span { text-wrap: balance; }
         :root main table.mx-table tbody td.is-error { background: var(--heavy); color: var(--bg); }
         :root main table.mx-table tbody tr.is-unsure > * { background: var(--tint); }
         :root main table.mx-table tbody tr.is-unsure > th { padding-left: 16px; }
@@ -176,7 +172,7 @@
                reads a table; order only moves them on screen. */
             :root main table.mx-table { display: grid; grid-template-columns: minmax(0, 1fr); }
             :root main table.mx-table :is(thead, tbody, tr) { display: contents; }
-            :root main table.mx-table thead td { display: none; }
+            :root main table.mx-table thead td { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); border: 0; }
             :root main table.mx-table tbody th { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); border: 0; white-space: nowrap; }
             :root main table.mx-table thead th { width: auto; padding: 0 0 12px; }
             :root main table.mx-table thead th:not(:nth-child(2)) { padding-top: 34px; }
@@ -207,14 +203,14 @@
             :root main table.mx-says tbody td { margin-top: 6px; }
         }
 
-        .mx-fold__body > table { margin-bottom: 22px !important; }
+        .mx-fold__body > table { margin-block: 24px 22px !important; }
 
         /* Practice: a situation, then its answer */
         .mx-try { margin: 18px 0 40px; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
         .mx-try > li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 6px 48px; margin: 0; padding: 14px 0; border-bottom: 1px solid var(--rule); }
         .mx-try > li > p { margin: 0; padding-top: 9px; font-size: 17px; line-height: 1.55; }
         .mx-try .vh-more { margin: 0; }
-        .mx-try .vh-more > p { max-width: 60ch; margin-bottom: 8px; font-size: 16px; line-height: 1.6; }
+        .mx-try .vh-more > p { margin-bottom: 8px; font-size: 16px; line-height: 1.6; }
         @media (max-width: 760px) { .mx-try > li { grid-template-columns: minmax(0, 1fr); } }
 
         /* Folds */
@@ -226,14 +222,17 @@
         .mx-fold[open] > summary::after { content: "\2212" / ""; }
         .mx-fold > summary :is(h3, h4) { margin: 0; font-size: clamp(18px, 1.5vw, 21px); }
         .mx-fold > summary:hover :is(h3, h4) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+        /* Straight above the worksheet box, the box's own edge is the only line needed */
+        #worksheet > .mx-folds, #worksheet > .mx-folds > .mx-fold { border: 0; }
+        #worksheet > .mx-folds > .mx-fold > summary { flex-direction: row-reverse; justify-content: flex-end; gap: 12px; }
         .mx-fold__body { padding: 6px 0 30px; }
         .mx-fold__body ul { margin: 0 0 14px; padding-left: 1.2rem; font-size: 17px; line-height: 1.6; }
-        .mx-fold__body li { max-width: 68ch; margin: 0 0 10px; }
-        .mx-quote { max-width: 66ch; margin: 18px 0; padding: 2px 0 2px 20px; border-left: 3px solid var(--glass-blue); font-size: 17px; line-height: 1.6; }
+        .mx-fold__body li { margin: 0 0 10px; }
+        .mx-quote { margin: 18px 0; padding: 2px 0 2px 20px; border-left: 3px solid var(--glass-blue); font-size: 17px; line-height: 1.6; }
         .mx-quote p { margin: 0; }
         .mx-quote cite { display: block; margin-top: 6px; font-size: 15px; font-style: normal; color: var(--text-soft); }
         .mx-stages { margin: 0 0 6px; padding: 0 0 0 1.3rem; font-size: 17px; line-height: 1.6; }
-        .mx-stages li { max-width: 70ch; margin: 0 0 12px; padding-left: 4px; }
+        .mx-stages li { margin: 0 0 12px; padding-left: 4px; }
 
         /* The worksheet */
         .ws { margin-top: 22px; padding: clamp(18px, 2.6vw, 36px); border: 2px solid var(--heavy); background: var(--card); }
@@ -245,7 +244,7 @@
         .ws-hint { display: block; margin: 2px 0 8px; font-size: 15px; font-weight: 400; line-height: 1.5; color: var(--text-soft); }
         .ws input[type="text"], .ws textarea { display: block; width: 100%; min-height: 48px; padding: 10px 14px; border: 2px solid var(--heavy); border-radius: 0; background: var(--bg); color: var(--text); font: inherit; font-size: 17px; line-height: 1.5; -webkit-appearance: none; appearance: none; }
         .ws textarea { min-height: 78px; resize: vertical; }
-        .ws-matter { min-width: 0; margin: 34px 0 0; padding: 20px 0 0; border-top: 3px solid var(--heavy); }
+        .ws-matter { min-width: 0; margin: 30px 0 0; padding: 24px 0 0; border-top: 1px solid var(--rule); }
         .ws-matter__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; margin-bottom: 12px; }
         :root main .ws-matter__top h3 { margin: 0; }
         .ws-link { min-height: 44px; padding: 0 2px; border: 0; background: none; color: var(--text); font: 600 16px/1.3 var(--body); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--link-line); cursor: pointer; }
@@ -260,7 +259,7 @@
         @media (forced-colors: active) { .ws :is(input[type="radio"], input[type="checkbox"]) { -webkit-appearance: auto; appearance: auto; } }
         .ws-result { margin: 22px 0 0; padding: 18px 22px 20px; border: 2px solid var(--heavy); background: var(--bg); color: var(--text); }
         .ws-result.is-error { background: var(--heavy); color: var(--bg); }
-        .ws-result p { max-width: 68ch; margin: 0; font-size: 17px; line-height: 1.6; }
+        .ws-result p { margin: 0; font-size: 17px; line-height: 1.6; }
         .ws-result p + p { margin-top: 8px; }
         .ws-result .ws-result__pre { font-size: 15px; font-weight: 600; }
         .ws-result .ws-result__title { margin: 2px 0 6px; font-family: var(--display); font-size: clamp(22px, 2vw, 28px); font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; }
@@ -286,7 +285,7 @@
         }
 
         .mx-limits { margin: 0; padding-left: 1.2rem; font-size: 17px; line-height: 1.6; }
-        .mx-limits li { max-width: 68ch; margin: 0 0 8px; }
+        .mx-limits li { margin: 0 0 8px; }
 
         #ws-print { display: none; }
         @media print {
@@ -301,21 +300,58 @@
             html:not([data-print]) .ws { display: none; }  /* an empty form is no use on paper: it has its own print button */
             /* A worksheet prints on its own: the button fills #ws-print and marks the page */
             html[data-print] body > :not(main), html[data-print] main > :not(#ws-print) { display: none !important; }
+            /* White paper whatever the site's theme, with backgrounds on or off */
+            html[data-print], html[data-print] body { color-scheme: light; margin: 0; padding: 0; background: #fff !important; color: #14233b; page: worksheet; }
             html[data-print] main { max-width: none; margin: 0; padding: 0; }
-            html[data-print] #ws-print { display: block; page: worksheet; color: #000; font: 10.5pt/1.45 var(--body); }
-            #ws-print .p-title { margin: 0 0 2mm; font: 800 20pt/1.1 var(--display); letter-spacing: -0.02em; }
-            #ws-print .p-line { margin: 0 0 1.5mm; }
-            #ws-print .p-line b { display: inline-block; min-width: 46mm; }
-            #ws-print .p-fill { display: inline-block; width: 60%; border-bottom: 1px solid #000; }
-            :root main #ws-print table { width: 100%; margin: 5mm 0 4mm; table-layout: fixed; border-collapse: collapse; border-top: 1.5pt solid #000; }
-            :root main #ws-print table :is(th, td) { padding: 2mm 3mm 2.4mm 0; border: 0; border-bottom: 0.5pt solid #000; font-size: 9.5pt; line-height: 1.4; text-align: left; vertical-align: top; color: #000; }
-            :root main #ws-print tr { break-inside: avoid; }
-            #ws-print .p-tick { display: block; line-height: 1.3; white-space: nowrap; }
-            :root main #ws-print table .p-blank td { height: 26mm; padding-block: 1.5mm; }
-            :root main #ws-print table.p-wide th:nth-child(3) { width: 17%; }
-            :root main #ws-print table.p-wide th:nth-child(4) { width: 25%; }
-            #ws-print .p-small { margin: 0 0 1.5mm; font-size: 8.5pt; line-height: 1.45; }
-            @page worksheet { size: A4 landscape; margin: 13mm; }
+            html[data-print] #ws-print {
+                display: block; page: worksheet; color: #14233b; font: 10pt/1.42 var(--body); overflow-wrap: anywhere;
+                --core: #14233b; --facet: #6585aa; --glass-blue: #236999; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+            }
+            #ws-print .p-head { display: flex; align-items: center; justify-content: space-between; gap: 10mm; margin: 0 0 3.6mm; }
+            :root main #ws-print .p-title { margin: 0; padding: 0; border: 0; font: 800 23pt/1.05 var(--display); letter-spacing: -0.03em; color: #14233b; }
+            #ws-print .p-brand { display: flex; align-items: center; gap: 2mm; font: 700 14pt/1 var(--display); letter-spacing: -0.02em; }
+            #ws-print .p-brand .mark { width: 10mm; height: 10mm; }
+            #ws-print .p-brand .brand__name { position: static; width: auto; height: auto; overflow: visible; clip-path: none; font: inherit; color: inherit; }
+            #ws-print .p-facts { display: grid; grid-template-columns: 5fr 5fr 2.4fr; gap: 0 8mm; margin: 0 0 4.4mm; padding: 2.8mm 5mm 3.2mm; background: #edf3f9; }
+            #ws-print .p-facts dt { font-size: 8.5pt; font-weight: 600; line-height: 1.3; color: #44566e; }
+            #ws-print .p-facts dd { margin: 0.6mm 0 0; font-size: 11pt; font-weight: 700; line-height: 1.35; }
+            #ws-print .p-facts .p-write { height: 6.6mm; border-bottom: 0.7pt solid #14233b; }
+            :root main #ws-print table.p-table { width: 100%; margin: 0; border: 0; border-collapse: separate; border-spacing: 0; table-layout: fixed; font: inherit; }
+            :root main #ws-print .p-table thead { display: table-header-group; }
+            :root main #ws-print .p-table thead th { padding: 0 4mm 2mm; border: 0; border-bottom: 1.3pt solid #14233b; font: 700 9pt/1.3 var(--body); color: #14233b; vertical-align: bottom; }
+            :root main #ws-print .p-table :is(tbody th, tbody td) { padding: 3mm 4mm 3.4mm; border: 0; border-bottom: 0.5pt solid #b9c5d3; font: 400 10pt/1.42 var(--body); color: #14233b; text-align: left; vertical-align: top; }
+            :root main #ws-print .p-table tr > :first-child { padding-left: 0; }
+            :root main #ws-print .p-table tr { break-inside: avoid; }
+            :root main #ws-print .p-table tbody th { font-weight: 700; }
+            #ws-print .p-table td b { display: block; font-weight: 700; }
+            #ws-print .p-more { display: block; margin-top: 0.5mm; }
+            :root main #ws-print .p-table th:nth-child(1) { width: 18%; }
+            :root main #ws-print .p-table th:nth-child(2) { width: 14%; }
+            :root main #ws-print .p-table th:nth-child(3) { width: 15%; }
+            :root main #ws-print .p-table th:nth-child(4) { width: 31%; }
+            :root main #ws-print .p-table td.p-flag { padding-left: 2.6mm; border-left: 1.4mm solid #14233b; background: #edf3f9; }
+            /* The blank sheet: room to write, with light column lines to write between */
+            :root main #ws-print .p-blank :is(tbody th, tbody td) { height: 27.6mm; padding-block: 1.7mm 1.3mm; font-size: 9pt; line-height: 1.3; }
+            :root main #ws-print .p-blank tbody td { border-left: 0.5pt solid #d3dce6; }
+            :root main #ws-print .p-blank tbody th { font: 700 12pt/1.2 var(--display); color: #6585aa; }
+            :root main #ws-print .p-blank th:nth-child(1) { width: 22%; }
+            :root main #ws-print .p-blank th:nth-child(2) { width: 16%; }
+            :root main #ws-print .p-blank th:nth-child(3) { width: 17%; }
+            :root main #ws-print .p-blank th:nth-child(4) { width: 26%; }
+            #ws-print .p-tick { display: flex; align-items: center; gap: 2mm; margin: 0 0 0.3mm; line-height: 1.22; white-space: nowrap; }
+            #ws-print .p-tick::before { content: ""; flex: none; box-sizing: border-box; width: 3.1mm; height: 3.1mm; border: 0.8pt solid #14233b; }
+            #ws-print .p-where { display: block; margin-top: 0.8mm; padding-bottom: 0.2mm; border-bottom: 0.5pt solid #8795a7; font-size: 8.5pt; color: #44566e; }
+            #ws-print .p-key { display: grid; grid-template-columns: 4fr 2.7fr 3fr 2.6fr; gap: 0 7mm; margin: 2.8mm 0 0; }
+            #ws-print .p-key dt { font-size: 9pt; font-weight: 700; line-height: 1.3; }
+            #ws-print .p-key dd { margin: 0; font-size: 8.5pt; line-height: 1.35; }
+            #ws-print .p-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12mm; margin: 5mm 0 0; font-size: 8.5pt; line-height: 1.4; color: #44566e; break-inside: avoid; }
+            #ws-print .p-foot p { max-width: none; margin: 0; font: inherit; color: inherit; }
+            #ws-print .p-foot b { display: block; color: #14233b; }
+            #ws-print .p-key + .p-foot { margin-top: 2.6mm; }
+            @page worksheet {
+                size: A4 landscape; margin: 12mm 15mm 13mm;
+                @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8.5pt Manrope, sans-serif; color: #44566e; }
+            }
         }
     </style>
 </head>
@@ -355,7 +391,7 @@
           <h2 id="matrix-title">The matrix</h2>
           <table class="mx-table" role="table">
             <caption class="visually-hidden">The Consideration Matrix. Columns: what the law says about a matter. Rows: what happened to it.</caption>
-            <thead role="rowgroup"><tr role="row"><td role="cell"></td><th scope="col" role="columnheader" class="c1"><b>Must consider</b><span>Mandatory consideration</span></th><th scope="col" role="columnheader" class="c2"><b>May consider</b><span>Permissible consideration</span></th><th scope="col" role="columnheader" class="c3"><b>Must not consider</b><span>Prohibited, or legally irrelevant</span></th></tr></thead>
+            <thead role="rowgroup"><tr role="row"><td role="cell"><span class="visually-hidden">What happened to it</span></td><th scope="col" role="columnheader" class="c1"><b>Must consider</b><span>Mandatory consideration</span></th><th scope="col" role="columnheader" class="c2"><b>May consider</b><span>Permissible consideration</span></th><th scope="col" role="columnheader" class="c3"><b>Must not consider</b><span>Prohibited, or legally irrelevant</span></th></tr></thead>
             <tbody role="rowgroup">
               <tr role="row"><th scope="row" role="rowheader">Considered</th><td role="cell" class="c1" data-label="Considered"><b>Requirement appears met</b></td><td role="cell" class="c2" data-label="Considered"><b>Permitted</b></td><td role="cell" class="c3 is-error" data-label="Considered"><b>Potential error</b><span>Took account of a matter the law rules out</span></td></tr>
               <tr role="row"><th scope="row" role="rowheader">Not considered</th><td role="cell" class="c1 is-error" data-label="Not considered"><b>Potential error</b><span>Left out a matter the law requires</span></td><td role="cell" class="c2" data-label="Not considered"><b>Permitted</b></td><td role="cell" class="c3" data-label="Not considered"><b>Requirement appears met</b></td></tr>
@@ -365,23 +401,23 @@
           <div class="mx-note">
             <h3>If you can&rsquo;t tell what happened</h3>
             <p class="mx-text">Don&rsquo;t guess. A matter can be considered without being mentioned, and leaving it out of the reasons can still be significant. Find out what the decision-maker had in front of them.</p>
-            <p class="mx-text mx-even">You can often ask for written reasons, and there may be a time limit for asking (<a href="#review-kinds">which kind of review applies</a>). A notice refusing FOI access must already give its reasons (<a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/foia1982222/s26.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">FOI Act s&nbsp;26</a>).</p>
+            <p class="mx-text">You can often ask for written reasons, and there may be a time limit for asking (<a href="#review-kinds">which kind of review applies</a>). A notice refusing FOI access must already give its reasons (<a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/foia1982222/s26.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">FOI Act s&nbsp;26</a>).</p>
           </div>
         </section>
 
         <h2 id="try">Try it: a licence application</h2>
-        <p class="mx-text mx-even">Suppose an Act says a licensing authority must consider an applicant&rsquo;s criminal history. That never changes below. Only the evidence does. Predict the result before you open each answer.</p>
+        <p class="mx-text">Suppose an Act says a licensing authority must consider an applicant&rsquo;s criminal history. That never changes below. Only the evidence does. Predict the result before you open each answer.</p>
         <ol class="mx-try">
             <li><p>The reasons discuss a past conviction and say why it matters.</p>
-              <details class="vh-more"><summary><span><span class="vh-more__show">Show</span><span class="vh-more__hide">Hide</span> the answer</span></summary><p><strong>Requirement appears met.</strong> The Act required it, and the reasons show the authority dealt with it.</p></details></li>
+              <details class="vh-more"><summary><span><span class="vh-more__show">Show</span><span class="vh-more__hide">Hide</span> the answer<span class="visually-hidden">: a past conviction discussed</span></span></summary><p><strong>Requirement appears met.</strong> The Act required it, and the reasons show the authority dealt with it.</p></details></li>
             <li><p>The reasons say criminal history was put aside as irrelevant.</p>
-              <details class="vh-more"><summary><span><span class="vh-more__show">Show</span><span class="vh-more__hide">Hide</span> the answer</span></summary><p><strong>Potential error.</strong> The Act required it, and the authority refused to consider it. That is a possible failure to consider.</p></details></li>
+              <details class="vh-more"><summary><span><span class="vh-more__show">Show</span><span class="vh-more__hide">Hide</span> the answer<span class="visually-hidden">: criminal history put aside</span></span></summary><p><strong>Potential error.</strong> The Act required it, and the authority refused to consider it. That is a possible failure to consider.</p></details></li>
             <li><p>The reasons discuss the conviction but give it little weight because it is ten years old.</p>
-              <details class="vh-more"><summary><span><span class="vh-more__show">Show</span><span class="vh-more__hide">Hide</span> the answer</span></summary><p><strong>Requirement appears met.</strong> It was considered. How much it counts for is a question of weight, and that is generally for the authority.</p></details></li>
+              <details class="vh-more"><summary><span><span class="vh-more__show">Show</span><span class="vh-more__hide">Hide</span> the answer<span class="visually-hidden">: little weight</span></span></summary><p><strong>Requirement appears met.</strong> It was considered. How much it counts for is a question of weight, and that is generally for the authority.</p></details></li>
             <li><p>The reasons say only that the authority &ldquo;had regard to&rdquo; criminal history.</p>
-              <details class="vh-more"><summary><span><span class="vh-more__show">Show</span><span class="vh-more__hide">Hide</span> the answer</span></summary><p><strong>Look further.</strong> Those words do not settle it. Find out whether the authority had the record in front of it and dealt with what it said.</p></details></li>
+              <details class="vh-more"><summary><span><span class="vh-more__show">Show</span><span class="vh-more__hide">Hide</span> the answer<span class="visually-hidden">: had regard to</span></span></summary><p><strong>Look further.</strong> Those words do not settle it. Find out whether the authority had the record in front of it and dealt with what it said.</p></details></li>
             <li><p>The reasons say nothing about criminal history.</p>
-              <details class="vh-more"><summary><span><span class="vh-more__show">Show</span><span class="vh-more__hide">Hide</span> the answer</span></summary><p><strong>Look further.</strong> Was the authority required to give reasons and set out its findings? If so, silence says more. Check the file before you call it an error.</p></details></li>
+              <details class="vh-more"><summary><span><span class="vh-more__show">Show</span><span class="vh-more__hide">Hide</span> the answer<span class="visually-hidden">: nothing said</span></span></summary><p><strong>Look further.</strong> Was the authority required to give reasons and set out its findings? If so, silence says more. Check the file before you call it an error.</p></details></li>
         </ol>
 
         <h2>Two things to remember</h2>
@@ -405,7 +441,7 @@
           </table>
 
         <h2 id="examples">Worked examples</h2>
-        <div class="mx-folds" data-width-ignore>
+        <div class="mx-folds">
           <details class="mx-fold" id="foi-example">
             <summary><h3>FOI: one section, all three columns</h3></summary>
             <div class="mx-fold__body">
@@ -419,7 +455,7 @@
               <tr role="row"><th scope="row" role="rowheader">Must not consider</th><td role="cell">Embarrassment to the Commonwealth Government, and the three other matters in s&nbsp;11B(4). They &ldquo;must not be taken into account&rdquo;.</td></tr>
             </tbody>
           </table>
-              <p class="mx-text mx-even">The four factors in favour of access need care. Section 11B(3) lists them without saying that each must be discussed. The Commissioner&rsquo;s guidelines say they must be considered if relevant ([6.229]).</p>
+              <p class="mx-text">The four factors in favour of access need care. Section 11B(3) lists them without saying that each must be discussed. The Commissioner&rsquo;s guidelines say they must be considered if relevant ([6.229]).</p>
               <h4>Three ways it can go</h4>
               <table class="mx-says" role="table">
             <caption class="visually-hidden">Three FOI situations and their results</caption>
@@ -469,7 +505,7 @@
           <h2 id="worksheet-title">Assess a decision</h2>
           <p class="mx-text">Work through one decision, one matter at a time. The result tells you what to look at next. It can&rsquo;t tell you whether the decision was lawful.</p>
           <p class="mx-text">What you type stays in your browser. It is not sent to us or to anyone else, and it goes when you close or reload the page unless you choose to keep it.</p>
-          <div class="mx-folds" data-width-ignore>
+          <div class="mx-folds">
           <details class="mx-fold" id="worksheet-example">
             <summary><h3>A filled-in example</h3></summary>
             <div class="mx-fold__body">
@@ -536,7 +572,7 @@
 
         <h2 id="law">The law behind it</h2>
         <p class="mx-text">The two potential errors are separate grounds in the <em>Administrative Decisions (Judicial Review) Act 1977</em> (Cth), called the ADJR Act: taking an irrelevant consideration into account, and failing to take a relevant one into account (<a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/adra1977396/s5.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">s&nbsp;5(1)(e), (2)(a) and (b)</a>). The leading case is <a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/1986/40.html" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab."><em>Minister for Aboriginal Affairs v Peko-Wallsend Ltd</em> (1986) 162 CLR 24</a>.</p>
-        <div class="mx-folds" data-width-ignore>
+        <div class="mx-folds">
           <details class="mx-fold">
             <summary><h3>How the law makes a matter mandatory</h3></summary>
             <div class="mx-fold__body">
@@ -722,6 +758,6 @@
 
     <script src="/js/main.js?v=20261202-links1"></script>
     <script src="/js/components.js?v=20261222-lawkeys"></script>
-    <script src="/js/matrix-worksheet.js?v=20261222-v05d"></script>
+    <script src="/js/matrix-worksheet.js?v=20261222-print2"></script>
 </body>
 </html>
