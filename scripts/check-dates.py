@@ -307,7 +307,10 @@ def main():
         if last and d > last[0] + SLACK:
             problems.append(f'{rel}: sitemap lastmod says {fmt(d)}, but the page\'s text last changed on {fmt(last[0])} ({last[1]}). Set it to {fmt(last[0])}.')
             fixes.append((rel, 'sitemap', None, d, last[0]))
-    problems += a11y_statement(sitemap, '--fix' in sys.argv)
+    # --pages: page dates only. The daily job uses it when it takes out an ended notice, because it
+    # cannot run the accessibility tests. The next full check still asks for them
+    if '--pages' not in sys.argv:
+        problems += a11y_statement(sitemap, '--fix' in sys.argv)
     if problems and '--fix' in sys.argv:
         apply(fixes)
         print('\n'.join(problems))

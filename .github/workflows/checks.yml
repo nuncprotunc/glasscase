@@ -24,6 +24,8 @@ jobs:
         run: python3 scripts/redirects.py --check
       - name: The law watch reports every failed reading
         run: python3 scripts/test-law-watch.py
+      - name: The law watch never publishes a page change that failed its check
+        run: python3 scripts/test-save-law-watch.py
       - name: No automatic job hides its own failure
         run: python3 scripts/check-jobs.py
       - name: The sitemap job fails on every kind of refusal
