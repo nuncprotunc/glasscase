@@ -16,7 +16,7 @@ Current: Consideration Matrix Version 0.5, all-versions DOI 10.5281/zenodo.18087
 - Version: v0.5
 - Publisher: Zenodo
 - Creator: Spudvilas-Powell, Jayden (ORCID 0009-0000-0945-0380)
-- Description, first paragraph: A framework for examining an Australian administrative decision. It sorts what the decision-maker must, may and must not consider against what the record shows they did, with worked examples on FOI and Peko-Wallsend and a worksheet. Not legal advice. Live version: https://glasscase.org/consideration-matrix
+- Description, first paragraph: A framework for examining an Australian administrative decision. It sorts what the decision-maker must, may and must not consider against what the record shows they did, with worked examples on FOI and Peko-Wallsend, four diagrams and a worksheet. Not legal advice. Live version: https://glasscase.org/consideration-matrix
 
 **LinkedIn Publications and ORCID Works**
 
@@ -24,7 +24,7 @@ Current: Consideration Matrix Version 0.5, all-versions DOI 10.5281/zenodo.18087
 - Publisher (LinkedIn) / Journal or publisher (ORCID): Zenodo (CERN / DataCite · DOI 10.5281/zenodo.18087523)
 - Date: 2025-12-29
 - URL: https://doi.org/10.5281/zenodo.18087523
-- Description: A framework for examining an Australian administrative decision. It sorts what the decision-maker must, may and must not consider against what the record shows they did, with worked examples on FOI and Peko-Wallsend and a worksheet. Not legal advice. Live version: https://glasscase.org/consideration-matrix
+- Description: A framework for examining an Australian administrative decision. It sorts what the decision-maker must, may and must not consider against what the record shows they did, with worked examples on FOI and Peko-Wallsend, four diagrams and a worksheet. Not legal advice. Live version: https://glasscase.org/consideration-matrix
 
 **Citations**
 
