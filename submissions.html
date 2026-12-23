@@ -68,6 +68,11 @@
     <script>(function(){var d=document.documentElement,g=function(k){try{return localStorage.getItem(k)}catch(e){return null}},t=g('glasscase-theme');if(t==='light'||(t!=='dark'&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches))d.setAttribute('data-theme','light');if(g('glasscase-reading')==='relaxed')d.setAttribute('data-reading','relaxed')})()</script>
 <link rel="stylesheet" href="/css/style.css?v=20261222-backup">
 <link rel="stylesheet" href="/css/new-tab.css?v=3" media="screen">
+<style>
+  /* A card that opens another site: the new-tab arrow belongs on its "Read" line, not in the card's grid */
+  :root:not(.lk-measure) a.index__item[target="_blank"]::after { content: none; }
+  @media screen { a.index__item[target="_blank"] .index__go::after { content: "\2060\2197"; content: "\2060\2197" / ""; font-family: "Link Mark"; font-weight: 400; letter-spacing: 0; } }
+</style>
 </head>
 <body>
     <a class="skip-link" href="#content">Skip to content</a>
@@ -84,8 +89,20 @@
         </header>
 
         <div class="wrap">
-            <p class="page-note">GlassCase®'s <a href="/position/">position paper</a> sets out the broader framework. Our submissions below apply that framework to specific legislative and policy processes.</p>
+            <p class="page-note">GlassCase®'s <a href="/position/">position paper</a> sets out the broader framework. The submissions below apply that framework to specific laws and policies.</p>
             <div class="index">
+            <a class="index__item" href="https://www.oaic.gov.au/__data/assets/pdf_file/0033/269646/INDIVIDUAL-11.pdf" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">
+                <div class="index__meta">
+                    <div class="index__pills"><span class="pill-primary">Individual 11</span></div>
+                    <span class="index__topic">Office of the Australian Information Commissioner</span>
+                    <span class="index__date">May 2026 · Privacy regulator</span>
+                </div>
+                <div class="index__main">
+                    <h2>Guidance for Transparency in Automated Decision Making</h2>
+                    <p>On how organisations should tell people when a computer program helps make decisions about them. Makes five recommendations. They include covering programs that shape a person&rsquo;s decision, naming the kinds of data used and keeping records of what the person reviewing the result did. Made by Jay Spudvilas in an individual capacity.</p>
+                    <span class="index__go">Read the submission (PDF)</span>
+                </div>
+            </a>
             <a class="index__item" href="/ned-act-2020-review-submission-1.pdf">
                 <div class="index__meta">
                     <div class="index__pills"><span class="pill-primary">Submission 1</span></div>
@@ -112,6 +129,7 @@
             </a>
             </div>
             <p class="page-note">The Senate committee publishes each submission on the Parliament of Australia website: <span class="page-note__keep"><a href="https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Legal_and_Constitutional_Affairs/NED48/Submissions" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">Submission 1<span class="visually-hidden">, National Emergency Declaration Act 2020 Review</span></a></span> and <span class="page-note__keep"><a href="https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Legal_and_Constitutional_Affairs/FOIBill2025/Submissions" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">Submission 38<span class="visually-hidden">, Freedom of Information Amendment Bill 2025</span></a>.</span></p>
+            <p class="page-note page-note--after">The Office of the Australian Information Commissioner publishes the submissions it received on its <span class="page-note__keep"><a href="https://www.oaic.gov.au/engage-with-us/consultations/consultation-on-guidance-for-transparency-in-automated-decision-making" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">consultation page</a>.</span> It released its guidance on <span class="page-note__keep"><a href="https://www.oaic.gov.au/news/media-centre/new-resources-on-transparency-for-use-of-ai-and-automated-decision-making" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">30 September 2026</a>.</span></p>
             <p class="page-note page-note--after">Freedom of Information Amendment Bill 2025: the Bill did not proceed. On 5 March 2026, the Senate discharged it from the Notice Paper. <span class="page-note__keep"><a href="https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7371" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">Parliament&rsquo;s record of the Bill</a>.</span></p>
         </div>
   <span id="new-tab-note" hidden>Opens in a new tab.</span>
