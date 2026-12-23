@@ -1,0 +1,61 @@
+GLASSCASE(R) CONSIDERATION MATRIX: A DIAGNOSTIC FRAMEWORK FOR ADMINISTRATIVE
+DECISION-MAKING
+{{label}}, as at {{date}}
+
+Author: Jayden Spudvilas-Powell (ORCID 0009-0000-0945-0380)
+Publisher: GlassCase(R)
+Live version: https://glasscase.org/consideration-matrix
+Source code: https://github.com/nuncprotunc/glasscase
+All versions: https://doi.org/10.5281/zenodo.18087523
+
+
+WHAT THIS IS
+
+A framework for examining an Australian administrative decision, one matter at
+a time. It sorts what the decision-maker must, may and must not consider
+against what the record shows they did, and separates a possible error from a
+disagreement about weight. It has worked examples on freedom of information and
+on Minister for Aboriginal Affairs v Peko-Wallsend Ltd (1986) 162 CLR 24, four
+diagrams and a worksheet.
+
+It is built on Commonwealth law. It has not been reviewed by a practising
+administrative lawyer or tested with users. It is not legal advice.
+
+
+WHAT CHANGED IN {{LABEL}}
+
+{{changes}}
+
+The full list is in the version history at the end of the PDF. Corrections are
+listed at https://glasscase.org/corrections
+
+
+FILES
+
+GlassCase_Consideration_Matrix_v<version>.pdf
+  The whole page, with every section open. A4, 17 pages.
+
+GlassCase_Consideration_Matrix_Worksheet_v<version>.pdf
+  A blank worksheet for four matters. One A4 page, landscape.
+
+Both are printed from the live page and tagged for screen readers. The worksheet
+on the live page also explains each result.
+
+
+LICENCE
+
+The written content is (c) 2025-2026 Jayden Spudvilas-Powell, licensed under
+Creative Commons Attribution 4.0 International (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+Credit GlassCase (Jayden Spudvilas-Powell), link to the page you used and say if
+you made changes. The licence does not cover the GlassCase(R) name and logo, the
+site design, or laws and other material quoted from their owners, which stay
+under their owners' terms.
+
+
+HOW TO CITE
+
+{{aglc}}
+
+{{apa}}
