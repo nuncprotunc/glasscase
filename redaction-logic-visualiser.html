@@ -62,10 +62,11 @@
   }
   </script>
   <style>
+    /* The page's own ground, in the reader's theme, so nothing flashes white before the map draws */
     html, body {
       margin: 0;
       padding: 0;
-      background: transparent;
+      background: var(--bg);
     }
     /* Text kept for screen readers while it is not shown on screen */
     .visually-hidden {
@@ -79,13 +80,16 @@
     /* Each step box is a link to its section: show where keyboard focus is */
     .step-link:focus-visible { outline: 3px solid #F4C430; outline-offset: 3px; }
     [data-theme="light"] .step-link:focus-visible { outline-color: #1A1F2E; }
-    /* What the page says before the map loads, and when scripts are off. It keeps its own ground
-       so it reads the same on its own page and inside the Taxonomy page's frame. */
-    .viz-fallback { max-width: 44rem; margin: 0 auto; padding: 1.5rem 1.25rem 2rem; background: #FFFFFF; color: #111827; font: 1rem/1.6 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    /* What the page says if the map is slow, fails or scripts are off. It waits 1.5 seconds,
+       because the map normally replaces it before then. The wait only hides it: if the
+       animation never runs, the words show. Reduced motion keeps the wait, as nothing moves. */
+    .viz-fallback { max-width: 44rem; margin: 0 auto; padding: 1.5rem 1.25rem 2rem; animation: viz-wait 1.5s; animation-duration: 1.5s !important; }
+    @keyframes viz-wait { from, to { visibility: hidden; } }
+    @media (scripting: none) { .viz-fallback { animation: none; } }
     .viz-fallback h1 { margin: 0.5rem 0 0.75rem; font-size: 1.75rem; line-height: 1.2; }
     .viz-fallback p { margin: 0 0 0.75rem; }
-    .viz-fallback a { color: #0A4A75; text-decoration: underline; text-underline-offset: 3px; }
   </style>
+  <noscript><style>.viz-fallback { animation: none; }</style></noscript>
 </head>
 <body>
 
