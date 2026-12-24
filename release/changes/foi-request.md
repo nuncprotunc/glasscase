@@ -3,7 +3,20 @@
 Used for the Zenodo description ("Changes in ...") and any README. One section for each version,
 newest first, headed exactly as the version is written (## Alpha 0.2.2).
 
+## Alpha 0.2.4
+
+- Being asked to withdraw: reply to every notice by its date. Missing one can mean your request is
+  treated as withdrawn. The federal note gives the 14 and 30 days. The printed copies now carry
+  this advice too.
+- New notes for Western Australia and the ACT on asking for your own information.
+- Clearer notes for federal staff records, Victoria, New South Wales, Queensland, Tasmania and the
+  Northern Territory.
+- Two of these fix mistakes in Alpha 0.2.3: https://lightkey.org/corrections/#2026-12-24-request
+- The fees, time limits and contacts for FOI applications did not change.
+
 ## Alpha 0.2.3
+
+Not deposited on Zenodo: Alpha 0.2.4 replaced it the same day.
 
 - New: asking first. For your own information, or one simple document, you can often ask the
   agency before you apply. Steps 2 and 3 say when that works. Step 3 has a note for the federal

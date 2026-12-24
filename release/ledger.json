@@ -529,6 +529,17 @@
         "Ledger: recorded Court Observation Tool 1.0 (Zenodo record 18659537).",
         "Ledger: recorded Court Observation Tool 1.1 (Zenodo record 24894283)."
       ]
+    },
+    {
+      "date": "2026-12-24",
+      "online": true,
+      "done": [
+        "Copied versions.json to lightkey.",
+        "Copied versions.json to jayspudvilas.",
+        "Rewrote generated citations and version labels on glasscase.",
+        "Rewrote generated citations and version labels on lightkey.",
+        "Rewrote generated citations and version labels on jayspudvilas."
+      ]
     }
   ]
 }
