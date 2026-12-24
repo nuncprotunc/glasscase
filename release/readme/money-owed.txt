@@ -35,10 +35,9 @@ every copy against its print rules. The live page is the interactive version.
 
 General information, not legal advice. The pathway was checked on
 24 December 2026 against each court's and tribunal's website and the laws it
-lists. The current text of two of those laws could not be opened: the Local
-Court Act 2007 (NSW) and the ACT Civil and Administrative Tribunal Act 2008
-(ACT). For those, it relies on the court's and the tribunal's own pages. Fees
-are set again each 1 July. Time limits apply, so check yours.
+lists. The New South Wales laws were read in the copy on Jade, a legal
+research service, because the official website would not open for the check.
+Fees are set again each 1 July. Time limits apply, so check yours.
 
 
 WHAT CHANGED IN {{LABEL}}
