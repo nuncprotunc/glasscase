@@ -133,12 +133,12 @@ Current: When the Pathway Is the Barrier Version 1.2, all-versions DOI 10.5281/z
 
 ## Making an FOI Request
 
-Current: Making an FOI Request Alpha 0.2.2, all-versions DOI 10.5281/zenodo.20302674, first released 2026-05-20.
+Current: Making an FOI Request Alpha 0.2.3, all-versions DOI 10.5281/zenodo.20302674, first released 2026-05-20.
 
 **Zenodo (New version)**
 
 - Title: Making an FOI Request: A LightKey Legal Pathway
-- Version: Alpha 0.2.2
+- Version: Alpha 0.2.3
 - Publisher: Zenodo
 - Creator: Spudvilas-Powell, Jayden (ORCID 0009-0000-0945-0380)
 - Description, first paragraph: An interactive, plain-language pathway for making a freedom of information request to any of Australia’s nine governments, with the law, fee, time limit and where to get help for each. Not legal advice. Live version: https://lightkey.org/pathways/making-an-foi-request/
@@ -153,8 +153,8 @@ Current: Making an FOI Request Alpha 0.2.2, all-versions DOI 10.5281/zenodo.2030
 
 **Citations**
 
-- APA 7: Spudvilas-Powell, J. (2026). *Making an FOI request: A LightKey legal pathway* (Alpha 0.2.2). Zenodo. https://doi.org/10.5281/zenodo.20302674
-- AGLC4: Jayden Spudvilas-Powell, *Making an FOI Request: A LightKey Legal Pathway* (Guide, Alpha 0.2.2, Zenodo, 2026) <https://doi.org/10.5281/zenodo.20302674>.
+- APA 7: Spudvilas-Powell, J. (2026). *Making an FOI request: A LightKey legal pathway* (Alpha 0.2.3). Zenodo. https://doi.org/10.5281/zenodo.20302674
+- AGLC4: Jayden Spudvilas-Powell, *Making an FOI Request: A LightKey Legal Pathway* (Guide, Alpha 0.2.3, Zenodo, 2026) <https://doi.org/10.5281/zenodo.20302674>.
 
 ## Challenging an FOI Decision
 

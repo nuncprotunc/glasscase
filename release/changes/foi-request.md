@@ -3,6 +3,19 @@
 Used for the Zenodo description ("Changes in ...") and any README. One section for each version,
 newest first, headed exactly as the version is written (## Alpha 0.2.2).
 
+## Alpha 0.2.3
+
+- New: asking first. For your own information, or one simple document, you can often ask the
+  agency before you apply. Steps 2 and 3 say when that works. Step 3 has a note for the federal
+  government, each state and the Northern Territory.
+- New: what to do if an agency asks you to withdraw your request so it can give you documents
+  another way.
+- Two new notes: asking informally does not start your FOI time limit, and FOI does not cover
+  most businesses.
+- The printed copies: step 6 and the notes carry the new wording, and "Things that are easy to get
+  wrong" now comes before "How to frame the request", as on the live page.
+- No time limit, fee or contact changed.
+
 ## Alpha 0.2.2
 
 - New South Wales, on the live page: the 15 working days is the most an agency can add without
