@@ -266,7 +266,7 @@ Current: Someone Owes You Money or Broke an Agreement Alpha 0.1, all-versions DO
 - Version: Alpha 0.1
 - Publisher: Zenodo
 - Creator: Spudvilas-Powell, Jayden (ORCID 0009-0000-0945-0380)
-- Description, first paragraph: An interactive, plain-language pathway for getting back money you are owed or dealing with a broken agreement, in every Australian state and territory. It covers small disputes between people and businesses, from working out which tribunal or court hears the claim and how long you have, to what to do if an order is not paid. Not legal advice. Live version: https://lightkey.org/pathways/someone-owes-you-money/
+- Description, first paragraph: An interactive, plain-language pathway for getting back money you are owed, or dealing with a broken agreement. It covers small disputes between people and businesses in every state and territory. Each step shows where a claim goes, how long you have and what to try first. It ends with what to do if they still do not pay. Not legal advice. Live version: https://lightkey.org/pathways/someone-owes-you-money/
 
 **LinkedIn Publications and ORCID Works**
 
@@ -274,7 +274,7 @@ Current: Someone Owes You Money or Broke an Agreement Alpha 0.1, all-versions DO
 - Publisher (LinkedIn) / Journal or publisher (ORCID): Zenodo (CERN / DataCite · DOI 10.5281/zenodo.25593893)
 - Date: 2026-12-24
 - URL: https://doi.org/10.5281/zenodo.25593893
-- Description: An interactive, plain-language pathway for getting back money you are owed or dealing with a broken agreement, in every Australian state and territory. It covers small disputes between people and businesses, from working out which tribunal or court hears the claim and how long you have, to what to do if an order is not paid. Not legal advice. Live version: https://lightkey.org/pathways/someone-owes-you-money/
+- Description: An interactive, plain-language pathway for getting back money you are owed, or dealing with a broken agreement. It covers small disputes between people and businesses in every state and territory. Each step shows where a claim goes, how long you have and what to try first. It ends with what to do if they still do not pay. Not legal advice. Live version: https://lightkey.org/pathways/someone-owes-you-money/
 
 **Citations**
 
