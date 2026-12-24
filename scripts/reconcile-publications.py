@@ -293,8 +293,10 @@ def zenodo_record(r):
 def zenodo_versions(concept):
     """Every published version under an all-versions DOI, oldest first."""
     errors = []
+    # 25 a page: Zenodo answers 400 to a larger page without a sign-in. With size=50 this fell through
+    # to the single record below and reported one version, whatever the record held (found 24 December 2026).
     for q in (f"parent.id:{concept}", f"conceptrecid:{concept}"):
-        data, err = fetch(f"https://zenodo.org/api/records?q={q}&all_versions=true&size=50")
+        data, err = fetch(f"https://zenodo.org/api/records?q={q}&all_versions=true&size=25")
         hits = (data or {}).get("hits", {}).get("hits") if isinstance(data, dict) else None
         if hits:
             return sorted((zenodo_record(h) for h in hits), key=lambda v: (v["published"], int(v["record"] or 0))), None

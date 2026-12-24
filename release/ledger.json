@@ -11,76 +11,470 @@
   "deposits": {
     "foi-request": [
       {
-        "version": "0.2.1",
-        "record": "24967440",
-        "published": "2026-12-08",
-        "source": "lightkey.org/corrections names this record for this version (8 December 2026). Entered by hand, not read from Zenodo by this script."
+        "version": "Alpha 0.1",
+        "record": "20302675",
+        "published": "2026-05-20",
+        "files": {
+          "lightkey-foi-pathway-alpha-0-1.pdf": "452708f050ccfbd2ef7b9d3bbd27a54b"
+        },
+        "seen": "2026-12-24"
       },
       {
-        "version": "0.2.2",
+        "version": "Alpha 0.2",
+        "record": "24890743",
+        "published": "2026-12-06",
+        "files": {
+          "LightKey_FOI_Pathway_Alpha_0.2_QLD.pdf": "54de818c8aebf82c356e818fbf29f758",
+          "LightKey_FOI_Pathway_Alpha_0.2_NT.pdf": "110ed88ea78d783913c9e3babd7238c6",
+          "LightKey_FOI_Pathway_Alpha_0.2_NSW.pdf": "b8d85c446ac049be764e701c0180bb8a",
+          "LightKey_FOI_Pathway_Alpha_0.2_SA.pdf": "88abd933be3dac66c0f513c840a37e51",
+          "LightKey_FOI_Pathway_Alpha_0.2_VIC.pdf": "fdeac72bbda638a79c6490f05cc8900c",
+          "LightKey_FOI_Pathway_Alpha_0.2_ACT.pdf": "3d741a7b92e62e311ec04f39fc19dcb9",
+          "LightKey_FOI_Pathway_Alpha_0.2_WA.pdf": "ca5e44576331ce77cccd72b9d8bc8794",
+          "LightKey_FOI_Pathway_Alpha_0.2_TAS.pdf": "f6a812ebf9b15b9632f913d392be4ece",
+          "LightKey_FOI_Pathway_Alpha_0.2_CTH.pdf": "1236f617222c6509b1f95c0137334c19"
+        },
+        "seen": "2026-12-24"
+      },
+      {
+        "version": "Alpha 0.2.1",
+        "record": "24967440",
+        "published": "2026-12-08",
+        "files": {
+          "LightKey_FOI_Pathway_Alpha_0.2.1_VIC.pdf": "a337c6d7747fbfad974869efb5eda1a0",
+          "LightKey_FOI_Pathway_Alpha_0.2.1_TAS.pdf": "3c888e651f2d44876a71f8e986d1153d",
+          "LightKey_FOI_Pathway_Alpha_0.2.1_NSW.pdf": "e1994a675a88da4c9972dfaf64f2d6e7",
+          "LightKey_FOI_Pathway_Alpha_0.2.1_ACT.pdf": "0ca235286c78dce49e2b789032e34eb1",
+          "LightKey_FOI_Pathway_Alpha_0.2.1_QLD.pdf": "d7e6eb13aa4ab101324b2c77172b93c8",
+          "LightKey_FOI_Pathway_Alpha_0.2.1_NT.pdf": "2dcddf9deb628f099fb76f0972896297",
+          "LightKey_FOI_Pathway_Alpha_0.2.1_CTH.pdf": "c912c7eeddc1168643f3c474482b2e93",
+          "LightKey_FOI_Pathway_Alpha_0.2.1_SA.pdf": "1698d975ba34cb58aa6680ce63232273",
+          "LightKey_FOI_Pathway_Alpha_0.2.1_WA.pdf": "c800c056d23ad6646c9613a8023e3db4"
+        },
+        "seen": "2026-12-24"
+      },
+      {
+        "version": "Alpha 0.2.2",
         "record": "25470214",
         "published": "2026-12-21",
-        "source": "Read from the public Zenodo record on 21 December 2026 (9 files, all-versions record 20302674). Entered by hand, not read from Zenodo by this script."
+        "files": {
+          "LightKey_FOI_Pathway_Alpha_0.2.2_NT.pdf": "703d3eba8191056d4d46296a3f724122",
+          "LightKey_FOI_Pathway_Alpha_0.2.2_VIC.pdf": "78637bb960eba99182312e27f7662a5f",
+          "LightKey_FOI_Pathway_Alpha_0.2.2_NSW.pdf": "617074488928f20a35f94dacc0966c17",
+          "LightKey_FOI_Pathway_Alpha_0.2.2_ACT.pdf": "c610f6ea236265db2d1842bf82f7913d",
+          "LightKey_FOI_Pathway_Alpha_0.2.2_CTH.pdf": "eaa228c5efd5495481c3bfc173393482",
+          "LightKey_FOI_Pathway_Alpha_0.2.2_WA.pdf": "e7b2dcb2e1e09b50df2008e0cf8efc87",
+          "LightKey_FOI_Pathway_Alpha_0.2.2_QLD.pdf": "f75741c8f92ae43e24d13b4a70bf4c60",
+          "LightKey_FOI_Pathway_Alpha_0.2.2_TAS.pdf": "ca6638831a58b88884fab8b11b3e12ac",
+          "LightKey_FOI_Pathway_Alpha_0.2.2_SA.pdf": "6cea671bce9dcebbf3a265c5430d97a6"
+        },
+        "seen": "2026-12-24"
       }
     ],
     "challenging-foi": [
       {
-        "version": "0.1.1",
-        "record": "24967371",
-        "published": "2026-12-08",
-        "source": "lightkey.org/corrections names this record for this version (8 December 2026). Entered by hand, not read from Zenodo by this script."
+        "version": "Alpha 0.1",
+        "record": "24931009",
+        "published": "2026-12-07",
+        "files": {
+          "nt.pdf": "e5beb366446bb4d33969181bd65564e7",
+          "tas.pdf": "0076fd089623ab98587f1ff63e9b45fe",
+          "README.txt": "fa1fdbc2a2170a9f619a6206ba9d8bd2",
+          "sa.pdf": "c7e91d34a1c9eef9507e411b0e1194ad",
+          "cth.pdf": "f6ba0b1c8a1dbc32df01fca1c698802a",
+          "wa.pdf": "273ac0c25ce3b02a8743fe5fef8b3c9c",
+          "vic.pdf": "73b920387dd9baa62634652a88b1236e",
+          "act.pdf": "36101c0a2151d04236ed1244d65dec05",
+          "qld.pdf": "8d62472ee99dfe826e6c8a6e22321ade",
+          "nsw.pdf": "8645a0d09cd3d5d5cf2caaaa9a267634"
+        },
+        "seen": "2026-12-24"
       },
       {
-        "version": "0.1.2",
+        "version": "Alpha 0.1.1",
+        "record": "24967371",
+        "published": "2026-12-08",
+        "files": {
+          "nsw.pdf": "323170daf6996656016b1b334303c7be",
+          "vic.pdf": "025d8fcfb215889ff5b2d0f1e012fa1c",
+          "qld.pdf": "7d24fe25519d82ea391bb965f77b8c29",
+          "README.txt": "9a17652e5d667d0afb0dcd1bd8bdcee6",
+          "act.pdf": "e9555d9b57a030574b6dfc240d29e12c",
+          "wa.pdf": "8f1be54209fc34f298e7e985e21bd4ad",
+          "sa.pdf": "4f3de805289f902c585b05cd65217084",
+          "cth.pdf": "20c3414d9ad1d92fa30a2ee5211e900d",
+          "nt.pdf": "f3797638d6d30ac8a144f3958f129194",
+          "tas.pdf": "54b4027d1cdd54af2d440ffb09781698"
+        },
+        "seen": "2026-12-24"
+      },
+      {
+        "version": "Alpha 0.1.2",
         "record": "25470818",
         "published": "2026-12-21",
-        "source": "Read from the public Zenodo record on 21 December 2026 (10 files, all-versions record 24931008). Entered by hand, not read from Zenodo by this script."
+        "files": {
+          "tas.pdf": "1403d909d22da7eaf60a2cc6a8bc55b7",
+          "nt.pdf": "78e8040f4fc1db0481409c2e68a3ce3b",
+          "act.pdf": "1d21f0505d786b78d241815f780f4de1",
+          "qld.pdf": "2180176c1f99c105117363a6c74c0c8d",
+          "nsw.pdf": "e3676d5ef77084806c7c567422c1de04",
+          "cth.pdf": "1fea529fc15a0565caf3139676d6acec",
+          "wa.pdf": "87dd0be2ac3468554293dc674ab1a24e",
+          "README.txt": "1896435ee2458107d454694adda059ff",
+          "sa.pdf": "be341a9889bafb7acd598f5249c5a07c",
+          "vic.pdf": "d1648b66f5e6e71455eeed42451fa506"
+        },
+        "seen": "2026-12-24"
       }
     ],
     "going-to-tribunal": [
       {
-        "version": "0.1",
+        "version": "Alpha 0.1",
         "record": "24929565",
         "published": "2026-12-07",
-        "source": "First deposit, from the upload pack of 7 December 2026. Record number read from the public Zenodo record on 21 December 2026 (49 files, all-versions record 24929564)."
+        "files": {
+          "sa-money.pdf": "7a79c437aaf7e258a4bd23f0a45de066",
+          "nt-renting.pdf": "648c6a5fc6ccc0f85e0f3b58bbb275ad",
+          "sa-discrimination.pdf": "cb5644e0eeaabc9f7de464ab0a190892",
+          "nsw-money.pdf": "28dd4e5ddb4fb202de51cffe0bcd6d2c",
+          "act-general.pdf": "1b9e552220e04859361a38a3aa8839e8",
+          "vic-guardianship.pdf": "86a466a3c13ea47c3b1aac304f8624a4",
+          "sa-government.pdf": "e18b563564f509d410b4b505445caf25",
+          "tas-renting.pdf": "527f717e0c5087f324e3d282343fd963",
+          "nsw-renting.pdf": "21e0a8bccd8ba0f4f2b2e9c76e4dc8e6",
+          "wa-renting.pdf": "dfb3103278265c8a1f72bd467e40cd31",
+          "act-government.pdf": "154fb774e2a4225b862653a3772199d8",
+          "qld-general.pdf": "2a5e2b286253ee3c251d0cb623c018cd",
+          "qld-government.pdf": "11a5798a3a40586957b5c550653c3eaa",
+          "sa-renting.pdf": "b6cb5c1e2c361cb46316848b96b4a39a",
+          "README.txt": "169dcf96d44b16ad4d4cf6c0731b2981",
+          "vic-renting.pdf": "a7a39d65f9463eaa268a6fd5ee8e8f11",
+          "nt-guardianship.pdf": "1e0e7308746251f291c3454edc8d4af0",
+          "nt-discrimination.pdf": "19179614bec5bb6574462ecf0507f33d",
+          "tas-money.pdf": "ae98f32326f36e02e121004e852cc6f1",
+          "wa-guardianship.pdf": "86a7af32af8b3a72f943c39ba860760d",
+          "nsw-guardianship.pdf": "c056cd292f048349f9e2c40ecb8d29c5",
+          "wa-general.pdf": "01cad0bd194e181864870558e0537661",
+          "act-guardianship.pdf": "bdd4ac141a0e51f78a6462cb8fe4eab6",
+          "vic-discrimination.pdf": "8d7aaba01151471dcc7ab1ae63b82376",
+          "qld-guardianship.pdf": "45299d6d2725bbe46c5d607496132b8b",
+          "vic-general.pdf": "3313503fa27268226ea42820bd8fda16",
+          "nt-general.pdf": "a6937a00eff0322843d0cf09231815e7",
+          "nt-money.pdf": "c3681b5c2bff7c636d1d5f5b7c03ad9b",
+          "qld-renting.pdf": "f01bb2c13911f57122b15f50a485bb1a",
+          "tas-guardianship.pdf": "7a1fcb7d9ee86142c2a93da1a00c86cf",
+          "act-money.pdf": "27a3b39b7512f1e8b05990f1fb5e5bf8",
+          "act-renting.pdf": "812299bcb8b11e87e2d7bfaab1943b20",
+          "tas-government.pdf": "81cde2915a148fa49d76398e156275ea",
+          "qld-money.pdf": "83e8afd21ec76597e4af0138a0bd434f",
+          "wa-discrimination.pdf": "fd65a54ddf6d3b031bbe2632dc1a8507",
+          "nsw-government.pdf": "c003be9db7d9a49db3ef3422b9834c85",
+          "qld-discrimination.pdf": "e6f2c7f78253d01b970d2b06d6867bd7",
+          "vic-money.pdf": "d69eca5916a68b42c363c226e74ea7b8",
+          "act-discrimination.pdf": "f42e00ba1c58c38a0bc21b741b4fa4bb",
+          "nsw-general.pdf": "2b065f31e3644ddfc0504fbddb406377",
+          "wa-money.pdf": "14ea2a734b544609d15cbafdfba1bb6b",
+          "wa-government.pdf": "5059b66d3fc19b079a79e8fdd0c2abd0",
+          "sa-guardianship.pdf": "232c516dbc742f5146cccf57f0bd9c5c",
+          "sa-general.pdf": "4ca036ba9af09c8c6549dc885cba71c3",
+          "nsw-discrimination.pdf": "72d3ba998e12bace85db72372ebff43a",
+          "tas-discrimination.pdf": "cd4ab84631787436e92d623091be439f",
+          "nt-government.pdf": "243e5d4071a455eb9489e42a2b7e3484",
+          "tas-general.pdf": "ef6050a2ab8517702034ace3ee021529",
+          "vic-government.pdf": "e47364d37069064fe6f704d0f6583c49"
+        },
+        "seen": "2026-12-24"
       },
       {
-        "version": "0.2",
+        "version": "Alpha 0.2",
         "record": "25470819",
         "published": "2026-12-21",
-        "source": "Read from the public Zenodo record on 21 December 2026 (57 files, all-versions record 24929564). Entered by hand, not read from Zenodo by this script."
+        "files": {
+          "tas-government.pdf": "fb200837e9a755e673b9c5d3ae0b8e70",
+          "wa-guardianship.pdf": "e647fa731c18a23d77019800caaf5040",
+          "tas-renting.pdf": "8186737709a8fac41752177acfc84aad",
+          "tas-guardianship.pdf": "e1eec3b0443e881c0fe2e338c893b544",
+          "tas-privacy.pdf": "d992d28c1dead6a79d5e56d23c9d141d",
+          "wa-general.pdf": "22ce42f45d52ac1a597ac8e4c4ce95a6",
+          "vic-government.pdf": "9a931082441eabeb93723c55a626f32f",
+          "vic-general.pdf": "39fee50d0086801f821cb9e9db02f30a",
+          "vic-money.pdf": "2c5a0d29af2cc0c262732e67fcb37740",
+          "nt-guardianship.pdf": "f3baca03dd4274d90908129fa3ba1c7a",
+          "qld-guardianship.pdf": "493cc88dec1631eb6385fd1f5c2d79a9",
+          "vic-renting.pdf": "5765c49e5f0be89b46a924968ccb4bd8",
+          "nt-privacy.pdf": "5ec834eb74b6243bf459d36753f98201",
+          "sa-government.pdf": "dc63ef43df21c4c2212998f72d77f5cc",
+          "act-general.pdf": "eea88b6c29ff131ebdd0e1b6db492cf5",
+          "nsw-discrimination.pdf": "aaa6dd312c5932391b4f2c59762d2c0c",
+          "act-renting.pdf": "8eb57cbfce4286e70dfb5136412b62cd",
+          "README.txt": "d39d2e49cf163a63730fffb1eef66da0",
+          "act-money.pdf": "ef5a2d76bb9c71c4e8a2d6327a5fef7f",
+          "act-privacy.pdf": "e321bd683bcfa1a720e0ede1fa749224",
+          "nt-money.pdf": "00ed01964602d75e3163036b3530af9a",
+          "vic-privacy.pdf": "c99f4ee304c27b7ea0cba858561b2a8b",
+          "tas-discrimination.pdf": "296fcfb6023218c9805587cd941cd957",
+          "vic-guardianship.pdf": "aff2dc9fd2f1c11ed11a6cb6c4b3a75b",
+          "qld-privacy.pdf": "966ccbb410afcd8366b87afb47fe12b0",
+          "sa-general.pdf": "c5c470bbc5450fc170bd92e157860f63",
+          "vic-discrimination.pdf": "1d491b6d97049b833893aeaece72fc96",
+          "act-government.pdf": "466c84c6a4fa448e79c48449c3a8418c",
+          "tas-general.pdf": "165aca041f8ed861a251b471066c3b39",
+          "nsw-general.pdf": "56f3f1edcc6dd2430e7f7ea599e0b025",
+          "nsw-money.pdf": "fe5da689b51f21876c1b88423835f75d",
+          "act-discrimination.pdf": "ed285c9ffdcbc5bf623e9d2fa2e6a958",
+          "act-guardianship.pdf": "121f8b1f2bcfc827276dadf47e54a2e3",
+          "nsw-guardianship.pdf": "1a1630b71ac6b49b7e8aa1a29c6d211c",
+          "nsw-government.pdf": "c3d7b3cf9e31ebbf6c40bed761b3300e",
+          "nsw-renting.pdf": "38ab010c8eeae71d25315de41f5107b0",
+          "sa-money.pdf": "564eec580fbceb899458a8635ac610fd",
+          "nsw-privacy.pdf": "e56d0f6cdb4477f3551b8d3843319928",
+          "qld-general.pdf": "49ae3422b7f9469eecec0b405e768c68",
+          "nt-discrimination.pdf": "7a2c6cc686f27c10eaadba996f961600",
+          "nt-general.pdf": "be5e8b35fa2d54864c2edefd4df366bb",
+          "nt-government.pdf": "7728319abf7b5586ca4fd554f6167bd3",
+          "qld-discrimination.pdf": "f5f43eb0612d194f194eac11105f1ea6",
+          "nt-renting.pdf": "1a909ae19acb0a36b37ba7b0a0b53fe1",
+          "sa-privacy.pdf": "b05f3735220f881e85d7ac6faffe84fe",
+          "qld-government.pdf": "dbf85cc04f9e27afb84f31bd264ba4b9",
+          "qld-money.pdf": "2c84f98d621aba4dfdc1b741bbfa6be0",
+          "wa-discrimination.pdf": "8dae8b74846bfd02cbbe94b326c9d820",
+          "qld-renting.pdf": "40658b4e895afacd4ea8d2f4d27e9fd5",
+          "sa-discrimination.pdf": "01e3a3627c7cedb9b389088b0e07c52f",
+          "sa-guardianship.pdf": "1a54dacc22b4b60693aa2f744498e325",
+          "wa-money.pdf": "99f9be89bf65551d5e06adcd4411ae14",
+          "sa-renting.pdf": "d1fe116794398f7e25799e703c558e27",
+          "tas-money.pdf": "7c627447567bdcace6eef4fda2a4f640",
+          "wa-renting.pdf": "0285e2145e3b74f8637d80ea843c50e0",
+          "wa-privacy.pdf": "b105eaf44fa87e62821faa3032848cd8",
+          "wa-government.pdf": "8cdf2d2183e48431a2c940bae088611d"
+        },
+        "seen": "2026-12-24"
       }
     ],
     "data-breach": [
       {
-        "version": "0.1",
+        "version": "Alpha 0.1",
         "record": "25470806",
         "published": "2026-12-21",
-        "source": "Read from the public Zenodo record on 21 December 2026 (2 files, all-versions record 25470805). Entered by hand, not read from Zenodo by this script."
+        "files": {
+          "LightKey_After_a_Data_Breach_Alpha_0.1.pdf": "138eee1f6c44737a8c52a9ee56ecd0c1",
+          "README.txt": "da8d63d5377ba8b2b12134f0cbf3bbbb"
+        },
+        "seen": "2026-12-24"
       }
     ],
     "privacy-complaint": [
       {
-        "version": "0.1",
+        "version": "Alpha 0.1",
         "record": "25470810",
         "published": "2026-12-21",
-        "source": "Read from the public Zenodo record on 21 December 2026 (10 files, all-versions record 25470809). Entered by hand, not read from Zenodo by this script."
+        "files": {
+          "nsw.pdf": "3bba42d04123a23195a187f20a3bc471",
+          "README.txt": "ca53a80d9f7acdfb1c281bd9a1727370",
+          "sa.pdf": "186a343a4466ea7cb65e71c775b9e6a0",
+          "cth.pdf": "9ee5919350de68a7122f17a4c18d6e34",
+          "act.pdf": "fcc870eb9b371269e31eb587eeccf197",
+          "tas.pdf": "ccce5b6d98862522b4b314870144432c",
+          "vic.pdf": "163d4de8f427a80210d72819aaea076f",
+          "wa.pdf": "85d5f98d8819980118066ec7ef59e00c",
+          "nt.pdf": "c5b3fc070617a654cd343c63600e4b70",
+          "qld.pdf": "d8d6585f8c7390ada4b54fd3c05ef319"
+        },
+        "seen": "2026-12-24"
       }
     ],
     "glasscase-position-paper": [
       {
+        "version": "1.0",
+        "record": "18814499",
+        "published": "2026-02-28",
+        "files": {
+          "GlassCase_Position_Paper_v1.0_2026-02-28_Dark.pdf": "526c5d1c849557c947b65ee63b8a4e51",
+          "GlassCase_Position_Paper_v1.0_2026-02-28_Light.pdf": "7a2abbec425b8e9ed7714f4d6edde95e"
+        },
+        "seen": "2026-12-24"
+      },
+      {
+        "version": "1.2",
+        "record": "24890606",
+        "published": "2026-12-06",
+        "files": {
+          "GlassCase_Position_Paper_v1.2_Dark.pdf": "9b5f0d176290b6285eb3da7681ec7083",
+          "GlassCase_Position_Paper_v1.2_Light.pdf": "18a3a55a774dbfe9196c72245c8ae5e5"
+        },
+        "seen": "2026-12-24"
+      },
+      {
         "version": "1.3",
         "record": "25473861",
         "published": "2026-12-21",
-        "source": "Read from the public Zenodo record on 21 December 2026 (2 files, all-versions record 18814498). Entered by hand, not read from Zenodo by this script."
+        "files": {
+          "GlassCase_Position_Paper_v1.3_Light.pdf": "ff4dce5c8fd96e345c2da093e791fbcf",
+          "GlassCase_Position_Paper_v1.3_Dark.pdf": "0bc2e9479748ac9aea77da0f24b406c4"
+        },
+        "seen": "2026-12-24"
       }
     ],
     "consideration-matrix": [
       {
-        "version": "0.5",
+        "version": "v0.1",
+        "record": "18087524",
+        "published": "2025-12-29",
+        "files": {
+          "glasscase-consideration-matrix-v0.1.html": "a4fe0fd3323e597af6c7f2ee55e8e879",
+          "glasscase-consideration-matrix-v0.1.pdf": "a0cbed8d1fb2747241eb172b56ce7b3c"
+        },
+        "seen": "2026-12-24"
+      },
+      {
+        "version": "v0.3",
+        "record": "18870170",
+        "published": "2026-03-05",
+        "files": {
+          "glasscase-consideration-matrix-v0.3.pdf": "be8f9be028bd6aca715611e4fa7e64f2"
+        },
+        "seen": "2026-12-24"
+      },
+      {
+        "version": "v0.4",
+        "record": "24889938",
+        "published": "2026-12-06",
+        "files": {
+          "GlassCase_Consideration_Matrix_v0.4.pdf": "b15968464d634ec1a47b7f4f590c71d4"
+        },
+        "seen": "2026-12-24"
+      },
+      {
+        "version": "v0.5",
         "record": "25550321",
         "published": "2026-12-23",
-        "source": "Deposited and read back from the public Zenodo record on 23 December 2026 (3 files, checksums matched, all-versions record 18087523). Entered by hand, not read from Zenodo by this script."
+        "files": {
+          "README.txt": "4bb2c7c696a30aa249829395a7f0f848",
+          "GlassCase_Consideration_Matrix_v0.5.pdf": "f05f5dddf38f78990545dff724071d8e",
+          "GlassCase_Consideration_Matrix_Worksheet_v0.5.pdf": "a89161aa9d8de2a1beaddb479630cf61"
+        },
+        "seen": "2026-12-24"
+      }
+    ],
+    "redaction-taxonomy": [
+      {
+        "version": "v0.1",
+        "record": "18062443",
+        "published": "2025-12-26",
+        "files": {
+          "glasscase-redaction-coding-sheet.csv": "f80f457334905c71b5f867e23d344549",
+          "glasscase-redaction-taxonomy-v0.1.html": "de50e9c22a5e875d6d694c9d1e21486b",
+          "glasscase-redaction-taxonomy-v0.1.pdf": "7935c4c08f228acc72670d512321c6f6"
+        },
+        "seen": "2026-12-24"
+      },
+      {
+        "version": "v0.2",
+        "record": "18066229",
+        "published": "2025-12-27",
+        "files": {
+          "glasscase-redaction-taxonomy-v.0.2.pdf": "f86630cef15156ef4d93e577533de3f7",
+          "glasscase-redaction-taxonomy-v.0.2-interactive.zip": "592e2f3739b8b58e0175667fbf6b1a2a"
+        },
+        "seen": "2026-12-24"
+      },
+      {
+        "version": "v0.3",
+        "record": "18874058",
+        "published": "2026-03-05",
+        "files": {
+          "glasscase-foi-redaction-taxonomy-v.0.3.pdf": "c50ab145f434b123b282b89dd4318e47"
+        },
+        "seen": "2026-12-24"
+      },
+      {
+        "version": "v0.3.1",
+        "record": "24890424",
+        "published": "2026-12-06",
+        "files": {
+          "GlassCase_Redaction_Logic_Visualiser_v0.3.1.pdf": "228ebe534ddb9a4259e04394e2e372f3",
+          "glasscase-redaction-coding-sheet.csv": "9a8c0bb189bad1c012b92a91df098972",
+          "GlassCase_FOI_Redaction_Taxonomy_v0.3.1.pdf": "331b25759d79a7493015ccaf6a16189a"
+        },
+        "seen": "2026-12-24"
+      }
+    ],
+    "stress-mapper": [
+      {
+        "version": "v0.1",
+        "record": "18522839",
+        "published": "2026-02-08",
+        "files": {
+          " glasscase-stress-mapper-v.0.1-interactive.pdf": "617e6c25f1865a4c2c049e17ed82f0df",
+          "main.js": "8a579dbbed1e21b7fb0f2d1de6cea57b",
+          "analytics.js": "661ceae031b0d59dc2f3beeac0ae7cfd",
+          "style.css": "13a3b5f8c23f8070339e3e9d62f1db50",
+          " glasscase-stress-mapper-v.0.1-interactive.html": "06dbfb414a405b60b00fd34d02ee7e43",
+          "by.svg": "146876126af00a90aae7f3dbb54b00cd",
+          "css2": "edc8c23e56a47fe0856c6dcec75f16d1",
+          "js": "a73f894dcbbac114e1a107b115dcee58",
+          "components.js": "4e148d83aabb262b998cbce4b0eeaee5",
+          " glasscase-stress-mapper-v.0.1-methodology.pdf": "bebc5a9f226990dedcc1907d1cd9e02a"
+        },
+        "seen": "2026-12-24"
+      },
+      {
+        "version": "v0.2",
+        "record": "24890195",
+        "published": "2026-12-06",
+        "files": {
+          "GlassCase_Stress_Mapper_Methodology_v0.2.pdf": "213629ddeb62848dca7af9456672efd4",
+          "GlassCase_Stress_Mapper_v0.2.html": "eba9db8aff7ba9c4b78dca566450835c"
+        },
+        "seen": "2026-12-24"
+      }
+    ],
+    "lightkey-position-paper": [
+      {
+        "version": "1.0",
+        "record": "18814594",
+        "published": "2026-02-28",
+        "files": {
+          "LightKey_Position_Paper_v1.0_2026-02-28_Light.pdf": "9220599b00ee646499f39c3f77b80823",
+          "LightKey_Position_Paper_v1.0_2026-02-28_Dark.pdf": "0710e4ccd76fe8c560fb868fc7f4ce21"
+        },
+        "seen": "2026-12-24"
+      },
+      {
+        "version": "1.2",
+        "record": "24891379",
+        "published": "2026-12-06",
+        "files": {
+          "LightKey_Position_Paper_v1.2_Dark.pdf": "0be7a347bba4fc2cfc16cf984293fab3",
+          "LightKey_Position_Paper_v1.2_Light.pdf": "e511a771ea459349409eedc83394d311"
+        },
+        "seen": "2026-12-24"
+      }
+    ],
+    "court-observation-tool": [
+      {
+        "version": "v1.0",
+        "record": "18659537",
+        "published": "2026-02-16",
+        "files": {
+          "single-focus-template.pdf": "a5a59c94ee464e5006c05cb55e995f0d",
+          "observation-template.pdf": "385cacc0499297a3227c24c94815f33e",
+          "court-observation-templates.pdf": "6ba115bd4a01bb6e00b9cc43f703d349"
+        },
+        "seen": "2026-12-24"
+      },
+      {
+        "version": "v1.1",
+        "record": "24894283",
+        "published": "2026-12-06",
+        "files": {
+          "observation-template.pdf": "e63de5afa3dea80682284649284bb615",
+          "README.txt": "018916d2e006b56cc494de11aef42e5c",
+          "single-focus-template.pdf": "03850403dbafe4f82f0de46ec9c0af09",
+          "court-observation-templates.pdf": "2bf276cab11a816d2f80087b76f60671",
+          "court-observation-guide.pdf": "ca58ea94e8159378cde4b640b1d4e98b"
+        },
+        "seen": "2026-12-24"
       }
     ]
   },
@@ -95,6 +489,45 @@
         "Copied versions.json to jayspudvilas.",
         "Rewrote generated citations and version labels on glasscase.",
         "Rewrote generated citations and version labels on jayspudvilas."
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "online": true,
+      "done": [
+        "Copied versions.json to lightkey.",
+        "Copied versions.json to jayspudvilas.",
+        "Rewrote generated citations and version labels on glasscase.",
+        "Rewrote generated citations and version labels on lightkey.",
+        "Rewrote generated citations and version labels on jayspudvilas.",
+        "Ledger: recorded Consideration Matrix 0.1 (Zenodo record 18087524).",
+        "Ledger: recorded Consideration Matrix 0.3 (Zenodo record 18870170).",
+        "Ledger: recorded Consideration Matrix 0.4 (Zenodo record 24889938).",
+        "Ledger: recorded Consideration Matrix 0.5 (Zenodo record 25550321).",
+        "Ledger: recorded Redaction Taxonomy 0.1 (Zenodo record 18062443).",
+        "Ledger: recorded Redaction Taxonomy 0.2 (Zenodo record 18066229).",
+        "Ledger: recorded Redaction Taxonomy 0.3 (Zenodo record 18874058).",
+        "Ledger: recorded Redaction Taxonomy 0.3.1 (Zenodo record 24890424).",
+        "Ledger: recorded Stress Mapper 0.1 (Zenodo record 18522839).",
+        "Ledger: recorded Stress Mapper 0.2 (Zenodo record 24890195).",
+        "Ledger: recorded Making Integrity Visible 1.0 (Zenodo record 18814499).",
+        "Ledger: recorded Making Integrity Visible 1.2 (Zenodo record 24890606).",
+        "Ledger: recorded Making Integrity Visible 1.3 (Zenodo record 25473861).",
+        "Ledger: recorded When the Pathway Is the Barrier 1.0 (Zenodo record 18814594).",
+        "Ledger: recorded When the Pathway Is the Barrier 1.2 (Zenodo record 24891379).",
+        "Ledger: recorded Making an FOI Request 0.1 (Zenodo record 20302675).",
+        "Ledger: recorded Making an FOI Request 0.2 (Zenodo record 24890743).",
+        "Ledger: recorded Making an FOI Request 0.2.1 (Zenodo record 24967440).",
+        "Ledger: recorded Making an FOI Request 0.2.2 (Zenodo record 25470214).",
+        "Ledger: recorded Challenging an FOI Decision 0.1 (Zenodo record 24931009).",
+        "Ledger: recorded Challenging an FOI Decision 0.1.1 (Zenodo record 24967371).",
+        "Ledger: recorded Challenging an FOI Decision 0.1.2 (Zenodo record 25470818).",
+        "Ledger: recorded Going to a Tribunal 0.1 (Zenodo record 24929565).",
+        "Ledger: recorded Going to a Tribunal 0.2 (Zenodo record 25470819).",
+        "Ledger: recorded After a Data Breach 0.1 (Zenodo record 25470806).",
+        "Ledger: recorded Making a Privacy Complaint 0.1 (Zenodo record 25470810).",
+        "Ledger: recorded Court Observation Tool 1.0 (Zenodo record 18659537).",
+        "Ledger: recorded Court Observation Tool 1.1 (Zenodo record 24894283)."
       ]
     }
   ]
