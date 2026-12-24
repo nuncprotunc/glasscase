@@ -10,6 +10,7 @@ Usage: python3 scripts/test-reconcile-publications.py [--site lightkey=DIR --sit
 import importlib.util
 import json
 import sys
+import urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -54,8 +55,11 @@ RESERVED = {"reserved": {"privacy-complaint": {"draft": "778"}}}
 # One situation for each work that has a DOI
 CASES = {
     "foi-request": [record("foi-request", 111, "Alpha 0.2.1", "2026-12-08", {"x.pdf": "0" * 32})],              # behind the site
-    "challenging-foi": [record("challenging-foi", 222, "Alpha " + items["challenging-foi"]["version"], "2026-12-21",
-                               local_md5s("challenging-foi"))],                                                # same files
+    # same files, at the end of a history three pages long: the current version is only found if every page is read
+    "challenging-foi": [record("challenging-foi", 1000 + n, f"Alpha 0.0.{n}", f"2025-{1 + n // 28:02d}-{1 + n % 28:02d}", {"old.pdf": "2" * 32})
+                        for n in range(59)]
+                       + [record("challenging-foi", 222, "Alpha " + items["challenging-foi"]["version"], "2026-12-21",
+                                 local_md5s("challenging-foi"))],
     "going-to-tribunal": [record("going-to-tribunal", 333, items["going-to-tribunal"]["version"], "2026-12-21",
                                  {"a.pdf": "1" * 32})],                                                        # same version, other files
     "stress-mapper": [record("stress-mapper", 444, "v9.9", "2026-12-01", {})],                                 # ahead of the site
@@ -69,9 +73,16 @@ def fake_fetch(url, accept="application/json"):
         concept = url.split(":", 2)[2].split("&")[0]
         if concept == "777":
             return {"hits": {"hits": []}}, None                          # reserved, nothing published
+        asked = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
+        size, page = int(asked.get("size", ["25"])[0]), int(asked.get("page", ["1"])[0])
+        if size > 25:
+            return None, "HTTPError: BAD REQUEST"                         # as Zenodo answers without a sign-in
         for key, recs in CASES.items():
             if items[key]["doi"].endswith("." + concept):
-                return {"hits": {"hits": recs}}, None
+                if concept == BROKEN and page > 1:
+                    return None, "URLError: timed out"                    # Zenodo stops answering part-way
+                newest = sorted(recs, key=lambda r: r["metadata"]["publication_date"], reverse=True)
+                return {"hits": {"hits": newest[(page - 1) * size: page * size], "total": len(recs)}}, None
         key = next(k for k, it in items.items() if it.get("doi", "").endswith("." + concept))
         return {"hits": {"hits": [record(key, 900, "v" + items[key]["version"], "2026-12-06", local_md5s(key))]}}, None
     if "pub.orcid.org" in url:
@@ -92,8 +103,18 @@ def fake_fetch(url, accept="application/json"):
     return None, "not expected in the test: " + url
 
 
+BROKEN = None
 rp.fetch = fake_fetch
 online = rp.gather_online(reg, sites)
+# A history of 30 versions where Zenodo answers the first page and then stops: an error, never a short list
+BROKEN = "424242"
+CASES["redaction-taxonomy"] = [record("redaction-taxonomy", 2000 + n, f"v0.{n}", f"2025-{1 + n // 28:02d}-{1 + n % 28:02d}", {}) for n in range(30)]
+real_doi = items["redaction-taxonomy"]["doi"]
+items["redaction-taxonomy"]["doi"] = "10.5281/zenodo." + BROKEN
+part, part_err = rp.zenodo_versions(BROKEN)
+items["redaction-taxonomy"]["doi"] = real_doi
+del CASES["redaction-taxonomy"]
+BROKEN = None
 rows, extra, checks = rp.reconcile(reg, sites, RESERVED, online)
 text = rp.report(reg, rows, extra, checks, online, [], "test")
 
@@ -112,6 +133,8 @@ expect = [
     (any("10.5281/zenodo.111" in e and "all-versions" in e for e in extra), "a single version's DOI on ORCID is reported"),
     (all(r.get("doi_ok") for r in rows.values() if r["doi"]), "DOIs that open Zenodo pass"),
     ("| Making an FOI Request |" in text and "New version" in text, "the report has the table"),
+    (len(online["zenodo"]["challenging-foi"]["versions"] or []) == 60, "a history longer than one page is read in full (60 versions over 3 pages)"),
+    (part is None and "page 2" in (part_err or ""), "a page that fails part-way is an error, not a short list"),
 ]
 failed = [what for ok, what in expect if not ok]
 for ok, what in expect:

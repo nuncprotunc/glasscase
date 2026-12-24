@@ -290,16 +290,47 @@ def zenodo_record(r):
     }
 
 
+ZENODO_PAGE = 25     # Zenodo answers 400 to a larger page without a sign-in
+ZENODO_PAGES = 40    # stop after this many pages (1,000 versions): past that, something is wrong
+
+
+def zenodo_pages(q):
+    """Every record for a search, one page at a time. Returns (records, error, began).
+    'began' is True when Zenodo answered the first page. After that, a page that fails, or a count
+    that does not add up, makes the whole search fail: part of a history would read as all of it."""
+    seen, total = {}, None
+    for page in range(1, ZENODO_PAGES + 1):
+        data, err = fetch(f"https://zenodo.org/api/records?q={q}&all_versions=true&sort=mostrecent"
+                          f"&size={ZENODO_PAGE}&page={page}")
+        box = data.get("hits") if isinstance(data, dict) else None
+        hits = box.get("hits") if isinstance(box, dict) else None
+        if hits is None:
+            return None, (err or "no answer") + f" (page {page})", page > 1
+        if isinstance(box.get("total"), int):
+            total = box["total"]
+        for h in hits:
+            seen[str(h.get("id") or h.get("recid") or len(seen))] = h
+        if len(hits) < ZENODO_PAGE or (total is not None and len(seen) >= total):
+            break
+    else:
+        return None, f"more than {ZENODO_PAGES} pages of versions: not read", True
+    if total is not None and len(seen) != total:
+        return None, f"Zenodo says {total} versions but its pages gave {len(seen)}", True
+    return list(seen.values()), None, True
+
+
 def zenodo_versions(concept):
     """Every published version under an all-versions DOI, oldest first."""
     errors = []
-    # 25 a page: Zenodo answers 400 to a larger page without a sign-in. With size=50 this fell through
-    # to the single record below and reported one version, whatever the record held (found 24 December 2026).
+    # On 24 December 2026 this asked for 50 a page. Zenodo refused, the search fell through to the
+    # single record below, and one version was reported whatever the record held. It now reads every
+    # page. A search that Zenodo starts to answer and cannot finish is an error, not a short list.
     for q in (f"parent.id:{concept}", f"conceptrecid:{concept}"):
-        data, err = fetch(f"https://zenodo.org/api/records?q={q}&all_versions=true&size=25")
-        hits = (data or {}).get("hits", {}).get("hits") if isinstance(data, dict) else None
+        hits, err, began = zenodo_pages(q)
         if hits:
             return sorted((zenodo_record(h) for h in hits), key=lambda v: (v["published"], int(v["record"] or 0))), None
+        if err and began:
+            return None, err
         errors.append(err or "no records found")
     data, err = fetch(f"https://zenodo.org/api/records/{concept}")
     if data and data.get("id"):
