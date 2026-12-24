@@ -8,6 +8,13 @@
       "rename": "LightKey_After_a_Data_Breach_Alpha_{version}.pdf"
     }
   },
+  "reserved": {
+    "money-owed": {
+      "draft": "25593894",
+      "all_versions_doi": "10.5281/zenodo.25593893",
+      "date": "2026-12-24"
+    }
+  },
   "deposits": {
     "foi-request": [
       {
@@ -67,6 +74,23 @@
           "LightKey_FOI_Pathway_Alpha_0.2.2_QLD.pdf": "f75741c8f92ae43e24d13b4a70bf4c60",
           "LightKey_FOI_Pathway_Alpha_0.2.2_TAS.pdf": "ca6638831a58b88884fab8b11b3e12ac",
           "LightKey_FOI_Pathway_Alpha_0.2.2_SA.pdf": "6cea671bce9dcebbf3a265c5430d97a6"
+        },
+        "seen": "2026-12-24"
+      },
+      {
+        "version": "Alpha 0.2.4",
+        "record": "25593371",
+        "published": "2026-12-24",
+        "files": {
+          "LightKey_FOI_Pathway_Alpha_0.2.4_WA.pdf": "b626f6587fa13c7f340816b4fe192fcb",
+          "LightKey_FOI_Pathway_Alpha_0.2.4_CTH.pdf": "794d87404cd338aa60f45f49830753b2",
+          "LightKey_FOI_Pathway_Alpha_0.2.4_QLD.pdf": "4f00f73c853fd538e9cbb992f7aa2d78",
+          "LightKey_FOI_Pathway_Alpha_0.2.4_ACT.pdf": "5378c3344f05234eeb603a654e4b7756",
+          "LightKey_FOI_Pathway_Alpha_0.2.4_NSW.pdf": "d1a9be841c2af619bfd154204dcd67c9",
+          "LightKey_FOI_Pathway_Alpha_0.2.4_VIC.pdf": "da8b10bde0877422fce964dc7c967f5b",
+          "LightKey_FOI_Pathway_Alpha_0.2.4_TAS.pdf": "5a1f068ba500a1a083e12a012ea6cc01",
+          "LightKey_FOI_Pathway_Alpha_0.2.4_NT.pdf": "d633d143dd0c2ec64692ca0c27691f5c",
+          "LightKey_FOI_Pathway_Alpha_0.2.4_SA.pdf": "e0a70b3c9d376140b1700464fe908b8f"
         },
         "seen": "2026-12-24"
       }
@@ -539,6 +563,16 @@
         "Rewrote generated citations and version labels on glasscase.",
         "Rewrote generated citations and version labels on lightkey.",
         "Rewrote generated citations and version labels on jayspudvilas."
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "online": true,
+      "done": [
+        "publish-text.py failed on glasscase: shared-text.json differs from /home/claude/glasscase/shared-text.json. Copy the master (glasscase) to every site.\nshared-text.json differs from /home/claude/lightkey/shared-text.json. Copy the master ",
+        "publish-text.py failed on lightkey: shared-text.json differs from /home/claude/glasscase/shared-text.json. Copy the master (glasscase) to every site.\nshared-text.json differs from /home/claude/lightkey/shared-text.json. Copy the master ",
+        "publish-text.py failed on jayspudvilas: shared-text.json differs from /home/claude/glasscase/shared-text.json. Copy the master (glasscase) to every site.\nshared-text.json differs from /home/claude/lightkey/shared-text.json. Copy the master ",
+        "Ledger: recorded Making an FOI Request 0.2.4 (Zenodo record 25593371)."
       ]
     }
   ]

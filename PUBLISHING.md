@@ -256,6 +256,31 @@ Current: Making a Privacy Complaint Alpha 0.1, all-versions DOI 10.5281/zenodo.2
 - APA 7: Spudvilas-Powell, J. (2026). *Making a privacy complaint: A LightKey legal pathway* (Alpha 0.1). Zenodo. https://doi.org/10.5281/zenodo.25470809
 - AGLC4: Jayden Spudvilas-Powell, *Making a Privacy Complaint: A LightKey Legal Pathway* (Guide, Alpha 0.1, Zenodo, 2026) <https://doi.org/10.5281/zenodo.25470809>.
 
+## Someone Owes You Money or Broke an Agreement
+
+Current: Someone Owes You Money or Broke an Agreement Alpha 0.1, all-versions DOI 10.5281/zenodo.25593893, first released 2026-12-24.
+
+**Zenodo (New version)**
+
+- Title: Someone Owes You Money or Broke an Agreement: A LightKey Legal Pathway
+- Version: Alpha 0.1
+- Publisher: Zenodo
+- Creator: Spudvilas-Powell, Jayden (ORCID 0009-0000-0945-0380)
+- Description, first paragraph: An interactive, plain-language pathway for getting back money you are owed or dealing with a broken agreement, in every Australian state and territory. It covers small disputes between people and businesses, from working out which tribunal or court hears the claim and how long you have, to what to do if an order is not paid. Not legal advice. Live version: https://lightkey.org/pathways/someone-owes-you-money/
+
+**LinkedIn Publications and ORCID Works**
+
+- Title: Someone Owes You Money or Broke an Agreement: A LightKey Legal Pathway
+- Publisher (LinkedIn) / Journal or publisher (ORCID): Zenodo (CERN / DataCite · DOI 10.5281/zenodo.25593893)
+- Date: 2026-12-24
+- URL: https://doi.org/10.5281/zenodo.25593893
+- Description: An interactive, plain-language pathway for getting back money you are owed or dealing with a broken agreement, in every Australian state and territory. It covers small disputes between people and businesses, from working out which tribunal or court hears the claim and how long you have, to what to do if an order is not paid. Not legal advice. Live version: https://lightkey.org/pathways/someone-owes-you-money/
+
+**Citations**
+
+- APA 7: Spudvilas-Powell, J. (2026). *Someone owes you money or broke an agreement: A LightKey legal pathway* (Alpha 0.1). Zenodo. https://doi.org/10.5281/zenodo.25593893
+- AGLC4: Jayden Spudvilas-Powell, *Someone Owes You Money or Broke an Agreement: A LightKey Legal Pathway* (Guide, Alpha 0.1, Zenodo, 2026) <https://doi.org/10.5281/zenodo.25593893>.
+
 ## Court Observation Tool
 
 Current: Court Observation Tool Version 1.1, all-versions DOI 10.5281/zenodo.18659536, first released 2026-02-16.
