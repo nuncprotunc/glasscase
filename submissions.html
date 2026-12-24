@@ -69,7 +69,12 @@
 <link rel="stylesheet" href="/css/style.css?v=20261222-backup">
 <link rel="stylesheet" href="/css/new-tab.css?v=3" media="screen">
 <style>
-  /* A card that opens another site: the new-tab arrow belongs on its "Read" line, not in the card's grid */
+  /* A card that opens another site. The link itself is a plain block and its two columns sit on a
+     grid one level in, because Safari makes the new-tab arrow of a grid link a box of its own. The
+     inner grid takes its columns and gaps from the card, so it always matches the cards beside it.
+     The arrow belongs on the card's "Read" line. */
+  a.index__item[target="_blank"] { display: block; }
+  a.index__item[target="_blank"] > .index__cols { display: grid; grid-template-columns: inherit; gap: inherit; }
   :root:not(.lk-measure) a.index__item[target="_blank"]::after { content: none; }
   @media screen { a.index__item[target="_blank"] .index__go::after { content: "\2060\2197"; content: "\2060\2197" / ""; font-family: "Link Mark"; font-weight: 400; letter-spacing: 0; } }
 </style>
@@ -92,6 +97,7 @@
             <p class="page-note">GlassCase®'s <a href="/position/">position paper</a> sets out the broader framework. The submissions below apply that framework to specific laws and policies.</p>
             <div class="index">
             <a class="index__item" href="https://www.oaic.gov.au/__data/assets/pdf_file/0033/269646/INDIVIDUAL-11.pdf" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">
+                <div class="index__cols">
                 <div class="index__meta">
                     <div class="index__pills"><span class="pill-primary">Individual 11</span></div>
                     <span class="index__topic">Office of the Australian Information Commissioner</span>
@@ -101,6 +107,7 @@
                     <h2>Guidance for Transparency in Automated Decision Making</h2>
                     <p>On how organisations should tell people when a computer program helps make decisions about them. Makes five recommendations. They include covering programs that shape a person&rsquo;s decision, naming the kinds of data used and keeping records of what the person reviewing the result did. Made by Jay Spudvilas in an individual capacity.</p>
                     <span class="index__go">Read the submission (PDF)</span>
+                </div>
                 </div>
             </a>
             <a class="index__item" href="/ned-act-2020-review-submission-1.pdf">
