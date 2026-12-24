@@ -1,0 +1,85 @@
+SOMEONE OWES YOU MONEY OR BROKE AN AGREEMENT: A LIGHTKEY LEGAL PATHWAY
+{{label}}, as at {{date}}
+
+Author: Jayden Spudvilas-Powell (ORCID 0009-0000-0945-0380)
+Publisher: LightKey, a GlassCase(R) initiative
+Live version: https://lightkey.org/pathways/someone-owes-you-money/
+Source code: https://github.com/nuncprotunc/lightkey (commit {{commit}})
+Related research: "When the Pathway Is the Barrier", LightKey position paper,
+https://doi.org/10.5281/zenodo.18814593
+Companion pathway: "Going to a Tribunal", LightKey,
+https://lightkey.org/pathways/going-to-a-tribunal/
+Every LightKey pathway: https://lightkey.org/pathways/
+
+
+WHAT THIS IS
+
+A plain-language pathway for getting back money you are owed or dealing with
+a broken agreement, in every Australian state and territory. It covers debts
+and broken agreements between people and businesses: a loan not paid back, an
+unpaid invoice, or something you paid for and did not get. It goes from
+working out what happened and whether another body deals with it, through who
+the other side is, how long you have, evidence and trying to settle first, to
+applying to the right tribunal or court, what happens next and what to do if
+an order is not paid.
+
+It is written for people who are owed. It does not cover wages, renting,
+home building disputes, or complaints about banks, insurers, phone, internet
+or energy companies. Those have their own bodies, and step 2 names them.
+
+This deposit holds the printable copies: one PDF for each state and territory
+({{count}} files). Each holds the nine steps for that place, the time limit
+and where to get help. The live page also has the full list of sources. The
+PDFs are printed from the live page by the site's own build, which checks
+every copy against its print rules. The live page is the interactive version.
+
+General information, not legal advice. The pathway was checked on
+24 December 2026 against each court's and tribunal's website and the laws it
+lists. The New South Wales laws were read in the copy on Jade, a legal
+research service, because the official website would not open for the check.
+Fees are set again each 1 July. Time limits apply, so check yours.
+
+
+WHAT CHANGED IN {{LABEL}}
+
+{{changes}}
+
+Corrections are listed at https://lightkey.org/corrections/
+
+
+FILES
+
+<place>.pdf
+
+  file  place                         where small claims usually go
+  vic   Victoria                      VCAT or the Magistrates' Court
+  nsw   New South Wales               NCAT or the Local Court
+  qld   Queensland                    QCAT or the Magistrates Court
+  wa    Western Australia             Magistrates Court
+  sa    South Australia               Magistrates Court
+  tas   Tasmania                      Magistrates Court
+  act   Australian Capital Territory  ACAT or the Magistrates Court
+  nt    Northern Territory            NTCAT or the Local Court
+
+Every PDF is A4, tagged for screen readers, marked as English, set in text of
+8 point or larger, and checked for AAA contrast (7:1, or 4.5:1 for large
+text). Each file is three pages.
+
+
+LICENCE
+
+The written content is (c) 2026 Jayden Spudvilas-Powell, licensed under
+Creative Commons Attribution 4.0 International (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+Credit LightKey (Jayden Spudvilas-Powell), link to the page you used and say
+if you made changes. The licence does not cover the LightKey and GlassCase(R)
+names and logos, the site design, or laws and other material quoted from
+their owners, which stay under their owners' terms.
+
+
+HOW TO CITE
+
+{{aglc}}
+
+{{apa}}

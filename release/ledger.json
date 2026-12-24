@@ -69,6 +69,23 @@
           "LightKey_FOI_Pathway_Alpha_0.2.2_SA.pdf": "6cea671bce9dcebbf3a265c5430d97a6"
         },
         "seen": "2026-12-24"
+      },
+      {
+        "version": "Alpha 0.2.4",
+        "record": "25593371",
+        "published": "2026-12-24",
+        "files": {
+          "LightKey_FOI_Pathway_Alpha_0.2.4_WA.pdf": "b626f6587fa13c7f340816b4fe192fcb",
+          "LightKey_FOI_Pathway_Alpha_0.2.4_CTH.pdf": "794d87404cd338aa60f45f49830753b2",
+          "LightKey_FOI_Pathway_Alpha_0.2.4_QLD.pdf": "4f00f73c853fd538e9cbb992f7aa2d78",
+          "LightKey_FOI_Pathway_Alpha_0.2.4_ACT.pdf": "5378c3344f05234eeb603a654e4b7756",
+          "LightKey_FOI_Pathway_Alpha_0.2.4_NSW.pdf": "d1a9be841c2af619bfd154204dcd67c9",
+          "LightKey_FOI_Pathway_Alpha_0.2.4_VIC.pdf": "da8b10bde0877422fce964dc7c967f5b",
+          "LightKey_FOI_Pathway_Alpha_0.2.4_TAS.pdf": "5a1f068ba500a1a083e12a012ea6cc01",
+          "LightKey_FOI_Pathway_Alpha_0.2.4_NT.pdf": "d633d143dd0c2ec64692ca0c27691f5c",
+          "LightKey_FOI_Pathway_Alpha_0.2.4_SA.pdf": "e0a70b3c9d376140b1700464fe908b8f"
+        },
+        "seen": "2026-12-24"
       }
     ],
     "challenging-foi": [
@@ -476,6 +493,42 @@
         },
         "seen": "2026-12-24"
       }
+    ],
+    "money-owed": [
+      {
+        "version": "Alpha 0.1",
+        "record": "25593894",
+        "published": "2026-12-24",
+        "files": {
+          "nsw.pdf": "29a2e46c516d55bbb6adaf06bbed9cce",
+          "README.txt": "8a88a6fdc50f4283be0d908a6af37b39",
+          "qld.pdf": "5a709629df50fc46fb1fedb45f421aaa",
+          "vic.pdf": "74b7d5b03d2cec40b84774e4127a8050",
+          "wa.pdf": "0434ca4603f40b0711db386727931e3c",
+          "nt.pdf": "dc7333995a7c8b386868e03cf27bb2bc",
+          "sa.pdf": "dc119a883dbef5676edf13f33fd9f877",
+          "act.pdf": "13bb4b4ad2286f51dd18c004dccbed20",
+          "tas.pdf": "d91225a5de7c20aa4446ef7ef56b6d47"
+        },
+        "seen": "2026-12-24"
+      },
+      {
+        "version": "Alpha 0.1.1",
+        "record": "25597455",
+        "published": "2026-12-24",
+        "files": {
+          "sa.pdf": "d8569c1861aaf16a0900d8551427308d",
+          "qld.pdf": "21db3be1aea05c4968bc0b4df41c1cc4",
+          "wa.pdf": "49e9442fd576a7899a5390e4b2ee4a28",
+          "README.txt": "a329ce898dfa2e42c53599477ba110f1",
+          "nsw.pdf": "0a762040bc7f6bff55c0487a697ad0e0",
+          "nt.pdf": "b68ea2b64576b4566378a33c67d80b94",
+          "act.pdf": "114333f23926ae9c9e17158a5214cc94",
+          "vic.pdf": "38cdff4528ea096b76337378bb45a20d",
+          "tas.pdf": "fe47ebbaad3d15b6a775fa7b0cf6f864"
+        },
+        "seen": "2026-12-24"
+      }
     ]
   },
   "reviews": {},
@@ -539,6 +592,21 @@
         "Rewrote generated citations and version labels on glasscase.",
         "Rewrote generated citations and version labels on lightkey.",
         "Rewrote generated citations and version labels on jayspudvilas."
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "online": true,
+      "done": [
+        "Ledger: recorded Making an FOI Request 0.2.4 (Zenodo record 25593371)."
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "online": true,
+      "done": [
+        "Ledger: recorded Someone Owes You Money or Broke an Agreement 0.1 (Zenodo record 25593894).",
+        "Ledger: recorded Someone Owes You Money or Broke an Agreement 0.1.1 (Zenodo record 25597455)."
       ]
     }
   ]
