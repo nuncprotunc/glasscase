@@ -7,7 +7,8 @@ newest first, headed exactly as the version is written (## Alpha 0.2.2).
 
 - New: asking first. For your own information, or one simple document, you can often ask the
   agency before you apply. Steps 2 and 3 say when that works. Step 3 has a note for the federal
-  government, each state and the Northern Territory.
+  government, Victoria, New South Wales, Queensland, South Australia, Tasmania and the Northern
+  Territory.
 - New: what to do if an agency asks you to withdraw your request so it can give you documents
   another way.
 - Two new notes: asking informally does not start your FOI time limit, and FOI does not cover
