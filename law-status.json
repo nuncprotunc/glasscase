@@ -1,33 +1,33 @@
 {
  "about": "Written by scripts/law-watch.py --read. What each register showed. Do not edit by hand.",
- "read_at": "2026-12-25",
+ "read_at": "2026-12-26",
  "laws": {
   "cth:C2004A01697": {
    "register": "cth",
    "url": "https://www.legislation.gov.au/C2004A01697/latest/text",
    "label": "Compilation 134",
-   "last_read": "2026-12-25",
+   "last_read": "2026-12-26",
    "since": "2026-10-10"
   },
   "cth:C2004A02562": {
    "register": "cth",
    "url": "https://www.legislation.gov.au/C2004A02562/latest/text",
    "label": "Compilation 122",
-   "last_read": "2026-12-25",
+   "last_read": "2026-12-26",
    "since": "2026-10-02"
   },
   "qld:act-2009-013": {
    "register": "qld",
    "url": "https://www.legislation.qld.gov.au/view/html/inforce/current/act-2009-013",
    "label": "Version from 2026-10-29",
-   "last_read": "2026-12-25",
+   "last_read": "2026-12-26",
    "since": "2026-10-29"
   },
   "vic:freedom-information-act-1982": {
    "register": "vic",
    "url": "https://www.legislation.vic.gov.au/in-force/acts/freedom-information-act-1982",
    "label": "Version 115",
-   "last_read": "2026-12-25",
+   "last_read": "2026-12-26",
    "since": "2026-09-01"
   }
  }
