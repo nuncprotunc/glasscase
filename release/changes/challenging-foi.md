@@ -3,6 +3,38 @@
 Used for README.txt and the Zenodo description. One section for each version, newest first,
 headed exactly as the version is written (## Alpha 0.1.2).
 
+## Alpha 0.1.3
+
+- Corrections: 2 mistakes about Tasmania fixed. Full list:
+  https://lightkey.org/corrections/#2026-12-26
+- Tasmania, step 3: internal review is not available if you applied to a minister, or if
+  the agency head decided. You go straight to the Ombudsman (Right to Information Act 2009
+  (Tas) ss 43(1), 45(1)).
+- Tasmania, step 4: says when the 20 working days to go to the Ombudsman start. They run
+  from getting the decision. If an internal review has no decision after 15 working days,
+  they run from then (ss 44(1)(b), (2), 45(3)).
+- Tasmania, step 4: says when you can skip internal review: when you are told the
+  information does not exist or is not held, or when you have good reason to think the
+  search missed something (s 45(1)(b), (d), (e)).
+- Tasmania, step 3: no longer says an internal review "must be decided within 20 working
+  days". The Ombudsman's website says that, but the Act sets no number of days: it says as
+  soon as practicable (s 43(4)).
+- Victoria, step 7: VCAT can release an exempt document if it decides the public interest
+  requires it. The power does not reach documents under ss 28, 29A, 31(3), 31A or 33
+  (Freedom of Information Act 1982 (Vic) s 50(4)).
+- ACT, step 2: "20 days" now says "20 working days", as the other steps did.
+
+## Alpha 0.1.2).
+
+## Alpha 0.1.3
+
+- Tasmania, step 3: the guide said an internal review "must be decided within 20 working
+  days". The Ombudsman's website says that, but the Act sets no number of days: it says as
+  soon as practicable (Right to Information Act 2009 (Tas) s 43(4)). The step now gives
+  what both agree on: after 15 working days with no decision, you can go to the Ombudsman
+  (s 44(1)).
+- ACT, step 2: "20 days" now says "20 working days", as the other steps did.
+
 ## Alpha 0.1.2
 
 - Step 2, every government: the step now says to check when your deadline starts, and lists

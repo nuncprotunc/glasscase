@@ -8,12 +8,12 @@ version comes out.
 
 ## Consideration Matrix
 
-Current: Consideration Matrix Version 0.5, all-versions DOI 10.5281/zenodo.18087523, first released 2025-12-29.
+Current: Consideration Matrix Version 0.5.1, all-versions DOI 10.5281/zenodo.18087523, first released 2025-12-29.
 
 **Zenodo (New version)**
 
 - Title: GlassCase® Consideration Matrix: A Diagnostic Framework for Administrative Decision-Making
-- Version: v0.5
+- Version: v0.5.1
 - Publisher: Zenodo
 - Creator: Spudvilas-Powell, Jayden (ORCID 0009-0000-0945-0380)
 - Description, first paragraph: A framework for examining an Australian administrative decision. It sorts what the decision-maker must, may and must not consider against what the record shows they did, with worked examples on FOI and Peko-Wallsend, four diagrams and a worksheet. Not legal advice. Live version: https://glasscase.org/consideration-matrix
@@ -28,8 +28,8 @@ Current: Consideration Matrix Version 0.5, all-versions DOI 10.5281/zenodo.18087
 
 **Citations**
 
-- APA 7: Spudvilas-Powell, J. (2026). *GlassCase Consideration Matrix: A diagnostic framework for administrative decision-making* (Version 0.5). Zenodo. https://doi.org/10.5281/zenodo.18087523
-- AGLC4: Jayden Spudvilas-Powell, *GlassCase Consideration Matrix: A Diagnostic Framework for Administrative Decision-Making* (Report, Version 0.5, Zenodo, 2026) <https://doi.org/10.5281/zenodo.18087523>.
+- APA 7: Spudvilas-Powell, J. (2026). *GlassCase Consideration Matrix: A diagnostic framework for administrative decision-making* (Version 0.5.1). Zenodo. https://doi.org/10.5281/zenodo.18087523
+- AGLC4: Jayden Spudvilas-Powell, *GlassCase Consideration Matrix: A Diagnostic Framework for Administrative Decision-Making* (Report, Version 0.5.1, Zenodo, 2026) <https://doi.org/10.5281/zenodo.18087523>.
 
 ## Redaction Taxonomy
 
@@ -158,12 +158,12 @@ Current: Making an FOI Request Alpha 0.2.4, all-versions DOI 10.5281/zenodo.2030
 
 ## Challenging an FOI Decision
 
-Current: Challenging an FOI Decision Alpha 0.1.2, all-versions DOI 10.5281/zenodo.24931008, first released 2026-12-07.
+Current: Challenging an FOI Decision Alpha 0.1.3, all-versions DOI 10.5281/zenodo.24931008, first released 2026-12-07.
 
 **Zenodo (New version)**
 
 - Title: Challenging an FOI Decision: A LightKey Legal Pathway
-- Version: Alpha 0.1.2
+- Version: Alpha 0.1.3
 - Publisher: Zenodo
 - Creator: Spudvilas-Powell, Jayden (ORCID 0009-0000-0945-0380)
 - Description, first paragraph: An interactive, plain-language pathway for having a freedom of information decision looked at again, for each of Australia’s nine governments: internal review, then an information commissioner or ombudsman, then a tribunal or court, with each deadline. Not legal advice. Live version: https://lightkey.org/pathways/challenging-an-foi-decision/
@@ -178,8 +178,8 @@ Current: Challenging an FOI Decision Alpha 0.1.2, all-versions DOI 10.5281/zenod
 
 **Citations**
 
-- APA 7: Spudvilas-Powell, J. (2026). *Challenging an FOI decision: A LightKey legal pathway* (Alpha 0.1.2). Zenodo. https://doi.org/10.5281/zenodo.24931008
-- AGLC4: Jayden Spudvilas-Powell, *Challenging an FOI Decision: A LightKey Legal Pathway* (Guide, Alpha 0.1.2, Zenodo, 2026) <https://doi.org/10.5281/zenodo.24931008>.
+- APA 7: Spudvilas-Powell, J. (2026). *Challenging an FOI decision: A LightKey legal pathway* (Alpha 0.1.3). Zenodo. https://doi.org/10.5281/zenodo.24931008
+- AGLC4: Jayden Spudvilas-Powell, *Challenging an FOI Decision: A LightKey Legal Pathway* (Guide, Alpha 0.1.3, Zenodo, 2026) <https://doi.org/10.5281/zenodo.24931008>.
 
 ## Going to a Tribunal
 
