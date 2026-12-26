@@ -13,6 +13,8 @@ headed exactly as the version is written (## v0.5).
   emissions had been considered, but only for a different question. The note says that the
   other two judges read the same reasons the other way.
 - The note adds the lesson for using the Matrix: name the matter the way the law puts it.
+- Thanks to Lintao Li, whose open dataset of High Court cases helped find and check MACH
+  Energy: https://huggingface.co/datasets/Liam-AI-Lab-ANU/high-court-of-australia-cases-json
 - Nothing else in the Matrix changes.
 
 ## v0.5
