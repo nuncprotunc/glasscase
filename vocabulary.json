@@ -281,6 +281,10 @@
   "RNTBC": {
    "class": "E",
    "why": "part of a party’s registered name in a case name (registered native title body corporate); the case is named for its citation only"
+  },
+  "MACH": {
+   "class": "E",
+   "why": "part of a company's name in a case name (MACH Energy Australia Pty Ltd)"
   }
  },
  "names": [
