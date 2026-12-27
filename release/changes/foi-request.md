@@ -3,6 +3,19 @@
 Used for the Zenodo description ("Changes in ...") and any README. One section for each version,
 newest first, headed exactly as the version is written (## Alpha 0.2.2).
 
+## Alpha 0.2.5
+
+- Corrections: 1 mistake fixed. Full list: https://lightkey.org/corrections/#2026-12-27
+- South Australia, step 6: the agency can add time by writing to you within 20 days of getting
+  your application, for a very large request or where it must consult someone (Freedom of
+  Information Act 1991 (SA) ss 14A, 19(2)).
+- New South Wales and the ACT, step 3 (live page): health records come under a separate Act.
+- Tasmania, step 3 (live page): the Ombudsman's view is that asking a second time under the
+  privacy law does not carry the review rights of a formal application.
+- Every time and money limit on the page is now in LightKey's register of legal rules
+  (rules.json), and GitHub checks the page against it.
+- No fee or contact changed.
+
 ## Alpha 0.2.4
 
 - Being asked to withdraw: reply to every notice by its date. Missing one can mean your request is

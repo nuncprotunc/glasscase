@@ -3,6 +3,12 @@
 Used for README.txt and the Zenodo description. One section for each version, newest first,
 headed exactly as the version is written (## Alpha 0.1.2).
 
+## Alpha 0.1.4
+
+- Corrections: 1 mistake fixed. Full list: https://lightkey.org/corrections/#2026-12-27
+- South Australia, live page: no decision within 30 days counts as a refusal unless the agency
+  has written to you to add time (Freedom of Information Act 1991 (SA) ss 14A, 19(2)).
+
 ## Alpha 0.1.3
 
 - Corrections: 2 mistakes about Tasmania fixed. Full list:
