@@ -5,9 +5,13 @@ headed exactly as the version is written (## Alpha 0.1.2).
 
 ## Alpha 0.1.4
 
-- Corrections: 1 mistake fixed. Full list: https://lightkey.org/corrections/#2026-12-28
-- South Australia, live page: no decision within 30 days counts as a refusal unless the agency
-  has written to you to add time (Freedom of Information Act 1991 (SA) ss 14A, 19(2)).
+- Corrections: 2 places where the guide was wrong or left something out. Full list:
+  https://lightkey.org/corrections/#2026-12-28
+- South Australia: no decision within 30 days is not yet a refusal if the agency's principal officer
+  validly extended the time. The extension can be reviewed, and the agency can still release
+  documents after the deadline (Freedom of Information Act 1991 (SA) ss 14A, 19(2), (2a)).
+- Tasmania, steps 1 and 3: someone objecting to the release of information has 10 working days, not
+  20, to ask for an internal review (Right to Information Act 2009 (Tas) s 43(2), (3)).
 
 ## Alpha 0.1.3
 

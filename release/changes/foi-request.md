@@ -5,15 +5,24 @@ newest first, headed exactly as the version is written (## Alpha 0.2.2).
 
 ## Alpha 0.2.5
 
-- Corrections: 1 mistake fixed. Full list: https://lightkey.org/corrections/#2026-12-28
-- South Australia, step 6: the agency can add time by writing to you within 20 days of getting
-  your application, for a very large request or where it must consult someone (Freedom of
-  Information Act 1991 (SA) ss 14A, 19(2)).
-- New South Wales and the ACT, step 3 (live page): health records come under a separate Act.
-- Tasmania, step 3 (live page): the Ombudsman's view is that asking a second time under the
-  privacy law does not carry the review rights of a formal application.
-- Every time and money limit on the page is now in LightKey's register of legal rules
-  (rules.json), and GitHub checks the page against it.
+- Corrections: 4 places where the guide was wrong or left something out. Full list:
+  https://lightkey.org/corrections/#2026-12-28
+- South Australia, step 6: only the agency's principal officer can extend the 30 days, on one of
+  two grounds, for a reasonable time, by written notice within 20 days that gives the reasons, the
+  length and your review rights (Freedom of Information Act 1991 (SA) ss 14A, 19(2)).
+- Victoria, step 6: time added by agreement is up to 30 days at a time, more than once (Freedom of
+  Information Act 1982 (Vic) s 21(2) to (4), as OVIC's guidelines set it out).
+- Queensland, step 6: the 25 business days run from the day the application is valid (Right to
+  Information Act 2009 (Qld) s 18).
+- Tasmania, step 3 (live page): a second request for your own information must be dealt with under
+  the Right to Information Act's access rules, but it is not a formal application (Personal
+  Information Protection Act 2004 (Tas) sch 1 cl 6(1)(b)). The Ombudsman's view is that it carries
+  no review rights under that Act.
+- New South Wales and the ACT, step 3 (live page): health records come under a separate Act, and a
+  fee can apply.
+- LightKey's register of legal rules (rules.json) now holds the rules behind the time and money
+  limits on the page, and GitHub checks the page against it. That is a check of agreement, not
+  legal sign-off.
 - No fee or contact changed.
 
 ## Alpha 0.2.4
