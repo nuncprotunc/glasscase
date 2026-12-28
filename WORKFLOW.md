@@ -258,6 +258,10 @@ effect. Before a statement of law goes on a page, check it in this order:
    against the authorised text (Federal Register of Legislation or the
    state's own register), not only AustLII.
 
+Then do the second look: `REVIEW.md` in the LightKey repository. It asks what
+a person in trouble would do after reading the page, which the steps above do
+not.
+
 Pages explain how a process generally works. They never apply the law to a
 reader's own facts or tell a reader what to do in their own case. If a
 statement of law turns out to be wrong in a way that could change what a
