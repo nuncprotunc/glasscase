@@ -8,15 +8,17 @@ It asks Search Console, signed in the way the sitemap job is (no stored keys), a
   - the record of the page-not-found page's own address, which should never be listed. It is only
     kept, so that an email from Google about a "noindex" page can be answered from here
 It opens every address in each live sitemap as well, and reads the answer itself: the page's robots
-tags and its headers. A header can be added on the way out that is in none of our files.
+tags, the main address it names, its headers and the site's robots.txt. A header or a line can be
+added on the way out that is in none of our files.
 It also checks that the daily law watch is still running on GlassCase and LightKey. A job that has
 stopped cannot report itself, so this one looks at the other from outside.
 
 What it does with what it finds:
   RED          the job fails and the issue opens: Google cannot be read, a sitemap is missing,
                refused or has errors, a home page is not on Google, a page in a sitemap does not open
-               normally or could not be opened, a page in a sitemap tells search engines to leave it
-               out ("noindex") or told Google so on its last visit, or the law watch has stopped
+               normally or could not be read to the end, a page in a sitemap tells search engines to
+               leave it out ("noindex") or told Google so on its last visit, robots.txt keeps Google
+               off part of a site, or the law watch has stopped
   INVESTIGATE  the issue opens: a page that was on Google no longer is, or Google has not read a
                sitemap for two weeks after it was sent. Google's record can run days behind, so
                this is a question, not a finding
@@ -42,7 +44,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from redirects import stay_out, tags_that_shut
+from redirects import addresses, is_page, kept_off, stay_out, tags_that_shut
 
 ROOT = Path(__file__).resolve().parent.parent
 STATUS = ROOT / 'search-status.json'
@@ -86,9 +88,10 @@ class NoFollow(urllib.request.HTTPRedirectHandler):
         return None                 # an address in a sitemap should open, not pass you on
 
 
-def open_page(url, tries=3, wait=5):
+def open_page(url, tries=3, wait=5, address=None):
     """What anyone gets at an address now: its status, and anything in it that tells search engines to
-    stay away. Raises if there is no answer, so silence is never taken as good news."""
+    stay away. Raises if there is no answer, or none that reads like a page, so silence is never taken
+    as good news. The whole page is read. Only a PDF is not looked into: it can only be shut by a header."""
     for n in range(tries):
         try:
             try:
@@ -99,12 +102,16 @@ def open_page(url, tries=3, wait=5):
                 status = r.status if hasattr(r, 'status') else r.code
                 if status not in (429, 500, 502, 503, 504) or n == tries - 1:
                     shut = [f'the header X-Robots-Tag: {v}' for v in r.headers.get_all('X-Robots-Tag') or [] if stay_out(v)]
-                    if 'html' in (r.headers.get('Content-Type') or ''):
-                        shut += [f'the tag {t}' for t in tags_that_shut(r.read(3_000_000).decode('utf-8', 'replace'))]
+                    kind = r.headers.get('Content-Type') or 'no type given'
+                    if status == 200 and not kind.lower().startswith('application/pdf'):
+                        text = r.read().decode(r.headers.get_content_charset() or 'utf-8', 'replace')
+                        if not is_page(text):
+                            raise ValueError(f'it does not read like a page ({kind}, {len(text)} characters)')
+                        shut += [f'the tag {t}' for t in tags_that_shut(text, address or url)]
                     return {'live': status, 'shut': shut}
         except Exception as e:
             if n == tries - 1:
-                raise ValueError(f'no answer ({type(e).__name__}: {e})'[:160])
+                raise ValueError((str(e) if type(e) is ValueError else f'no answer ({type(e).__name__}: {e})')[:160])
         time.sleep(wait)
 
 
@@ -133,9 +140,19 @@ def read_site(site, token, old, api, live):
     out, prop = {'errors': [], 'sitemap': {}, 'pages': {}}, f'sc-domain:{site}'
     address = f'https://{site}/sitemap.xml'
     status, text = call(live(address))
-    urls = re.findall(r'<loc>\s*([^<\s]+)\s*</loc>', text) if status == 200 else []
+    try:
+        urls, why = addresses(text) if status == 200 else [], said(status, text)
+        if urls and not urls[0].startswith(f'https://{site}/'):
+            urls, why = [], f'it lists {urls[0]}, which is not on this site'
+    except ValueError as e:
+        urls, why = [], e
     if not urls:
-        out['errors'].append(f'The live sitemap could not be read: {said(status, text)}.')
+        out['errors'].append(f'The live sitemap could not be read: {why}.')
+    status, text = call(live(f'https://{site}/robots.txt'))
+    if status == 200:
+        out['errors'] += [f'The live robots.txt keeps search engines off part of the site: {x}.' for x in kept_off(text)]
+    elif status != 404:         # none at all lets everyone in. Google takes an error as "keep out"
+        out['errors'].append(f'The live robots.txt could not be read: {said(status, text)}.')
     status, text = call(f"{api}/webmasters/v3/sites/{urllib.parse.quote(prop, safe='')}/sitemaps/{urllib.parse.quote(address, safe='')}", token)
     try:
         if status != 200:
@@ -150,7 +167,7 @@ def read_site(site, token, old, api, live):
     for u in urls:
         was = {k: v for k, v in old.get('pages', {}).get(u, {}).items() if k not in ('live', 'shut', 'not_opened')}
         try:
-            seen = open_page(live(u))
+            seen = open_page(live(u), address=u)
         except Exception as e:
             shy.append(f'{u}: {e}')
             seen = {'not_opened': today}
