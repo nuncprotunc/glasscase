@@ -5,27 +5,37 @@ headed exactly as the version is written (## Alpha 0.2).
 
 ## Alpha 0.2.1
 
-- Corrections: 24 lines that were wrong, or that left out something that could cost a deadline or
+- Corrections: 25 lines that were wrong, or that left out something that could cost a deadline or
   an appeal. Full list: https://lightkey.org/corrections/#2026-12-28
 - Every place, step 7: an appeal does not usually pause the decision. Ask for a stay (VCAT Act 1998
   (Vic) and Supreme Court (Miscellaneous Civil Proceedings) Rules 2018 (Vic) r 4.08(10); NCAT Act
   2013 (NSW) s 43; QCAT Act 2009 (Qld) s 145; SAT Act 2004 (WA) s 106; SACAT Act 2013 (SA) s 73;
-  TASCAT Act 2020 (Tas) s 139). The exception is an appeal about consent to an abortion in Western
-  Australia (Guardianship and Administration Act 1990 (WA) s 25C).
+  TASCAT Act 2020 (Tas) s 139; NTCAT Act 2014 (NT) ss 140B, 142). Two appeals do pause it: about
+  guardianship to the Supreme Court of New South Wales, unless the court orders otherwise (NCAT Act
+  sch 6 cl 14(5)), and about consent to an abortion in Western Australia (Guardianship and
+  Administration Act 1990 (WA) s 25C). Some consents to treatment in South Australia, Tasmania and
+  Western Australia wait for the appeal period by law. The register lists them.
+- Every place, step 7: choosing one option can close another, some deadlines end at 4 pm or 4.30 pm,
+  and some papers must be given to other people. In Queensland, a decision that is under appeal
+  cannot be reopened (QCAT Act s 138(5), (6)). In the Northern Territory, the court can refuse
+  permission if an internal review should have come first (NTCAT Information Sheet IS7.1).
 - A missed hearing, step 7: 7 days in New South Wales (Civil and Administrative Tribunal Regulation
   2022 (NSW) cl 9(3)), Western Australia (SAT Act s 84; SAT Rules 2004 r 20), South Australia
   (SACAT Act s 85; SACAT Rules 2014 r 30) and Tasmania (TASCAT Act s 116; TASCAT Rules 2021 r 19);
   28 days in Queensland (QCAT Act s 138; QCAT Rules 2009 r 92) and the Northern Territory (NTCAT
   Act 2014 s 80; NTCAT Rules 2016 r 15); as soon as possible in the ACT (ACAT Act 2008 s 56; ACAT
-  Procedures Rules 2024 r 70).
+  Procedures Rules 2024 r 70). In most places it is not enough that you were away: nobody was there
+  to represent you either. Western Australia's rule counts differently for a decision made before the
+  final one, and can be read two ways, so the guide gives no number for that.
 - More time: Tasmania (TASCAT Act s 115, as replaced from 20 November 2026 by Act No. 26 of 2026;
   TASCAT Rules r 11), the ACT (ACAT Procedures Rules r 38) and the Northern Territory (NTCAT Act
   s 68; NTCAT Rules r 13). The guide used to follow TASCAT's own page, which says it has no general
   power.
 - Victoria, step 7: one notice of appeal, filed within 28 days, asks for permission and starts the
-  appeal. A summons and an affidavit follow within 7 days (Victorian Civil and Administrative
-  Tribunal Act 1998 (Vic) s 148; Supreme Court (Miscellaneous Civil Proceedings) Rules 2018 (Vic)
-  rr 4.04, 4.07, 4.08). Orders made by the President or a Vice President go to the Court of Appeal
+  appeal. Copies go to VCAT and everyone directly affected. A summons and an affidavit follow within
+  7 days, and the other side gets them at least 14 days before the hearing in the summons (Victorian
+  Civil and Administrative Tribunal Act 1998 (Vic) s 148; Supreme Court (Miscellaneous Civil Proceedings) Rules 2018
+  (Vic) rr 4.04, 4.06 to 4.08). Orders made by the President or a Vice President go to the Court of Appeal
   (s 148(1)).
 - Victoria, step 7: an order made by VCAT's President cannot be reheard in a guardianship case
   (Guardianship and Administration Act 2019 (Vic) s 153, as a second reviewer read it).

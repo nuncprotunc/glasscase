@@ -17,6 +17,9 @@ newest first, headed exactly as the version is written (## Alpha 0.2.2).
   length and your review rights (Freedom of Information Act 1991 (SA) ss 14A, 19(2)).
 - Victoria, step 6: time added by agreement is up to 30 days at a time, more than once (Freedom of
   Information Act 1982 (Vic) s 21(2) to (4), as OVIC's guidelines set it out).
+- Federal and Queensland, step 6: the reply must be in writing, and a person can keep the request as
+  it is instead of narrowing it (Freedom of Information Act 1982 (Cth) s 24AB(6); Right to
+  Information Act 2009 (Qld) ss 36(3), 42(2) to (5)).
 - Queensland, step 6: the 25 business days run from the day the application is valid (Right to
   Information Act 2009 (Qld) s 18).
 - Tasmania, step 3: a second request for your own information must be dealt with under the Right to

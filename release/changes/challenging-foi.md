@@ -5,7 +5,7 @@ headed exactly as the version is written (## Alpha 0.1.2).
 
 ## Alpha 0.1.4
 
-- Corrections: 4. Full list: https://lightkey.org/corrections/#2026-12-28
+- Corrections: 7. Full list: https://lightkey.org/corrections/#2026-12-28
 - Victoria, steps 1 and 4: 70 days, not 28, to ask OVIC to review a refusal of health information
   on the ground of a serious threat (Freedom of Information Act 1982 (Vic) s 49B(2); Health Records
   Act 2001 (Vic) s 36). OVIC can accept a late application only if the agency or Minister caused
@@ -18,6 +18,15 @@ headed exactly as the version is written (## Alpha 0.1.2).
 - Tasmania, steps 1 and 3: a person told that information about them or their business will be
   released has 10 working days, not 20, to ask for an internal review (Right to Information Act
   2009 (Tas) s 43(2), (3)).
+- New South Wales, step 4: NCAT closes off the Information Commissioner, and a person who objects to a
+  release asks for an internal review first (Government Information (Public Access) Act 2009 (NSW)
+  ss 89(2), 98, 100(2)).
+- ACT, step 7: papers must reach ACAT before 4.30 pm on the last day (ACAT Procedures Rules 2024
+  (ACT) r 14(2)).
+- Queensland, step 7: an appeal to QCAT is also given to everyone in the external review (Right to
+  Information Act 2009 (Qld) s 119).
+- Western Australia, step 2: the agency can allow a late internal review only for the person who
+  asked for the documents (Freedom of Information Act 1992 (WA) s 40(3)).
 - Step 2, late applications: who can accept one (Freedom of Information Act 1982 (Cth) ss 54B, 54T;
   Right to Information Act 2009 (Qld) ss 82, 88; Freedom of Information Act 1992 (WA) ss 40(3),
   66(4); Freedom of Information Act 1991 (SA) ss 29(2)(e), 39(4); Information Act 2002 (NT)
