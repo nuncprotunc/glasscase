@@ -27,6 +27,8 @@ headed exactly as the version is written (## Alpha 0.2).
   Tribunal Act 1998 (Vic) s 148; Supreme Court (Miscellaneous Civil Proceedings) Rules 2018 (Vic)
   rr 4.04, 4.07, 4.08). Orders made by the President or a Vice President go to the Court of Appeal
   (s 148(1)).
+- Victoria, step 7: an order made by VCAT's President cannot be reheard in a guardianship case
+  (Guardianship and Administration Act 2019 (Vic) s 153, as a second reviewer read it).
 - Victoria, step 6: ask for written reasons at the hearing. VCAT's own pages give different times
   for renting cases. The Act's is the strictest (sch 1 cl 76). The guide says so without telling
   anyone it is too late to ask.
