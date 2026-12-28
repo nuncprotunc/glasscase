@@ -7,13 +7,16 @@ It asks Search Console, signed in the way the sitemap job is (no stored keys), a
     and which address Google treats as the main one
   - the record of the page-not-found page's own address, which should never be listed. It is only
     kept, so that an email from Google about a "noindex" page can be answered from here
+It opens every address in each live sitemap as well, and reads the answer itself: the page's robots
+tags and its headers. A header can be added on the way out that is in none of our files.
 It also checks that the daily law watch is still running on GlassCase and LightKey. A job that has
 stopped cannot report itself, so this one looks at the other from outside.
 
 What it does with what it finds:
   RED          the job fails and the issue opens: Google cannot be read, a sitemap is missing,
-               refused or has errors, a home page is not on Google, a page in a sitemap told Google
-               to leave it out ("noindex"), or the law watch has stopped
+               refused or has errors, a home page is not on Google, a page in a sitemap does not open
+               normally or could not be opened, a page in a sitemap tells search engines to leave it
+               out ("noindex") or told Google so on its last visit, or the law watch has stopped
   INVESTIGATE  the issue opens: a page that was on Google no longer is, or Google has not read a
                sitemap for two weeks after it was sent. Google's record can run days behind, so
                this is a question, not a finding
@@ -38,6 +41,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
+
+from redirects import stay_out, tags_that_shut
 
 ROOT = Path(__file__).resolve().parent.parent
 STATUS = ROOT / 'search-status.json'
@@ -74,6 +79,33 @@ def call(url, token=None, data=None, tries=3, wait=5):
         if n < tries - 1:
             time.sleep(wait)
     return status, text
+
+
+class NoFollow(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a):
+        return None                 # an address in a sitemap should open, not pass you on
+
+
+def open_page(url, tries=3, wait=5):
+    """What anyone gets at an address now: its status, and anything in it that tells search engines to
+    stay away. Raises if there is no answer, so silence is never taken as good news."""
+    for n in range(tries):
+        try:
+            try:
+                r = urllib.request.build_opener(NoFollow).open(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=60)
+            except urllib.error.HTTPError as e:
+                r = e
+            with r:
+                status = r.status if hasattr(r, 'status') else r.code
+                if status not in (429, 500, 502, 503, 504) or n == tries - 1:
+                    shut = [f'the header X-Robots-Tag: {v}' for v in r.headers.get_all('X-Robots-Tag') or [] if stay_out(v)]
+                    if 'html' in (r.headers.get('Content-Type') or ''):
+                        shut += [f'the tag {t}' for t in tags_that_shut(r.read(3_000_000).decode('utf-8', 'replace'))]
+                    return {'live': status, 'shut': shut}
+        except Exception as e:
+            if n == tries - 1:
+                raise ValueError(f'no answer ({type(e).__name__}: {e})'[:160])
+        time.sleep(wait)
 
 
 def when(s):
@@ -114,16 +146,21 @@ def read_site(site, token, old, api, live):
                           'addresses': sum(int(c.get('submitted') or 0) for c in r.get('contents') or [])}
     except Exception as e:
         out['errors'].append(f"Google's record of the sitemap could not be read: {e}.")
-    today, failed = now().date().isoformat(), []
+    today, failed, shy = now().date().isoformat(), [], []
     for u in urls:
-        was = old.get('pages', {}).get(u, {})
+        was = {k: v for k, v in old.get('pages', {}).get(u, {}).items() if k not in ('live', 'shut', 'not_opened')}
+        try:
+            seen = open_page(live(u))
+        except Exception as e:
+            shy.append(f'{u}: {e}')
+            seen = {'not_opened': today}
         try:
             r = inspect(u, prop, token, api)
-            rec = {'on_google': r['verdict'] == 'PASS', 'state': r['coverageState'], 'last_visit': r.get('lastCrawlTime'),
-                   'fetch': r.get('pageFetchState'), 'main_address': r.get('googleCanonical'), 'read_at': today}
+            rec = {'on_google': r['verdict'] == 'PASS', 'state': r['coverageState'], 'indexing': r.get('indexingState'), 'last_visit': r.get('lastCrawlTime'),
+                   'fetch': r.get('pageFetchState'), 'main_address': r.get('googleCanonical'), 'read_at': today, **seen}
         except Exception as e:
             failed.append(f'{u}: {e}')
-            out['pages'][u] = {**was, 'not_read': today}               # what was known stays, with its own date
+            out['pages'][u] = {**was, 'not_read': today, **seen}       # what was known stays, with its own date
             continue
         hist = list(was.get('history') or [])
         if not hist or hist[-1]['state'] != rec['state']:
@@ -132,11 +169,13 @@ def read_site(site, token, old, api, live):
         out['pages'][u] = rec
     if failed:
         out['errors'].append(f'{len(failed)} of {len(urls)} addresses could not be read from Google. First: {failed[0]}')
+    if shy:
+        out['errors'].append(f'{len(shy)} of {len(urls)} addresses could not be opened on the live site, so nobody can say what they tell search engines. First: {shy[0]}')
     out['kept_out'] = {}
     for u in (f'https://{site}{p}' for p in KEPT_OUT):
         try:
             r = inspect(u, prop, token, api)
-            out['kept_out'][u] = {'state': r['coverageState'], 'last_visit': r.get('lastCrawlTime'), 'found_on': r.get('referringUrls') or [], 'read_at': today}
+            out['kept_out'][u] = {'state': r['coverageState'], 'indexing': r.get('indexingState'), 'last_visit': r.get('lastCrawlTime'), 'found_on': r.get('referringUrls') or [], 'read_at': today}
         except Exception as e:
             out['kept_out'][u] = {**old.get('kept_out', {}).get(u, {}), 'not_read': f'{today}: {e}'}
     if SITES[site]['law']:
@@ -171,15 +210,23 @@ def review(st):
             if not d or (at - d).days > LAW_DAYS:
                 red.append(f"{site}: the daily law watch " + (f'last ran on {d.date()}.' if d else 'left no reading that could be opened.'))
         for u, p in s['pages'].items():
+            # What the page says today comes first. It does not depend on Google, or on how Google words things
+            if p.get('live') not in (None, 200):
+                red.append(f"An address in the sitemap does not open normally. {u}: HTTP {p['live']}")
+            red += [f'This page tells search engines to leave it out. {u}: {x}' for x in p.get('shut') or []]
             if 'on_google' not in p or p.get('not_read'):
                 continue
             home, had = u == f'https://{site}/', any(h['on_google'] for h in p['history'][:-1])
             line = f"{u}: {p['state']}" + (f", last visited {p['last_visit'][:10]}" if p.get('last_visit') else ', not visited yet')
+            # Google's own field for it. The wording of 'state' can change, so it is only the second sign
+            if str(p.get('indexing') or '').startswith('BLOCKED') or 'noindex' in p['state'].lower():
+                red.append(f"This page told Google to leave it out ({p.get('indexing') or 'in its wording'}). {line}")
+                continue
             if p['on_google']:
                 continue
-            if 'noindex' in p['state'].lower():
-                red.append(f'This page told Google to leave it out. {line}')
-            elif home:
+            if 'indexing' in p and p.get('last_visit') and p['indexing'] != 'INDEXING_ALLOWED':
+                line += '. Google did not say whether it may be listed'
+            if home:
                 red.append(f'The home page is not on Google. {line}')
             elif had and not re.search(SITES[site]['minor'], u):
                 look.append(f'Was on Google, and is not now. {line}')

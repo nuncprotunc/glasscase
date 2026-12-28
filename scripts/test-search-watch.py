@@ -21,6 +21,8 @@ sw = importlib.util.module_from_spec(spec); spec.loader.exec_module(sw)
 sw.STATUS = Path(tempfile.mkdtemp()) / 'search-status.json'
 real_call = sw.call
 sw.call = lambda url, token=None, data=None: real_call(url, token, data, tries=2, wait=0)
+real_open = sw.open_page
+sw.open_page = lambda url: real_open(url, tries=2, wait=0)
 now = dt.datetime.now(dt.timezone.utc); iso = lambda **a: (now - dt.timedelta(**a)).isoformat().replace('+00:00', 'Z')
 W, ISSUES, LOG, bad = {}, [], [], []
 ON, SEEN, NEW = ('PASS', 'Submitted and indexed'), ('NEUTRAL', 'Crawled - currently not indexed'), ('NEUTRAL', 'URL is unknown to Google')
@@ -35,6 +37,14 @@ class Stand(http.server.BaseHTTPRequestHandler):
             u = urllib.parse.unquote(self.path[6:]); site = u.split('/')[2]
             if u.endswith('sitemap.xml'):
                 return self.reply(W.get('live_status', 200), ''.join(f'<loc>{p}</loc>' for p in W['pages'] if site in p))
+            if not u.endswith('.json'):         # a page of the live site: status, extra headers, code
+                status, extra, code = W.get('live', {}).get(u, (200, {}, '<html><head><title>A page</title></head></html>'))
+                if status is None:
+                    return self.connection.close()
+                self.send_response(status)
+                for k, v in {'Content-Type': 'text/html; charset=utf-8', **extra}.items(): self.send_header(k, v)
+                self.end_headers()
+                return self.wfile.write(code.encode())
             return self.reply(200, {'read_at': (now - dt.timedelta(days=W.get('law_age', 0))).date().isoformat()})
         if '/sitemaps/' in self.path:
             return self.reply(W.get('map_status', 200), W.get('map', {'lastSubmitted': iso(days=1), 'lastDownloaded': iso(hours=20), 'errors': '0', 'contents': [{'submitted': '3'}]}))
@@ -46,8 +56,9 @@ class Stand(http.server.BaseHTTPRequestHandler):
         if self.path.endswith(':inspect'):
             if W.get('inspect_status', 200) != 200 and (not W.get('only') or W['only'] in d['inspectionUrl']):
                 return self.reply(W['inspect_status'], {'error': 'no'})
-            v, s = {**W['pages'], **W.get('others', {})}.get(d['inspectionUrl'], NEW)
-            return self.reply(200, {'inspectionResult': {'indexStatusResult': {'verdict': v, 'coverageState': s, 'lastCrawlTime': iso(days=3)}}})
+            v, s, *more = {**W['pages'], **W.get('others', {})}.get(d['inspectionUrl'], NEW)
+            field = more[0] if more else 'BLOCKED_BY_META_TAG' if 'noindex' in s else 'INDEXING_ALLOWED'
+            return self.reply(200, {'inspectionResult': {'indexStatusResult': {'verdict': v, 'coverageState': s, 'indexingState': field, 'pageFetchState': 'SUCCESSFUL', 'lastCrawlTime': iso(days=3)}}})
         LOG.append(('POST', self.path))
         if self.path.endswith('/issues'):
             ISSUES.append({'number': len(ISSUES) + 1, 'state': 'open', 'title': d['title'], 'body': d['body']})
@@ -106,7 +117,28 @@ world(pages={'https://glasscase.org/': SEEN}); c, o = run('--read')
 check('a home page is not on Google: red', c == 1 and 'RED: The home page is not on Google' in o and '::error::' in o, o)
 OUT = ('NEUTRAL', 'Excluded by \u2018noindex\u2019 tag')
 world(pages={GUIDE: OUT}); c, o = run('--read')
-check('a guide tells Google to leave it out: red', c == 1 and 'RED: This page told Google to leave it out. ' + GUIDE in o, o)
+check('a guide told Google to leave it out: red', c == 1 and 'RED: This page told Google to leave it out (BLOCKED_BY_META_TAG). ' + GUIDE in o, o)
+world(pages={GUIDE: ('NEUTRAL', 'Left out at the owner\u2019s request', 'BLOCKED_BY_HTTP_HEADER')}); c, o = run('--read')
+check('  Google words it another way: still red, from its own field', c == 1 and '(BLOCKED_BY_HTTP_HEADER). ' + GUIDE in o, o)
+world(pages={GUIDE: ('PASS', 'Submitted and indexed', 'BLOCKED_BY_META_TAG')}); c, o = run('--read')
+check('  it is still listed, but on its way out: red', c == 1 and '(BLOCKED_BY_META_TAG). ' + GUIDE in o, o)
+world(pages={GUIDE: ('NEUTRAL', 'Crawled - currently not indexed', 'INDEXING_STATE_UNSPECIFIED')}); c, o = run('--read')
+check('  Google does not say either way: the record says so', c == 0 and 'did not say whether it may be listed' in o, o)
+HEAD = '<html><head>%s</head></html>'
+world(live={GUIDE: (200, {}, HEAD % '<meta name = robots content = noindex>')}); c, o = run('--read')
+check('the live page has the tag, before Google has seen it: red', c == 1 and 'RED: This page tells search engines to leave it out. ' + GUIDE + ': the tag robots: noindex' in o, o)
+world(live={GUIDE: (200, {'X-Robots-Tag': 'googlebot: noindex'}, HEAD % '')}); c, o = run('--read')
+check('the live page has the header, which is in none of our files: red', c == 1 and ': the header X-Robots-Tag: googlebot: noindex' in o, o)
+world(live={GUIDE: (200, {'X-Robots-Tag': 'max-snippet:50'}, HEAD % '<meta name="robots" content="index, follow">')}); c, o = run('--read')
+check('a header and a tag that shut nothing out: no alarm', c == 0 and 'RED' not in o, o)
+world(live={GUIDE: (404, {}, HEAD % '')}); c, o = run('--read')
+check('an address in the sitemap is missing on the live site: red', c == 1 and 'does not open normally. ' + GUIDE + ': HTTP 404' in o, o)
+world(live={GUIDE: (301, {'Location': 'https://lightkey.org/'}, '')}); c, o = run('--read')
+check('an address in the sitemap passes you on: red', c == 1 and 'HTTP 301' in o, o)
+world(live={GUIDE: (None, {}, '')}); c, o = run('--read')
+check('the live page gives no answer: red, not taken as good news', c == 1 and '1 of 3 addresses could not be opened on the live site' in o and saved(GUIDE)['not_opened'], o)
+world(live={GUIDE: (200, {}, HEAD % '<meta name="robots" content="none">')}, inspect_status=500, only='pathways'); c, o = run('--read')
+check('the live page has the tag and Google cannot be read: both are red', c == 1 and 'the tag robots: none' in o and 'could not be read from Google' in o, o)
 world(others={'https://lightkey.org/404': OUT}); c, o = run('--read')
 check('the page-not-found page does: kept, no alarm', c == 0 and '/404' not in o and 'noindex' in json.loads(sw.STATUS.read_text())['sites']['lightkey.org']['kept_out']['https://lightkey.org/404']['state'], o)
 for s in (401, 403, 429, 500):
