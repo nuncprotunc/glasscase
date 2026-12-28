@@ -8,8 +8,8 @@ It asks Search Console, signed in the way the sitemap job is (no stored keys), a
   - the record of the page-not-found page's own address, which should never be listed. It is only
     kept, so that an email from Google about a "noindex" page can be answered from here
 It opens every address in each live sitemap as well, and reads the answer itself: the page's robots
-tags, the main address it names, its headers and the site's robots.txt. A header or a line can be
-added on the way out that is in none of our files.
+tags, the main address it names, its scripts, its headers and the site's robots.txt. A header or a
+line can be added on the way out that is in none of our files. It reads scripts. It does not run them.
 It also checks that the daily law watch is still running on GlassCase and LightKey. A job that has
 stopped cannot report itself, so this one looks at the other from outside.
 
@@ -44,7 +44,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from redirects import addresses, is_page, kept_off, stay_out, tags_that_shut
+from redirects import Head, addresses, code_that_shuts, is_page, kept_off, stay_out, tags_that_shut
 
 ROOT = Path(__file__).resolve().parent.parent
 STATUS = ROOT / 'search-status.json'
@@ -88,7 +88,23 @@ class NoFollow(urllib.request.HTTPRedirectHandler):
         return None                 # an address in a sitemap should open, not pass you on
 
 
-def open_page(url, tries=3, wait=5, address=None):
+def in_scripts(url, text, seen):
+    """What the site's own script files say that could shut a page, reading each file once."""
+    out = []
+    for src in Head(text).files:
+        f = urllib.parse.urljoin(url, src)
+        if urllib.parse.urlsplit(f).netloc != urllib.parse.urlsplit(url).netloc:
+            continue
+        if f not in seen:
+            status, code = call(f)
+            if status != 200:
+                raise ValueError(f'its script {src} could not be read: {said(status, code)}')
+            seen[f] = code_that_shuts(code)
+        out += [f'the script {src}, which mentions "{w}"' for w in seen[f]]
+    return out
+
+
+def open_page(url, tries=3, wait=5, address=None, seen=None):
     """What anyone gets at an address now: its status, and anything in it that tells search engines to
     stay away. Raises if there is no answer, or none that reads like a page, so silence is never taken
     as good news. The whole page is read. Only a PDF is not looked into: it can only be shut by a header."""
@@ -107,7 +123,8 @@ def open_page(url, tries=3, wait=5, address=None):
                         text = r.read().decode(r.headers.get_content_charset() or 'utf-8', 'replace')
                         if not is_page(text):
                             raise ValueError(f'it does not read like a page ({kind}, {len(text)} characters)')
-                        shut += [f'the tag {t}' for t in tags_that_shut(text, address or url)]
+                        shut += [t if t.startswith('a script') else f'the tag {t}' for t in tags_that_shut(text, address or url)]
+                        shut += in_scripts(url, text, {} if seen is None else seen)
                     return {'live': status, 'shut': shut}
         except Exception as e:
             if n == tries - 1:
@@ -163,11 +180,11 @@ def read_site(site, token, old, api, live):
                           'addresses': sum(int(c.get('submitted') or 0) for c in r.get('contents') or [])}
     except Exception as e:
         out['errors'].append(f"Google's record of the sitemap could not be read: {e}.")
-    today, failed, shy = now().date().isoformat(), [], []
+    today, failed, shy, scripts = now().date().isoformat(), [], [], {}
     for u in urls:
         was = {k: v for k, v in old.get('pages', {}).get(u, {}).items() if k not in ('live', 'shut', 'not_opened')}
         try:
-            seen = open_page(live(u), address=u)
+            seen = open_page(live(u), address=u, seen=scripts)
         except Exception as e:
             shy.append(f'{u}: {e}')
             seen = {'not_opened': today}

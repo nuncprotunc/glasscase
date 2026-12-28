@@ -22,7 +22,7 @@ sw.STATUS = Path(tempfile.mkdtemp()) / 'search-status.json'
 real_call = sw.call
 sw.call = lambda url, token=None, data=None: real_call(url, token, data, tries=2, wait=0)
 real_open = sw.open_page
-sw.open_page = lambda url, address=None: real_open(url, tries=2, wait=0, address=address)
+sw.open_page = lambda url, address=None, seen=None: real_open(url, tries=2, wait=0, address=address, seen=seen)
 now = dt.datetime.now(dt.timezone.utc); iso = lambda **a: (now - dt.timedelta(**a)).isoformat().replace('+00:00', 'Z')
 W, ISSUES, LOG, bad = {}, [], [], []
 ON, SEEN, NEW = ('PASS', 'Submitted and indexed'), ('NEUTRAL', 'Crawled - currently not indexed'), ('NEUTRAL', 'URL is unknown to Google')
@@ -52,6 +52,8 @@ class Stand(http.server.BaseHTTPRequestHandler):
                 self.end_headers()
                 return self.wfile.write(code if isinstance(code, bytes) else code.encode())
             return self.reply(200, {'read_at': (now - dt.timedelta(days=W.get('law_age', 0))).date().isoformat()})
+        if self.path.startswith('/js/'):        # a script file of the live site
+            return self.reply(*W.get('js', {}).get(self.path, (200, 'let a = 1')))
         if '/sitemaps/' in self.path:
             return self.reply(W.get('map_status', 200), W.get('map', {'lastSubmitted': iso(days=1), 'lastDownloaded': iso(hours=20), 'errors': '0', 'contents': [{'submitted': '3'}]}))
         if '/issues' in self.path:
@@ -147,6 +149,16 @@ for name, answer in [('after three million characters', (200, {}, HEAD % ('<!-- 
     check(f'the live page has the tag {name}: red', c == 1 and GUIDE + ': the tag robots: noindex' in o, o)
 world(live={GUIDE: (200, {}, HEAD % '<link rel=canonical href="https://lightkey.org/">')}); c, o = run('--read')
 check('the live page names another as the main address: red', c == 1 and GUIDE + ': the tag main address: https://lightkey.org/' in o, o)
+ADDS = "const m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.append(m)"
+world(live={GUIDE: (200, {}, HEAD % f'<script>{ADDS}</script>')}); c, o = run('--read')
+check('a script in the live page adds the tag: red', c == 1 and GUIDE + ': a script in the page mentions "noindex"' in o, o)
+USES = {GUIDE: (200, {}, HEAD % '<script src="/js/a.js?v=2"></script>')}
+world(live=USES, js={'/js/a.js?v=2': (200, ADDS)}); c, o = run('--read')
+check('a script file on the live site adds the tag: red', c == 1 and GUIDE + ': the script /js/a.js?v=2, which mentions "noindex"' in o, o)
+world(live=USES, js={'/js/a.js?v=2': (404, 'none')}); c, o = run('--read')
+check('a script file cannot be read: red, not taken as good news', c == 1 and 'its script /js/a.js?v=2 could not be read' in o, o)
+world(live=USES); c, o = run('--read')
+check('a script file that has nothing to do with it: no alarm', c == 0 and 'RED' not in o, o)
 for name, answer in [('squeezed in a way this job cannot open', (200, {'Content-Encoding': 'gzip'}, b'\x1f\x8b\x08\x00\x00\x00')), ('empty', (200, {}, ''))]:
     world(live={GUIDE: answer}); c, o = run('--read')
     check(f'the live page comes back {name}: red, not taken as good news', c == 1 and 'does not read like a page' in o, o)
