@@ -39,8 +39,8 @@ headed exactly as the version is written (## Alpha 0.2).
   decision, with more time only in exceptional circumstances (NTCAT Rules 2016 (NT) r 15B, from
   19 June 2026). There is no internal review of discrimination decisions (NTCAT Regulations 2014
   (NT) r 6(c)) or tenancy database decisions (Residential Tenancies Act 1999 (NT) s 136). The
-  Supreme Court must be asked for permission within 28 days (Harris v Rowland [2024] NTSC 97
-  [6]). Information Act complaints have 60 days and need no permission (Information Act 2002 (NT)
+  Supreme Court must be asked for permission within 28 days (Supreme Court Rules 1987 (NT)
+  rr 82.04(2), 82.15(1); Harris v Rowland [2024] NTSC 97 [6]). Information Act complaints have 60 days and need no permission (Information Act 2002 (NT)
   ss 113A, 129).
 - Money or goods, every state and territory: a link to Someone Owes You Money or Broke an
   Agreement.
