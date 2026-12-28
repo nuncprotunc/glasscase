@@ -1,12 +1,12 @@
 {
  "about": "Written by scripts/search-watch.py. What Google's own records showed. Do not edit by hand.",
- "read_at": "2026-12-22T15:29:23+00:00",
+ "read_at": "2026-12-28T13:31:01+00:00",
  "sites": {
   "glasscase.org": {
    "errors": [],
    "sitemap": {
-    "submitted": "2026-12-22T08:29:27.126Z",
-    "read": "2026-12-22T08:29:29.209Z",
+    "submitted": "2026-12-26T18:26:57.323Z",
+    "read": "2026-12-28T01:15:48.792Z",
     "pending": false,
     "errors": 0,
     "warnings": 0,
@@ -16,10 +16,13 @@
     "https://glasscase.org/": {
      "on_google": true,
      "state": "Submitted and indexed",
-     "last_visit": "2026-12-21T21:25:57Z",
+     "indexing": "INDEXING_ALLOWED",
+     "last_visit": "2026-12-25T11:31:10Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -29,27 +32,38 @@
      ]
     },
     "https://glasscase.org/redaction-taxonomy": {
-     "on_google": false,
-     "state": "Discovered – currently not indexed",
-     "last_visit": null,
-     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
-     "main_address": null,
-     "read_at": "2026-12-22",
+     "on_google": true,
+     "state": "Submitted and indexed",
+     "indexing": "INDEXING_ALLOWED",
+     "last_visit": "2026-12-24T11:59:42Z",
+     "fetch": "SUCCESSFUL",
+     "main_address": "https://glasscase.org/redaction-taxonomy",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
        "state": "Discovered – currently not indexed",
        "on_google": false
+      },
+      {
+       "date": "2026-12-28",
+       "state": "Submitted and indexed",
+       "on_google": true
       }
      ]
     },
     "https://glasscase.org/consideration-matrix": {
      "on_google": true,
      "state": "Submitted and indexed",
-     "last_visit": "2026-12-01T14:11:24Z",
+     "indexing": "INDEXING_ALLOWED",
+     "last_visit": "2026-12-25T17:40:26Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/consideration-matrix",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -61,10 +75,13 @@
     "https://glasscase.org/submissions": {
      "on_google": true,
      "state": "Submitted and indexed",
+     "indexing": "INDEXING_ALLOWED",
      "last_visit": "2026-12-21T15:57:14Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/submissions",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -76,10 +93,13 @@
     "https://glasscase.org/findings": {
      "on_google": true,
      "state": "Submitted and indexed",
-     "last_visit": "2026-12-04T23:53:47Z",
+     "indexing": "INDEXING_ALLOWED",
+     "last_visit": "2026-12-25T15:10:15Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/findings",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -91,10 +111,13 @@
     "https://glasscase.org/legal": {
      "on_google": true,
      "state": "Submitted and indexed",
-     "last_visit": "2026-12-09T01:38:36Z",
+     "indexing": "INDEXING_ALLOWED",
+     "last_visit": "2026-12-25T16:25:23Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/legal",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -106,10 +129,13 @@
     "https://glasscase.org/corrections": {
      "on_google": true,
      "state": "Submitted and indexed",
+     "indexing": "INDEXING_ALLOWED",
      "last_visit": "2026-12-22T01:46:24Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/corrections",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -121,10 +147,13 @@
     "https://glasscase.org/glossary": {
      "on_google": true,
      "state": "Submitted and indexed",
+     "indexing": "INDEXING_ALLOWED",
      "last_visit": "2026-12-03T06:01:18Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/glossary",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -134,27 +163,38 @@
      ]
     },
     "https://glasscase.org/articles/admin-decisions-fail": {
-     "on_google": false,
-     "state": "Discovered – currently not indexed",
-     "last_visit": null,
-     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
-     "main_address": null,
-     "read_at": "2026-12-22",
+     "on_google": true,
+     "state": "Submitted and indexed",
+     "indexing": "INDEXING_ALLOWED",
+     "last_visit": "2026-12-25T10:16:10Z",
+     "fetch": "SUCCESSFUL",
+     "main_address": "https://glasscase.org/articles/admin-decisions-fail",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
        "state": "Discovered – currently not indexed",
        "on_google": false
+      },
+      {
+       "date": "2026-12-28",
+       "state": "Submitted and indexed",
+       "on_google": true
       }
      ]
     },
     "https://glasscase.org/articles/redactions-chaotic": {
-     "on_google": false,
-     "state": "Discovered – currently not indexed",
-     "last_visit": null,
-     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
-     "main_address": null,
-     "read_at": "2026-12-22",
+     "on_google": true,
+     "state": "Submitted and indexed",
+     "indexing": "INDEXING_ALLOWED",
+     "last_visit": "2026-12-24T11:55:21Z",
+     "fetch": "SUCCESSFUL",
+     "main_address": "https://glasscase.org/articles/redactions-chaotic",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -165,16 +205,24 @@
        "date": "2026-12-22",
        "state": "Discovered – currently not indexed",
        "on_google": false
+      },
+      {
+       "date": "2026-12-28",
+       "state": "Submitted and indexed",
+       "on_google": true
       }
      ]
     },
     "https://glasscase.org/redaction-logic-visualiser": {
      "on_google": true,
      "state": "Submitted and indexed",
+     "indexing": "INDEXING_ALLOWED",
      "last_visit": "2026-12-21T21:49:29Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/redaction-logic-visualiser",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -186,10 +234,13 @@
     "https://glasscase.org/stress-mapper": {
      "on_google": true,
      "state": "Submitted and indexed",
-     "last_visit": "2026-10-24T02:26:20Z",
+     "indexing": "INDEXING_ALLOWED",
+     "last_visit": "2026-12-23T14:34:57Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/stress-mapper",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -199,27 +250,38 @@
      ]
     },
     "https://glasscase.org/stress-mapper-methodology": {
-     "on_google": false,
-     "state": "URL is unknown to Google",
-     "last_visit": null,
-     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
-     "main_address": null,
-     "read_at": "2026-12-22",
+     "on_google": true,
+     "state": "Submitted and indexed",
+     "indexing": "INDEXING_ALLOWED",
+     "last_visit": "2026-12-25T20:16:10Z",
+     "fetch": "SUCCESSFUL",
+     "main_address": "https://glasscase.org/stress-mapper-methodology",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
        "state": "URL is unknown to Google",
        "on_google": false
+      },
+      {
+       "date": "2026-12-28",
+       "state": "Submitted and indexed",
+       "on_google": true
       }
      ]
     },
     "https://glasscase.org/tools": {
      "on_google": true,
      "state": "Submitted and indexed",
+     "indexing": "INDEXING_ALLOWED",
      "last_visit": "2026-11-25T19:09:43Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/tools",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -231,10 +293,13 @@
     "https://glasscase.org/commentary": {
      "on_google": true,
      "state": "Submitted and indexed",
+     "indexing": "INDEXING_ALLOWED",
      "last_visit": "2026-11-24T16:12:02Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/commentary",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -246,10 +311,13 @@
     "https://glasscase.org/commentary/edition-1-deemed-refusals": {
      "on_google": true,
      "state": "Submitted and indexed",
-     "last_visit": "2026-12-10T04:11:23Z",
+     "indexing": "INDEXING_ALLOWED",
+     "last_visit": "2026-12-24T06:12:30Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/commentary/edition-1-deemed-refusals",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -261,10 +329,13 @@
     "https://glasscase.org/commentary/edition-2-reasons-decisions": {
      "on_google": true,
      "state": "Submitted and indexed",
+     "indexing": "INDEXING_ALLOWED",
      "last_visit": "2026-12-22T07:51:23Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/commentary/edition-2-reasons-decisions",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -274,42 +345,61 @@
      ]
     },
     "https://glasscase.org/commentary/edition-3-when-review-cant-reach": {
-     "on_google": false,
-     "state": "Crawled - currently not indexed",
-     "last_visit": "2026-09-22T19:10:01Z",
+     "on_google": true,
+     "state": "Submitted and indexed",
+     "indexing": "INDEXING_ALLOWED",
+     "last_visit": "2026-12-24T12:04:23Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/commentary/edition-3-when-review-cant-reach",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
        "state": "Crawled - currently not indexed",
        "on_google": false
+      },
+      {
+       "date": "2026-12-28",
+       "state": "Submitted and indexed",
+       "on_google": true
       }
      ]
     },
     "https://glasscase.org/commentary/edition-4-design-missing-layer": {
-     "on_google": false,
-     "state": "Crawled - currently not indexed",
-     "last_visit": "2026-10-23T09:27:19Z",
+     "on_google": true,
+     "state": "Submitted and indexed",
+     "indexing": "INDEXING_ALLOWED",
+     "last_visit": "2026-12-24T12:13:36Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/commentary/edition-4-design-missing-layer",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
        "state": "Crawled - currently not indexed",
        "on_google": false
+      },
+      {
+       "date": "2026-12-28",
+       "state": "Submitted and indexed",
+       "on_google": true
       }
      ]
     },
     "https://glasscase.org/commentary/edition-5-record-vs-decision": {
      "on_google": true,
      "state": "Submitted and indexed",
+     "indexing": "INDEXING_ALLOWED",
      "last_visit": "2026-10-25T22:00:17Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/commentary/edition-5-record-vs-decision",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -321,10 +411,13 @@
     "https://glasscase.org/articles/stress-mapper-diagnostic": {
      "on_google": true,
      "state": "Submitted and indexed",
+     "indexing": "INDEXING_ALLOWED",
      "last_visit": "2026-12-22T10:36:28Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/articles/stress-mapper-diagnostic",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -341,10 +434,13 @@
     "https://glasscase.org/position/": {
      "on_google": true,
      "state": "Submitted and indexed",
-     "last_visit": "2026-12-21T10:51:42Z",
+     "indexing": "INDEXING_ALLOWED",
+     "last_visit": "2026-12-23T09:53:17Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/position/",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -356,10 +452,13 @@
     "https://glasscase.org/position/GlassCase_Position_Paper_Light.pdf": {
      "on_google": true,
      "state": "Submitted and indexed",
+     "indexing": "INDEXING_ALLOWED",
      "last_visit": "2026-10-22T13:14:04Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/position/GlassCase_Position_Paper_Light.pdf",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -371,10 +470,13 @@
     "https://glasscase.org/ned-act-2020-review-submission-1.pdf": {
      "on_google": false,
      "state": "Discovered – currently not indexed",
+     "indexing": "INDEXING_STATE_UNSPECIFIED",
      "last_visit": null,
      "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
      "main_address": null,
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -386,10 +488,13 @@
     "https://glasscase.org/foi-amendment-bill-2025-submission-38.pdf": {
      "on_google": true,
      "state": "Submitted and indexed",
+     "indexing": "INDEXING_ALLOWED",
      "last_visit": "2026-12-09T20:19:06Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/foi-amendment-bill-2025-submission-38.pdf",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -399,26 +504,45 @@
      ]
     }
    },
-   "law_read": "2026-12-22"
+   "kept_out": {
+    "https://glasscase.org/404": {
+     "state": "URL is unknown to Google",
+     "indexing": "INDEXING_STATE_UNSPECIFIED",
+     "last_visit": null,
+     "found_on": [],
+     "read_at": "2026-12-28"
+    },
+    "https://glasscase.org/404.html": {
+     "state": "URL is unknown to Google",
+     "indexing": "INDEXING_STATE_UNSPECIFIED",
+     "last_visit": null,
+     "found_on": [],
+     "read_at": "2026-12-28"
+    }
+   },
+   "law_read": "2026-12-28"
   },
   "lightkey.org": {
    "errors": [],
    "sitemap": {
-    "submitted": "2026-12-22T15:31:09.877Z",
-    "read": "2026-12-22T15:31:12.036Z",
+    "submitted": "2026-12-28T13:29:03.101Z",
+    "read": "2026-12-28T13:29:04.652Z",
     "pending": false,
     "errors": 0,
     "warnings": 0,
-    "addresses": 14
+    "addresses": 15
    },
    "pages": {
     "https://lightkey.org/": {
      "on_google": true,
      "state": "Submitted and indexed",
+     "indexing": "INDEXING_ALLOWED",
      "last_visit": "2026-12-22T12:56:40Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://lightkey.org/",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -430,10 +554,13 @@
     "https://lightkey.org/legal/": {
      "on_google": false,
      "state": "URL is unknown to Google",
+     "indexing": "INDEXING_STATE_UNSPECIFIED",
      "last_visit": null,
      "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
      "main_address": null,
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -445,10 +572,13 @@
     "https://lightkey.org/corrections/": {
      "on_google": false,
      "state": "URL is unknown to Google",
+     "indexing": "INDEXING_STATE_UNSPECIFIED",
      "last_visit": null,
      "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
      "main_address": null,
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -460,10 +590,13 @@
     "https://lightkey.org/glossary/": {
      "on_google": false,
      "state": "URL is unknown to Google",
+     "indexing": "INDEXING_STATE_UNSPECIFIED",
      "last_visit": null,
      "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
      "main_address": null,
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -475,10 +608,13 @@
     "https://lightkey.org/position/": {
      "on_google": false,
      "state": "Crawled - currently not indexed",
+     "indexing": "INDEXING_ALLOWED",
      "last_visit": "2026-12-22T07:43:50Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://lightkey.org/position/",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -490,10 +626,13 @@
     "https://lightkey.org/position/LightKey_Position_Paper.pdf": {
      "on_google": false,
      "state": "URL is unknown to Google",
+     "indexing": "INDEXING_STATE_UNSPECIFIED",
      "last_visit": null,
      "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
      "main_address": null,
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -505,10 +644,13 @@
     "https://lightkey.org/foi/": {
      "on_google": false,
      "state": "Crawled - currently not indexed",
+     "indexing": "INDEXING_ALLOWED",
      "last_visit": "2026-12-22T07:39:09Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://lightkey.org/foi/",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -520,10 +662,13 @@
     "https://lightkey.org/pathways/": {
      "on_google": false,
      "state": "Crawled - currently not indexed",
+     "indexing": "INDEXING_ALLOWED",
      "last_visit": "2026-12-22T07:39:54Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://lightkey.org/pathways/",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -535,10 +680,13 @@
     "https://lightkey.org/pathways/making-an-foi-request/": {
      "on_google": false,
      "state": "Crawled - currently not indexed",
-     "last_visit": "2026-12-22T08:10:44Z",
+     "indexing": "INDEXING_ALLOWED",
+     "last_visit": "2026-12-24T10:40:54Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://lightkey.org/pathways/making-an-foi-request/",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -550,10 +698,13 @@
     "https://lightkey.org/pathways/going-to-a-tribunal/": {
      "on_google": false,
      "state": "Crawled - currently not indexed",
+     "indexing": "INDEXING_ALLOWED",
      "last_visit": "2026-12-22T07:44:18Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://lightkey.org/pathways/going-to-a-tribunal/",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -565,10 +716,13 @@
     "https://lightkey.org/pathways/challenging-an-foi-decision/": {
      "on_google": false,
      "state": "Crawled - currently not indexed",
+     "indexing": "INDEXING_ALLOWED",
      "last_visit": "2026-12-22T07:42:49Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://lightkey.org/pathways/challenging-an-foi-decision/",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -580,10 +734,13 @@
     "https://lightkey.org/privacy/": {
      "on_google": false,
      "state": "Crawled - currently not indexed",
+     "indexing": "INDEXING_ALLOWED",
      "last_visit": "2026-12-22T07:38:30Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://lightkey.org/privacy/",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -595,10 +752,13 @@
     "https://lightkey.org/pathways/after-a-data-breach/": {
      "on_google": false,
      "state": "Crawled - currently not indexed",
+     "indexing": "INDEXING_ALLOWED",
      "last_visit": "2026-12-22T07:40:29Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://lightkey.org/pathways/after-a-data-breach/",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -610,10 +770,13 @@
     "https://lightkey.org/pathways/making-a-privacy-complaint/": {
      "on_google": false,
      "state": "Crawled - currently not indexed",
+     "indexing": "INDEXING_ALLOWED",
      "last_visit": "2026-12-22T07:41:10Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://lightkey.org/pathways/making-a-privacy-complaint/",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -621,15 +784,49 @@
        "on_google": false
       }
      ]
+    },
+    "https://lightkey.org/pathways/someone-owes-you-money/": {
+     "on_google": false,
+     "state": "Crawled - currently not indexed",
+     "indexing": "INDEXING_ALLOWED",
+     "last_visit": "2026-12-24T14:50:13Z",
+     "fetch": "SUCCESSFUL",
+     "main_address": "https://lightkey.org/pathways/someone-owes-you-money/",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
+     "history": [
+      {
+       "date": "2026-12-28",
+       "state": "Crawled - currently not indexed",
+       "on_google": false
+      }
+     ]
     }
    },
-   "law_read": "2026-12-22"
+   "kept_out": {
+    "https://lightkey.org/404": {
+     "state": "URL is unknown to Google",
+     "indexing": "INDEXING_STATE_UNSPECIFIED",
+     "last_visit": null,
+     "found_on": [],
+     "read_at": "2026-12-28"
+    },
+    "https://lightkey.org/404.html": {
+     "state": "URL is unknown to Google",
+     "indexing": "INDEXING_STATE_UNSPECIFIED",
+     "last_visit": null,
+     "found_on": [],
+     "read_at": "2026-12-28"
+    }
+   },
+   "law_read": "2026-12-29"
   },
   "jayspudvilas.com": {
    "errors": [],
    "sitemap": {
-    "submitted": "2026-12-22T15:32:28.045Z",
-    "read": "2026-12-22T15:32:28.887Z",
+    "submitted": "2026-12-28T13:30:37.127Z",
+    "read": "2026-12-28T13:30:37.474Z",
     "pending": false,
     "errors": 0,
     "warnings": 0,
@@ -639,10 +836,13 @@
     "https://jayspudvilas.com/": {
      "on_google": true,
      "state": "Submitted and indexed",
-     "last_visit": "2026-12-11T18:19:13Z",
+     "indexing": "INDEXING_ALLOWED",
+     "last_visit": "2026-12-25T18:50:46Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://jayspudvilas.com/",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -654,10 +854,13 @@
     "https://jayspudvilas.com/work/": {
      "on_google": true,
      "state": "Submitted and indexed",
-     "last_visit": "2026-12-10T04:04:36Z",
+     "indexing": "INDEXING_ALLOWED",
+     "last_visit": "2026-12-25T18:31:53Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://jayspudvilas.com/work/",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -669,10 +872,13 @@
     "https://jayspudvilas.com/work/court-observation/": {
      "on_google": true,
      "state": "Submitted and indexed",
-     "last_visit": "2026-12-10T04:05:54Z",
+     "indexing": "INDEXING_ALLOWED",
+     "last_visit": "2026-12-25T17:06:59Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://jayspudvilas.com/work/court-observation/",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -684,10 +890,13 @@
     "https://jayspudvilas.com/work/court-observation/court-observation-templates.pdf": {
      "on_google": false,
      "state": "Discovered – currently not indexed",
+     "indexing": "INDEXING_STATE_UNSPECIFIED",
      "last_visit": null,
      "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
      "main_address": null,
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -704,10 +913,13 @@
     "https://jayspudvilas.com/education/": {
      "on_google": true,
      "state": "Submitted and indexed",
-     "last_visit": "2026-11-28T03:22:50Z",
+     "indexing": "INDEXING_ALLOWED",
+     "last_visit": "2026-12-26T09:52:11Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://jayspudvilas.com/education/",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -719,10 +931,13 @@
     "https://jayspudvilas.com/education/curriculum/": {
      "on_google": true,
      "state": "Submitted and indexed",
-     "last_visit": "2026-12-10T16:40:30Z",
+     "indexing": "INDEXING_ALLOWED",
+     "last_visit": "2026-12-25T15:51:45Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://jayspudvilas.com/education/curriculum/",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -734,10 +949,13 @@
     "https://jayspudvilas.com/education/methods/": {
      "on_google": true,
      "state": "Submitted and indexed",
+     "indexing": "INDEXING_ALLOWED",
      "last_visit": "2026-12-10T05:57:06Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://jayspudvilas.com/education/methods/",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -749,10 +967,13 @@
     "https://jayspudvilas.com/cv/": {
      "on_google": true,
      "state": "Submitted and indexed",
-     "last_visit": "2026-12-10T04:11:23Z",
+     "indexing": "INDEXING_ALLOWED",
+     "last_visit": "2026-12-25T11:20:40Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://jayspudvilas.com/cv/",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -764,10 +985,13 @@
     "https://jayspudvilas.com/glossary/": {
      "on_google": true,
      "state": "Submitted and indexed",
-     "last_visit": "2026-12-09T06:51:07Z",
+     "indexing": "INDEXING_ALLOWED",
+     "last_visit": "2026-12-26T11:53:50Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://jayspudvilas.com/glossary/",
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -779,10 +1003,13 @@
     "https://jayspudvilas.com/legal/": {
      "on_google": false,
      "state": "Discovered – currently not indexed",
+     "indexing": "INDEXING_STATE_UNSPECIFIED",
      "last_visit": null,
      "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
      "main_address": null,
-     "read_at": "2026-12-22",
+     "read_at": "2026-12-28",
+     "live": 200,
+     "shut": [],
      "history": [
       {
        "date": "2026-12-22",
@@ -795,6 +1022,24 @@
        "on_google": false
       }
      ]
+    }
+   },
+   "kept_out": {
+    "https://jayspudvilas.com/404": {
+     "state": "Excluded by ‘noindex’ tag",
+     "indexing": "BLOCKED_BY_META_TAG",
+     "last_visit": "2026-12-26T17:51:10Z",
+     "found_on": [],
+     "read_at": "2026-12-28"
+    },
+    "https://jayspudvilas.com/404.html": {
+     "state": "Excluded by ‘noindex’ tag",
+     "indexing": "BLOCKED_BY_META_TAG",
+     "last_visit": "2026-12-26T17:51:10Z",
+     "found_on": [
+      "https://github.com/nuncprotunc/jayspudvilas/blob/main/404.html"
+     ],
+     "read_at": "2026-12-28"
     }
    }
   }
