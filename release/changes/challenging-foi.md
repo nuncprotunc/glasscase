@@ -19,8 +19,8 @@ headed exactly as the version is written (## Alpha 0.1.2).
   released has 10 working days, not 20, to ask for an internal review (Right to Information Act
   2009 (Tas) s 43(2), (3)).
 - New South Wales, step 4: NCAT closes off the Information Commissioner, and a person who objects to a
-  release asks for an internal review first (Government Information (Public Access) Act 2009 (NSW)
-  ss 89(2), 98, 100(2)).
+  release seeks an internal review first, if one is available to them (Government Information (Public
+  Access) Act 2009 (NSW) ss 89(2), 98, 100(2)).
 - ACT, step 7: papers must reach ACAT before 4.30 pm on the last day (ACAT Procedures Rules 2024
   (ACT) r 14(2)).
 - Queensland, step 7: an appeal to QCAT is also given to everyone in the external review (Right to
