@@ -11,7 +11,7 @@ headed exactly as the version is written (## Alpha 0.2).
   s 13C(3), (4)). Consumer Protection's page counts from the day you receive it.
 - South Australia, step 7: some guardianship decisions can be reviewed inside SACAT without
   permission: special powers to detain someone, and a consent to a sterilisation or a
-  termination of pregnancy.
+  termination of pregnancy (Guardianship and Administration Act 1993 (SA) s 64(c)).
 - Western Australia, step 6: ask SAT for written reasons within 28 days of the decision
   (State Administrative Tribunal Act 2004 (WA) s 78(1)).
 - Tasmania, step 6: in a guardianship case, ask TASCAT for reasons within 30 days after the
