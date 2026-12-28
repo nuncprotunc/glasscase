@@ -5,12 +5,15 @@ It asks Search Console, signed in the way the sitemap job is (no stored keys), a
   - the record of each sitemap: when it was submitted, when Google last read it, errors
   - the record of every address in each live sitemap: is it on Google, when Google last visited,
     and which address Google treats as the main one
+  - the record of the page-not-found page's own address, which should never be listed. It is only
+    kept, so that an email from Google about a "noindex" page can be answered from here
 It also checks that the daily law watch is still running on GlassCase and LightKey. A job that has
 stopped cannot report itself, so this one looks at the other from outside.
 
 What it does with what it finds:
   RED          the job fails and the issue opens: Google cannot be read, a sitemap is missing,
-               refused or has errors, a home page is not on Google, or the law watch has stopped
+               refused or has errors, a home page is not on Google, a page in a sitemap told Google
+               to leave it out ("noindex"), or the law watch has stopped
   INVESTIGATE  the issue opens: a page that was on Google no longer is, or Google has not read a
                sitemap for two weeks after it was sent. Google's record can run days behind, so
                this is a question, not a finding
@@ -46,6 +49,7 @@ SITES = {
     'lightkey.org': {'law': True, 'minor': r'/(legal|corrections|glossary)/$|\.pdf$'},
     'jayspudvilas.com': {'law': False, 'minor': r'/(legal|glossary)/$|\.pdf$'},
 }
+KEPT_OUT = ('/404', '/404.html')
 UNREAD_DAYS, LAW_DAYS, KEEP = 14, 2, 40
 UA = 'SearchWatch/1.0 (+https://glasscase.org/legal)'
 
@@ -84,6 +88,14 @@ def said(status, text):
     return ('no answer' if status is None else f'HTTP {status}') + (f' ({text.strip()[:120]})' if status is None else '')
 
 
+def inspect(u, prop, token, api):
+    """Google's own record of one address. Raises if there is no answer."""
+    status, text = call(f'{api}/v1/urlInspection/index:inspect', token, {'inspectionUrl': u, 'siteUrl': prop, 'languageCode': 'en-AU'})
+    if status != 200:
+        raise ValueError(said(status, text))
+    return json.loads(text)['inspectionResult']['indexStatusResult']
+
+
 def read_site(site, token, old, api, live):
     """What Google and the live site say now. Anything that could not be read is an error, never an empty answer."""
     out, prop = {'errors': [], 'sitemap': {}, 'pages': {}}, f'sc-domain:{site}'
@@ -105,11 +117,8 @@ def read_site(site, token, old, api, live):
     today, failed = now().date().isoformat(), []
     for u in urls:
         was = old.get('pages', {}).get(u, {})
-        status, text = call(f'{api}/v1/urlInspection/index:inspect', token, {'inspectionUrl': u, 'siteUrl': prop, 'languageCode': 'en-AU'})
         try:
-            if status != 200:
-                raise ValueError(said(status, text))
-            r = json.loads(text)['inspectionResult']['indexStatusResult']
+            r = inspect(u, prop, token, api)
             rec = {'on_google': r['verdict'] == 'PASS', 'state': r['coverageState'], 'last_visit': r.get('lastCrawlTime'),
                    'fetch': r.get('pageFetchState'), 'main_address': r.get('googleCanonical'), 'read_at': today}
         except Exception as e:
@@ -123,6 +132,13 @@ def read_site(site, token, old, api, live):
         out['pages'][u] = rec
     if failed:
         out['errors'].append(f'{len(failed)} of {len(urls)} addresses could not be read from Google. First: {failed[0]}')
+    out['kept_out'] = {}
+    for u in (f'https://{site}{p}' for p in KEPT_OUT):
+        try:
+            r = inspect(u, prop, token, api)
+            out['kept_out'][u] = {'state': r['coverageState'], 'last_visit': r.get('lastCrawlTime'), 'found_on': r.get('referringUrls') or [], 'read_at': today}
+        except Exception as e:
+            out['kept_out'][u] = {**old.get('kept_out', {}).get(u, {}), 'not_read': f'{today}: {e}'}
     if SITES[site]['law']:
         status, text = call(live(f'https://{site}/law-status.json'))
         try:
@@ -161,7 +177,9 @@ def review(st):
             line = f"{u}: {p['state']}" + (f", last visited {p['last_visit'][:10]}" if p.get('last_visit') else ', not visited yet')
             if p['on_google']:
                 continue
-            if home:
+            if 'noindex' in p['state'].lower():
+                red.append(f'This page told Google to leave it out. {line}')
+            elif home:
                 red.append(f'The home page is not on Google. {line}')
             elif had and not re.search(SITES[site]['minor'], u):
                 look.append(f'Was on Google, and is not now. {line}')

@@ -46,7 +46,7 @@ class Stand(http.server.BaseHTTPRequestHandler):
         if self.path.endswith(':inspect'):
             if W.get('inspect_status', 200) != 200 and (not W.get('only') or W['only'] in d['inspectionUrl']):
                 return self.reply(W['inspect_status'], {'error': 'no'})
-            v, s = W['pages'][d['inspectionUrl']]
+            v, s = {**W['pages'], **W.get('others', {})}.get(d['inspectionUrl'], NEW)
             return self.reply(200, {'inspectionResult': {'indexStatusResult': {'verdict': v, 'coverageState': s, 'lastCrawlTime': iso(days=3)}}})
         LOG.append(('POST', self.path))
         if self.path.endswith('/issues'):
@@ -104,6 +104,11 @@ world(pages={'https://lightkey.org/legal/': SEEN}); c, o = run('--read')
 check('a legal page leaves Google: recorded only', c == 0 and 'INVESTIGATE' not in o and 'MONITOR: https://lightkey.org/legal/' in o, o)
 world(pages={'https://glasscase.org/': SEEN}); c, o = run('--read')
 check('a home page is not on Google: red', c == 1 and 'RED: The home page is not on Google' in o and '::error::' in o, o)
+OUT = ('NEUTRAL', 'Excluded by \u2018noindex\u2019 tag')
+world(pages={GUIDE: OUT}); c, o = run('--read')
+check('a guide tells Google to leave it out: red', c == 1 and 'RED: This page told Google to leave it out. ' + GUIDE in o, o)
+world(others={'https://lightkey.org/404': OUT}); c, o = run('--read')
+check('the page-not-found page does: kept, no alarm', c == 0 and '/404' not in o and 'noindex' in json.loads(sw.STATUS.read_text())['sites']['lightkey.org']['kept_out']['https://lightkey.org/404']['state'], o)
 for s in (401, 403, 429, 500):
     world(map_status=s); c, o = run('--read')
     check(f'Google answers {s} about the sitemap: red', c == 1 and f'HTTP {s}' in o, o)
