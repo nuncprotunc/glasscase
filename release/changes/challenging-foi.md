@@ -5,7 +5,7 @@ headed exactly as the version is written (## Alpha 0.1.2).
 
 ## Alpha 0.1.4
 
-- Corrections: 1 mistake fixed. Full list: https://lightkey.org/corrections/#2026-12-27
+- Corrections: 1 mistake fixed. Full list: https://lightkey.org/corrections/#2026-12-28
 - South Australia, live page: no decision within 30 days counts as a refusal unless the agency
   has written to you to add time (Freedom of Information Act 1991 (SA) ss 14A, 19(2)).
 

@@ -5,7 +5,7 @@ newest first, headed exactly as the version is written (## Alpha 0.2.2).
 
 ## Alpha 0.2.5
 
-- Corrections: 1 mistake fixed. Full list: https://lightkey.org/corrections/#2026-12-27
+- Corrections: 1 mistake fixed. Full list: https://lightkey.org/corrections/#2026-12-28
 - South Australia, step 6: the agency can add time by writing to you within 20 days of getting
   your application, for a very large request or where it must consult someone (Freedom of
   Information Act 1991 (SA) ss 14A, 19(2)).

@@ -5,7 +5,7 @@ headed exactly as the version is written (## Alpha 0.2).
 
 ## Alpha 0.2.1
 
-- Corrections: 2 mistakes fixed. Full list: https://lightkey.org/corrections/#2026-12-27
+- Corrections: 2 mistakes fixed. Full list: https://lightkey.org/corrections/#2026-12-28
 - Western Australia, renting: the 7 days to appeal the Commissioner's decision run from being
   given notice of it, and a magistrate can allow more time (Residential Tenancies Act 1987 (WA)
   s 13C(3), (4)). Consumer Protection's page counts from the day you receive it.
