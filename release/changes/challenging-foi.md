@@ -5,13 +5,28 @@ headed exactly as the version is written (## Alpha 0.1.2).
 
 ## Alpha 0.1.4
 
-- Corrections: 2 places where the guide was wrong or left something out. Full list:
-  https://lightkey.org/corrections/#2026-12-28
+- Corrections: 4. Full list: https://lightkey.org/corrections/#2026-12-28
+- Victoria, steps 1 and 4: 70 days, not 28, to ask OVIC to review a refusal of health information
+  on the ground of a serious threat (Freedom of Information Act 1982 (Vic) s 49B(2); Health Records
+  Act 2001 (Vic) s 36). OVIC can accept a late application only if the agency or Minister caused
+  the delay (s 49B(3)).
+- Northern Territory, steps 1 and 4: 30 days, not 90, for a person objecting to a release
+  (Information Act 2002 (NT) s 30(5), (6)).
 - South Australia: no decision within 30 days is not yet a refusal if the agency's principal officer
   validly extended the time. The extension can be reviewed, and the agency can still release
   documents after the deadline (Freedom of Information Act 1991 (SA) ss 14A, 19(2), (2a)).
-- Tasmania, steps 1 and 3: someone objecting to the release of information has 10 working days, not
-  20, to ask for an internal review (Right to Information Act 2009 (Tas) s 43(2), (3)).
+- Tasmania, steps 1 and 3: a person told that information about them or their business will be
+  released has 10 working days, not 20, to ask for an internal review (Right to Information Act
+  2009 (Tas) s 43(2), (3)).
+- Step 2, late applications: who can accept one (Freedom of Information Act 1982 (Cth) ss 54B, 54T;
+  Right to Information Act 2009 (Qld) ss 82, 88; Freedom of Information Act 1992 (WA) ss 40(3),
+  66(4); Freedom of Information Act 1991 (SA) ss 29(2)(e), 39(4); Information Act 2002 (NT)
+  ss 39(2), 106(3)). Tasmania's Act gives no power to accept one, and the guide now says so.
+- Step 2, too late for any review: a new request brings a new decision and new review rights (OVIC,
+  FOI Guidelines, section 49B, paragraph 1.5). An agency can refuse some repeat requests
+  (Freedom of Information Act 1982 (Vic) s 24A; Government Information (Public Access) Act 2009
+  (NSW) s 60(1)(b); Right to Information Act 2009 (Qld) s 43; Right to Information Act 2009 (Tas)
+  s 20(a)).
 
 ## Alpha 0.1.3
 
