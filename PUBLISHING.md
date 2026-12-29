@@ -166,7 +166,7 @@ Current: Challenging an FOI Decision Alpha 0.1.4, all-versions DOI 10.5281/zenod
 - Version: Alpha 0.1.4
 - Publisher: Zenodo
 - Creator: Spudvilas-Powell, Jayden (ORCID 0009-0000-0945-0380)
-- Description, first paragraph: An interactive, plain-language pathway for having a freedom of information decision looked at again, for each of Australia’s nine governments: internal review, then an information commissioner or ombudsman, then a tribunal or court, with each deadline. Not legal advice. Live version: https://lightkey.org/pathways/challenging-an-foi-decision/
+- Description, first paragraph: An interactive, plain-language pathway for having a freedom of information decision looked at again, for each of Australia’s nine governments: internal review where there is one, then an information commissioner or ombudsman, then a tribunal or court, with each deadline. Not legal advice. Live version: https://lightkey.org/pathways/challenging-an-foi-decision/
 
 **LinkedIn Publications and ORCID Works**
 
@@ -174,7 +174,7 @@ Current: Challenging an FOI Decision Alpha 0.1.4, all-versions DOI 10.5281/zenod
 - Publisher (LinkedIn) / Journal or publisher (ORCID): Zenodo (CERN / DataCite · DOI 10.5281/zenodo.24931008)
 - Date: 2026-12-07
 - URL: https://doi.org/10.5281/zenodo.24931008
-- Description: An interactive, plain-language pathway for having a freedom of information decision looked at again, for each of Australia’s nine governments: internal review, then an information commissioner or ombudsman, then a tribunal or court, with each deadline. Not legal advice. Live version: https://lightkey.org/pathways/challenging-an-foi-decision/
+- Description: An interactive, plain-language pathway for having a freedom of information decision looked at again, for each of Australia’s nine governments: internal review where there is one, then an information commissioner or ombudsman, then a tribunal or court, with each deadline. Not legal advice. Live version: https://lightkey.org/pathways/challenging-an-foi-decision/
 
 **Citations**
 
