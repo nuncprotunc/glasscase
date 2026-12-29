@@ -3,6 +3,21 @@
 Used for README.txt and the Zenodo description. One section for each version, newest first,
 headed exactly as the version is written (## Alpha 0.2).
 
+## Alpha 0.2.3
+
+- Victoria, privacy and health information: four fixes to the card corrected in Alpha 0.2.2, made
+  the same day after an outside review. (1) Counting: the day after a notice is received is day 1
+  (Interpretation of Legislation Act 1984 (Vic) s 44). (2) The guide no longer says VCAT only
+  hears a complaint that the Health Complaints Commissioner or OVIC sends it. Under the Health
+  Records Act 2001 (Vic) the Minister can refer a complaint too (ss 54, 74(1)(b)), and a party can
+  ask VCAT for an interim order before referral (s 73). The lines now describe the complainant's
+  own route. (3) After a failed conciliation, objecting to an investigation without requiring
+  referral leads to mandatory dismissal (s 63(7)), as does giving no notice (s 63(6)). Dismissal
+  under ss 51(7) and 57(3) is a power, not a duty, and the guide now says "can". (4) The notice
+  that starts the 30 days is the Commissioner's notice of what the respondent reported, or that it
+  did not report (s 64(8)). Whether any of these periods can be extended stays open: no power was
+  found in the sections read. Listed at https://lightkey.org/corrections/#2026-12-30
+
 ## Alpha 0.2.2
 
 - Correction, Victoria, health information: the guide said the Health Complaints Commissioner can
