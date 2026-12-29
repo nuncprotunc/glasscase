@@ -3,6 +3,15 @@
 Used for README.txt and the Zenodo description. One section for each version, newest first,
 headed exactly as the version is written (## Alpha 0.2).
 
+## Alpha 0.2.2
+
+- Corrections: 1. Full list: https://lightkey.org/corrections/#2026-12-29
+- New South Wales, privacy: one line counted the 28 days to go to NCAT from the result. They run
+  from being told the result of the internal review, as step 2 already said (Civil and
+  Administrative Tribunal Rules 2014 (NSW) r 24(3)).
+- Every time limit in the guide now records what starts it, and the check fails if a line counts
+  from a different event.
+
 ## Alpha 0.2.1
 
 - Corrections: 25 lines that were wrong, or that left out something that could cost a deadline or

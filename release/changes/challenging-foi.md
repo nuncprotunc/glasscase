@@ -5,7 +5,10 @@ headed exactly as the version is written (## Alpha 0.1.2).
 
 ## Alpha 0.1.5
 
-- Corrections: 7. Full list: https://lightkey.org/corrections/#2026-12-29
+- Corrections: 8. Full list: https://lightkey.org/corrections/#2026-12-29
+- Victoria, steps 1 and 4: the 28 days to go to OVIC were counted from receiving the decision. The
+  Act counts from the day written notice of the decision is given (Freedom of Information Act 1982
+  (Vic) s 49B(1), as OVIC's guideline on the section quotes it).
 - Six time limits had the right number of days and the wrong start. They run from notice of the
   decision, not from the decision:
   - Federal, step 4: Information Commissioner review, 60 days, or 30 for a person objecting to a

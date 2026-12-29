@@ -183,12 +183,12 @@ Current: Challenging an FOI Decision Alpha 0.1.5, all-versions DOI 10.5281/zenod
 
 ## Going to a Tribunal
 
-Current: Going to a Tribunal Alpha 0.2.1, all-versions DOI 10.5281/zenodo.24929564, first released 2026-12-07.
+Current: Going to a Tribunal Alpha 0.2.2, all-versions DOI 10.5281/zenodo.24929564, first released 2026-12-07.
 
 **Zenodo (New version)**
 
 - Title: Going to a Tribunal: A LightKey Legal Pathway
-- Version: Alpha 0.2.1
+- Version: Alpha 0.2.2
 - Publisher: Zenodo
 - Creator: Spudvilas-Powell, Jayden (ORCID 0009-0000-0945-0380)
 - Description, first paragraph: An interactive, plain-language pathway through a case at each of Australia’s eight state and territory civil and administrative tribunals, from checking you can apply to the decision, enforcing it and what comes next. Not legal advice. Live version: https://lightkey.org/pathways/going-to-a-tribunal/
@@ -203,8 +203,8 @@ Current: Going to a Tribunal Alpha 0.2.1, all-versions DOI 10.5281/zenodo.249295
 
 **Citations**
 
-- APA 7: Spudvilas-Powell, J. (2026). *Going to a tribunal: A LightKey legal pathway* (Alpha 0.2.1). Zenodo. https://doi.org/10.5281/zenodo.24929564
-- AGLC4: Jayden Spudvilas-Powell, *Going to a Tribunal: A LightKey Legal Pathway* (Guide, Alpha 0.2.1, Zenodo, 2026) <https://doi.org/10.5281/zenodo.24929564>.
+- APA 7: Spudvilas-Powell, J. (2026). *Going to a tribunal: A LightKey legal pathway* (Alpha 0.2.2). Zenodo. https://doi.org/10.5281/zenodo.24929564
+- AGLC4: Jayden Spudvilas-Powell, *Going to a Tribunal: A LightKey Legal Pathway* (Guide, Alpha 0.2.2, Zenodo, 2026) <https://doi.org/10.5281/zenodo.24929564>.
 
 ## After a Data Breach
 
@@ -258,12 +258,12 @@ Current: Making a Privacy Complaint Alpha 0.1, all-versions DOI 10.5281/zenodo.2
 
 ## Someone Owes You Money or Broke an Agreement
 
-Current: Someone Owes You Money or Broke an Agreement Alpha 0.1.1, all-versions DOI 10.5281/zenodo.25593893, first released 2026-12-24.
+Current: Someone Owes You Money or Broke an Agreement Alpha 0.1.2, all-versions DOI 10.5281/zenodo.25593893, first released 2026-12-24.
 
 **Zenodo (New version)**
 
 - Title: Someone Owes You Money or Broke an Agreement: A LightKey Legal Pathway
-- Version: Alpha 0.1.1
+- Version: Alpha 0.1.2
 - Publisher: Zenodo
 - Creator: Spudvilas-Powell, Jayden (ORCID 0009-0000-0945-0380)
 - Description, first paragraph: An interactive, plain-language pathway for getting back money you are owed, or dealing with a broken agreement. It covers small disputes between people and businesses in every state and territory. Each step shows where a claim goes, how long you have and what to try first. It ends with what to do if they still do not pay. Not legal advice. Live version: https://lightkey.org/pathways/someone-owes-you-money/
@@ -278,8 +278,8 @@ Current: Someone Owes You Money or Broke an Agreement Alpha 0.1.1, all-versions 
 
 **Citations**
 
-- APA 7: Spudvilas-Powell, J. (2026). *Someone owes you money or broke an agreement: A LightKey legal pathway* (Alpha 0.1.1). Zenodo. https://doi.org/10.5281/zenodo.25593893
-- AGLC4: Jayden Spudvilas-Powell, *Someone Owes You Money or Broke an Agreement: A LightKey Legal Pathway* (Guide, Alpha 0.1.1, Zenodo, 2026) <https://doi.org/10.5281/zenodo.25593893>.
+- APA 7: Spudvilas-Powell, J. (2026). *Someone owes you money or broke an agreement: A LightKey legal pathway* (Alpha 0.1.2). Zenodo. https://doi.org/10.5281/zenodo.25593893
+- AGLC4: Jayden Spudvilas-Powell, *Someone Owes You Money or Broke an Agreement: A LightKey Legal Pathway* (Guide, Alpha 0.1.2, Zenodo, 2026) <https://doi.org/10.5281/zenodo.25593893>.
 
 ## Court Observation Tool
 
