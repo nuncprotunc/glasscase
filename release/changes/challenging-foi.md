@@ -6,6 +6,13 @@ headed exactly as the version is written (## Alpha 0.1.2).
 ## Alpha 0.1.5
 
 - Corrections: 8. Full list: https://lightkey.org/corrections/#2026-12-29
+- Completed: 7 time limits gave only a number of days. Each now says what starts it: the day notice
+  of the decision is given. Step 3: federal (Freedom of Information Act 1982 (Cth) s 54B(1)(a)), New
+  South Wales (Government Information (Public Access) Act 2009 (NSW) s 83(1)), Western Australia
+  (Freedom of Information Act 1992 (WA) s 40(2)), South Australia (Freedom of Information Act 1991
+  (SA) s 29(2)(e)), Tasmania (Right to Information Act 2009 (Tas) s 43(1)) and the Northern
+  Territory (Information Act 2002 (NT) ss 20(b)(i), 39(2)). Step 4, New South Wales: the 40 working
+  days to go to the Information Commissioner (s 90) or NCAT (s 101(1)).
 - Victoria, steps 1 and 4: the 28 days to go to OVIC were counted from receiving the decision. The
   Act counts from the day written notice of the decision is given (Freedom of Information Act 1982
   (Vic) s 49B(1), as OVIC's guideline on the section quotes it).
