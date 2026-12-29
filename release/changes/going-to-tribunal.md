@@ -3,6 +3,20 @@
 Used for README.txt and the Zenodo description. One section for each version, newest first,
 headed exactly as the version is written (## Alpha 0.2).
 
+## Alpha 0.2.2
+
+- Correction, Victoria, health information: the guide said the Health Complaints Commissioner can
+  send a complaint to VCAT "with the same 60 days" as OVIC. The Health Records Act 2001 (Vic) has
+  its own limits, each counted from receiving a notice. 60 days after a notice declining the
+  complaint or taking it no further (ss 51(5), 57(1)). 60 days after the notice that follows a
+  failed conciliation, and a complaint with no answer in that time must be dismissed (s 63(3),
+  (4), (6), (7)). 60 days after notice of a ruling, for either side (s 65(1)). 30 days, for the
+  complainant only, after the Commissioner's notice about the respondent's report on the ruling,
+  or that there was none (ss 64(8), 65(2)). Read in authorised version 050 (1 May 2026), in the
+  copy the Health Complaints Commissioner publishes. The guide says nothing about extra time: no
+  power to extend was found in the sections read. Listed at
+  https://lightkey.org/corrections/#2026-12-30
+
 ## Alpha 0.2.1
 
 - Corrections: 25 lines that were wrong, or that left out something that could cost a deadline or
