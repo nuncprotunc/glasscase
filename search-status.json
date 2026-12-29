@@ -1,12 +1,12 @@
 {
  "about": "Written by scripts/search-watch.py. What Google's own records showed. Do not edit by hand.",
- "read_at": "2026-12-28T13:31:01+00:00",
+ "read_at": "2026-12-29T03:12:50+00:00",
  "sites": {
   "glasscase.org": {
    "errors": [],
    "sitemap": {
-    "submitted": "2026-12-26T18:26:57.323Z",
-    "read": "2026-12-28T01:15:48.792Z",
+    "submitted": "2026-12-28T17:21:46.230Z",
+    "read": "2026-12-28T17:21:47.303Z",
     "pending": false,
     "errors": 0,
     "warnings": 0,
@@ -20,7 +20,7 @@
      "last_visit": "2026-12-25T11:31:10Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -38,7 +38,7 @@
      "last_visit": "2026-12-24T11:59:42Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/redaction-taxonomy",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -61,7 +61,7 @@
      "last_visit": "2026-12-25T17:40:26Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/consideration-matrix",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -79,7 +79,7 @@
      "last_visit": "2026-12-21T15:57:14Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/submissions",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -97,7 +97,7 @@
      "last_visit": "2026-12-25T15:10:15Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/findings",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -115,7 +115,7 @@
      "last_visit": "2026-12-25T16:25:23Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/legal",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -133,7 +133,7 @@
      "last_visit": "2026-12-22T01:46:24Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/corrections",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -151,7 +151,7 @@
      "last_visit": "2026-12-03T06:01:18Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/glossary",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -169,7 +169,7 @@
      "last_visit": "2026-12-25T10:16:10Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/articles/admin-decisions-fail",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -192,7 +192,7 @@
      "last_visit": "2026-12-24T11:55:21Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/articles/redactions-chaotic",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -220,7 +220,7 @@
      "last_visit": "2026-12-21T21:49:29Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/redaction-logic-visualiser",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -238,7 +238,7 @@
      "last_visit": "2026-12-23T14:34:57Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/stress-mapper",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -256,7 +256,7 @@
      "last_visit": "2026-12-25T20:16:10Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/stress-mapper-methodology",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -279,7 +279,7 @@
      "last_visit": "2026-11-25T19:09:43Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/tools",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -297,7 +297,7 @@
      "last_visit": "2026-11-24T16:12:02Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/commentary",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -315,7 +315,7 @@
      "last_visit": "2026-12-24T06:12:30Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/commentary/edition-1-deemed-refusals",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -333,7 +333,7 @@
      "last_visit": "2026-12-22T07:51:23Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/commentary/edition-2-reasons-decisions",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -351,7 +351,7 @@
      "last_visit": "2026-12-24T12:04:23Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/commentary/edition-3-when-review-cant-reach",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -374,7 +374,7 @@
      "last_visit": "2026-12-24T12:13:36Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/commentary/edition-4-design-missing-layer",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -397,7 +397,7 @@
      "last_visit": "2026-10-25T22:00:17Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/commentary/edition-5-record-vs-decision",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -415,7 +415,7 @@
      "last_visit": "2026-12-22T10:36:28Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/articles/stress-mapper-diagnostic",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -438,7 +438,7 @@
      "last_visit": "2026-12-23T09:53:17Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/position/",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -456,7 +456,7 @@
      "last_visit": "2026-10-22T13:14:04Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/position/GlassCase_Position_Paper_Light.pdf",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -474,7 +474,7 @@
      "last_visit": null,
      "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
      "main_address": null,
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -492,7 +492,7 @@
      "last_visit": "2026-12-09T20:19:06Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://glasscase.org/foi-amendment-bill-2025-submission-38.pdf",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -510,23 +510,23 @@
      "indexing": "INDEXING_STATE_UNSPECIFIED",
      "last_visit": null,
      "found_on": [],
-     "read_at": "2026-12-28"
+     "read_at": "2026-12-29"
     },
     "https://glasscase.org/404.html": {
      "state": "URL is unknown to Google",
      "indexing": "INDEXING_STATE_UNSPECIFIED",
      "last_visit": null,
      "found_on": [],
-     "read_at": "2026-12-28"
+     "read_at": "2026-12-29"
     }
    },
-   "law_read": "2026-12-28"
+   "law_read": "2026-12-29"
   },
   "lightkey.org": {
    "errors": [],
    "sitemap": {
-    "submitted": "2026-12-28T13:29:03.101Z",
-    "read": "2026-12-28T13:29:04.652Z",
+    "submitted": "2026-12-28T17:33:52.344Z",
+    "read": "2026-12-28T17:33:53.144Z",
     "pending": false,
     "errors": 0,
     "warnings": 0,
@@ -540,7 +540,7 @@
      "last_visit": "2026-12-22T12:56:40Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://lightkey.org/",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -558,7 +558,7 @@
      "last_visit": null,
      "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
      "main_address": null,
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -576,7 +576,7 @@
      "last_visit": null,
      "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
      "main_address": null,
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -594,7 +594,7 @@
      "last_visit": null,
      "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
      "main_address": null,
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -612,7 +612,7 @@
      "last_visit": "2026-12-22T07:43:50Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://lightkey.org/position/",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -630,7 +630,7 @@
      "last_visit": null,
      "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
      "main_address": null,
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -648,7 +648,7 @@
      "last_visit": "2026-12-22T07:39:09Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://lightkey.org/foi/",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -666,7 +666,7 @@
      "last_visit": "2026-12-22T07:39:54Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://lightkey.org/pathways/",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -684,7 +684,7 @@
      "last_visit": "2026-12-24T10:40:54Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://lightkey.org/pathways/making-an-foi-request/",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -702,7 +702,7 @@
      "last_visit": "2026-12-22T07:44:18Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://lightkey.org/pathways/going-to-a-tribunal/",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -720,7 +720,7 @@
      "last_visit": "2026-12-22T07:42:49Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://lightkey.org/pathways/challenging-an-foi-decision/",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -738,7 +738,7 @@
      "last_visit": "2026-12-22T07:38:30Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://lightkey.org/privacy/",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -756,7 +756,7 @@
      "last_visit": "2026-12-22T07:40:29Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://lightkey.org/pathways/after-a-data-breach/",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -774,7 +774,7 @@
      "last_visit": "2026-12-22T07:41:10Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://lightkey.org/pathways/making-a-privacy-complaint/",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -792,7 +792,7 @@
      "last_visit": "2026-12-24T14:50:13Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://lightkey.org/pathways/someone-owes-you-money/",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -810,14 +810,14 @@
      "indexing": "INDEXING_STATE_UNSPECIFIED",
      "last_visit": null,
      "found_on": [],
-     "read_at": "2026-12-28"
+     "read_at": "2026-12-29"
     },
     "https://lightkey.org/404.html": {
      "state": "URL is unknown to Google",
      "indexing": "INDEXING_STATE_UNSPECIFIED",
      "last_visit": null,
      "found_on": [],
-     "read_at": "2026-12-28"
+     "read_at": "2026-12-29"
     }
    },
    "law_read": "2026-12-29"
@@ -825,8 +825,8 @@
   "jayspudvilas.com": {
    "errors": [],
    "sitemap": {
-    "submitted": "2026-12-28T13:30:37.127Z",
-    "read": "2026-12-28T13:30:37.474Z",
+    "submitted": "2026-12-28T17:21:54.360Z",
+    "read": "2026-12-28T17:21:54.822Z",
     "pending": false,
     "errors": 0,
     "warnings": 0,
@@ -840,7 +840,7 @@
      "last_visit": "2026-12-25T18:50:46Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://jayspudvilas.com/",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -858,7 +858,7 @@
      "last_visit": "2026-12-25T18:31:53Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://jayspudvilas.com/work/",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -876,7 +876,7 @@
      "last_visit": "2026-12-25T17:06:59Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://jayspudvilas.com/work/court-observation/",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -894,7 +894,7 @@
      "last_visit": null,
      "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
      "main_address": null,
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -917,7 +917,7 @@
      "last_visit": "2026-12-26T09:52:11Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://jayspudvilas.com/education/",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -935,7 +935,7 @@
      "last_visit": "2026-12-25T15:51:45Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://jayspudvilas.com/education/curriculum/",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -953,7 +953,7 @@
      "last_visit": "2026-12-10T05:57:06Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://jayspudvilas.com/education/methods/",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -971,7 +971,7 @@
      "last_visit": "2026-12-25T11:20:40Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://jayspudvilas.com/cv/",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -989,7 +989,7 @@
      "last_visit": "2026-12-26T11:53:50Z",
      "fetch": "SUCCESSFUL",
      "main_address": "https://jayspudvilas.com/glossary/",
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -1007,7 +1007,7 @@
      "last_visit": null,
      "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
      "main_address": null,
-     "read_at": "2026-12-28",
+     "read_at": "2026-12-29",
      "live": 200,
      "shut": [],
      "history": [
@@ -1030,7 +1030,7 @@
      "indexing": "BLOCKED_BY_META_TAG",
      "last_visit": "2026-12-26T17:51:10Z",
      "found_on": [],
-     "read_at": "2026-12-28"
+     "read_at": "2026-12-29"
     },
     "https://jayspudvilas.com/404.html": {
      "state": "Excluded by ‘noindex’ tag",
@@ -1039,7 +1039,7 @@
      "found_on": [
       "https://github.com/nuncprotunc/jayspudvilas/blob/main/404.html"
      ],
-     "read_at": "2026-12-28"
+     "read_at": "2026-12-29"
     }
    }
   }
