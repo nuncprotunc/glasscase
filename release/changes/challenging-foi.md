@@ -24,6 +24,14 @@ headed exactly as the version is written (## Alpha 0.1.2).
   when it is posted (Government Information (Public Access) Act 2009 (NSW) s 126(2)).
 - Tasmania, steps 3 and 4: the 15 working days count from when the application for internal review
   was made (Right to Information Act 2009 (Tas) s 44(1)(b)(ii)).
+- Federal, step 3: the line names the decisions that carry the longer time: access to some
+  documents and not all, access said to be given in full when it was not, and access given through
+  a qualified person (Freedom of Information Act 1982 (Cth) ss 53A(b), (c), (f), 54B(1)(b)).
+- New South Wales, step 3: for a deemed refusal the 20 working days run from the deemed refusal
+  (Government Information (Public Access) Act 2009 (NSW) s 83(1), read in a 2023 copy).
+- Northern Territory, step 4: a third party's 30 days run from receiving the notice of decision
+  (Information Act 2002 (NT) s 30(5)(a), (6)). Step 7: an appeal to the Supreme Court must be made
+  within 60 days after the appealable decision is made (s 129(1A)).
 - Victoria, steps 1 and 4: the 28 days to go to OVIC were counted from receiving the decision. The
   Act counts from the day written notice of the decision is given (Freedom of Information Act 1982
   (Vic) s 49B(1), as OVIC's guideline on the section quotes it).

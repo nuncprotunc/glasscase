@@ -9,8 +9,8 @@ headed exactly as the version is written (## Alpha 0.1).
   later than 90 days after QCAT accepts the application (Queensland Civil and Administrative
   Tribunal Rules 2009 (Qld) r 19(1)(b)(ii), (2)(a)). The page said within 90 days, with no start.
 - Step 9: the enforcement limits now say what they run from. Queensland: more than 6 years since
-  the money order was made (Uniform Civil Procedure Rules 1999 (Qld) r 799). Western Australia: 12
-  years, and 6 years for leave, since the judgment took effect (Civil Judgments Enforcement Act 2004
+  the money order was made (Uniform Civil Procedure Rules 1999 (Qld) r 799). Western Australia: leave
+  after 6 years, and no enforcement order after 12 years, since the judgment took effect (Civil Judgments Enforcement Act 2004
   (WA) ss 12, 13(1)(a)). Tasmania: a judgment more than 6 years old (Magistrates Court (Civil
   Division) Rules 1998 (Tas) r 121). ACT: more than 6 years since the order was made (Court
   Procedures Rules 2006 (ACT) r 2012(1)(a)). New South Wales: 6 years from the date of the NCAT
