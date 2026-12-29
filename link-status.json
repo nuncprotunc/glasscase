@@ -1,5 +1,5 @@
 {
- "read": "2026-12-22",
+ "read": "2026-12-29",
  "links": {
   "http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/index.html": {
    "url": "http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/index.html",
@@ -17,7 +17,7 @@
     "redaction-taxonomy.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s11a.html": {
    "url": "http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s11a.html",
@@ -35,7 +35,7 @@
     "redaction-taxonomy.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s11b.html": {
    "url": "http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s11b.html",
@@ -53,7 +53,7 @@
     "redaction-taxonomy.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s22.html": {
    "url": "http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s22.html",
@@ -71,7 +71,7 @@
     "redaction-taxonomy.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s26.html": {
    "url": "http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s26.html",
@@ -89,7 +89,7 @@
     "redaction-taxonomy.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s33.html": {
    "url": "http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s33.html",
@@ -107,7 +107,7 @@
     "redaction-taxonomy.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s37.html": {
    "url": "http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s37.html",
@@ -125,7 +125,7 @@
     "redaction-taxonomy.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s45.html": {
    "url": "http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s45.html",
@@ -143,7 +143,7 @@
     "redaction-taxonomy.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s47.html": {
    "url": "http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s47.html",
@@ -161,7 +161,7 @@
     "redaction-taxonomy.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s47c.html": {
    "url": "http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s47c.html",
@@ -179,7 +179,7 @@
     "redaction-taxonomy.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s47e.html": {
    "url": "http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s47e.html",
@@ -197,7 +197,7 @@
     "redaction-taxonomy.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s47f.html": {
    "url": "http://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s47f.html",
@@ -215,7 +215,26 @@
     "redaction-taxonomy.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
+  },
+  "https://auspublaw.org/blog/2024/4/what-if-lpdt-v-micmsma-2024-hca-12": {
+   "url": "https://auspublaw.org/blog/2024/4/what-if-lpdt-v-micmsma-2024-hca-12",
+   "code": 200,
+   "final": "https://www.auspublaw.org/blog/2024/4/what-if-lpdt-v-micmsma-2024-hca-12",
+   "type": "text/html",
+   "title": "What If?: LPDT v MICMSMA [2024] HCA 12 — Australian Public Law",
+   "hops": [
+    [
+     301,
+     "https://www.auspublaw.org/blog/2024/4/what-if-lpdt-v-micmsma-2024-hca-12"
+    ]
+   ],
+   "state": "ok",
+   "pages": [
+    "consideration-matrix.html"
+   ],
+   "since": "2026-12-29",
+   "read": "2026-12-29"
   },
   "https://bsky.app/profile/glasscase.org": {
    "url": "https://bsky.app/profile/glasscase.org",
@@ -228,7 +247,7 @@
     "index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://classic.austlii.edu.au/au/cases/cth/AICmr/2021/59.html": {
    "url": "https://classic.austlii.edu.au/au/cases/cth/AICmr/2021/59.html",
@@ -240,7 +259,31 @@
     "commentary/edition-2-reasons-decisions.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
+  },
+  "https://classic.austlii.edu.au/au/journals/AdelLawRw/2025/13.html": {
+   "url": "https://classic.austlii.edu.au/au/journals/AdelLawRw/2025/13.html",
+   "code": 403,
+   "final": "https://classic.austlii.edu.au/au/journals/AdelLawRw/2025/13.html",
+   "state": "unread",
+   "why": "the site answered 403",
+   "pages": [
+    "consideration-matrix.html"
+   ],
+   "since": "2026-12-29",
+   "read": "2026-12-29"
+  },
+  "https://classic.austlii.edu.au/au/journals/SydLawRw/2015/22.html": {
+   "url": "https://classic.austlii.edu.au/au/journals/SydLawRw/2015/22.html",
+   "code": 403,
+   "final": "https://classic.austlii.edu.au/au/journals/SydLawRw/2015/22.html",
+   "state": "unread",
+   "why": "the site answered 403",
+   "pages": [
+    "consideration-matrix.html"
+   ],
+   "since": "2026-12-29",
+   "read": "2026-12-29"
   },
   "https://classic.austlii.edu.au/au/legis/cth/consol_act/adra1977396/s13.html": {
    "url": "https://classic.austlii.edu.au/au/legis/cth/consol_act/adra1977396/s13.html",
@@ -252,7 +295,7 @@
     "commentary/edition-2-reasons-decisions.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://classic.austlii.edu.au/au/legis/cth/consol_act/adra1977396/s7.html": {
    "url": "https://classic.austlii.edu.au/au/legis/cth/consol_act/adra1977396/s7.html",
@@ -264,7 +307,7 @@
     "commentary/edition-3-when-review-cant-reach.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s15ac.html": {
    "url": "https://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s15ac.html",
@@ -277,7 +320,7 @@
     "commentary/edition-2-reasons-decisions.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s26.html": {
    "url": "https://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s26.html",
@@ -289,7 +332,7 @@
     "commentary/edition-2-reasons-decisions.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s54y.html": {
    "url": "https://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s54y.html",
@@ -301,7 +344,7 @@
     "commentary/edition-1-deemed-refusals.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s55.html": {
    "url": "https://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s55.html",
@@ -313,7 +356,7 @@
     "commentary/edition-3-when-review-cant-reach.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s55d.html": {
    "url": "https://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s55d.html",
@@ -325,7 +368,7 @@
     "commentary/edition-2-reasons-decisions.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s55g.html": {
    "url": "https://classic.austlii.edu.au/au/legis/cth/consol_act/foia1982222/s55g.html",
@@ -337,7 +380,7 @@
     "commentary/edition-1-deemed-refusals.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://cloud.google.com/terms/data-processing-addendum/": {
    "url": "https://cloud.google.com/terms/data-processing-addendum/",
@@ -350,7 +393,7 @@
     "legal.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://creativecommons.org/licenses/by/4.0/": {
    "url": "https://creativecommons.org/licenses/by/4.0/",
@@ -368,7 +411,7 @@
     "stress-mapper.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://developer.mozilla.org/en-US/observatory/analyze?host=glasscase.org": {
    "url": "https://developer.mozilla.org/en-US/observatory/analyze?host=glasscase.org",
@@ -381,7 +424,7 @@
     "legal.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement": {
    "url": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
@@ -394,7 +437,7 @@
     "legal.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://doi.org/10.1017/9780521699617": {
    "url": "https://doi.org/10.1017/9780521699617",
@@ -417,7 +460,7 @@
     "position/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://doi.org/10.5281/zenodo.18062442": {
    "url": "https://doi.org/10.5281/zenodo.18062442",
@@ -442,12 +485,12 @@
     "redaction-taxonomy.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://doi.org/10.5281/zenodo.18087523": {
    "url": "https://doi.org/10.5281/zenodo.18087523",
    "code": 200,
-   "final": "https://zenodo.org/records/24889938",
+   "final": "https://zenodo.org/records/25550321",
    "type": "text/html",
    "title": "GlassCase® Consideration Matrix: A Diagnostic Framework for Administrative Decision-Making | Zenodo",
    "hops": [
@@ -457,7 +500,7 @@
     ],
     [
      302,
-     "https://zenodo.org/records/24889938"
+     "https://zenodo.org/records/25550321"
     ]
    ],
    "state": "ok",
@@ -467,7 +510,7 @@
     "position/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://doi.org/10.5281/zenodo.18522838": {
    "url": "https://doi.org/10.5281/zenodo.18522838",
@@ -493,7 +536,7 @@
     "stress-mapper.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://doi.org/10.5281/zenodo.18814498": {
    "url": "https://doi.org/10.5281/zenodo.18814498",
@@ -517,7 +560,7 @@
     "position/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://doi.org/10.5281/zenodo.18814593": {
    "url": "https://doi.org/10.5281/zenodo.18814593",
@@ -540,7 +583,7 @@
     "index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://gdpr-info.eu/art-3-gdpr/": {
    "url": "https://gdpr-info.eu/art-3-gdpr/",
@@ -553,7 +596,7 @@
     "legal.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://gdpr-info.eu/art-6-gdpr/": {
    "url": "https://gdpr-info.eu/art-6-gdpr/",
@@ -566,7 +609,7 @@
     "legal.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://giscus.app/": {
    "url": "https://giscus.app/",
@@ -588,7 +631,7 @@
     "legal.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://github.com/giscus/giscus": {
    "url": "https://github.com/giscus/giscus",
@@ -601,7 +644,7 @@
     "legal.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://github.com/nuncprotunc/glasscase": {
    "url": "https://github.com/nuncprotunc/glasscase",
@@ -614,7 +657,7 @@
     "legal.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://github.com/nuncprotunc/glasscase/blob/main/LICENSE": {
    "url": "https://github.com/nuncprotunc/glasscase/blob/main/LICENSE",
@@ -627,7 +670,7 @@
     "legal.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://github.com/nuncprotunc/glasscase/commits/main": {
    "url": "https://github.com/nuncprotunc/glasscase/commits/main",
@@ -640,7 +683,7 @@
     "corrections.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://glasscase.substack.com/": {
    "url": "https://glasscase.substack.com/",
@@ -655,7 +698,7 @@
     "index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://hls.harvard.edu/faculty/lawrence-lessig/": {
    "url": "https://hls.harvard.edu/faculty/lawrence-lessig/",
@@ -668,7 +711,20 @@
     "commentary/edition-4-design-missing-layer.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
+  },
+  "https://huggingface.co/datasets/Liam-AI-Lab-ANU/high-court-of-australia-cases-json": {
+   "url": "https://huggingface.co/datasets/Liam-AI-Lab-ANU/high-court-of-australia-cases-json",
+   "code": 200,
+   "final": "https://huggingface.co/datasets/Liam-AI-Lab-ANU/high-court-of-australia-cases-json",
+   "type": "text/html",
+   "title": "Liam-AI-Lab-ANU/high-court-of-australia-cases-json · Datasets at Hugging Face",
+   "state": "ok",
+   "pages": [
+    "consideration-matrix.html"
+   ],
+   "since": "2026-12-29",
+   "read": "2026-12-29"
   },
   "https://humanrights.gov.au/complaints/complaint-areas/disability-discrimination": {
    "url": "https://humanrights.gov.au/complaints/complaint-areas/disability-discrimination",
@@ -680,7 +736,7 @@
     "legal.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://jade.io/article/118060": {
    "url": "https://jade.io/article/118060",
@@ -690,7 +746,7 @@
     "commentary/edition-5-record-vs-decision.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://jade.io/article/197124": {
    "url": "https://jade.io/article/197124",
@@ -700,40 +756,19 @@
     "commentary/edition-5-record-vs-decision.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
-  "https://jade.io/article/610367": {
-   "url": "https://jade.io/article/610367",
-   "state": "hand",
-   "why": "Jade needs a sign-in: checked by hand",
-   "pages": [
-    "commentary/edition-2-reasons-decisions.html"
-   ],
-   "since": "2026-12-21",
-   "read": "2026-12-22"
-  },
-  "https://jade.io/article/67977": {
-   "url": "https://jade.io/article/67977",
-   "state": "hand",
-   "why": "Jade needs a sign-in: checked by hand",
-   "pages": [
-    "commentary/edition-2-reasons-decisions.html"
-   ],
-   "since": "2026-12-21",
-   "read": "2026-12-22"
-  },
-  "https://lawcouncil.au/justice-project": {
-   "url": "https://lawcouncil.au/justice-project",
-   "code": 200,
-   "final": "https://lawcouncil.au/justice-project",
-   "type": "text/html",
-   "title": "Justice Project - Law Council of Australia",
-   "state": "ok",
+  "https://lawcouncil.au/justice-project/final-report": {
+   "url": "https://lawcouncil.au/justice-project/final-report",
+   "code": 403,
+   "final": "https://lawcouncil.au/justice-project/final-report",
+   "state": "unread",
+   "why": "the site answered 403",
    "pages": [
     "position/index.html"
    ],
-   "since": "2026-12-21",
-   "read": "2026-12-22"
+   "since": "2026-12-29",
+   "read": "2026-12-29"
   },
   "https://lessig.org/product/codev2/": {
    "url": "https://lessig.org/product/codev2/",
@@ -746,7 +781,7 @@
     "position/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://linkedin.com/company/glasscase-org": {
    "url": "https://linkedin.com/company/glasscase-org",
@@ -756,15 +791,14 @@
     "index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://orcid.org/0009-0000-0945-0380": {
    "url": "https://orcid.org/0009-0000-0945-0380",
-   "code": 200,
+   "code": 403,
    "final": "https://orcid.org/0009-0000-0945-0380",
-   "type": "text/html",
-   "title": "ORCID",
-   "state": "ok",
+   "state": "unread",
+   "why": "the site answered 403",
    "pages": [
     "consideration-matrix.html",
     "index.html",
@@ -772,8 +806,8 @@
     "stress-mapper-methodology.html",
     "stress-mapper.html"
    ],
-   "since": "2026-12-21",
-   "read": "2026-12-22"
+   "since": "2026-12-29",
+   "read": "2026-12-29"
   },
   "https://ovic.vic.gov.au/freedom-of-information/foi-guidelines/section-42/": {
    "url": "https://ovic.vic.gov.au/freedom-of-information/foi-guidelines/section-42/",
@@ -786,7 +820,7 @@
     "commentary/edition-5-record-vs-decision.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22committees%2Festimate%2F29360%2F0000%22": {
    "url": "https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22committees%2Festimate%2F29360%2F0000%22",
@@ -796,7 +830,7 @@
     "commentary/edition-3-when-review-cant-reach.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://policies.google.com/privacy": {
    "url": "https://policies.google.com/privacy",
@@ -809,17 +843,7 @@
     "legal.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
-  },
-  "https://robodebt.royalcommission.gov.au/": {
-   "url": "https://robodebt.royalcommission.gov.au/",
-   "state": "unread",
-   "why": "the site did not answer in time",
-   "pages": [
-    "commentary/edition-1-deemed-refusals.html"
-   ],
-   "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://robodebt.royalcommission.gov.au/publications/report": {
    "url": "https://robodebt.royalcommission.gov.au/publications/report",
@@ -828,11 +852,12 @@
    "state": "unread",
    "why": "the site answered 403",
    "pages": [
+    "commentary/edition-1-deemed-refusals.html",
     "commentary/edition-2-reasons-decisions.html",
     "commentary/edition-4-design-missing-layer.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://search.ipaustralia.gov.au/trademarks/search/view/2622499": {
    "url": "https://search.ipaustralia.gov.au/trademarks/search/view/2622499",
@@ -868,7 +893,19 @@
     "tools.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
+  },
+  "https://ses.library.usyd.edu.au/handle/2123/33330": {
+   "url": "https://ses.library.usyd.edu.au/handle/2123/33330",
+   "code": 403,
+   "final": "https://ses.library.usyd.edu.au/handle/2123/33330",
+   "state": "unread",
+   "why": "the site answered 403",
+   "pages": [
+    "consideration-matrix.html"
+   ],
+   "since": "2026-12-29",
+   "read": "2026-12-29"
   },
   "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7371": {
    "url": "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7371",
@@ -881,7 +918,7 @@
     "submissions.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Legal_and_Constitutional_Affairs/CommonwealthFOI2023": {
    "url": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Legal_and_Constitutional_Affairs/CommonwealthFOI2023",
@@ -893,7 +930,7 @@
     "commentary/edition-1-deemed-refusals.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Legal_and_Constitutional_Affairs/FOIBill2025/Submissions": {
    "url": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Legal_and_Constitutional_Affairs/FOIBill2025/Submissions",
@@ -905,7 +942,7 @@
     "submissions.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Legal_and_Constitutional_Affairs/NED48/Submissions": {
    "url": "https://www.aph.gov.au/Parliamentary_Business/Committees/Senate/Legal_and_Constitutional_Affairs/NED48/Submissions",
@@ -917,19 +954,17 @@
     "submissions.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.art.gov.au/": {
    "url": "https://www.art.gov.au/",
-   "code": 403,
-   "final": "https://www.art.gov.au/",
    "state": "unread",
-   "why": "the site answered 403",
+   "why": "the site did not answer in time",
    "pages": [
     "commentary/edition-3-when-review-cant-reach.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.art.gov.au/sites/default/files/2026-10/Administrative%20Review%20Tribunal%20Annual%20Report%202025-26.pdf": {
    "url": "https://www.art.gov.au/sites/default/files/2026-10/Administrative%20Review%20Tribunal%20Annual%20Report%202025-26.pdf",
@@ -941,19 +976,20 @@
     "commentary/edition-3-when-review-cant-reach.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
-  "https://www.austlii.edu.au/cgi-bin/viewdb/au/legis/cth/consol_act/foia1982222/": {
-   "url": "https://www.austlii.edu.au/cgi-bin/viewdb/au/legis/cth/consol_act/foia1982222/",
-   "code": 403,
-   "final": "https://www.austlii.edu.au/cgi-bin/viewdb/au/legis/cth/consol_act/foia1982222/",
-   "state": "unread",
-   "why": "the site answered 403",
+  "https://www.auspublaw.org/blog/2024/5/departmental-advice-in-ministerial-decision-making-minister-for-immigration-citizenship-and-multicultural-affairs-v-mcqueen-2024-hca-11": {
+   "url": "https://www.auspublaw.org/blog/2024/5/departmental-advice-in-ministerial-decision-making-minister-for-immigration-citizenship-and-multicultural-affairs-v-mcqueen-2024-hca-11",
+   "code": 200,
+   "final": "https://www.auspublaw.org/blog/2024/5/departmental-advice-in-ministerial-decision-making-minister-for-immigration-citizenship-and-multicultural-affairs-v-mcqueen-2024-hca-11",
+   "type": "text/html",
+   "title": "Departmental advice in ministerial decision-making: Minister for Immigration, Citizenship and Multicultural Affairs v McQueen [2024] HCA 11 — Australian Public Law",
+   "state": "ok",
    "pages": [
-    "commentary/edition-1-deemed-refusals.html"
+    "consideration-matrix.html"
    ],
-   "since": "2026-12-21",
-   "read": "2026-12-22"
+   "since": "2026-12-29",
+   "read": "2026-12-29"
   },
   "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/AICmr/2021/59.html": {
    "url": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/AICmr/2021/59.html",
@@ -965,7 +1001,7 @@
     "commentary/edition-2-reasons-decisions.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/1982/69.html": {
    "url": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/1982/69.html",
@@ -977,7 +1013,7 @@
     "consideration-matrix.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/1986/40.html": {
    "url": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/1986/40.html",
@@ -989,7 +1025,7 @@
     "consideration-matrix.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/1986/7.html": {
    "url": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/1986/7.html",
@@ -1001,7 +1037,7 @@
     "consideration-matrix.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/1996/6.html": {
    "url": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/1996/6.html",
@@ -1013,7 +1049,7 @@
     "commentary/edition-2-reasons-decisions.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2001/30.html": {
    "url": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2001/30.html",
@@ -1025,7 +1061,7 @@
     "consideration-matrix.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2013/18.html": {
    "url": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2013/18.html",
@@ -1037,7 +1073,7 @@
     "consideration-matrix.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2013/43.html": {
    "url": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2013/43.html",
@@ -1049,7 +1085,7 @@
     "consideration-matrix.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2018/34.html": {
    "url": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2018/34.html",
@@ -1061,7 +1097,7 @@
     "consideration-matrix.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2019/3.html": {
    "url": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2019/3.html",
@@ -1073,19 +1109,43 @@
     "consideration-matrix.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
-  "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2024/12.html": {
-   "url": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2024/12.html",
+  "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/vic/VCAT/2022/123.html": {
+   "url": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/vic/VCAT/2022/123.html",
    "code": 403,
-   "final": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/cth/HCA/2024/12.html",
+   "final": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/vic/VCAT/2022/123.html",
    "state": "unread",
    "why": "the site answered 403",
    "pages": [
     "consideration-matrix.html"
    ],
-   "since": "2026-12-21",
-   "read": "2026-12-22"
+   "since": "2026-12-29",
+   "read": "2026-12-29"
+  },
+  "https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/adra1977396/s11.html": {
+   "url": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/adra1977396/s11.html",
+   "code": 403,
+   "final": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/adra1977396/s11.html",
+   "state": "unread",
+   "why": "the site answered 403",
+   "pages": [
+    "consideration-matrix.html"
+   ],
+   "since": "2026-12-29",
+   "read": "2026-12-29"
+  },
+  "https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/adra1977396/s13.html": {
+   "url": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/adra1977396/s13.html",
+   "code": 403,
+   "final": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/adra1977396/s13.html",
+   "state": "unread",
+   "why": "the site answered 403",
+   "pages": [
+    "consideration-matrix.html"
+   ],
+   "since": "2026-12-29",
+   "read": "2026-12-29"
   },
   "https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/adra1977396/s5.html": {
    "url": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/adra1977396/s5.html",
@@ -1097,7 +1157,7 @@
     "consideration-matrix.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/alrta1976444/s50.html": {
    "url": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/alrta1976444/s50.html",
@@ -1109,7 +1169,7 @@
     "consideration-matrix.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/foia1982222/s11.html": {
    "url": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/foia1982222/s11.html",
@@ -1121,7 +1181,19 @@
     "commentary/edition-3-when-review-cant-reach.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
+  },
+  "https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/foia1982222/s11a.html": {
+   "url": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/foia1982222/s11a.html",
+   "code": 403,
+   "final": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/foia1982222/s11a.html",
+   "state": "unread",
+   "why": "the site answered 403",
+   "pages": [
+    "consideration-matrix.html"
+   ],
+   "since": "2026-12-29",
+   "read": "2026-12-29"
   },
   "https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/foia1982222/s11b.html": {
    "url": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/foia1982222/s11b.html",
@@ -1133,7 +1205,19 @@
     "consideration-matrix.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
+  },
+  "https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/foia1982222/s26.html": {
+   "url": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/foia1982222/s26.html",
+   "code": 403,
+   "final": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/foia1982222/s26.html",
+   "state": "unread",
+   "why": "the site answered 403",
+   "pages": [
+    "consideration-matrix.html"
+   ],
+   "since": "2026-12-29",
+   "read": "2026-12-29"
   },
   "https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/foia1982222/s47e.html": {
    "url": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/cth/consol_act/foia1982222/s47e.html",
@@ -1145,7 +1229,19 @@
     "commentary/edition-2-reasons-decisions.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
+  },
+  "https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/vic/consol_act/foia1982222/s30.html": {
+   "url": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/vic/consol_act/foia1982222/s30.html",
+   "code": 403,
+   "final": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/vic/consol_act/foia1982222/s30.html",
+   "state": "unread",
+   "why": "the site answered 403",
+   "pages": [
+    "consideration-matrix.html"
+   ],
+   "since": "2026-12-29",
+   "read": "2026-12-29"
   },
   "https://www.cloudflare.com/privacypolicy/": {
    "url": "https://www.cloudflare.com/privacypolicy/",
@@ -1158,7 +1254,7 @@
     "legal.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.dataanddigital.gov.au/strategy": {
    "url": "https://www.dataanddigital.gov.au/strategy",
@@ -1170,7 +1266,7 @@
     "position/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.fedcourt.gov.au/__data/assets/pdf_file/0016/111247/66.-Patrick-v-Australian-Information-Commissioner-No-2-2023-FCA-530-Judgment.pdf": {
    "url": "https://www.fedcourt.gov.au/__data/assets/pdf_file/0016/111247/66.-Patrick-v-Australian-Information-Commissioner-No-2-2023-FCA-530-Judgment.pdf",
@@ -1182,7 +1278,63 @@
     "commentary/edition-2-reasons-decisions.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
+  },
+  "https://www.hcourt.gov.au/cases-and-judgments/judgments/judgments-1998-current/mach-energy-australia-pty-ltd-v-denman-aberdeen-muswellbrook-scone-healthy-environment-group-inc": {
+   "url": "https://www.hcourt.gov.au/cases-and-judgments/judgments/judgments-1998-current/mach-energy-australia-pty-ltd-v-denman-aberdeen-muswellbrook-scone-healthy-environment-group-inc",
+   "code": 403,
+   "final": "https://www.hcourt.gov.au/cases-and-judgments/judgments/judgments-1998-current/mach-energy-australia-pty-ltd-v-denman-aberdeen-muswellbrook-scone-healthy-environment-group-inc",
+   "state": "unread",
+   "why": "the site answered 403",
+   "pages": [
+    "consideration-matrix.html"
+   ],
+   "since": "2026-12-29",
+   "read": "2026-12-29"
+  },
+  "https://www.hcourt.gov.au/cases-and-judgments/judgments/judgments-1998-current/mpwerempwer-aboriginal-corporation-rntbc-v-minister-territory-families-and-urban-housing-delegate-minister-environment": {
+   "url": "https://www.hcourt.gov.au/cases-and-judgments/judgments/judgments-1998-current/mpwerempwer-aboriginal-corporation-rntbc-v-minister-territory-families-and-urban-housing-delegate-minister-environment",
+   "code": 403,
+   "final": "https://www.hcourt.gov.au/cases-and-judgments/judgments/judgments-1998-current/mpwerempwer-aboriginal-corporation-rntbc-v-minister-territory-families-and-urban-housing-delegate-minister-environment",
+   "state": "unread",
+   "why": "the site answered 403",
+   "pages": [
+    "consideration-matrix.html"
+   ],
+   "since": "2026-12-29",
+   "read": "2026-12-29"
+  },
+  "https://www.hcourt.gov.au/showCase/2022/HCA/17": {
+   "url": "https://www.hcourt.gov.au/showCase/2022/HCA/17",
+   "code": 403,
+   "final": "https://www.hcourt.gov.au/showCase/2022/HCA/17",
+   "state": "unread",
+   "why": "the site answered 403",
+   "pages": [
+    "consideration-matrix.html"
+   ],
+   "since": "2026-12-29",
+   "read": "2026-12-29"
+  },
+  "https://www.hcourt.gov.au/showCase/2024/HCA/11": {
+   "url": "https://www.hcourt.gov.au/showCase/2024/HCA/11",
+   "state": "unread",
+   "why": "the site did not answer in time",
+   "pages": [
+    "consideration-matrix.html"
+   ],
+   "since": "2026-12-29",
+   "read": "2026-12-29"
+  },
+  "https://www.hcourt.gov.au/showCase/2024/HCA/12": {
+   "url": "https://www.hcourt.gov.au/showCase/2024/HCA/12",
+   "state": "unread",
+   "why": "the site did not answer in time",
+   "pages": [
+    "consideration-matrix.html"
+   ],
+   "since": "2026-12-29",
+   "read": "2026-12-29"
   },
   "https://www.hks.harvard.edu/sites/default/files/centers/mrcbg/programs/cri/files/workingpaper_3_moore_khagram.pdf": {
    "url": "https://www.hks.harvard.edu/sites/default/files/centers/mrcbg/programs/cri/files/workingpaper_3_moore_khagram.pdf",
@@ -1194,7 +1346,19 @@
     "position/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
+  },
+  "https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/full/2015/2015fcafc0133": {
+   "url": "https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/full/2015/2015fcafc0133",
+   "code": 403,
+   "final": "https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/full/2015/2015fcafc0133",
+   "state": "unread",
+   "why": "the site answered 403",
+   "pages": [
+    "consideration-matrix.html"
+   ],
+   "since": "2026-12-29",
+   "read": "2026-12-29"
   },
   "https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/full/2018/2018fcafc0151": {
    "url": "https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/full/2018/2018fcafc0151",
@@ -1206,7 +1370,20 @@
     "commentary/edition-2-reasons-decisions.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
+  },
+  "https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/full/2024/2024fcafc0093": {
+   "url": "https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/full/2024/2024fcafc0093",
+   "code": 403,
+   "final": "https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/full/2024/2024fcafc0093",
+   "state": "unread",
+   "why": "the site answered 403",
+   "pages": [
+    "commentary/edition-2-reasons-decisions.html",
+    "commentary/edition-3-when-review-cant-reach.html"
+   ],
+   "since": "2026-12-29",
+   "read": "2026-12-29"
   },
   "https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/single/2023/2023fca0530": {
    "url": "https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/single/2023/2023fca0530",
@@ -1219,17 +1396,7 @@
     "commentary/edition-3-when-review-cant-reach.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
-  },
-  "https://www.lawreports.nz/daganayasi-v-minister-of-immigration-1980-2-nzlr-130/": {
-   "url": "https://www.lawreports.nz/daganayasi-v-minister-of-immigration-1980-2-nzlr-130/",
-   "state": "unread",
-   "why": "robots.txt asks automated tools not to read it",
-   "pages": [
-    "consideration-matrix.html"
-   ],
-   "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.legislation.gov.au/C2004A00109/latest/text": {
    "url": "https://www.legislation.gov.au/C2004A00109/latest/text",
@@ -1242,7 +1409,7 @@
     "legal.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.legislation.gov.au/C2004A01697/latest/text": {
    "url": "https://www.legislation.gov.au/C2004A01697/latest/text",
@@ -1253,23 +1420,11 @@
    "state": "ok",
    "pages": [
     "commentary/edition-2-reasons-decisions.html",
-    "commentary/edition-3-when-review-cant-reach.html"
+    "commentary/edition-3-when-review-cant-reach.html",
+    "position/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
-  },
-  "https://www.legislation.gov.au/C2004A02562": {
-   "url": "https://www.legislation.gov.au/C2004A02562",
-   "code": 200,
-   "final": "https://www.legislation.gov.au/C2004A02562",
-   "type": "text/html",
-   "title": "Freedom of Information Act 1982 - Federal Register of Legislation",
-   "state": "ok",
-   "pages": [
-    "commentary/edition-4-design-missing-layer.html"
-   ],
-   "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.legislation.gov.au/C2004A02562/latest/text": {
    "url": "https://www.legislation.gov.au/C2004A02562/latest/text",
@@ -1279,13 +1434,15 @@
    "title": "Freedom of Information Act 1982 - Federal Register of Legislation",
    "state": "ok",
    "pages": [
+    "commentary/edition-1-deemed-refusals.html",
     "commentary/edition-2-reasons-decisions.html",
     "commentary/edition-3-when-review-cant-reach.html",
     "commentary/edition-4-design-missing-layer.html",
-    "legal.html"
+    "legal.html",
+    "position/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.legislation.gov.au/C2004A03712": {
    "url": "https://www.legislation.gov.au/C2004A03712",
@@ -1298,20 +1455,7 @@
     "legal.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
-  },
-  "https://www.legislation.gov.au/Current/C2015C00006": {
-   "url": "https://www.legislation.gov.au/Current/C2015C00006",
-   "code": 200,
-   "final": "https://www.legislation.gov.au/Current/C2015C00006",
-   "type": "text/html",
-   "title": "Administrative Decisions (Judicial Review) Act 1977 - Federal Register of Legislation",
-   "state": "ok",
-   "pages": [
-    "position/index.html"
-   ],
-   "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.legislation.gov.au/Series/C1968A00063": {
    "url": "https://www.legislation.gov.au/Series/C1968A00063",
@@ -1324,20 +1468,7 @@
     "legal.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
-  },
-  "https://www.legislation.gov.au/Series/C2004A02562": {
-   "url": "https://www.legislation.gov.au/Series/C2004A02562",
-   "code": 200,
-   "final": "https://www.legislation.gov.au/Series/C2004A02562",
-   "type": "text/html",
-   "title": "Freedom of Information Act 1982 - Federal Register of Legislation",
-   "state": "ok",
-   "pages": [
-    "position/index.html"
-   ],
-   "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.legislation.gov.au/terms-of-use": {
    "url": "https://www.legislation.gov.au/terms-of-use",
@@ -1350,7 +1481,20 @@
     "legal.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
+  },
+  "https://www.legislation.qld.gov.au/view/html/inforce/current/act-2009-013": {
+   "url": "https://www.legislation.qld.gov.au/view/html/inforce/current/act-2009-013",
+   "code": 200,
+   "final": "https://www.legislation.qld.gov.au/view/html/inforce/current/act-2009-013",
+   "type": "text/html",
+   "title": "View - Queensland Legislation - Queensland Government",
+   "state": "ok",
+   "pages": [
+    "consideration-matrix.html"
+   ],
+   "since": "2026-12-29",
+   "read": "2026-12-29"
   },
   "https://www.legislation.vic.gov.au/in-force/acts/freedom-information-act-1982": {
    "url": "https://www.legislation.vic.gov.au/in-force/acts/freedom-information-act-1982",
@@ -1363,7 +1507,7 @@
     "commentary/edition-5-record-vs-decision.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.linkedin.com/in/jayspudvilas/": {
    "url": "https://www.linkedin.com/in/jayspudvilas/",
@@ -1378,7 +1522,7 @@
     "commentary/template-edition.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.oaic.gov.au/": {
    "url": "https://www.oaic.gov.au/",
@@ -1390,7 +1534,7 @@
     "legal.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.oaic.gov.au/__data/assets/pdf_file/0030/258654/FOIREQ25-464-Documents-released.pdf": {
    "url": "https://www.oaic.gov.au/__data/assets/pdf_file/0030/258654/FOIREQ25-464-Documents-released.pdf",
@@ -1402,7 +1546,7 @@
     "commentary/edition-1-deemed-refusals.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.oaic.gov.au/__data/assets/pdf_file/0032/269564/OAIC_Annual-Report_Vol-2_2025-26.PDF": {
    "url": "https://www.oaic.gov.au/__data/assets/pdf_file/0032/269564/OAIC_Annual-Report_Vol-2_2025-26.PDF",
@@ -1415,7 +1559,20 @@
     "commentary/edition-4-design-missing-layer.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
+  },
+  "https://www.oaic.gov.au/__data/assets/pdf_file/0033/269646/INDIVIDUAL-11.pdf": {
+   "url": "https://www.oaic.gov.au/__data/assets/pdf_file/0033/269646/INDIVIDUAL-11.pdf",
+   "code": 403,
+   "final": "https://www.oaic.gov.au/__data/assets/pdf_file/0033/269646/INDIVIDUAL-11.pdf",
+   "state": "unread",
+   "why": "the site answered 403",
+   "pages": [
+    "index.html",
+    "submissions.html"
+   ],
+   "since": "2026-12-29",
+   "read": "2026-12-29"
   },
   "https://www.oaic.gov.au/about-the-OAIC/our-corporate-information/oaic-annual-reports": {
    "url": "https://www.oaic.gov.au/about-the-OAIC/our-corporate-information/oaic-annual-reports",
@@ -1427,7 +1584,7 @@
     "position/index.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.oaic.gov.au/about-the-OAIC/our-corporate-information/oaic-annual-reports/annual-report-2025-26": {
    "url": "https://www.oaic.gov.au/about-the-OAIC/our-corporate-information/oaic-annual-reports/annual-report-2025-26",
@@ -1439,7 +1596,7 @@
     "commentary/edition-3-when-review-cant-reach.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.oaic.gov.au/about-the-oaic/our-corporate-information/oaic-annual-reports/annual-report-2024-25": {
    "url": "https://www.oaic.gov.au/about-the-oaic/our-corporate-information/oaic-annual-reports/annual-report-2024-25",
@@ -1451,7 +1608,19 @@
     "commentary/edition-4-design-missing-layer.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
+  },
+  "https://www.oaic.gov.au/engage-with-us/consultations/consultation-on-guidance-for-transparency-in-automated-decision-making": {
+   "url": "https://www.oaic.gov.au/engage-with-us/consultations/consultation-on-guidance-for-transparency-in-automated-decision-making",
+   "code": 403,
+   "final": "https://www.oaic.gov.au/engage-with-us/consultations/consultation-on-guidance-for-transparency-in-automated-decision-making",
+   "state": "unread",
+   "why": "the site answered 403",
+   "pages": [
+    "submissions.html"
+   ],
+   "since": "2026-12-29",
+   "read": "2026-12-29"
   },
   "https://www.oaic.gov.au/freedom-of-information/australian-government-freedom-of-information-statistics": {
    "url": "https://www.oaic.gov.au/freedom-of-information/australian-government-freedom-of-information-statistics",
@@ -1464,7 +1633,7 @@
     "stress-mapper-methodology.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.oaic.gov.au/freedom-of-information/foi-guidelines": {
    "url": "https://www.oaic.gov.au/freedom-of-information/foi-guidelines",
@@ -1476,7 +1645,7 @@
     "commentary/edition-2-reasons-decisions.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.oaic.gov.au/freedom-of-information/freedom-of-information-guidance-for-government-agencies/foi-guidelines": {
    "url": "https://www.oaic.gov.au/freedom-of-information/freedom-of-information-guidance-for-government-agencies/foi-guidelines",
@@ -1489,7 +1658,7 @@
     "redaction-taxonomy.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.oaic.gov.au/freedom-of-information/freedom-of-information-guidance-for-government-agencies/foi-guidelines/part-3-processing-and-deciding-on-requests-foi-access": {
    "url": "https://www.oaic.gov.au/freedom-of-information/freedom-of-information-guidance-for-government-agencies/foi-guidelines/part-3-processing-and-deciding-on-requests-foi-access",
@@ -1501,7 +1670,7 @@
     "commentary/edition-2-reasons-decisions.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.oaic.gov.au/freedom-of-information/freedom-of-information-guidance-for-government-agencies/foi-guidelines/part-6-conditional-exemptions": {
    "url": "https://www.oaic.gov.au/freedom-of-information/freedom-of-information-guidance-for-government-agencies/foi-guidelines/part-6-conditional-exemptions",
@@ -1510,10 +1679,11 @@
    "state": "unread",
    "why": "the site answered 403",
    "pages": [
-    "commentary/edition-2-reasons-decisions.html"
+    "commentary/edition-2-reasons-decisions.html",
+    "consideration-matrix.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.oaic.gov.au/freedom-of-information/freedom-of-information-guidance-for-government-agencies/guidance-on-handling-a-freedom-of-information-request/checklists,-handouts-and-templates/fact-sheet-for-freedom-of-information-practitioners-to-give-to-staff": {
    "url": "https://www.oaic.gov.au/freedom-of-information/freedom-of-information-guidance-for-government-agencies/guidance-on-handling-a-freedom-of-information-request/checklists,-handouts-and-templates/fact-sheet-for-freedom-of-information-practitioners-to-give-to-staff",
@@ -1525,7 +1695,7 @@
     "commentary/edition-1-deemed-refusals.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.oaic.gov.au/freedom-of-information/freedom-of-information-statistics-for-the-oaic/caseload-reports-and-focus-areas-2025-26": {
    "url": "https://www.oaic.gov.au/freedom-of-information/freedom-of-information-statistics-for-the-oaic/caseload-reports-and-focus-areas-2025-26",
@@ -1537,7 +1707,19 @@
     "commentary/edition-3-when-review-cant-reach.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
+  },
+  "https://www.oaic.gov.au/news/media-centre/new-resources-on-transparency-for-use-of-ai-and-automated-decision-making": {
+   "url": "https://www.oaic.gov.au/news/media-centre/new-resources-on-transparency-for-use-of-ai-and-automated-decision-making",
+   "code": 403,
+   "final": "https://www.oaic.gov.au/news/media-centre/new-resources-on-transparency-for-use-of-ai-and-automated-decision-making",
+   "state": "unread",
+   "why": "the site answered 403",
+   "pages": [
+    "submissions.html"
+   ],
+   "since": "2026-12-29",
+   "read": "2026-12-29"
   },
   "https://www.oaic.gov.au/newsroom/senate-estimates-opening-statement-may-2024": {
    "url": "https://www.oaic.gov.au/newsroom/senate-estimates-opening-statement-may-2024",
@@ -1549,7 +1731,7 @@
     "commentary/edition-4-design-missing-layer.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-1-app-1-open-and-transparent-management-of-personal-information": {
    "url": "https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-1-app-1-open-and-transparent-management-of-personal-information",
@@ -1561,7 +1743,7 @@
     "legal.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.oaic.gov.au/privacy/notifiable-data-breaches/about-the-notifiable-data-breaches-scheme": {
    "url": "https://www.oaic.gov.au/privacy/notifiable-data-breaches/about-the-notifiable-data-breaches-scheme",
@@ -1573,7 +1755,7 @@
     "legal.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.oaic.gov.au/privacy/privacy-complaints/lodge-a-privacy-complaint-with-us": {
    "url": "https://www.oaic.gov.au/privacy/privacy-complaints/lodge-a-privacy-complaint-with-us",
@@ -1585,7 +1767,7 @@
     "legal.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/organisations/small-business": {
    "url": "https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/organisations/small-business",
@@ -1597,7 +1779,7 @@
     "legal.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.parliament.vic.gov.au/foi-report": {
    "url": "https://www.parliament.vic.gov.au/foi-report",
@@ -1610,20 +1792,20 @@
     "commentary/edition-5-record-vs-decision.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.russellsage.org/publications/book/administrative-burden": {
    "url": "https://www.russellsage.org/publications/book/administrative-burden",
    "code": 200,
    "final": "https://www.russellsage.org/publications/book/administrative-burden",
    "type": "text/html",
-   "title": "",
+   "title": "Administrative Burden | Russell Sage Foundation",
    "state": "ok",
    "pages": [
     "position/index.html"
    ],
    "since": "2026-12-22",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.sparke.com.au/insights/how-do-i-finalise-my-reasons-for-a-decision-if-my-foi-matter-has-deemed/": {
    "url": "https://www.sparke.com.au/insights/how-do-i-finalise-my-reasons-for-a-decision-if-my-foi-matter-has-deemed/",
@@ -1636,7 +1818,7 @@
     "commentary/edition-2-reasons-decisions.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.ssllabs.com/ssltest/analyze.html?d=glasscase.org": {
    "url": "https://www.ssllabs.com/ssltest/analyze.html?d=glasscase.org",
@@ -1646,7 +1828,19 @@
     "legal.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
+  },
+  "https://www.unsw.edu.au/content/dam/pdfs/law/unsw-law-journal/2020-2029/2022/Issue-451-Boughey.pdf": {
+   "url": "https://www.unsw.edu.au/content/dam/pdfs/law/unsw-law-journal/2020-2029/2022/Issue-451-Boughey.pdf",
+   "code": 200,
+   "final": "https://www.unsw.edu.au/content/dam/pdfs/law/unsw-law-journal/2020-2029/2022/Issue-451-Boughey.pdf",
+   "type": "application/pdf",
+   "state": "ok",
+   "pages": [
+    "consideration-matrix.html"
+   ],
+   "since": "2026-12-29",
+   "read": "2026-12-29"
   },
   "https://www.vic.gov.au/": {
    "url": "https://www.vic.gov.au/",
@@ -1659,7 +1853,7 @@
     "legal.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.w3.org/TR/WCAG22/": {
    "url": "https://www.w3.org/TR/WCAG22/",
@@ -1669,7 +1863,7 @@
     "legal.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://www.w3.org/WAI/WCAG22/Understanding/conformance": {
    "url": "https://www.w3.org/WAI/WCAG22/Understanding/conformance",
@@ -1682,7 +1876,7 @@
     "legal.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   },
   "https://zenodo.org/records/25473861": {
    "url": "https://zenodo.org/records/25473861",
@@ -1695,7 +1889,7 @@
     "corrections.html"
    ],
    "since": "2026-12-21",
-   "read": "2026-12-22"
+   "read": "2026-12-29"
   }
  }
 }
