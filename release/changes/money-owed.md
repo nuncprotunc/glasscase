@@ -5,6 +5,9 @@ headed exactly as the version is written (## Alpha 0.1).
 
 ## Alpha 0.1.2
 
+- Queensland, step 8: a minor debt claim is given to the other side as soon as practicable, and no
+  later than 90 days after QCAT accepts the application (Queensland Civil and Administrative
+  Tribunal Rules 2009 (Qld) r 19(1)(b)(ii), (2)(a)). The page said within 90 days, with no start.
 - Corrections: 1. Full list: https://lightkey.org/corrections/#2026-12-29
 - New South Wales, step 8: the other side's 28 days to respond in the Local Court were counted from
   when they get the claim. They run from when the claim is served on them, as the NSW courts'

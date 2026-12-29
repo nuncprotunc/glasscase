@@ -13,6 +13,17 @@ headed exactly as the version is written (## Alpha 0.1.2).
   (SA) s 29(2)(e)), Tasmania (Right to Information Act 2009 (Tas) s 43(1)) and the Northern
   Territory (Information Act 2002 (NT) ss 20(b)(i), 39(2)). Step 4, New South Wales: the 40 working
   days to go to the Information Commissioner (s 90) or NCAT (s 101(1)).
+- South Australia, step 4: the two 30-day limits gave no start. Ombudsman SA: notice of the internal
+  review decision, or the date of the decision where no internal review was open (Freedom of
+  Information Act 1991 (SA) s 39(3)). SACAT: notice of the decision, or the decision itself where no
+  notice was given (s 40(3)).
+- Federal, step 3: the application must be in writing, and some decisions that give access carry a
+  longer time, 15 days after the access was given or purported to be given (Freedom of Information
+  Act 1982 (Cth) ss 53A(b), (c), (f), 54B(1)).
+- New South Wales, step 1: a notice posted to the address the person gave for the matter is given
+  when it is posted (Government Information (Public Access) Act 2009 (NSW) s 126(2)).
+- Tasmania, steps 3 and 4: the 15 working days count from when the application for internal review
+  was made (Right to Information Act 2009 (Tas) s 44(1)(b)(ii)).
 - Victoria, steps 1 and 4: the 28 days to go to OVIC were counted from receiving the decision. The
   Act counts from the day written notice of the decision is given (Freedom of Information Act 1982
   (Vic) s 49B(1), as OVIC's guideline on the section quotes it).
