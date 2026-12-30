@@ -63,7 +63,7 @@
       "description": "GlassCase maps how Australian law works in practice. This position paper explains what we do, why we exist, and how our tools make the hidden architecture of government decisions visible.",
       "url": "https://glasscase.org/position/",
       "datePublished": "2026-02-28",
-      "dateModified": "2026-12-26",
+      "dateModified": "2026-12-30",
       "inLanguage": "en-AU",
       "identifier": {
         "@type": "PropertyValue",
@@ -882,14 +882,17 @@
   [data-theme="light"] .tl-labels {
     color: #B8C5D8;
   }
+  @media print { /* paper:light */ [lang] .diagram .d-step, [lang] .diagram .d-arr, [lang] .tl-labels { color: #B8C5D8; } }
 
   [data-theme="light"] .diagram .d-cap {
     color: #B9C4D8;
   }
+  @media print { /* paper:light */ [lang] .diagram .d-cap { color: #B9C4D8; } }
 
   [data-theme="light"] .diagram .d-step:not(.on):not(.fail) {
     border-color: rgba(184, 197, 216, 0.3);
   }
+  @media print { /* paper:light */ [lang] .diagram .d-step:not(.on):not(.fail) { border-color: rgba(184, 197, 216, 0.3); } }
 
   /* ══════════ ANIMATIONS ══════════ */
   @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
@@ -1041,11 +1044,14 @@
   /* Steps after the break: dashed and soft rather than faded, so their text keeps 4.5:1 */
   :root .diagram .d-step.d-step--after:not(.on):not(.fail),
   :root[data-theme="light"] .diagram .d-step.d-step--after:not(.on):not(.fail) { border-style: dashed; border-color: var(--text-soft); color: var(--text-soft); background: transparent; }
+  @media print { /* paper:light */ :root[lang] .diagram .d-step.d-step--after:not(.on):not(.fail) { border-style: dashed; border-color: var(--text-soft); color: var(--text-soft); background: transparent; } }
   :root .diagram .d-arr.d-arr--after, :root[data-theme="light"] .diagram .d-arr.d-arr--after { color: var(--text-soft); }
+  @media print { /* paper:light */ :root[lang] .diagram .d-arr.d-arr--after { color: var(--text-soft); } }
   :root[data-theme="light"] .diagram .d-step:not(.on):not(.fail),
   :root[data-theme="light"] .diagram .d-arr,
   :root[data-theme="light"] .tl-labels,
   :root[data-theme="light"] .diagram .d-cap { color: var(--text); border-color: var(--rule); }
+  @media print { /* paper:light */ :root[lang] .diagram .d-step:not(.on):not(.fail), :root[lang] .diagram .d-arr, :root[lang] .tl-labels, :root[lang] .diagram .d-cap { color: var(--text); border-color: var(--rule); } }
   :root .d-cap, :root .tl-labels, :root .tl-fill, :root .b-desc, :root .closing .note { font-family: var(--body); letter-spacing: 0; }
   :root .d-cap, :root .tl-labels { font-size: 12.5px; font-weight: 600; color: var(--text-soft); }
   :root .tl-bar { border-radius: 0; background: var(--bg); }
@@ -1066,11 +1072,16 @@
   :root .diagram .d-arr { opacity: 1; color: var(--text-soft); }
   :root .d-brk { color: #F49AAB; }
   :root[data-theme="light"] .d-brk { color: #B42345; }
+  @media print { /* paper:light */ :root[lang] .d-brk { color: #B42345; } }
   :root .tl-hid { opacity: 1; color: #F49AAB; }
   :root[data-theme="light"] .tl-hid { color: #B42345; }
+  @media print { /* paper:light */ :root[lang] .tl-hid { color: #B42345; } }
   :root[data-theme="light"] :is(.fc-num, .pr-num) { color: #1F6FA8; }
+  @media print { /* paper:light */ :root[lang] :is(.fc-num, .pr-num) { color: #1F6FA8; } }
   :root[data-theme="light"] .obj-q { color: #7A5A00; }
+  @media print { /* paper:light */ :root[lang] .obj-q { color: #7A5A00; } }
   :root[data-theme="light"] .eco-tag--public, :root[data-theme="light"] .tc-a .tc-tag { color: #7A5A00; }
+  @media print { /* paper:light */ :root[lang] .eco-tag--public, :root[lang] .tc-a .tc-tag { color: #7A5A00; } }
   /* The Q in its square takes the label's colour: gold on the light theme's pale square was 1.5:1 */
   :root .obj-q::before { border-radius: 0; color: inherit; }
   :root .obj :is(h3, h4) { font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: -0.015em; color: var(--text); }
@@ -1126,7 +1137,7 @@
 
   <p class="hero-meta" data-version="glasscase-position-paper" data-spacing-ok>
     Jay Spudvilas · GlassCase · <a href="https://glasscase.org">glasscase.org</a><br>
-    December 2026 · Version 1.3
+    December 2026 · Version 1.3.1
   </p>
 
   <div class="hero-doi">
@@ -1689,9 +1700,10 @@
 </section>
 
 <section class="pre-footer-meta" aria-label="Citation and licence">
+  <p class="meta-text" data-version-history><strong>Version 1.3.1, 30 December 2026.</strong> The references are now set out in standard Australian legal citation style, and the Consideration Matrix is listed at its current version. The argument did not change.</p>
   <p class="meta-text" data-version-history><strong>Correction, 21 December 2026 (Version 1.3).</strong> An earlier version said delays that breach statutory timelines carry no practical consequence. An agency that decides late can no longer charge for the request (<em>Freedom of Information (Charges) Regulations 2019</em> (Cth) s 7(2)&ndash;(3)). <a href="/corrections#2026-12-21">All corrections</a>.</p>
   <p class="meta-text" data-version-history><strong>Correction, 6 December 2026 (Version 1.2).</strong> An earlier version said no public tools show where FOI delays are routine; the OAIC publishes each agency&rsquo;s response times. It also put two points to Herd and Moynihan that they do not make in those terms, and described Fung, Graham and Weil&rsquo;s two kinds of transparency inexactly. <a href="/corrections#position-paper">All corrections</a>.</p>
-  <p class="meta-text"><strong>Cite as:</strong> <span data-version="glasscase-position-paper" data-cite="aglc">Jayden Spudvilas-Powell, <em>Making Integrity Visible: A Position Paper from GlassCase</em> (Position Paper, Version 1.3, Zenodo, 2026) &lt;https://doi.org/10.5281/zenodo.18814498&gt;.</span></p>
+  <p class="meta-text"><strong>Cite as:</strong> <span data-version="glasscase-position-paper" data-cite="aglc">Jayden Spudvilas-Powell, <em>Making Integrity Visible: A Position Paper from GlassCase</em> (Position Paper, Version 1.3.1, Zenodo, 2026) &lt;https://doi.org/10.5281/zenodo.18814498&gt;.</span></p>
   <p class="meta-text reading-aid" data-version-history><strong>Reading aid, 21&nbsp;December 2026.</strong> The paragraph that starts &ldquo;In plain words&rdquo; was added to this web page to sum up the recommendations. It is not in the PDF versions.</p>
   <p class="meta-text"><strong>Licence:</strong> <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">CC BY 4.0</a>. Not legal advice.</p>
 </section>

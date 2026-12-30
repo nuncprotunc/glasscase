@@ -83,12 +83,12 @@ Current: Stress Mapper Version 0.2, all-versions DOI 10.5281/zenodo.18522838, fi
 
 ## Making Integrity Visible
 
-Current: Making Integrity Visible Version 1.3, all-versions DOI 10.5281/zenodo.18814498, first released 2026-02-28.
+Current: Making Integrity Visible Version 1.3.1, all-versions DOI 10.5281/zenodo.18814498, first released 2026-02-28.
 
 **Zenodo (New version)**
 
 - Title: Making Integrity Visible: A Position Paper from GlassCase®
-- Version: v1.3
+- Version: v1.3.1
 - Publisher: Zenodo
 - Creator: Spudvilas-Powell, Jayden (ORCID 0009-0000-0945-0380)
 - Description, first paragraph: A position paper arguing that compliance reporting is not the same as accountability, and that tools can make the architecture of Australian government decisions visible to the people they affect. Live version: https://glasscase.org/position/
@@ -103,17 +103,17 @@ Current: Making Integrity Visible Version 1.3, all-versions DOI 10.5281/zenodo.1
 
 **Citations**
 
-- APA 7: Spudvilas-Powell, J. (2026). *Making integrity visible: A position paper from GlassCase* (Version 1.3). Zenodo. https://doi.org/10.5281/zenodo.18814498
-- AGLC4: Jayden Spudvilas-Powell, *Making Integrity Visible: A Position Paper from GlassCase* (Position Paper, Version 1.3, Zenodo, 2026) <https://doi.org/10.5281/zenodo.18814498>.
+- APA 7: Spudvilas-Powell, J. (2026). *Making integrity visible: A position paper from GlassCase* (Version 1.3.1). Zenodo. https://doi.org/10.5281/zenodo.18814498
+- AGLC4: Jayden Spudvilas-Powell, *Making Integrity Visible: A Position Paper from GlassCase* (Position Paper, Version 1.3.1, Zenodo, 2026) <https://doi.org/10.5281/zenodo.18814498>.
 
 ## When the Pathway Is the Barrier
 
-Current: When the Pathway Is the Barrier Version 1.2, all-versions DOI 10.5281/zenodo.18814593, first released 2026-02-28.
+Current: When the Pathway Is the Barrier Version 1.2.1, all-versions DOI 10.5281/zenodo.18814593, first released 2026-02-28.
 
 **Zenodo (New version)**
 
 - Title: When the Pathway Is the Barrier: A Position Paper from LightKey
-- Version: v1.2
+- Version: v1.2.1
 - Publisher: Zenodo
 - Creator: Spudvilas-Powell, Jayden (ORCID 0009-0000-0945-0380)
 - Description, first paragraph: A position paper arguing that legal rights are not enough if the pathways to use them can’t be seen, and proposing pathway legibility as infrastructure. Live version: https://lightkey.org/position/
@@ -128,8 +128,8 @@ Current: When the Pathway Is the Barrier Version 1.2, all-versions DOI 10.5281/z
 
 **Citations**
 
-- APA 7: Spudvilas-Powell, J. (2026). *When the pathway is the barrier: A position paper from LightKey* (Version 1.2). Zenodo. https://doi.org/10.5281/zenodo.18814593
-- AGLC4: Jayden Spudvilas-Powell, *When the Pathway Is the Barrier: A Position Paper from LightKey* (Position Paper, Version 1.2, Zenodo, 2026) <https://doi.org/10.5281/zenodo.18814593>.
+- APA 7: Spudvilas-Powell, J. (2026). *When the pathway is the barrier: A position paper from LightKey* (Version 1.2.1). Zenodo. https://doi.org/10.5281/zenodo.18814593
+- AGLC4: Jayden Spudvilas-Powell, *When the Pathway Is the Barrier: A Position Paper from LightKey* (Position Paper, Version 1.2.1, Zenodo, 2026) <https://doi.org/10.5281/zenodo.18814593>.
 
 ## Making an FOI Request
 
@@ -158,15 +158,15 @@ Current: Making an FOI Request Alpha 0.2.5, all-versions DOI 10.5281/zenodo.2030
 
 ## Challenging an FOI Decision
 
-Current: Challenging an FOI Decision Alpha 0.1.5, all-versions DOI 10.5281/zenodo.24931008, first released 2026-12-07.
+Current: Challenging an FOI Decision Alpha 0.1.4, all-versions DOI 10.5281/zenodo.24931008, first released 2026-12-07.
 
 **Zenodo (New version)**
 
 - Title: Challenging an FOI Decision: A LightKey Legal Pathway
-- Version: Alpha 0.1.5
+- Version: Alpha 0.1.4
 - Publisher: Zenodo
 - Creator: Spudvilas-Powell, Jayden (ORCID 0009-0000-0945-0380)
-- Description, first paragraph: An interactive, plain-language pathway for having a freedom of information decision looked at again, for each of Australia’s nine governments: internal review, then an information commissioner or ombudsman, then a tribunal or court, with each deadline. Not legal advice. Live version: https://lightkey.org/pathways/challenging-an-foi-decision/
+- Description, first paragraph: An interactive, plain-language pathway for having a freedom of information decision looked at again, for each of Australia’s nine governments: internal review where there is one, then an information commissioner or ombudsman, then a tribunal or court, with each deadline. Not legal advice. Live version: https://lightkey.org/pathways/challenging-an-foi-decision/
 
 **LinkedIn Publications and ORCID Works**
 
@@ -174,21 +174,21 @@ Current: Challenging an FOI Decision Alpha 0.1.5, all-versions DOI 10.5281/zenod
 - Publisher (LinkedIn) / Journal or publisher (ORCID): Zenodo (CERN / DataCite · DOI 10.5281/zenodo.24931008)
 - Date: 2026-12-07
 - URL: https://doi.org/10.5281/zenodo.24931008
-- Description: An interactive, plain-language pathway for having a freedom of information decision looked at again, for each of Australia’s nine governments: internal review, then an information commissioner or ombudsman, then a tribunal or court, with each deadline. Not legal advice. Live version: https://lightkey.org/pathways/challenging-an-foi-decision/
+- Description: An interactive, plain-language pathway for having a freedom of information decision looked at again, for each of Australia’s nine governments: internal review where there is one, then an information commissioner or ombudsman, then a tribunal or court, with each deadline. Not legal advice. Live version: https://lightkey.org/pathways/challenging-an-foi-decision/
 
 **Citations**
 
-- APA 7: Spudvilas-Powell, J. (2026). *Challenging an FOI decision: A LightKey legal pathway* (Alpha 0.1.5). Zenodo. https://doi.org/10.5281/zenodo.24931008
-- AGLC4: Jayden Spudvilas-Powell, *Challenging an FOI Decision: A LightKey Legal Pathway* (Guide, Alpha 0.1.5, Zenodo, 2026) <https://doi.org/10.5281/zenodo.24931008>.
+- APA 7: Spudvilas-Powell, J. (2026). *Challenging an FOI decision: A LightKey legal pathway* (Alpha 0.1.4). Zenodo. https://doi.org/10.5281/zenodo.24931008
+- AGLC4: Jayden Spudvilas-Powell, *Challenging an FOI Decision: A LightKey Legal Pathway* (Guide, Alpha 0.1.4, Zenodo, 2026) <https://doi.org/10.5281/zenodo.24931008>.
 
 ## Going to a Tribunal
 
-Current: Going to a Tribunal Alpha 0.2.2, all-versions DOI 10.5281/zenodo.24929564, first released 2026-12-07.
+Current: Going to a Tribunal Alpha 0.2.3, all-versions DOI 10.5281/zenodo.24929564, first released 2026-12-07.
 
 **Zenodo (New version)**
 
 - Title: Going to a Tribunal: A LightKey Legal Pathway
-- Version: Alpha 0.2.2
+- Version: Alpha 0.2.3
 - Publisher: Zenodo
 - Creator: Spudvilas-Powell, Jayden (ORCID 0009-0000-0945-0380)
 - Description, first paragraph: An interactive, plain-language pathway through a case at each of Australia’s eight state and territory civil and administrative tribunals, from checking you can apply to the decision, enforcing it and what comes next. Not legal advice. Live version: https://lightkey.org/pathways/going-to-a-tribunal/
@@ -203,8 +203,8 @@ Current: Going to a Tribunal Alpha 0.2.2, all-versions DOI 10.5281/zenodo.249295
 
 **Citations**
 
-- APA 7: Spudvilas-Powell, J. (2026). *Going to a tribunal: A LightKey legal pathway* (Alpha 0.2.2). Zenodo. https://doi.org/10.5281/zenodo.24929564
-- AGLC4: Jayden Spudvilas-Powell, *Going to a Tribunal: A LightKey Legal Pathway* (Guide, Alpha 0.2.2, Zenodo, 2026) <https://doi.org/10.5281/zenodo.24929564>.
+- APA 7: Spudvilas-Powell, J. (2026). *Going to a tribunal: A LightKey legal pathway* (Alpha 0.2.3). Zenodo. https://doi.org/10.5281/zenodo.24929564
+- AGLC4: Jayden Spudvilas-Powell, *Going to a Tribunal: A LightKey Legal Pathway* (Guide, Alpha 0.2.3, Zenodo, 2026) <https://doi.org/10.5281/zenodo.24929564>.
 
 ## After a Data Breach
 
@@ -258,12 +258,12 @@ Current: Making a Privacy Complaint Alpha 0.1, all-versions DOI 10.5281/zenodo.2
 
 ## Someone Owes You Money or Broke an Agreement
 
-Current: Someone Owes You Money or Broke an Agreement Alpha 0.1.2, all-versions DOI 10.5281/zenodo.25593893, first released 2026-12-24.
+Current: Someone Owes You Money or Broke an Agreement Alpha 0.1.1, all-versions DOI 10.5281/zenodo.25593893, first released 2026-12-24.
 
 **Zenodo (New version)**
 
 - Title: Someone Owes You Money or Broke an Agreement: A LightKey Legal Pathway
-- Version: Alpha 0.1.2
+- Version: Alpha 0.1.1
 - Publisher: Zenodo
 - Creator: Spudvilas-Powell, Jayden (ORCID 0009-0000-0945-0380)
 - Description, first paragraph: An interactive, plain-language pathway for getting back money you are owed, or dealing with a broken agreement. It covers small disputes between people and businesses in every state and territory. Each step shows where a claim goes, how long you have and what to try first. It ends with what to do if they still do not pay. Not legal advice. Live version: https://lightkey.org/pathways/someone-owes-you-money/
@@ -278,8 +278,8 @@ Current: Someone Owes You Money or Broke an Agreement Alpha 0.1.2, all-versions 
 
 **Citations**
 
-- APA 7: Spudvilas-Powell, J. (2026). *Someone owes you money or broke an agreement: A LightKey legal pathway* (Alpha 0.1.2). Zenodo. https://doi.org/10.5281/zenodo.25593893
-- AGLC4: Jayden Spudvilas-Powell, *Someone Owes You Money or Broke an Agreement: A LightKey Legal Pathway* (Guide, Alpha 0.1.2, Zenodo, 2026) <https://doi.org/10.5281/zenodo.25593893>.
+- APA 7: Spudvilas-Powell, J. (2026). *Someone owes you money or broke an agreement: A LightKey legal pathway* (Alpha 0.1.1). Zenodo. https://doi.org/10.5281/zenodo.25593893
+- AGLC4: Jayden Spudvilas-Powell, *Someone Owes You Money or Broke an Agreement: A LightKey Legal Pathway* (Guide, Alpha 0.1.1, Zenodo, 2026) <https://doi.org/10.5281/zenodo.25593893>.
 
 ## Court Observation Tool
 
