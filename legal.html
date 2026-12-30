@@ -89,6 +89,7 @@
             --lg-mark: #0a6a9f;
             --lg-on-mark: #FFFFFF;
         }
+        @media print { /* paper:light */ [lang] :is(.page-head--legal, .legal-body) { --lg-line: #c9ced6; --lg-accent: #0a6a9f; --lg-on-accent: #FFFFFF; --lg-mark: #0a6a9f; --lg-on-mark: #FFFFFF; } }
 
         /* Page head: title on the left; summary, date and the other notices on the right */
         .page-head--legal { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }

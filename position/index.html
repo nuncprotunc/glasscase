@@ -882,14 +882,17 @@
   [data-theme="light"] .tl-labels {
     color: #B8C5D8;
   }
+  @media print { /* paper:light */ [lang] .diagram .d-step, [lang] .diagram .d-arr, [lang] .tl-labels { color: #B8C5D8; } }
 
   [data-theme="light"] .diagram .d-cap {
     color: #B9C4D8;
   }
+  @media print { /* paper:light */ [lang] .diagram .d-cap { color: #B9C4D8; } }
 
   [data-theme="light"] .diagram .d-step:not(.on):not(.fail) {
     border-color: rgba(184, 197, 216, 0.3);
   }
+  @media print { /* paper:light */ [lang] .diagram .d-step:not(.on):not(.fail) { border-color: rgba(184, 197, 216, 0.3); } }
 
   /* ══════════ ANIMATIONS ══════════ */
   @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
@@ -1041,11 +1044,14 @@
   /* Steps after the break: dashed and soft rather than faded, so their text keeps 4.5:1 */
   :root .diagram .d-step.d-step--after:not(.on):not(.fail),
   :root[data-theme="light"] .diagram .d-step.d-step--after:not(.on):not(.fail) { border-style: dashed; border-color: var(--text-soft); color: var(--text-soft); background: transparent; }
+  @media print { /* paper:light */ :root[lang] .diagram .d-step.d-step--after:not(.on):not(.fail) { border-style: dashed; border-color: var(--text-soft); color: var(--text-soft); background: transparent; } }
   :root .diagram .d-arr.d-arr--after, :root[data-theme="light"] .diagram .d-arr.d-arr--after { color: var(--text-soft); }
+  @media print { /* paper:light */ :root[lang] .diagram .d-arr.d-arr--after { color: var(--text-soft); } }
   :root[data-theme="light"] .diagram .d-step:not(.on):not(.fail),
   :root[data-theme="light"] .diagram .d-arr,
   :root[data-theme="light"] .tl-labels,
   :root[data-theme="light"] .diagram .d-cap { color: var(--text); border-color: var(--rule); }
+  @media print { /* paper:light */ :root[lang] .diagram .d-step:not(.on):not(.fail), :root[lang] .diagram .d-arr, :root[lang] .tl-labels, :root[lang] .diagram .d-cap { color: var(--text); border-color: var(--rule); } }
   :root .d-cap, :root .tl-labels, :root .tl-fill, :root .b-desc, :root .closing .note { font-family: var(--body); letter-spacing: 0; }
   :root .d-cap, :root .tl-labels { font-size: 12.5px; font-weight: 600; color: var(--text-soft); }
   :root .tl-bar { border-radius: 0; background: var(--bg); }
@@ -1066,11 +1072,16 @@
   :root .diagram .d-arr { opacity: 1; color: var(--text-soft); }
   :root .d-brk { color: #F49AAB; }
   :root[data-theme="light"] .d-brk { color: #B42345; }
+  @media print { /* paper:light */ :root[lang] .d-brk { color: #B42345; } }
   :root .tl-hid { opacity: 1; color: #F49AAB; }
   :root[data-theme="light"] .tl-hid { color: #B42345; }
+  @media print { /* paper:light */ :root[lang] .tl-hid { color: #B42345; } }
   :root[data-theme="light"] :is(.fc-num, .pr-num) { color: #1F6FA8; }
+  @media print { /* paper:light */ :root[lang] :is(.fc-num, .pr-num) { color: #1F6FA8; } }
   :root[data-theme="light"] .obj-q { color: #7A5A00; }
+  @media print { /* paper:light */ :root[lang] .obj-q { color: #7A5A00; } }
   :root[data-theme="light"] .eco-tag--public, :root[data-theme="light"] .tc-a .tc-tag { color: #7A5A00; }
+  @media print { /* paper:light */ :root[lang] .eco-tag--public, :root[lang] .tc-a .tc-tag { color: #7A5A00; } }
   /* The Q in its square takes the label's colour: gold on the light theme's pale square was 1.5:1 */
   :root .obj-q::before { border-radius: 0; color: inherit; }
   :root .obj :is(h3, h4) { font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: -0.015em; color: var(--text); }

@@ -80,6 +80,7 @@
     /* Each step box is a link to its section: show where keyboard focus is */
     .step-link:focus-visible { outline: 3px solid #F4C430; outline-offset: 3px; }
     [data-theme="light"] .step-link:focus-visible { outline-color: #1A1F2E; }
+    @media print { /* paper:light */ [lang] .step-link:focus-visible { outline-color: #1A1F2E; } }
     /* What the page says if the map is slow, fails or scripts are off. It waits 1.5 seconds,
        because the map normally replaces it before then. The wait only hides it: if the
        animation never runs, the words show. Reduced motion keeps the wait, as nothing moves. */
