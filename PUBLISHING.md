@@ -83,12 +83,12 @@ Current: Stress Mapper Version 0.2, all-versions DOI 10.5281/zenodo.18522838, fi
 
 ## Making Integrity Visible
 
-Current: Making Integrity Visible Version 1.3, all-versions DOI 10.5281/zenodo.18814498, first released 2026-02-28.
+Current: Making Integrity Visible Version 1.3.1, all-versions DOI 10.5281/zenodo.18814498, first released 2026-02-28.
 
 **Zenodo (New version)**
 
 - Title: Making Integrity Visible: A Position Paper from GlassCase®
-- Version: v1.3
+- Version: v1.3.1
 - Publisher: Zenodo
 - Creator: Spudvilas-Powell, Jayden (ORCID 0009-0000-0945-0380)
 - Description, first paragraph: A position paper arguing that compliance reporting is not the same as accountability, and that tools can make the architecture of Australian government decisions visible to the people they affect. Live version: https://glasscase.org/position/
@@ -103,17 +103,17 @@ Current: Making Integrity Visible Version 1.3, all-versions DOI 10.5281/zenodo.1
 
 **Citations**
 
-- APA 7: Spudvilas-Powell, J. (2026). *Making integrity visible: A position paper from GlassCase* (Version 1.3). Zenodo. https://doi.org/10.5281/zenodo.18814498
-- AGLC4: Jayden Spudvilas-Powell, *Making Integrity Visible: A Position Paper from GlassCase* (Position Paper, Version 1.3, Zenodo, 2026) <https://doi.org/10.5281/zenodo.18814498>.
+- APA 7: Spudvilas-Powell, J. (2026). *Making integrity visible: A position paper from GlassCase* (Version 1.3.1). Zenodo. https://doi.org/10.5281/zenodo.18814498
+- AGLC4: Jayden Spudvilas-Powell, *Making Integrity Visible: A Position Paper from GlassCase* (Position Paper, Version 1.3.1, Zenodo, 2026) <https://doi.org/10.5281/zenodo.18814498>.
 
 ## When the Pathway Is the Barrier
 
-Current: When the Pathway Is the Barrier Version 1.2, all-versions DOI 10.5281/zenodo.18814593, first released 2026-02-28.
+Current: When the Pathway Is the Barrier Version 1.2.1, all-versions DOI 10.5281/zenodo.18814593, first released 2026-02-28.
 
 **Zenodo (New version)**
 
 - Title: When the Pathway Is the Barrier: A Position Paper from LightKey
-- Version: v1.2
+- Version: v1.2.1
 - Publisher: Zenodo
 - Creator: Spudvilas-Powell, Jayden (ORCID 0009-0000-0945-0380)
 - Description, first paragraph: A position paper arguing that legal rights are not enough if the pathways to use them can’t be seen, and proposing pathway legibility as infrastructure. Live version: https://lightkey.org/position/
@@ -128,8 +128,8 @@ Current: When the Pathway Is the Barrier Version 1.2, all-versions DOI 10.5281/z
 
 **Citations**
 
-- APA 7: Spudvilas-Powell, J. (2026). *When the pathway is the barrier: A position paper from LightKey* (Version 1.2). Zenodo. https://doi.org/10.5281/zenodo.18814593
-- AGLC4: Jayden Spudvilas-Powell, *When the Pathway Is the Barrier: A Position Paper from LightKey* (Position Paper, Version 1.2, Zenodo, 2026) <https://doi.org/10.5281/zenodo.18814593>.
+- APA 7: Spudvilas-Powell, J. (2026). *When the pathway is the barrier: A position paper from LightKey* (Version 1.2.1). Zenodo. https://doi.org/10.5281/zenodo.18814593
+- AGLC4: Jayden Spudvilas-Powell, *When the Pathway Is the Barrier: A Position Paper from LightKey* (Position Paper, Version 1.2.1, Zenodo, 2026) <https://doi.org/10.5281/zenodo.18814593>.
 
 ## Making an FOI Request
 
