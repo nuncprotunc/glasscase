@@ -5,6 +5,8 @@ headed exactly as the version is written (## Alpha 0.1).
 
 ## Alpha 0.1.2
 
+- Tasmania, sources: the Tasmania Legal Aid link now opens its Contact us page
+  (https://www.legalaid.tas.gov.au/contact-us/). The page it used to open has been taken down.
 - Queensland, step 8: a minor debt claim is given to the other side as soon as practicable, and no
   later than 90 days after QCAT accepts the application (Queensland Civil and Administrative
   Tribunal Rules 2009 (Qld) r 19(1)(b)(ii), (2)(a)). The page said within 90 days, with no start.
