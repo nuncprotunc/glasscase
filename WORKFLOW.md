@@ -74,6 +74,14 @@ Commits from before this rule keep the names they have. Do not rewrite the histo
 - **An exception needs a reason.** A page that cannot meet the limit gets its own `max` and a `why` in `page-order.json`. Move, fold or shorten first. Never raise a limit just to make the check pass.
 - **Check it:** `node scripts/check-depth.js` measures every page in the sitemap and fails if one is over its limit, is missing from `page-order.json`, or jumps back up for a keyboard. `--list` prints every figure: run it before and after a change of order and put both in the pull request. It also runs on GitHub on every pull request. It measures distance, not whether the right thing comes first: a person judges that.
 
+## Paper is light, and printing leaves the screen alone (30 December 2026)
+
+- **Rule:** a page prints the same from the dark theme as from the light one, and nothing switches the theme while a page prints (the browser redraws the page behind the print dialog, so the reader sees it change).
+- **How:** dark is this site's default and light is the override, so every rule written for the light theme has a copy for paper straight after it, marked `/* paper:light */`. A rule for the dark theme only sits inside `@media screen`. `python3 scripts/paper-light.py --write` adds whatever is missing, in the stylesheets and in each page's own styles. It changes nothing on the screen.
+- **Why:** until this date a page printed from the dark theme kept dark-theme colours wherever a rule had been written for light only: links in pale blue, thin rules almost white, the Redaction Taxonomy's "Illustrative example" label invisible and its codes pale.
+- **Check it:** `python3 scripts/paper-light.py --check` fails if a light rule has no copy for paper. `node scripts/check-print-theme.js` opens every page in a browser, starts printing, and fails if the screen changes or if paper differs between the two themes. GitHub runs both on every pull request.
+- **Not covered:** the Redaction Logic Visualiser sets its colours in its script, so it still prints pale from the dark theme, on its own page and inside the Redaction Taxonomy page. Moving its colours into the stylesheet would fix it. The check runs in Chromium and cannot see Safari.
+
 ## One order everywhere (22 December 2026)
 
 Every menu, footer and list of guides or tools follows `site-order.json`. The three sites hold the same copy.

@@ -143,6 +143,7 @@
   --border-primary: #D9DEE5;
   --border-subtle: #EBEEF2;
 }
+@media print { /* paper:light */ :root { color-scheme: light; --bg: #FFFFFF; --text: var(--deep-navy); --text-soft: #4A5468; --heavy: var(--deep-navy); --rule: rgba(26, 31, 46, 0.24); --card: #F4F8FB; --tint: var(--ice); --btn-bg: var(--deep-navy); --btn-text: #FFFFFF; --link-line: var(--glass-blue); --focus: var(--deep-navy); --core: var(--deep-navy); --facet: var(--steel-blue); --footer-bg: var(--deep-navy); --bg-code: #F1F4F7; --text-tertiary: #5B6577; --text-muted: #5B6577; --accent-primary: #1F6FA8; --accent-hover: var(--deep-navy); --accent-highlight: #1F6FA8; --line: #D9DEE5; --border-primary: #D9DEE5; --border-subtle: #EBEEF2; } }
 
 /* A band is a full-width block of glass blue. It carries its own text colours,
    so it reads the same in dark and light. */
@@ -1152,7 +1153,8 @@ html[data-theme-transitioning] *::after {
   html:root { color-scheme: light; }
   html, body { background: #fff !important; }
   :root, [data-theme="light"] { --bg: #FFFFFF; --text: #000000; --text-soft: #333333; --line: #000000; --card: #FFFFFF; --core: #000000; }
-  .site-nav, .menu-button, .skip-link, #cg-banner { display: none !important; }
+  /* The header's two buttons do nothing on paper, and the theme one printed as pressed */
+  .site-nav, .menu-button, .skip-link, #cg-banner, .site-header__tools { display: none !important; }
   footer { margin-top: 32px; background: none; color: #000000; --text: #000; --text-soft: #333; --core: #000; }
   a { text-decoration-thickness: 1px; }
 }
@@ -1206,20 +1208,27 @@ html[data-theme-transitioning] *::after {
 :root .cta-box a:hover { background: var(--ice); color: var(--deep-navy); }
 :root[data-theme="light"] .pattern-flag-title,
 :root[data-theme="light"] .example-table .flag-cell { color: #B91C1C; }
+@media print { /* paper:light */ :root[lang] .pattern-flag-title, :root[lang] .example-table .flag-cell { color: #B91C1C; } }
 :root[data-theme="light"] :is(.worked-example h3, .example-table .code-cell) { color: #0A6A9F; }
+@media print { /* paper:light */ :root[lang] :is(.worked-example h3, .example-table .code-cell) { color: #0A6A9F; } }
 :root .diagnostic-result .result-label { color: #F87171; }
 :root[data-theme="light"] .diagnostic-result .result-label { color: #B91C1C; }
-:root:not([data-theme="light"]) .example-item .quadrant.red { color: #FCA5A5; }
+@media print { /* paper:light */ :root[lang] .diagnostic-result .result-label { color: #B91C1C; } }
+@media screen { :root:not([data-theme="light"]) .example-item .quadrant.red { color: #FCA5A5; } }
 :root[data-theme="light"] .disclaimer-banner strong { color: #1F6FA8 !important; }
+@media print { /* paper:light */ :root[lang] .disclaimer-banner strong { color: #1F6FA8 !important; } }
 :root .disclaimer-banner .dismiss-btn { color: var(--text-soft); }
 :root .tab-badge-derived { color: #6FBF8F; }
 :root[data-theme="light"] .tab-badge-derived { color: #2C6447; }
-:root:not([data-theme="light"]) .band-label-baseline { color: #6FBF8F; }
-:root:not([data-theme="light"]) .band-label-acute { color: #E48A6E; }
-:root:not([data-theme="light"]) .band-label-chronic { color: #E07A7A; }
+@media print { /* paper:light */ :root[lang] .tab-badge-derived { color: #2C6447; } }
+@media screen { :root:not([data-theme="light"]) .band-label-baseline { color: #6FBF8F; } }
+@media screen { :root:not([data-theme="light"]) .band-label-acute { color: #E48A6E; } }
+@media screen { :root:not([data-theme="light"]) .band-label-chronic { color: #E07A7A; } }
 :root .updated { color: var(--text-soft); }
 :root[data-theme="light"] .hero h1 em { color: #1F6FA8; }
+@media print { /* paper:light */ :root[lang] .hero h1 em { color: #1F6FA8; } }
 :root[data-theme="light"] .tl-vis { color: #0A6A9F; }
+@media print { /* paper:light */ :root[lang] .tl-vis { color: #0A6A9F; } }
 :root .d-cap { opacity: 1; }
 
 /* Form fields and embedded tools show the focus ring too (SC 2.4.7): some
@@ -1544,6 +1553,7 @@ a[href^="tel:"], .nb { white-space: nowrap; }
    red pulse twice when the page opens, then stop, and never move for people who ask for less motion. */
 :root { --lw-ok: #5FD38A; --lw-amber: #F2B84B; --lw-red: #FF7A70; }
 [data-theme="light"] { --lw-ok: #1E7B3A; --lw-amber: #9A5B00; --lw-red: #B3261E; }
+@media print { /* paper:light */ :root { --lw-ok: #1E7B3A; --lw-amber: #9A5B00; --lw-red: #B3261E; } }
 .law-watch__s { color: var(--text); }
 .law-watch__dot { display: inline-block; width: 10px; height: 10px; margin: 0 7px 0 4px; border-radius: 50%; background: var(--lw-ok); }
 :is(.law-watch--changed, .law-watch--due, .law-watch--unconfirmed, .law-watch--yearly) .law-watch__dot { background: var(--lw-amber); }
