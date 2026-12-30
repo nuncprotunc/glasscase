@@ -15,7 +15,10 @@ headed exactly as the version is written (## Alpha 0.1).
   Division) Rules 1998 (Tas) r 121). ACT: more than 6 years since the order was made (Court
   Procedures Rules 2006 (ACT) r 2012(1)(a)). New South Wales: 6 years from the date of the NCAT
   order, on Legal Aid NSW's wording. No section was found for that one.
-- Corrections: 1. Full list: https://lightkey.org/corrections/#2026-12-29
+- New South Wales, step 7: the $100,000 limit on consumer claims at NCAT does not apply to a claim
+  arising from the supply of a new motor vehicle used substantially for private purposes (Fair
+  Trading Act 1987 (NSW) s 79S(6)(a), (7)).
+- Corrections: 1. Full list: https://lightkey.org/corrections/#2026-12-30-time-limits
 - New South Wales, step 8: the other side's 28 days to respond in the Local Court were counted from
   when they get the claim. They run from when the claim is served on them, as the NSW courts'
   page puts it. The rule itself was not read.

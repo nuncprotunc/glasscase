@@ -5,7 +5,7 @@ headed exactly as the version is written (## Alpha 0.1.2).
 
 ## Alpha 0.1.5
 
-- Corrections: 8. Full list: https://lightkey.org/corrections/#2026-12-29
+- Corrections: 8. Full list: https://lightkey.org/corrections/#2026-12-30-time-limits
 - Completed: 7 time limits gave only a number of days. Each now says what starts it: the day notice
   of the decision is given. Step 3: federal (Freedom of Information Act 1982 (Cth) s 54B(1)(a)), New
   South Wales (Government Information (Public Access) Act 2009 (NSW) s 83(1)), Western Australia
@@ -20,6 +20,15 @@ headed exactly as the version is written (## Alpha 0.1.2).
 - Federal, step 3: the application must be in writing, and some decisions that give access carry a
   longer time, 15 days after the access was given or purported to be given (Freedom of Information
   Act 1982 (Cth) ss 53A(b), (c), (f), 54B(1)).
+- Federal, step 3, later the same day: the line now gives both dates in full and says the
+  deadline is the later of them: 15 days after the day the access was given or purported to be
+  given, and the end of the 30 days or of any further period the agency allowed. The 15 days are
+  not added to the 30. 'You have longer' became 'You may have longer' (Freedom of Information
+  Act 1982 (Cth) s 54B(1), (2)).
+- Victoria, step 7: a late application. VCAT may extend a time limit that an enabling enactment
+  fixes for commencing a proceeding, even after it has passed, unless that would cause prejudice
+  that costs or damages cannot remedy (Victorian Civil and Administrative Tribunal Act 1998 (Vic)
+  s 126(1), (3), (4), authorised Version 145). The guide now says you can ask and VCAT can refuse.
 - New South Wales, step 1: a notice posted to the address the person gave for the matter is given
   when it is posted (Government Information (Public Access) Act 2009 (NSW) s 126(2)).
 - Tasmania, steps 3 and 4: the 15 working days count from when the application for internal review
