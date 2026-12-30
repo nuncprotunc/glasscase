@@ -37,6 +37,12 @@ headed exactly as the version is written (## Alpha 0.2).
 
 ## Alpha 0.2.3
 
+- Tasmania, missed a time limit: the card said the Supreme Court can allow more time to appeal. It
+  now says that is for the 30-day limit, and not to count on more time for the 2-day limit. Section
+  137(4) lets the court dispense with "the period referred to in" subsection (1), which names no
+  period. Read as reaching subsection (2) it covers the 30 days. On no reading do its words reach
+  the 2 days in subsection (3) (Tasmanian Civil and Administrative Tribunal Act 2020 (Tas) s 137,
+  read in the register's authorised version dated 26 November 2026). No court decision was read.
 - Victoria, privacy and health information: four fixes to the card corrected in Alpha 0.2.2, made
   the same day after an outside review. (1) Counting: the day after a notice is received is day 1
   (Interpretation of Legislation Act 1984 (Vic) s 44). (2) The guide no longer says VCAT only
