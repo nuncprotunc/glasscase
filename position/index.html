@@ -957,9 +957,9 @@
   /* Keywords: one quiet row under a heavy rule */
   :root .keyword-strip {
     display: flex;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;  /* five words in a row only just fit a 320px screen, and did not on every machine: the last may now drop to a second line instead of pushing the page wider */
     justify-content: space-between;
-    gap: 0 14px;
+    gap: 2px 6px;
     width: 100%;
     max-width: 520px;
     margin: 30px 0 0;
