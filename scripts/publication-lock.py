@@ -115,9 +115,17 @@ BLOCKS = {"p", "li", "h1", "h2", "h3", "h4", "h5", "h6", "div", "section", "tr",
           "summary", "figcaption", "label", "button", "option", "br", "article", "header", "footer",
           "nav", "aside", "main", "ul", "ol", "dl", "table", "details", "blockquote", "caption"}
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
-# The site footer is left out with the menus, as in scripts/reconcile-publications.py: a new copyright
-# year in the footer on 1 January 2027 failed the lock for all four works, and none had changed.
-LEAVE_OUT_TAGS = {"script", "style", "template", "noscript", "nav", "footer"}
+LEAVE_OUT_TAGS = {"script", "style", "template", "noscript", "nav"}
+# A copyright line's last year changes every January and is not part of any work. Only that year is
+# evened out, exactly as scripts/reconcile-publications.py does it. The footer is NOT left out: it can
+# hold a work's own disclaimer and licence (scripts/test-ledger-reader.py holds both readers to that).
+COPYRIGHT_YEARS = re.compile(r"(?:©|\([cC]\))\s*(\d{4})(?:\s*[–—-]\s*\d{4})?")
+
+
+def even_out_copyright_year(line):
+    return COPYRIGHT_YEARS.sub(lambda m: "© " + m.group(1) + "–(latest year)", line)
+
+
 LEAVE_OUT_ATTRS = {"data-cite", "data-version-history", "data-updated"}
 LEAVE_OUT_CLASSES = {"vh-more", "law-watch"}
 
@@ -134,7 +142,7 @@ class Visible(HTMLParser):
     def flush(self):
         line = re.sub(r"\s+", " ", "".join(self.buf)).strip()
         if line and not line.startswith("Cite as"):
-            self.lines.append(line)
+            self.lines.append(even_out_copyright_year(line))
         self.buf = []
 
     def handle_starttag(self, tag, attrs):

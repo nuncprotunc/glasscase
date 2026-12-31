@@ -36,6 +36,8 @@ jobs:
         run: python3 scripts/redirects.py --check
       - name: That check fails on every way of shutting a page out
         run: python3 scripts/test-redirects.py
+      - name: The release ledger evens out only the copyright end year, and still sees a changed disclaimer or licence
+        run: python3 scripts/test-ledger-reader.py
       - name: Menus, footers and lists follow the one order
         run: python3 scripts/check-order.py
       - name: Every light-theme rule has its copy for paper, and no dark-only rule reaches paper
