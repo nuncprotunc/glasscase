@@ -403,6 +403,22 @@ def _(root, lock, base):
     return (1 if code == 0 else 0), out   # it must pass, and its note must say so
 
 
+@case("a fresh build of a deposited PDF breaks a hyphenated word across two lines: the same words", "set out differently")
+def _(root, lock, base):
+    (root / "position" / "guide.pdf").write_bytes(pdf("Apply within 28 days if it was over-applied.", by="Skia/PDF m158", day="20261206"))
+    page = root / "guide" / "index.html"
+    page.write_text(page.read_text().replace("28 days.", "28 days if it was over-applied."))
+    site = pl.Site(root)
+    md5 = hashlib.md5((root / "position" / "guide.pdf").read_bytes()).hexdigest()
+    lock["works"]["guide"] = pl.entry(site, "guide", site.items["guide"], None,
+                                      {"version": "1.0", "record": "101", "published": "2026-12-06", "files": {"Guide_v1.0.pdf": md5}})
+    shutil.copytree(root / "print", root.parent / "built" / "print")
+    (root.parent / "built" / "position").mkdir(parents=True, exist_ok=True)
+    (root.parent / "built" / "position" / "guide.pdf").write_bytes(pdf("Apply within 28 days if it was overapplied."))
+    code, out = run(root, lock, copy.deepcopy(lock), ["--offline", "--built", str(root.parent / "built")])
+    return (1 if code == 0 else 0), out   # it must pass, and its note must say so
+
+
 @case("a fresh build of a deposited PDF prints different words", "the page no longer prints its words")
 def _(root, lock, base):
     shutil.copytree(root / "print", root.parent / "built" / "print")

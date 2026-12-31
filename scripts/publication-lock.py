@@ -68,6 +68,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
 from collections import Counter
@@ -235,20 +236,39 @@ def facts(path):
     return out
 
 
+HYPHENS = str.maketrans("", "", "-\u00ad\u2010\u2011")
+
+
+class Words:
+    """The words in a PDF, read two ways, because a PDF holds letters at places on a sheet and not
+    words. count: how many times each word appears, wherever it sits (so a sheet set out differently
+    still matches). run: every letter in the order the file holds them, with spaces and hyphens taken
+    out (so a word a line break cut in two, or a reader split, still matches). Two PDFs have the same
+    words if either reading matches. A changed word or number fails both."""
+
+    def __init__(self, path):
+        a = subprocess.run(["pdftotext", str(path), "-"], capture_output=True, text=True)
+        b = subprocess.run(["pdftotext", "-raw", str(path), "-"], capture_output=True, text=True)
+        self.ok = a.returncode == 0 and b.returncode == 0
+        self.count = Counter(w.translate(HYPHENS) for w in a.stdout.split()) if self.ok else Counter()
+        self.run = "".join(b.stdout.split()).translate(HYPHENS) if self.ok else ""
+
+    def same(self, other):
+        return self.ok and other.ok and (self.count == other.count or self.run == other.run)
+
+
 def pdf_words(path):
-    """Every word in a PDF, as a count of each. Line breaks and the order on the sheet do not matter."""
-    r = subprocess.run(["pdftotext", str(path), "-"], capture_output=True, text=True)
-    if r.returncode:
-        return None
-    return Counter(r.stdout.split())
+    return Words(path)
 
 
 # ---------------------------------------------------------------- Zenodo's public record
 
-def fetch(url, tries=3):
+def fetch(url, tries=4):
     """One page of a public record. A slow answer is asked for again, then reported, never guessed."""
     err = None
-    for _ in range(tries):
+    for n in range(tries):
+        if n:
+            time.sleep(5 * n)
         req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": AGENT})
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
@@ -500,14 +520,14 @@ def check(site, lock, base, args, say):
                         a, b = pdf_words(fresh), pdf_words(here)
                         bad.append(f"{rel} is not the file a fresh build gives"
                                    + (" (the words are the same, so the difference is in how it is set out or in what built it)"
-                                      if a is not None and a == b else " (the words differ too)")
+                                      if a.same(b) else " (the words differ too)")
                                    + ". Take the PDFs from GitHub's build and run --write.")
                 else:
                     a, b = pdf_words(fresh), pdf_words(here)
-                    if a is None or b is None:
+                    if not a.ok or not b.ok:
                         bad.append(f"{rel}: could not read the words in the PDFs (needs pdftotext, from poppler-utils).")
-                    elif a != b:
-                        gone, new = list((b - a).elements())[:6], list((a - b).elements())[:6]
+                    elif not a.same(b):
+                        gone, new = list((b.count - a.count).elements())[:6], list((a.count - b.count).elements())[:6]
                         bad.append(f"{rel} is on Zenodo, and the page no longer prints its words. In the deposited PDF only: "
                                    f"{' '.join(gone) or 'nothing'}. In a fresh build only: {' '.join(new) or 'nothing'}. "
                                    "Give the work a new version number.")

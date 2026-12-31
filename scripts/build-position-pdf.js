@@ -68,10 +68,13 @@ const COMMON = `
   a { text-decoration-thickness: 1px; }
   /* The new-tab arrow means nothing on paper */
   a[target="_blank"]::after { content: none !important; }
-  /* Each link is one box. Without this the browser sometimes drew a link that holds italics as one
-     clickable box and sometimes as two (about one print in four), so two prints of the same page
-     were different files. Nothing moves and nothing looks different. */
-  a[href] { position: relative; }
+  /* Each link is one clickable box. Without this the browser sometimes drew a link that holds
+     italics as one box and sometimes as two (about one print in four), so two prints of the same
+     page were different files. An outline nobody can see makes the browser treat every link as one
+     box. Nothing moves, nothing looks different, and the words stay in the same order inside the
+     file. (position: relative also worked, and moved every link's words to the end of its page
+     inside the file, so it was not used.) */
+  a[href] { outline: 1px solid transparent; }
 `;
 
 const root = path.resolve(__dirname, '..');
