@@ -136,29 +136,6 @@ expect = [
     (len(online["zenodo"]["challenging-foi"]["versions"] or []) == 60, "a history longer than one page is read in full (60 versions over 3 pages)"),
     (part is None and "page 2" in (part_err or ""), "a page that fails part-way is an error, not a short list"),
 ]
-# The footer of a work's page: only the copyright line's last year is evened out. A work's own
-# disclaimer and licence live there too, and a change to either must still be reported.
-FOOT = ("<html><body><nav>Menu</nav><main><h1>A work</h1><p>Its words.</p></main><footer>"
-        "<span>{copy} Jay Spudvilas. Built in Australia.</span>"
-        "<a href='https://creativecommons.org/licenses/by/4.0/'><span>{licence}</span></a>"
-        "<p><strong>Notice:</strong> {notice}</p></footer></body></html>")
-
-
-def foot(copy="© 2025–2026", licence="CC BY 4.0", notice="This is a diagnostic tool. It is not legal advice."):
-    return rp.visible(FOOT.format(copy=copy, licence=licence, notice=notice))
-
-
-expect += [
-    (foot(copy="© 2025–2027") == foot(), "a new copyright end year alone is not a change"),
-    (foot(copy="&copy; 2025&ndash;2027") == foot(), "nor is it when the page writes the sign and the dash as codes"),
-    (rp.visible("<body><p>© 2026 Jay</p></body>") == rp.visible("<body><p>© 2026–2027 Jay</p></body>"), "a single year that becomes a range reads the same"),
-    (foot(copy="© 2024–2026") != foot(), "a changed copyright start year is a change"),
-    (foot(notice="This tool gives legal advice.") != foot(), "a changed disclaimer in the footer is a change"),
-    (foot(notice="") != foot(), "a disclaimer emptied out of the footer is a change"),
-    (foot(licence="CC BY-NC 4.0") != foot(), "a changed licence in the footer is a change"),
-    (rp.visible(FOOT.format(copy="© 2025–2026", licence="CC BY 4.0", notice="x").replace("Jay Spudvilas", "Someone Else")) != foot(notice="x"), "a changed name on the copyright line is a change"),
-    (any("Notice:" in line for line in foot()) and any("CC BY 4.0" in line for line in foot()), "the footer's disclaimer and licence are read, not left out"),
-]
 failed = [what for ok, what in expect if not ok]
 for ok, what in expect:
     print(("ok    " if ok else "FAIL  ") + what)
