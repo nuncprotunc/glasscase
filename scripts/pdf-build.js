@@ -31,8 +31,14 @@ function playwright() {
   catch { return require(path.join(execFileSync('npm', ['root', '-g'], { encoding: 'utf8' }).trim(), 'playwright')); }
 }
 
-// The browser every PDF is printed with: Chromium, seeing only the build's own fonts
-const launch = () => playwright().chromium.launch({ env: { ...process.env, FONTCONFIG_FILE: path.join(__dirname, 'pdf-fonts', 'fonts.conf') } });
+// The browser every PDF is printed with: Chromium, seeing only the build's own fonts, and placing
+// letters without hinting. A browser with no screen takes its hinting from this switch, not from
+// the font settings, and by default it rounds every letter's width to a whole pixel: lines come
+// out wider and break in other places. The published PDFs were made without that rounding.
+const launch = () => playwright().chromium.launch({
+  args: ['--font-render-hinting=none'],
+  env: { ...process.env, FONTCONFIG_FILE: path.join(__dirname, 'pdf-fonts', 'fonts.conf') },
+});
 const PIN = JSON.parse(fs.readFileSync(path.join(__dirname, 'pdf-build.json'), 'utf8'));
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const DATES = /\/(CreationDate|ModDate) \(D:\d{14}[+-]\d\d'\d\d'\)/g;
