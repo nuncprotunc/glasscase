@@ -8,6 +8,11 @@
                                  the repository. pinned() says whether a PDF came from it.
      3. Whatever it remembers    Each PDF is printed in a new, empty browser profile (see the
                                  builders), so no PDF depends on the one built before it.
+     4. The machine's fonts      launch() starts the browser so that it sees only the fonts in
+                                 scripts/pdf-fonts and places letters without hinting. A page's
+                                 own fonts are untouched. What they lack (a fixed-width face, an
+                                 arrow) comes from DejaVu on every machine, not from whatever
+                                 that machine has.
 
    The copies in the repository are built by GitHub with the pinned browser (WORKFLOW.md, "PDFs are
    built once, by one browser"). A build on any other machine is for checking only.
@@ -17,7 +22,17 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
+const { execFileSync } = require('node:child_process');
+
 const root = path.resolve(__dirname, '..');
+
+function playwright() {
+  try { return require('playwright'); }
+  catch { return require(path.join(execFileSync('npm', ['root', '-g'], { encoding: 'utf8' }).trim(), 'playwright')); }
+}
+
+// The browser every PDF is printed with: Chromium, seeing only the build's own fonts
+const launch = () => playwright().chromium.launch({ env: { ...process.env, FONTCONFIG_FILE: path.join(__dirname, 'pdf-fonts', 'fonts.conf') } });
 const PIN = JSON.parse(fs.readFileSync(path.join(__dirname, 'pdf-build.json'), 'utf8'));
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const DATES = /\/(CreationDate|ModDate) \(D:\d{14}[+-]\d\d'\d\d'\)/g;
@@ -71,4 +86,4 @@ const producer = pdf => (/\/Producer \(([^)]*)\)/.exec(pdf.toString('latin1')) |
 const pinned = pdf => producer(pdf) === PIN.producer;
 const dates = pdf => (pdf.toString('latin1').match(DATES) || []).map(d => d.slice(d.indexOf('(') + 1, -1));
 
-module.exports = { PIN, work, versionDay, when, stamp, undated, producer, pinned, dates };
+module.exports = { PIN, launch, work, versionDay, when, stamp, undated, producer, pinned, dates };

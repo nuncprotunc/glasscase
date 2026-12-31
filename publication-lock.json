@@ -117,8 +117,8 @@
  "rulings": [],
  "open": [
   "Redaction Taxonomy v0.3.1: the words on its pages changed after it went on Zenodo (6 December 2026), and no ruling is on record. The changes read as page furniture: the header strip, the details card, the Redaction Logic Visualiser section and the footer. This lock starts from the words as they stood on 31 December 2026.",
-  "Stress Mapper v0.2: the words on its pages changed after it went on Zenodo (6 December 2026), and no ruling is on record. The changes read as page furniture, plus a plainer status line. This lock starts from the words as they stood on 31 December 2026.",
+  "Stress Mapper v0.2: the words on its pages changed after it went on Zenodo (6 December 2026), and no ruling is on record. The changes read as page furniture, plus a new status line. This lock starts from the words as they stood on 31 December 2026.",
   "Consideration Matrix, Redaction Taxonomy and Stress Mapper: the files on Zenodo are printed from the pages by hand and are not kept in this repository, so the lock holds their words and not their files.",
-  "Making Integrity Visible 1.3.1: four cross marks in the PDFs come from a font on the machine that built them, because the site's fonts have no such mark. The next version has to draw them another way before GitHub can build it."
+  "Making Integrity Visible 1.3.1: a few marks in the published PDFs (crosses, arrows and the small triangle beside each evidence heading) come from fonts on the machine that built them. A build now draws them from the build's own font (scripts/pdf-fonts), so the next version's marks will look a little different unless the page draws them another way."
  ]
 }

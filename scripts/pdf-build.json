@@ -1,9 +1,13 @@
 {
-  "about": "The one browser whose PDFs go in the repository. GitHub installs exactly this Playwright, which brings exactly this Chromium, and a PDF says which browser made it (its Producer line). builds: the folders whose PDFs the builders on this site make. machine_fonts: the only fonts a PDF may take from the machine that builds it. Every other font is the site's own. The checks that test the site in a browser use their own Playwright and are not tied to this one. To move to a newer browser: change playwright and producer, rebuild in GitHub, and expect every PDF that is not yet on Zenodo to change.",
+  "about": "The one browser whose PDFs go in the repository. GitHub installs exactly this Playwright, which brings exactly this Chromium, and a PDF says which browser made it (its Producer line). builds: the folders whose PDFs the builders on this site make. build_fonts: the fonts in scripts/pdf-fonts, the only ones a build can use besides the site's own. The checks that test the site in a browser use their own Playwright and are not tied to this one. To move to a newer browser: change playwright and producer, rebuild in GitHub, and expect every PDF that is not yet on Zenodo to change.",
   "playwright": "1.65.2",
   "producer": "Skia/PDF m159",
   "builds": [
     "position/"
   ],
-  "machine_fonts": []
+  "build_fonts": [
+    "DejaVuSans",
+    "DejaVuSans-Bold",
+    "DejaVuSansMono"
+  ]
 }

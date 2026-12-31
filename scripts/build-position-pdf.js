@@ -19,14 +19,15 @@
      3. Same paper  the light and dark PDFs have the same pages and words
 
    The same page always gives the same PDF, byte for byte (scripts/pdf-build.js says how): a new,
-   empty browser profile for each PDF, every font loaded before anything is printed, each link
-   drawn as one box, and both dates set to the day the version came out. GitHub runs this with
+   empty browser profile for each PDF, a browser that sees only the build's own fonts, every font
+   loaded before anything is printed, each link drawn as one box, and both dates set to the day
+   the version came out. GitHub runs this with
    the pinned browser. Those are the copies that go in the repository.
 
    Needs Playwright (npm i -g playwright) and Python with PyMuPDF. */
 const fs = require('node:fs');
 const path = require('node:path');
-const { execFileSync, spawnSync } = require('node:child_process');
+const { spawnSync } = require('node:child_process');
 const build = require('./pdf-build.js');
 
 const SITE = {
@@ -81,11 +82,6 @@ const root = path.resolve(__dirname, '..');
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'application/javascript', '.json': 'application/json', '.svg': 'image/svg+xml',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.ico': 'image/x-icon' };
 
-function playwright() {
-  try { return require('playwright'); }
-  catch { return require(path.join(execFileSync('npm', ['root', '-g'], { encoding: 'utf8' }).trim(), 'playwright')); }
-}
-
 async function print(browser, theme) {
   const ctx = await browser.newContext({ viewport: { width: Math.round(794 / SITE.scale), height: Math.round(1123 / SITE.scale) }, reducedMotion: 'reduce' });
   // The site's own files, and nothing from anywhere else
@@ -132,7 +128,7 @@ function words(file) {
   const files = { light: path.join(out, SITE.out.light), dark: path.join(out, SITE.out.dark) };
   const problems = [];
   if (!check) {
-    const browser = await playwright().chromium.launch();
+    const browser = await build.launch();
     try {
       for (const theme of ['light', 'dark']) {
         const pdf = await print(browser, theme);
