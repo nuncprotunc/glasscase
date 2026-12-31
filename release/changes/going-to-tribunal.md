@@ -3,6 +3,16 @@
 Used for README.txt and the Zenodo description. One section for each version, newest first,
 headed exactly as the version is written (## Alpha 0.2).
 
+## Alpha 0.2.5
+
+- Corrections: 1. Full list: https://lightkey.org/corrections/#2026-12-31-tascat-more-time
+- Tasmania, missed a time limit: Alpha 0.2.1 to 0.2.4 said TASCAT can extend any time limit, and
+  that its website may still say it cannot. That was wrong for the time to start a case. The
+  tribunal's rules let it extend the time for a step in a case that has already started; they do
+  not cover the time to start one (Tasmanian Civil and Administrative Tribunal Rules 2021 (Tas)
+  r 11; Walker v Mondelez Australia Pty Ltd [2026] TASSC 6). The card now says so and links to
+  TASCAT's own page.
+
 ## Alpha 0.2.4
 
 - Corrections: 1. Full list: https://lightkey.org/corrections/#2026-12-31-time-limits
