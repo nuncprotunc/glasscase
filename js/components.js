@@ -3,7 +3,7 @@
  *
  * Injects the header and footer into every page. A page only needs:
  *   <div id="shared-header"></div>
- *   <footer><div id="shared-footer"></div> ...the page's own legal lines... </footer>
+ *   <div id="shared-footer"></div>   (the whole footer, with its legal lines, is built here)
  *   <script src="/js/components.js"></script>
  *
  * Nav links, footer links and the marks are maintained here, in one place.
@@ -105,6 +105,7 @@ const COMPONENTS = {
   `,
 
   footer: `
+    <footer class="site-footer">
     <div class="stripe" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="site-footer__inner" id="contact">
       <div class="site-footer__top">
@@ -116,7 +117,7 @@ const COMPONENTS = {
           <p class="site-footer__wcag"><a class="site-footer__wcag-badge" href="https://www.w3.org/WAI/WCAG2AA-Conformance" title="Explanation of WCAG 2 Level AA conformance"><img src="/badges/wcag2.2AA.png" width="88" height="31" alt="Level AA conformance, W3C Web Content Accessibility Guidelines 2.2"></a><a href="/legal#conformance">Accessibility statement</a></p>
         </div>
         <nav class="site-footer__cols" aria-label="Footer links">
-          <div class="site-footer__col">
+          <div class="site-footer__col site-footer__col--tall">
             <h2>Site</h2>
             <a href="/">Home</a>
             <a href="/tools">Tools</a>
@@ -147,7 +148,12 @@ const COMPONENTS = {
         <a href="https://lightkey.org/">${GC_FAMILY.lightkey}<span>LightKey</span></a>
         <a class="site-footer__totop" href="#top">Back to top<svg width="11" height="11" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 9 V1.5 M1.5 5 L5 1.5 L8.5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
       </div>
+      <div class="site-footer__bottom">
+        <p class="site-footer__copyright">&copy; 2025&ndash;2027 Jay Spudvilas. Built in Australia.</p>
+        <p class="site-footer__legal">Information only, not legal advice. GlassCase® is a <a href="https://search.ipaustralia.gov.au/trademarks/search/view/2622499" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">registered trade mark<span class="visually-hidden">: the GlassCase record on IP Australia</span></a> of Jayden Spudvilas-Powell.</p>
+      </div>
     </div>
+    </footer>
   `
 };
 
@@ -256,6 +262,13 @@ function injectComponents() {
     const link = document.querySelector(".site-nav [data-nav='" + section + "']");
     if (link) link.setAttribute('aria-current', 'page');
   }
+  // The footer menu marks the current page too, as LightKey and jayspudvilas.com do (WCAG 2.4.8)
+  const here = window.location.pathname.replace(/index\.html$/, '').replace(/\.html$/, '');
+  document.querySelectorAll('.site-footer__col a[href^="/"]').forEach(function (a) {
+    const href = a.getAttribute('href');
+    if (href === here) a.setAttribute('aria-current', 'page');
+    else if (href !== '/' && here.startsWith(href + '/')) a.setAttribute('aria-current', 'true');
+  });
 
   gcInitThemeToggle();
   gcInitReadingToggle();
