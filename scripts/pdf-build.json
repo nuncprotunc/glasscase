@@ -1,0 +1,7 @@
+{
+  "about": "The one browser whose PDFs go in the repository. GitHub installs exactly this Playwright, which brings exactly this Chromium, and a PDF says which browser made it (its Producer line). builds: the folders whose PDFs the builders on this site make. machine_fonts: the only fonts a PDF may take from the machine that builds it. Every other font is the site's own. To move to a newer browser: change playwright and producer, rebuild in GitHub, and expect every PDF that is not yet on Zenodo to change.",
+  "playwright": "1.63.0",
+  "producer": "Skia/PDF m153",
+  "builds": ["position/"],
+  "machine_fonts": []
+}
