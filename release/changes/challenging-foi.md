@@ -3,6 +3,64 @@
 Used for README.txt and the Zenodo description. One section for each version, newest first,
 headed exactly as the version is written (## Alpha 0.1.2).
 
+## Alpha 0.1.5
+
+- Corrections: 8. Full list: https://lightkey.org/corrections/#2026-12-31-time-limits
+- Completed: 7 time limits gave only a number of days. Each now says what starts it: the day notice
+  of the decision is given. Step 3: federal (Freedom of Information Act 1982 (Cth) s 54B(1)(a)), New
+  South Wales (Government Information (Public Access) Act 2009 (NSW) s 83(1)), Western Australia
+  (Freedom of Information Act 1992 (WA) s 40(2)), South Australia (Freedom of Information Act 1991
+  (SA) s 29(2)(e)), Tasmania (Right to Information Act 2009 (Tas) s 43(1)) and the Northern
+  Territory (Information Act 2002 (NT) ss 20(b)(i), 39(2)). Step 4, New South Wales: the 40 working
+  days to go to the Information Commissioner (s 90) or NCAT (s 101(1)).
+- South Australia, step 4: the two 30-day limits gave no start. Ombudsman SA: notice of the internal
+  review decision, or the date of the decision where no internal review was open (Freedom of
+  Information Act 1991 (SA) s 39(3)). SACAT: notice of the decision, or the decision itself where no
+  notice was given (s 40(3)).
+- Federal, step 3: the application must be in writing, and some decisions that give access carry a
+  longer time, 15 days after the access was given or purported to be given (Freedom of Information
+  Act 1982 (Cth) ss 53A(b), (c), (f), 54B(1)).
+- Federal, step 3, later the same day: the line now gives both dates in full and says the
+  deadline is the later of them: 15 days after the day the access was given or purported to be
+  given, and the end of the 30 days or of any further period the agency allowed. The 15 days are
+  not added to the 30. 'You have longer' became 'You may have longer' (Freedom of Information
+  Act 1982 (Cth) s 54B(1), (2)).
+- Victoria, step 7: a late application. VCAT may extend a time limit that an enabling enactment
+  fixes for commencing a proceeding, even after it has passed, unless that would cause prejudice
+  that costs or damages cannot remedy (Victorian Civil and Administrative Tribunal Act 1998 (Vic)
+  s 126(1), (3), (4), authorised Version 145). The guide now says you can ask and VCAT can refuse.
+- New South Wales, step 1: a notice posted to the address the person gave for the matter is given
+  when it is posted (Government Information (Public Access) Act 2009 (NSW) s 126(2)).
+- Tasmania, steps 3 and 4: the 15 working days count from when the application for internal review
+  was made (Right to Information Act 2009 (Tas) s 44(1)(b)(ii)).
+- Federal, step 3: the line names the decisions that carry the longer time: access to some
+  documents and not all, access said to be given in full when it was not, and access given through
+  a qualified person (Freedom of Information Act 1982 (Cth) ss 53A(b), (c), (f), 54B(1)(b)).
+- New South Wales, step 3: for a deemed refusal the 20 working days run from the deemed refusal
+  (Government Information (Public Access) Act 2009 (NSW) s 83(1), read in a 2023 copy).
+- Northern Territory, step 4: a third party's 30 days run from receiving the notice of decision
+  (Information Act 2002 (NT) s 30(5)(a), (6)). Step 7: an appeal to the Supreme Court must be made
+  within 60 days after the appealable decision is made (s 129(1A)).
+- Victoria, steps 1 and 4: the 28 days to go to OVIC were counted from receiving the decision. The
+  Act counts from the day written notice of the decision is given (Freedom of Information Act 1982
+  (Vic) s 49B(1), as OVIC's guideline on the section quotes it).
+- Six time limits had the right number of days and the wrong start. They run from notice of the
+  decision, not from the decision:
+  - Federal, step 4: Information Commissioner review, 60 days, or 30 for a person objecting to a
+    release. An internal review decision has its own notice (Freedom of Information Act 1982 (Cth)
+    ss 54C(4), 54L(2)(b), 54S(1), (2)).
+  - Federal, step 7: the Administrative Review Tribunal, 28 days, or 28 days from a statement of
+    reasons (Administrative Review Tribunal Rules 2024 (Cth) s 5(3), (4)).
+  - Victoria, step 7: VCAT, 60 days (Freedom of Information Act 1982 (Vic) s 52(5) to (7)).
+  - Western Australia, step 4: the Information Commissioner, 60 days, or 30 for a person objecting to
+    a release (Freedom of Information Act 1992 (WA) s 66(2), (3)).
+  - South Australia, step 7: SACAT, 30 days, or 30 days from the decision for a person who was not
+    given notice (Freedom of Information Act 1991 (SA) s 40(3)).
+  - Northern Territory, step 4: the Information Commissioner, 90 days (Information Act 2002 (NT)
+    ss 41(b), 106(3)(a)).
+- Federal, step 1: the summary gave 60 days for Information Commissioner review. A person objecting to
+  a release has 30 days (Freedom of Information Act 1982 (Cth) s 54S(2)). Step 4 already said so.
+
 ## Alpha 0.1.4
 
 - Corrections: 7. Full list: https://lightkey.org/corrections/#2026-12-28

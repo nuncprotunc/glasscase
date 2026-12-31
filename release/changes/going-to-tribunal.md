@@ -3,6 +3,47 @@
 Used for README.txt and the Zenodo description. One section for each version, newest first,
 headed exactly as the version is written (## Alpha 0.2).
 
+## Alpha 0.2.4
+
+- Corrections: 1. Full list: https://lightkey.org/corrections/#2026-12-31-time-limits
+- Completed: Tasmania, step 7. The 2-day limit to appeal a consent decision about a termination of
+  pregnancy gave only the number. It now says it runs from the making of the decision (Tasmanian
+  Civil and Administrative Tribunal Act 2020 (Tas) s 137(3)).
+- New South Wales, privacy: one line counted the 28 days to go to NCAT from the result. They run
+  from being told the result of the internal review, as step 2 already said (Civil and
+  Administrative Tribunal Rules 2014 (NSW) r 24(3)).
+- Every time limit in the guide now records what starts it, and the check fails if a line counts
+  from a different event.
+- Victoria, guardianship rehearing: the guide said urgent and interim orders cannot be reheard,
+  following the tribunal's page. The Act excludes an urgent order appointing a guardian or an
+  administrator (Guardianship and Administration Act 2019 (Vic) s 150(1)), an order made by VCAT
+  constituted by the President, and a rehearing (s 153(a), (b)). The line now uses those words.
+  Read in authorised Version 010.
+- Victoria, missed the hearing: if the 14 days to ask VCAT to reopen an order have passed, you can
+  ask VCAT for more time, and VCAT can refuse (Victorian Civil and Administrative Tribunal Act
+  1998 (Vic) ss 120(2), 126(2)(a), (3); Victorian Civil and Administrative Tribunal Rules 2018
+  (Vic) rr 4.24(1), 4.25). Read in the authorised versions. No decision was read on the point.
+- Victoria, health information: each 60-day line now says in its own words that the time runs
+  from receiving the notice (Health Records Act 2001 (Vic) ss 51(5), 57(1), 63(3), (4), 65(1)).
+  The numbers and the advice did not change. Whether a late notice can be accepted stays open,
+  and the guide still says to treat the time as final.
+- New South Wales, goods or services: the $100,000 limit on consumer claims at NCAT does not
+  apply to a claim arising from the supply of a new motor vehicle used substantially for private
+  purposes (Fair Trading Act 1987 (NSW) s 79S(6)(a), (7)). Read on the NSW register. The two
+  definitions it relies on were not read, so the guide says to ask NCAT.
+- Tasmania, step 7: the 2-day limit now comes before the 30-day limit, with advice to get legal
+  help straight away. The guide does not say the court can allow more time for it (Tasmanian
+  Civil and Administrative Tribunal Act 2020 (Tas) s 137(2) to (4)).
+- Tasmania, missed a time limit: the card said the Supreme Court can allow more time to appeal. It
+  now says that is for the 30-day limit, and not to count on more time for the 2-day limit. Section
+  137(4) lets the court dispense with "the period referred to in" subsection (1), which names no
+  period. Read as reaching subsection (2) it covers the 30 days. On no reading do its words reach
+  the 2 days in subsection (3) (Tasmanian Civil and Administrative Tribunal Act 2020 (Tas) s 137,
+  read in the register's authorised version dated 26 November 2026). No court decision was read.
+- Victoria, printed sheets: on the seven Victorian sheets the address printed under "All contact
+  details" did not name the state, so it opened on the state last chosen in the reader's browser.
+  It now ends ?s=vic#tribunal-contact, as the sheets for the other states already did.
+
 ## Alpha 0.2.3
 
 - Victoria, privacy and health information: four fixes to the card corrected in Alpha 0.2.2, made
