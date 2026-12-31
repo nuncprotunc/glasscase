@@ -5,7 +5,7 @@ headed exactly as the version is written (## Alpha 0.1.2).
 
 ## Alpha 0.1.5
 
-- Corrections: 8. Full list: https://lightkey.org/corrections/#2026-12-30-time-limits
+- Corrections: 8. Full list: https://lightkey.org/corrections/#2026-12-31-time-limits
 - Completed: 7 time limits gave only a number of days. Each now says what starts it: the day notice
   of the decision is given. Step 3: federal (Freedom of Information Act 1982 (Cth) s 54B(1)(a)), New
   South Wales (Government Information (Public Access) Act 2009 (NSW) s 83(1)), Western Australia

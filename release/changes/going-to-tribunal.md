@@ -5,7 +5,7 @@ headed exactly as the version is written (## Alpha 0.2).
 
 ## Alpha 0.2.4
 
-- Corrections: 1. Full list: https://lightkey.org/corrections/#2026-12-30-time-limits
+- Corrections: 1. Full list: https://lightkey.org/corrections/#2026-12-31-time-limits
 - Completed: Tasmania, step 7. The 2-day limit to appeal a consent decision about a termination of
   pregnancy gave only the number. It now says it runs from the making of the decision (Tasmanian
   Civil and Administrative Tribunal Act 2020 (Tas) s 137(3)).

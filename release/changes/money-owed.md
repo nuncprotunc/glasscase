@@ -20,7 +20,7 @@ headed exactly as the version is written (## Alpha 0.1).
 - New South Wales, step 7: the $100,000 limit on consumer claims at NCAT does not apply to a claim
   arising from the supply of a new motor vehicle used substantially for private purposes (Fair
   Trading Act 1987 (NSW) s 79S(6)(a), (7)).
-- Corrections: 1. Full list: https://lightkey.org/corrections/#2026-12-30-time-limits
+- Corrections: 1. Full list: https://lightkey.org/corrections/#2026-12-31-time-limits
 - New South Wales, step 8: the other side's 28 days to respond in the Local Court were counted from
   when they get the claim. They run from when the claim is served on them, as the NSW courts'
   page puts it. The rule itself was not read.
