@@ -183,12 +183,12 @@ Current: Challenging an FOI Decision Alpha 0.1.5, all-versions DOI 10.5281/zenod
 
 ## Going to a Tribunal
 
-Current: Going to a Tribunal Alpha 0.2.4, all-versions DOI 10.5281/zenodo.24929564, first released 2026-12-07.
+Current: Going to a Tribunal Alpha 0.2.5, all-versions DOI 10.5281/zenodo.24929564, first released 2026-12-07.
 
 **Zenodo (New version)**
 
 - Title: Going to a Tribunal: A LightKey Legal Pathway
-- Version: Alpha 0.2.4
+- Version: Alpha 0.2.5
 - Publisher: Zenodo
 - Creator: Spudvilas-Powell, Jayden (ORCID 0009-0000-0945-0380)
 - Description, first paragraph: An interactive, plain-language pathway through a case at each of Australia’s eight state and territory civil and administrative tribunals, from checking you can apply to the decision, enforcing it and what comes next. Not legal advice. Live version: https://lightkey.org/pathways/going-to-a-tribunal/
@@ -203,8 +203,8 @@ Current: Going to a Tribunal Alpha 0.2.4, all-versions DOI 10.5281/zenodo.249295
 
 **Citations**
 
-- APA 7: Spudvilas-Powell, J. (2026). *Going to a tribunal: A LightKey legal pathway* (Alpha 0.2.4). Zenodo. https://doi.org/10.5281/zenodo.24929564
-- AGLC4: Jayden Spudvilas-Powell, *Going to a Tribunal: A LightKey Legal Pathway* (Guide, Alpha 0.2.4, Zenodo, 2026) <https://doi.org/10.5281/zenodo.24929564>.
+- APA 7: Spudvilas-Powell, J. (2026). *Going to a tribunal: A LightKey legal pathway* (Alpha 0.2.5). Zenodo. https://doi.org/10.5281/zenodo.24929564
+- AGLC4: Jayden Spudvilas-Powell, *Going to a Tribunal: A LightKey Legal Pathway* (Guide, Alpha 0.2.5, Zenodo, 2026) <https://doi.org/10.5281/zenodo.24929564>.
 
 ## After a Data Breach
 

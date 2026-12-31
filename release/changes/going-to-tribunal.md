@@ -3,6 +3,21 @@
 Used for README.txt and the Zenodo description. One section for each version, newest first,
 headed exactly as the version is written (## Alpha 0.2).
 
+## Alpha 0.2.5
+
+- Corrections: 1. Full list: https://lightkey.org/corrections/#2026-12-31-tascat-more-time
+- Tasmania, missed a time limit: Alpha 0.2.1 to 0.2.4 said TASCAT can extend any time limit, and
+  that its website may still say it cannot. That was wrong for the time to start a case. The
+  tribunal's rules let it extend the time for a step in a case that has already started. TASCAT
+  has no general power to give more time to start one, though some laws give their own
+  (Tasmanian Civil and Administrative Tribunal Rules 2021 (Tas) r 11; Walker v Mondelez Australia
+  Pty Ltd [2026] TASSC 6). The card now says so and links to TASCAT's own page.
+- Tasmania, step 2: new warning. Sending the form alone may not meet a time limit. Where a fee
+  applies, pay it or ask for a waiver when the form is sent (Tasmanian Civil and Administrative
+  Tribunal Rules 2021 (Tas) r 5(1)(d); Tasmanian Civil and Administrative Tribunal Regulations
+  2021 (Tas) regs 9, 10; KLT v Registrar, Registration to Work with Vulnerable People [2026]
+  TASCAT 140).
+
 ## Alpha 0.2.4
 
 - Corrections: 1. Full list: https://lightkey.org/corrections/#2026-12-31-time-limits

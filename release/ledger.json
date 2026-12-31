@@ -177,6 +177,24 @@
           "README.txt": "f09aaede5ae9ceaf3c2c9bde22fe5a22"
         },
         "seen": "2026-12-30"
+      },
+      {
+        "version": "Alpha 0.1.5",
+        "record": "25833982",
+        "published": "2026-12-31",
+        "files": {
+          "nt.pdf": "16e49f8e3324906ea1093b2cb657259b",
+          "cth.pdf": "67a9e712c608fe003754e3c60df82de2",
+          "README.txt": "0cd681bb37b47295a0b73f9773bbb20b",
+          "nsw.pdf": "f9e3bb8692836ba53ad671894ba44777",
+          "vic.pdf": "0c83f3ee14f809cc533ecb6831e2eaf6",
+          "qld.pdf": "2ec494a14b18e3a75523fb4af4a7fc24",
+          "act.pdf": "1c1fc526b4623e2d335407e3cab81b6c",
+          "sa.pdf": "4b3f9b702fb0c53961325a131f9918df",
+          "tas.pdf": "be391c2d00befbc9693fbb015f271039",
+          "wa.pdf": "3d9d5d9c686714030a1085d99455ff83"
+        },
+        "seen": "2026-12-31"
       }
     ],
     "going-to-tribunal": [
@@ -366,6 +384,71 @@
           "wa-money.pdf": "f3ffd668dac5e3e7e5b0e36e8439246d"
         },
         "seen": "2026-12-30"
+      },
+      {
+        "version": "Alpha 0.2.5",
+        "record": "25833867",
+        "published": "2026-12-31",
+        "files": {
+          "tas-guardianship.pdf": "84368011f25aad372d64fd55f93b9a03",
+          "nsw-discrimination.pdf": "2f2e3d3c2f6efc027d0d1a45dbbee3d4",
+          "nt-renting.pdf": "e9b2446bdce6adf6ef4f6d80ab7c79fb",
+          "tas-general.pdf": "34eebfb07226c04b0251e608e45de9d0",
+          "tas-government.pdf": "022374b4c66edddf3448966138d8710a",
+          "nt-money.pdf": "de802981f84ac0a70b9e4cc1d7154174",
+          "nt-discrimination.pdf": "11c746cfa2255f47f57dd1d7c266dca5",
+          "nt-general.pdf": "4ff26cfb7746cbd49c50deb6780199d0",
+          "act-renting.pdf": "5b13700b1f6c571fe502fc755987d130",
+          "README.txt": "983ef004426acb6a181dc08b07ac1012",
+          "act-privacy.pdf": "fd105b57051ddf6c98f09ed64a0b5d8e",
+          "tas-privacy.pdf": "7a3c776cde59485e8d3bb06e7791e7ba",
+          "nt-privacy.pdf": "1cae6c0e6465285077d515a94ad020ec",
+          "qld-money.pdf": "eccc1a91afea87f335a840ac12e6fafb",
+          "wa-renting.pdf": "9d42e200f30df0a7b092f016c2816b2f",
+          "sa-privacy.pdf": "2f5a90967c23163f75af36ce669fde35",
+          "act-guardianship.pdf": "35228643be0a30796836abef7eec2375",
+          "qld-guardianship.pdf": "43893269082a8647c3233023d12ba331",
+          "nsw-money.pdf": "c5f1986db1198dadf5d528d4a25d533c",
+          "act-discrimination.pdf": "21b613f053a9c6dbe6733323cee14c2e",
+          "act-government.pdf": "8e90fae18e9a399ad648678dfe691cda",
+          "act-general.pdf": "bfab6e0605dd5516e532ad060cbf9654",
+          "act-money.pdf": "c139fb972dea7f8396783eed4931dd04",
+          "sa-discrimination.pdf": "8d240c608e366cdb6c24487ade2a2f8c",
+          "nsw-guardianship.pdf": "329d6212127ff2b8e591c278308ebd14",
+          "nsw-general.pdf": "3552719f3d9fa6864a178bb8d66f7200",
+          "nsw-government.pdf": "f5708c25c441f99718ebdf9f9c3c7c1f",
+          "tas-discrimination.pdf": "79a4fd0d4ba2f2cc478597cd69e6a274",
+          "nsw-privacy.pdf": "66798375a4ce97e1671cdbe3575cac54",
+          "nsw-renting.pdf": "0656d4fa42b6eb90bbb1b26cf19a48de",
+          "nt-guardianship.pdf": "d7b02ad6f683d67210021f81e51ea488",
+          "tas-money.pdf": "b2143ab96d9ec75317859fd33449cde4",
+          "nt-government.pdf": "a42cc57e6dcc492f3da4abf901bc1d32",
+          "qld-general.pdf": "84c9bda6d600dd89aacd33d04c0241b9",
+          "qld-discrimination.pdf": "628feb84870bb135e595d67147d7a6dd",
+          "qld-government.pdf": "c0aa31695fa1a3f6ef609d01d5f0746f",
+          "qld-privacy.pdf": "130061a5b01ff4dea0a739cdb5fa8254",
+          "sa-general.pdf": "970b089ef3f1ae311bd50cc772a01b55",
+          "sa-government.pdf": "956308e7aa1399929426bd11bafafb09",
+          "qld-renting.pdf": "48d84a7b81bd590bf759467d3a999248",
+          "sa-money.pdf": "02181375dac7fe1ca5403cc02a636188",
+          "sa-renting.pdf": "ecebfe0ab515857ab513ea4f1c93ea1f",
+          "sa-guardianship.pdf": "410a3dcc8aee30b1912f71119a34fb4a",
+          "tas-renting.pdf": "b2c8d0c6fce5ad4167dda20ec455c565",
+          "vic-general.pdf": "a6c30de476d163de34a60ef095c3ee33",
+          "wa-general.pdf": "9a0930b135a8c256cb7d0daf0a0b7f50",
+          "wa-government.pdf": "78714fe795c9241cf739df1687a701dc",
+          "vic-discrimination.pdf": "2c9324bcdc287f0bcc1c2458373372eb",
+          "vic-money.pdf": "2361ad0cb5e8584e464aa2d16709bc7c",
+          "vic-government.pdf": "4bb23be1b810109823be47d2e5091a0f",
+          "vic-guardianship.pdf": "a3b21b87c21f25a6d97b5bbcb6914122",
+          "wa-discrimination.pdf": "37de9628b2277476f87c2e0e868cc085",
+          "vic-privacy.pdf": "f3d3b27910c227bf4547905de5dc96c5",
+          "vic-renting.pdf": "961db9b855aa44e4fd627c39a3380429",
+          "wa-guardianship.pdf": "c35ad5f3a34c1fb2d55275bf8620945e",
+          "wa-privacy.pdf": "eeb2a51a0ec065112c33de9383669e98",
+          "wa-money.pdf": "a75c235c1f9da976604f10888f560a78"
+        },
+        "seen": "2026-12-31"
       }
     ],
     "data-breach": [
@@ -388,6 +471,16 @@
           "LightKey_After_a_Data_Breach_Alpha_0.1.1.pdf": "0cc59684002a698f8c341614938245a3"
         },
         "seen": "2026-12-30"
+      },
+      {
+        "version": "Alpha 0.1.2",
+        "record": "25834037",
+        "published": "2026-12-31",
+        "files": {
+          "README.txt": "46c73e364d4f7fed88edd69726b20e5d",
+          "LightKey_After_a_Data_Breach_Alpha_0.1.2.pdf": "1012563ae74b1d8e74de596e56f5e1bd"
+        },
+        "seen": "2026-12-31"
       }
     ],
     "privacy-complaint": [
@@ -669,6 +762,23 @@
           "tas.pdf": "fe47ebbaad3d15b6a775fa7b0cf6f864"
         },
         "seen": "2026-12-24"
+      },
+      {
+        "version": "Alpha 0.1.2",
+        "record": "25834080",
+        "published": "2026-12-31",
+        "files": {
+          "sa.pdf": "33c6edd951679532d0ba19bed612f16e",
+          "README.txt": "834014b0dbed0e4c127505207c2e3845",
+          "nsw.pdf": "3457a2864ae798c68493979b3ab04851",
+          "vic.pdf": "88900143eb672c3947320b0a065becf7",
+          "tas.pdf": "0d4a3795d95889e16af5bf5f826acde4",
+          "nt.pdf": "9524b61c516de5a6186c88efdae35358",
+          "qld.pdf": "0025a5c7ec78d0d5d15254d1aa9de0b5",
+          "act.pdf": "4ae22aea22da35fb14d18dbd2fc9ee14",
+          "wa.pdf": "8f42b2b25db168454bc4083ffa495634"
+        },
+        "seen": "2026-12-31"
       }
     ]
   },
@@ -767,6 +877,16 @@
       "done": [
         "Ledger: recorded Making Integrity Visible 1.3.1 (Zenodo record 25779514).",
         "Ledger: recorded When the Pathway Is the Barrier 1.2.1 (Zenodo record 25779536)."
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "online": true,
+      "done": [
+        "Ledger: recorded Challenging an FOI Decision 0.1.5 (Zenodo record 25833982).",
+        "Ledger: recorded Going to a Tribunal 0.2.5 (Zenodo record 25833867).",
+        "Ledger: recorded After a Data Breach 0.1.2 (Zenodo record 25834037).",
+        "Ledger: recorded Someone Owes You Money or Broke an Agreement 0.1.2 (Zenodo record 25834080)."
       ]
     }
   ]
