@@ -115,7 +115,9 @@ BLOCKS = {"p", "li", "h1", "h2", "h3", "h4", "h5", "h6", "div", "section", "tr",
           "summary", "figcaption", "label", "button", "option", "br", "article", "header", "footer",
           "nav", "aside", "main", "ul", "ol", "dl", "table", "details", "blockquote", "caption"}
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
-LEAVE_OUT_TAGS = {"script", "style", "template", "noscript", "nav"}
+# The site footer is left out with the menus, as in scripts/reconcile-publications.py: a new copyright
+# year in the footer on 1 January 2027 failed the lock for all four works, and none had changed.
+LEAVE_OUT_TAGS = {"script", "style", "template", "noscript", "nav", "footer"}
 LEAVE_OUT_ATTRS = {"data-cite", "data-version-history", "data-updated"}
 LEAVE_OUT_CLASSES = {"vh-more", "law-watch"}
 

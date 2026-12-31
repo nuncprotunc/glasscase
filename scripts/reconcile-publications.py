@@ -140,7 +140,9 @@ BLOCKS = {"p", "li", "h1", "h2", "h3", "h4", "h5", "h6", "div", "section", "tr",
 
 
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
-LEAVE_OUT_TAGS = {"script", "style", "template", "noscript", "nav"}
+# The site footer is left out with the menus: it is the same on every page and is not part of any
+# work. On 1 January 2027 a new copyright year in the footer read as a change to four deposited works.
+LEAVE_OUT_TAGS = {"script", "style", "template", "noscript", "nav", "footer"}
 LEAVE_OUT_ATTRS = {"data-cite", "data-version-history", "data-updated"}
 
 
