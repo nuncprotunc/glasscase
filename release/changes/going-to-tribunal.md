@@ -40,6 +40,9 @@ headed exactly as the version is written (## Alpha 0.2).
   period. Read as reaching subsection (2) it covers the 30 days. On no reading do its words reach
   the 2 days in subsection (3) (Tasmanian Civil and Administrative Tribunal Act 2020 (Tas) s 137,
   read in the register's authorised version dated 26 November 2026). No court decision was read.
+- Victoria, printed sheets: on the seven Victorian sheets the address printed under "All contact
+  details" did not name the state, so it opened on the state last chosen in the reader's browser.
+  It now ends ?s=vic#tribunal-contact, as the sheets for the other states already did.
 
 ## Alpha 0.2.3
 
