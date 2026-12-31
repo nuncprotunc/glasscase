@@ -82,10 +82,14 @@
     
     <style>
         /* Article-specific styles */
+        /* the same reading column as a commentary edition (css/commentary-article.css) */
         main {
-            max-width: 800px;
+            max-width: 860px;
             margin: 0 auto;
-            padding: 4rem 2rem 0;
+            padding: 5rem 2.5rem 0;
+        }
+        @media (max-width: 768px) {
+            main { padding: 2rem var(--gutter) 0; }
         }
 
         article {

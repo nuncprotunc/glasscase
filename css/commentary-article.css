@@ -275,7 +275,7 @@ h1 {
 
 @media (max-width: 768px) {
     main {
-        padding: 2rem 1.5rem 0;
+        padding: 2rem var(--gutter) 0;  /* the site's own side margin, so the text lines up with the header */
     }
 
     h1 {

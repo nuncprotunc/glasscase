@@ -1603,6 +1603,12 @@ main {
   .btn { border-width: 2px; }
   .tab-btn { font-family: var(--body); font-size: 15px; font-weight: 600; letter-spacing: 0; }
   .tab-btn .tab-badge { border-radius: 999px; font-family: var(--body); font-weight: 700; letter-spacing: 0; text-transform: none; }
+  /* Small type left over from the first design: the tab labels, the small buttons and the notes under the
+     narrative and dashboard panels were set between 8 and 11.5px. Nothing on this page is under 12px now. */
+  .tab-btn .tab-badge { font-size: 12px; padding: 2px 8px; }
+  .btn-small, .disclaimer-banner .dismiss-btn { font-size: 13px; padding: 6px 12px; }
+  .nt-event :is(.ev-date, .ev-subs, .ev-tag), .nt-guardrail,
+  .dash-index-band, .dash-index-context, .dash-index-footnote, .dash-subsystem-label, .dash-trend-label, .dash-trend-footnote { font-size: 12px; }
   /* Labels: plain sentence case in the body face; numbers stay in the mono face */
   .unit-field label, .signal-input .sig-label, .scorer-breakdown :is(h3, h4), .stress-grid th,
   .dash-panel :is(h3, h4), .note-list-title, .scorer-gauge .gauge-label, .scorer-gauge .gauge-band,
