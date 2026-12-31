@@ -3,6 +3,38 @@
 Used for README.txt and the Zenodo description. One section for each version, newest first,
 headed exactly as the version is written (## Alpha 0.2).
 
+## Alpha 0.2.6
+
+- Corrections: none. Nothing in step 2 was wrong. It said how to apply and how to get fee help, but
+  not what must have happened by the last day for an application to count. A lodgement audit of all
+  eight tribunals found that this differs sharply by place.
+- Queensland, step 2: a form is filed when the registry records and stamps it, not when it is sent
+  (Queensland Civil and Administrative Tribunal Rules 2009 (Qld) r 31(1)). Renting, consumer, minor
+  debt and fence cases use QCase. With QCase, a form lodged after 4.30 pm counts as filed the next
+  business day, and the fee must be paid within 48 hours or the lodgement is rejected (QCAT's
+  QCase page).
+- South Australia, step 2: a case starts when SACAT has both the application and the fee, or the
+  fee is waived or postponed. An application received after 5 pm counts the next business day
+  (South Australian Civil and Administrative Tribunal Rules 2014 (SA) rr 5A, 6).
+- Australian Capital Territory, step 2: a form lodged after 4.30 pm counts the next day the
+  registry is open. ACAT can reject a form with no fee and no fee request, and a rejected form is
+  taken not to have been lodged (ACT Civil and Administrative Tribunal Procedures Rules 2024 (ACT)
+  rr 14, 16).
+- New South Wales, step 2: NCAT can reject an application if the fee is not paid in full, and can
+  then dismiss the case (Civil and Administrative Tribunal Rules 2014 (NSW) r 22).
+- Western Australia, step 2: a case starts when SAT accepts the application, which needs the fee
+  paid (State Administrative Tribunal Act 2004 (WA) s 42(3); State Administrative Tribunal Rules
+  2004 (WA) r 7(1)). People under 18 pay no fee (State Administrative Tribunal Regulations 2004
+  (WA) reg 8(5)(b)).
+- Victoria, step 2: VCAT can strike out a case if the fee is not paid within 30 days after the
+  application is lodged, unless fee relief is granted or still undecided; a postponed fee must be
+  paid by its date (Victorian Civil and Administrative Tribunal Act 1998 (Vic) s 68(3) to (5)).
+- Northern Territory, step 2: the fee must come with Form 1, and NTCAT can reject an application
+  that does not comply (Northern Territory Civil and Administrative Tribunal Act 2014 (NT) ss 94,
+  95). A fee waiver request needs proof from the last month (NTCAT Information Sheet IS10.1).
+- The Victorian tribunal rules were re-read in authorised Version 020, in force 1 January 2027.
+  Only rule 1.07 (the default scale of costs) changed. No line in the guide depends on it.
+
 ## Alpha 0.2.5
 
 - Corrections: 1. Full list: https://lightkey.org/corrections/#2026-12-31-tascat-more-time
