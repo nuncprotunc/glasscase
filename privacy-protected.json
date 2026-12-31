@@ -1,6 +1,8 @@
 {
  "about": "Pages that must never load analytics and must tell the browser not to pass their address on. A page is protected because it is listed here, not because of a mark it carries: the checks read this list first and then look at each page. To protect a new page, add it here with the reason and the words the privacy notice uses for it, give its <html> the mark, run python3 scripts/csp.py and say so in the privacy notice. A page leaves this list only by being moved to \"removed\" with a date and a reason. scripts/check-privacy-facts.py, scripts/csp.py and scripts/check-protected-pages.js all read this file.",
  "mark": "data-gc-no-analytics",
+ "banner": "only on request",
+ "banner_about": "On this site a protected page does not show the analytics banner by itself. It shows it only when the reader selects Cookie Settings there. scripts/check-protected-pages.js opens each protected page with no choice made and fails if the banner appears, or if Cookie Settings does not bring it up. Leave \"banner\" out and that check is skipped.",
  "pages": {
   "404.html": {
    "why": "A wrong or old address can hold something private.",
