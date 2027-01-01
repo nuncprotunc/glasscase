@@ -36,6 +36,8 @@ jobs:
         run: python3 scripts/redirects.py --check
       - name: That check fails on every way of shutting a page out
         run: python3 scripts/test-redirects.py
+      - name: The release ledger evens out only the copyright end year, and still sees a changed disclaimer or licence
+        run: python3 scripts/test-ledger-reader.py
       - name: Menus, footers and lists follow the one order
         run: python3 scripts/check-order.py
       - name: Every light-theme rule has its copy for paper, and no dark-only rule reaches paper
@@ -50,6 +52,12 @@ jobs:
         run: python3 scripts/test-law-watch.py
       - name: The law watch never publishes a page change that failed its check
         run: python3 scripts/test-save-law-watch.py
+      - name: Install the tool that reads the words in a PDF
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - name: Nothing published has changed without a new version, and a new claim about Zenodo is checked with Zenodo
+        run: python3 scripts/publication-lock.py
+      - name: The publication lock fails on every way of changing a published file
+        run: python3 scripts/test-publication-lock.py
       - name: Jay is the author of every new commit
         run: python3 scripts/check-authors.py
       - name: The author check fails on every wrong form
@@ -105,3 +113,49 @@ jobs:
         run: node scripts/check-design.js --self-test
       - name: The law-watch light is never green when nobody can confirm it
         run: node scripts/test-law-light.js
+
+  pdfs:
+    name: The PDFs are the files the pinned browser builds
+    if: github.event_name == 'pull_request'
+    # One named machine image, not "latest": the build must not change when GitHub moves on
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the pinned browser and the tools that read a PDF
+        run: |
+          npm install -g "playwright@$(python3 -c "import json; print(json.load(open('scripts/pdf-build.json'))['playwright'])")" pdfjs-dist@6.2.108
+          playwright install --with-deps chromium
+          sudo apt-get install -y poppler-utils
+          pip install pymupdf==2.3
+      - name: Build every PDF twice, side by side, each from nothing
+        run: |
+          failed=0
+          node scripts/build-position-pdf.js --out="$RUNNER_TEMP/built" > "$RUNNER_TEMP/built0.log" 2>&1 &
+          one0=$!
+          node scripts/build-position-pdf.js --out="$RUNNER_TEMP/again" > "$RUNNER_TEMP/again0.log" 2>&1 &
+          two0=$!
+          wait $one0 || failed=1
+          wait $two0 || failed=1
+          cat "$RUNNER_TEMP/built0.log"
+          tail -n 4 "$RUNNER_TEMP/again0.log"
+          exit $failed
+      - name: The two builds are the same files, byte for byte
+        run: diff -r "$RUNNER_TEMP/built" "$RUNNER_TEMP/again"
+      - name: Keep the built PDFs, so the copies in the repository can be taken from here
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: built-pdfs
+          path: ${{ runner.temp }}/built
+          retention-days: 30
+          if-no-files-found: error
+      - name: A PDF that is not on Zenodo yet is the file just built, and a deposited one still has the page's words
+        run: python3 scripts/publication-lock.py --built "$RUNNER_TEMP/built"

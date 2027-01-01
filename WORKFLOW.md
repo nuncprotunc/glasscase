@@ -199,6 +199,32 @@ Do these in order, for every release (a corrections release such as Alpha 0.1.1 
 - **LinkedIn** has no public record to read. After checking an entry in the browser, record it with `--apply --linkedin-checked ITEM` (or `all`). The report then stays quiet until that work's title or description changes.
 - **Statuses in a report to Jay:** done, verified (the public record was read and matches), pending (waiting on a step named in the report), blocked (say by what), and unnecessary.
 
+## What is published is locked (31 December 2026)
+
+`publication-lock.json` lists every published file on this site with its checksum, and every work with its version, a checksum of the words on its pages and what Zenodo holds. `python3 scripts/publication-lock.py` checks it, and GitHub runs it on every pull request. The first lines of the script give every rule.
+
+- **A version that is on Zenodo is frozen.** Its files here are byte for byte the files in its Zenodo record, and the words on its pages stay as they were. To change either, give the work a new version number first ("Releasing a new version", above).
+- **A presentation-only change to a frozen page** (a new label, a reset card) still changes the words the check reads. If Jay rules that it needs no new version, record that: `python3 scripts/publication-lock.py --rule <work> --note "what changed and why"`. A ruling is Jay's to make. It names the exact words before and after, and it is never edited later.
+- **A version that is not on Zenodo yet** may still change. After any change to its files or its words, run `python3 scripts/publication-lock.py --write` and commit the lock with the change. The lock's diff then shows exactly which published files changed.
+- **After a Zenodo deposit**, run `python3 scripts/publication-lock.py --deposited` and send the changed lock as a pull request of its own. The check then asks Zenodo's public record whether it holds those exact files. If Zenodo cannot be reached, the check fails: run it again.
+- **Zenodo is the outside record.** Nothing in this repository can change a published Zenodo record, so the lock cannot be edited to agree with a mistake. Once a week GitHub compares every work with Zenodo (Actions > Publication lock).
+- **A pull request cannot loosen its own marking.** GitHub also runs the copy of the check that is already on main, with main's pinned browser, against the pull request's files (`.github/workflows/publication-lock.yml`). To change `scripts/publication-lock.py`, the pinned browser or that workflow, send that change alone. It marks the pull requests that come after it.
+- **Kept as lodged.** A file under "kept" in the lock never changes and never leaves.
+- **It fails on purpose when broken.** `python3 scripts/test-publication-lock.py` makes a small site and breaks it in every way the check is meant to stop, including changing a published PDF and the lock together, changing the lock's list of Zenodo's files to match, and deleting the lock.
+- **What it cannot do.** It cannot tell who wrote a ruling. It reads the words of a page the way `reconcile-publications.py` always has: menus, citations, version history, dated lines and the law-watch light are left out, so new words placed inside those are not seen. (The law watch rewrites its light by itself the day a law changes. That is a status, not the work's words.) And until required checks are switched on in the repository's settings, which only Jay can do, a failed check does not by itself stop a merge.
+
+## PDFs are built once, by one browser (31 December 2026)
+
+The same pages must always give the same PDF, byte for byte. Then anyone can rebuild a published file, and a changed checksum always means a changed file.
+
+- **One pinned browser.** `scripts/pdf-build.json` names one Playwright, which brings one Chromium. A PDF says which browser made it. Until 31 December 2026 the PDFs were built in whatever browser the working machine had, and that browser went from Chromium 158 to 159 within a week without anyone choosing it.
+- **GitHub builds the copies that go in the repository.** On every pull request the job "The PDFs are the files the pinned browser builds" builds every PDF twice, side by side, checks that the two builds are the same files, and keeps them for 30 days as "built-pdfs". A build on your own machine is for checking only, and says so.
+- **Taking GitHub's build.** Download "built-pdfs" from the pull request's checks, unzip it, and run `python3 scripts/publication-lock.py --take <folder>`. It copies the build over every PDF whose version is not on Zenodo yet, leaves deposited PDFs alone and rewrites the lock. Commit and push. The job then passes.
+- **What makes a build repeatable** (`scripts/pdf-build.js`): a new, empty browser profile for each PDF; both dates inside the PDF set to the day its version came out, read from the page's own version history; a browser that sees only the three DejaVu fonts in `scripts/pdf-fonts`, with hinting off, so that whatever the site's own fonts lack (an arrow, a cross) is drawn the same on every machine, and lines break in the same places; every font loaded before printing; and each link drawn as one clickable box, because the browser otherwise drew a link that holds italics as one box or as two, about one print in four.
+- **If a version's date changes** (a merge on a later Melbourne day), the dates inside its PDFs change with it. Take GitHub's build again.
+- **A deposited PDF is never rebuilt.** If the page has been restyled since, a fresh build has the same words set out differently, and the check says so. If the words differ, the check fails and the work needs a new version.
+- **Moving to a newer browser.** Change `playwright` and `producer` in `scripts/pdf-build.json` in a pull request of its own. Every PDF that is not on Zenodo yet will change. Take the new build.
+
 ## Folding secondary material
 
 Most readers skip references, source lists, citation lists, methodology detail and the detail of version changes. Keep them, but fold them so they don't push the main content down: use `details.vh-more` (with `vh-more__show` / `vh-more__hide` spans in the summary). Keep in view what a reader needs to trust the page: the current version and its caveats (the "An early version" status line and its limits), when the information was last checked, and any limitation that changes how to use the tool. A fold's summary says what is inside and how many ("Show the 9 sources"). Folded content must print: the print styles hide the summary and show the contents.

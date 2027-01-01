@@ -1,0 +1,124 @@
+{
+ "about": "The publication lock for this site, kept by scripts/publication-lock.py (read its first lines for the rules). works: each work's version, state, the words on its pages (a checksum) and its published files. 'deposited' means Zenodo holds this version and these exact files. 'ahead' means the site is newer than Zenodo. kept: files that never change, such as a submission as it was lodged. other: published files that belong to no work. rulings: decisions that a change of words needed no new version. open: what is known and not settled. Anyone can check a download against the sha256 given here.",
+ "works": {
+  "consideration-matrix": {
+   "name": "Consideration Matrix",
+   "version": "0.5.1",
+   "state": "deposited",
+   "zenodo": {
+    "version": "0.5.1",
+    "record": "25777388",
+    "published": "2026-12-30",
+    "files": {
+     "README.txt": "9e3ce95cde3e8f6828c60bc110f44034",
+     "GlassCase_Consideration_Matrix_Worksheet_v0.5.1.pdf": "102fc454a9abb53e65f6578dc0c85265",
+     "GlassCase_Consideration_Matrix_v0.5.1.pdf": "54dba7b40b5e599aeaa588eadacda358"
+    }
+   },
+   "words": "80217de83cb2588c9eaa03389df988251cea2466b01d7e1bb58dee2fdc2697ea",
+   "files": {}
+  },
+  "redaction-taxonomy": {
+   "name": "Redaction Taxonomy",
+   "version": "0.3.1",
+   "state": "deposited",
+   "zenodo": {
+    "version": "0.3.1",
+    "record": "24890424",
+    "published": "2026-12-06",
+    "files": {
+     "GlassCase_Redaction_Logic_Visualiser_v0.3.1.pdf": "228ebe534ddb9a4259e04394e2e372f3",
+     "glasscase-redaction-coding-sheet.csv": "9a8c0bb189bad1c012b92a91df098972",
+     "GlassCase_FOI_Redaction_Taxonomy_v0.3.1.pdf": "331b25759d79a7493015ccaf6a16189a"
+    }
+   },
+   "words": "dd03aa60e1efa9586f1c9956f69bf8d198a7e39b4d67ce0bfe606d71a2858707",
+   "files": {}
+  },
+  "stress-mapper": {
+   "name": "Stress Mapper",
+   "version": "0.2",
+   "state": "deposited",
+   "zenodo": {
+    "version": "0.2",
+    "record": "24890195",
+    "published": "2026-12-06",
+    "files": {
+     "GlassCase_Stress_Mapper_Methodology_v0.2.pdf": "213629ddeb62848dca7af9456672efd4",
+     "GlassCase_Stress_Mapper_v0.2.html": "eba9db8aff7ba9c4b78dca566450835c"
+    }
+   },
+   "words": "1e44bcbc95b237f30cffc2a279f29115ae0b885753a632f0206f418b37ac91ee",
+   "files": {}
+  },
+  "glasscase-position-paper": {
+   "name": "Making Integrity Visible",
+   "version": "1.3.1",
+   "state": "deposited",
+   "zenodo": {
+    "version": "1.3.1",
+    "record": "25779514",
+    "published": "2026-12-30",
+    "files": {
+     "GlassCase_Position_Paper_v1.3.1_Dark.pdf": "ec4222e9f5b4c3b37308575e383d43a9",
+     "GlassCase_Position_Paper_v1.3.1_Light.pdf": "fcd8845a05bd2608434c188e64c07256"
+    }
+   },
+   "words": "10a93508a3f39139add31c0cb83f2a6adf627d54afd2b2a96deb88cebabf767f",
+   "files": {
+    "position/GlassCase_Position_Paper_Light.pdf": {
+     "sha256": "3610c80ffabf5fa7f72879fee3e5eb71e84f215c4985f7e1e659b703567be3d4",
+     "md5": "fcd8845a05bd2608434c188e64c07256",
+     "pages": 16,
+     "by": "Skia/PDF m158",
+     "dated": "2026-12-30",
+     "machine_fonts": [
+      "DejaVuSansMono"
+     ]
+    },
+    "position/GlassCase_Position_Paper_Dark.pdf": {
+     "sha256": "07b39cad9db97f50d949ca68819d8f2be740c134a32e60ca0e93417c8af93ca1",
+     "md5": "ec4222e9f5b4c3b37308575e383d43a9",
+     "pages": 16,
+     "by": "Skia/PDF m158",
+     "dated": "2026-12-30",
+     "machine_fonts": [
+      "DejaVuSansMono"
+     ]
+    }
+   }
+  }
+ },
+ "kept": {
+  "foi-amendment-bill-2025-submission-38.pdf": {
+   "sha256": "60483166984cbd2eb2b9066913aea4e4f83d05f7ababb597f8540b83873dcca8",
+   "md5": "1e095e9c952a159fee173117745720e1",
+   "pages": 3,
+   "by": "unknown",
+   "dated": "none",
+   "machine_fonts": [
+    "Helvetica"
+   ],
+   "why": "Submission 38 to the Senate inquiry into the Freedom of Information Amendment Bill 2025, kept exactly as it was lodged."
+  },
+  "ned-act-2020-review-submission-1.pdf": {
+   "sha256": "29b42b31e9bfdacca850a62e29974e0c23a113fdada1e539f3226c77a3fae96d",
+   "md5": "53572ef18860038af74cc28fd32885ec",
+   "pages": 13,
+   "by": "unknown",
+   "dated": "none",
+   "machine_fonts": [
+    "Helvetica"
+   ],
+   "why": "Submission 1 to the review of the National Emergency Declaration Act 2020, kept exactly as it was lodged."
+  }
+ },
+ "other": {},
+ "rulings": [],
+ "open": [
+  "Redaction Taxonomy v0.3.1: the words on its pages changed after it went on Zenodo (6 December 2026), and no ruling is on record. The changes read as page furniture: the header strip, the details card, the Redaction Logic Visualiser section and the footer. This lock starts from the words as they stood on 31 December 2026.",
+  "Stress Mapper v0.2: the words on its pages changed after it went on Zenodo (6 December 2026), and no ruling is on record. The changes read as page furniture, plus a new status line. This lock starts from the words as they stood on 31 December 2026.",
+  "Consideration Matrix, Redaction Taxonomy and Stress Mapper: the files on Zenodo are printed from the pages by hand and are not kept in this repository, so the lock holds their words and not their files.",
+  "Making Integrity Visible 1.3.1: a few marks in the published PDFs (crosses, arrows and the small triangle beside each evidence heading) come from fonts on the machine that built them. A build now draws them from the build's own font (scripts/pdf-fonts), so the next version's marks will look a little different unless the page draws them another way."
+ ]
+}

@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /* Prints the position paper as two PDFs, light and dark, from the page itself.
 
-     node scripts/build-position-pdf.js            print both and check them
-     node scripts/build-position-pdf.js --check    check the PDFs already in position/
+     node scripts/build-position-pdf.js              print both and check them
+     node scripts/build-position-pdf.js --check      check the PDFs already in position/
+     node scripts/build-position-pdf.js --out=built  print both under built/position/ and check those
 
    Each PDF is the real page in the site's own theme (dark by default, light
    with data-theme="light"), never a set of colours laid over the other theme:
@@ -17,10 +18,17 @@
                     headings and the reading order
      3. Same paper  the light and dark PDFs have the same pages and words
 
+   The same page always gives the same PDF, byte for byte (scripts/pdf-build.js says how): a new,
+   empty browser profile for each PDF, a browser that sees only the build's own fonts, every font
+   loaded before anything is printed, each link drawn as one box, and both dates set to the day
+   the version came out. GitHub runs this with
+   the pinned browser. Those are the copies that go in the repository.
+
    Needs Playwright (npm i -g playwright) and Python with PyMuPDF. */
 const fs = require('node:fs');
 const path = require('node:path');
-const { execFileSync, spawnSync } = require('node:child_process');
+const { spawnSync } = require('node:child_process');
+const build = require('./pdf-build.js');
 
 const SITE = {
   origin: 'https://glasscase.test',
@@ -61,18 +69,18 @@ const COMMON = `
   a { text-decoration-thickness: 1px; }
   /* The new-tab arrow means nothing on paper */
   a[target="_blank"]::after { content: none !important; }
+  /* Each link is one clickable box. Without this the browser sometimes drew a link that holds
+     italics as one box and sometimes as two (about one print in four), so two prints of the same
+     page were different files. An outline nobody can see makes the browser treat every link as one
+     box. Nothing moves, nothing looks different, and the words stay in the same order inside the
+     file. (position: relative also worked, and moved every link's words to the end of its page
+     inside the file, so it was not used.) */
+  a[href] { outline: 1px solid transparent; }
 `;
 
 const root = path.resolve(__dirname, '..');
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'application/javascript', '.json': 'application/json', '.svg': 'image/svg+xml',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.ico': 'image/x-icon' };
-// Two prints of the same page differ only in their dates and IDs
-const norm = pdf => pdf.toString('latin1').replace(/\/(CreationDate|ModDate)\s*\(D:[^)]*\)/g, '').replace(/\/ID\s*\[\s*<[0-9A-Fa-f]*>\s*<[0-9A-Fa-f]*>\s*\]/g, '');
-
-function playwright() {
-  try { return require('playwright'); }
-  catch { return require(path.join(execFileSync('npm', ['root', '-g'], { encoding: 'utf8' }).trim(), 'playwright')); }
-}
 
 async function print(browser, theme) {
   const ctx = await browser.newContext({ viewport: { width: Math.round(794 / SITE.scale), height: Math.round(1123 / SITE.scale) }, reducedMotion: 'reduce' });
@@ -96,10 +104,16 @@ async function print(browser, theme) {
   const set = await p.evaluate(() => document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
   if (set !== theme) throw new Error(`asked for the ${theme} theme, the page is in ${set}`);
   await p.addStyleTag({ content: (COMMON.replace('PAGEBG', SITE.page[theme]) + SITE.css).replace(/GCSC/g, String(SITE.scale)) });
+  // Every font the page declares is loaded, and the page has drawn twice, before anything is printed
+  await p.evaluate(async () => {
+    await Promise.all([...document.fonts].map(f => f.load().catch(() => {})));
+    await document.fonts.ready;
+    await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+  });
   await p.waitForTimeout(600);
   const pdf = await p.pdf({ format: 'A4', printBackground: true, preferCSSPageSize: true, scale: SITE.scale, tagged: true, outline: true });
   await ctx.close();
-  return pdf;
+  return build.stamp(pdf, build.versionDay('position/index.html'));
 }
 
 function words(file) {
@@ -109,16 +123,20 @@ function words(file) {
 
 (async () => {
   const check = process.argv.includes('--check');
-  const files = { light: path.join(root, SITE.out.light), dark: path.join(root, SITE.out.dark) };
+  // --out=DIR writes the PDFs under DIR instead of this folder
+  const out = path.resolve((process.argv.find(a => a.startsWith('--out=')) || '').slice(6) || root);
+  const files = { light: path.join(out, SITE.out.light), dark: path.join(out, SITE.out.dark) };
   const problems = [];
   if (!check) {
-    const browser = await playwright().chromium.launch();
+    const browser = await build.launch();
     try {
       for (const theme of ['light', 'dark']) {
         const pdf = await print(browser, theme);
-        const same = fs.existsSync(files[theme]) && norm(pdf) === norm(fs.readFileSync(files[theme]));
+        const same = fs.existsSync(files[theme]) && pdf.equals(fs.readFileSync(files[theme]));
+        fs.mkdirSync(path.dirname(files[theme]), { recursive: true });
         if (!same) fs.writeFileSync(files[theme], pdf);
-        console.log(`${SITE.out[theme]}: ${same ? 'unchanged' : 'written'}`);
+        console.log(`${SITE.out[theme]}: ${same ? 'unchanged' : 'written'}, by ${build.producer(pdf)}`);
+        if (!build.pinned(pdf)) console.log(`  Not the pinned browser (${build.PIN.producer}): for checking only. GitHub builds the copies that go in the repository.`);
       }
     } finally { await browser.close(); }
   }

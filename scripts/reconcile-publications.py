@@ -141,6 +141,16 @@ BLOCKS = {"p", "li", "h1", "h2", "h3", "h4", "h5", "h6", "div", "section", "tr",
 
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 LEAVE_OUT_TAGS = {"script", "style", "template", "noscript", "nav"}
+# A copyright line's last year changes every January and is not part of any work. On 1 January 2027
+# a new year in the footer read as a change to four deposited works. Only that year is evened out:
+# "© 2025–2026" and "© 2025–2027" read the same, and so does "© 2026" once it becomes "© 2026–2027".
+# The first year, the name and every other word still count. The footer as a whole is NOT left out:
+# it can hold a work's own disclaimer and licence, and a change to either must still be reported.
+COPYRIGHT_YEARS = re.compile(r"(?:©|\([cC]\))\s*(\d{4})(?:\s*[–—-]\s*\d{4})?")
+
+
+def even_out_copyright_year(line):
+    return COPYRIGHT_YEARS.sub(lambda m: "© " + m.group(1) + "–(latest year)", line)
 LEAVE_OUT_ATTRS = {"data-cite", "data-version-history", "data-updated"}
 
 
@@ -156,7 +166,7 @@ class Visible(HTMLParser):
     def flush(self):
         line = re.sub(r"\s+", " ", "".join(self.buf)).strip()
         if line and not line.startswith("Cite as"):
-            self.lines.append(line)
+            self.lines.append(even_out_copyright_year(line))
         self.buf = []
 
     def handle_starttag(self, tag, attrs):
