@@ -782,7 +782,22 @@
       }
     ]
   },
-  "reviews": {},
+  "reviews": {
+    "consideration-matrix": {
+      "version": "0.5.1",
+      "through": "3d9bea32613ac0a89e3e2a131e104ed097cf089e",
+      "date": "2027-01-01",
+      "verdict": "presentation",
+      "note": "Footer moved into the shared component on 1 January 2027. The page lost only its old copyright line (which ended \"CC BY 4.0\") and its trade mark line. The shared footer now shows the copyright and trade mark lines, and the licence stays in the page Licence row. The notice is unchanged."
+    },
+    "glasscase-position-paper": {
+      "version": "1.3.1",
+      "through": "3d9bea32613ac0a89e3e2a131e104ed097cf089e",
+      "date": "2027-01-01",
+      "verdict": "presentation",
+      "note": "Footer moved into the shared component on 1 January 2027. The page lost only its old copyright line and its \"Information only, not legal advice\" and trade mark line, which the shared footer now shows. No wording of the paper changed."
+    }
+  },
   "linkedin": {},
   "runs": [
     {
@@ -887,6 +902,14 @@
         "Ledger: recorded Going to a Tribunal 0.2.5 (Zenodo record 25833867).",
         "Ledger: recorded After a Data Breach 0.1.2 (Zenodo record 25834037).",
         "Ledger: recorded Someone Owes You Money or Broke an Agreement 0.1.2 (Zenodo record 25834080)."
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "online": true,
+      "done": [
+        "Ledger: Consideration Matrix text changes up to 3d9bea3 recorded as presentation.",
+        "Ledger: Making Integrity Visible text changes up to 3d9bea3 recorded as presentation."
       ]
     }
   ]

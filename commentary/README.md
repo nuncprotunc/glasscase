@@ -74,7 +74,7 @@ See `/commentary/edition-1-deemed-refusals.html` for a complete working example.
 
 If you update `/css/commentary-article.css`, increment the version query string:
 ```html
-<link rel="stylesheet" href="/css/commentary-article.css?v=2026-01-31-2">
+<link rel="stylesheet" href="/css/commentary-article.css?v=20270101-column">
 ```
 
 ## Notes

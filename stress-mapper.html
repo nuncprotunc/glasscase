@@ -106,7 +106,7 @@
     <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/fonts.css?v=20261130b">
     <script>(function(){var d=document.documentElement,g=function(k){try{return localStorage.getItem(k)}catch(e){return null}},t=g('glasscase-theme');if(t==='light'||(t!=='dark'&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches))d.setAttribute('data-theme','light');if(g('glasscase-reading')==='relaxed')d.setAttribute('data-reading','relaxed')})()</script>
-<link rel="stylesheet" href="/css/style.css?v=20261222-backup">
+<link rel="stylesheet" href="/css/style.css?v=20270101-family">
 <link rel="stylesheet" href="/css/new-tab.css?v=3" media="screen">
     <style>
 /* ═══ STRESS MAPPER PAGE-SPECIFIC VARIABLES ═══ */
@@ -1603,6 +1603,12 @@ main {
   .btn { border-width: 2px; }
   .tab-btn { font-family: var(--body); font-size: 15px; font-weight: 600; letter-spacing: 0; }
   .tab-btn .tab-badge { border-radius: 999px; font-family: var(--body); font-weight: 700; letter-spacing: 0; text-transform: none; }
+  /* Small type left over from the first design: the tab labels, the small buttons and the notes under the
+     narrative and dashboard panels were set between 8 and 11.5px. Nothing on this page is under 12px now. */
+  .tab-btn .tab-badge { font-size: 12px; padding: 2px 8px; }
+  .btn-small, .disclaimer-banner .dismiss-btn { font-size: 13px; padding: 6px 12px; }
+  .nt-event :is(.ev-date, .ev-subs, .ev-tag), .nt-guardrail,
+  .dash-index-band, .dash-index-context, .dash-index-footnote, .dash-subsystem-label, .dash-trend-label, .dash-trend-footnote { font-size: 12px; }
   /* Labels: plain sentence case in the body face; numbers stay in the mono face */
   .unit-field label, .signal-input .sig-label, .scorer-breakdown :is(h3, h4), .stress-grid th,
   .dash-panel :is(h3, h4), .note-list-title, .scorer-gauge .gauge-label, .scorer-gauge .gauge-band,
@@ -1965,22 +1971,12 @@ main {
   </div>
 </dialog>
 
-<footer>
-    <div id="shared-footer"></div>
-
-    <div class="footer-bottom">
-        <div class="footer-legal-row">
-            <span class="footer-copyright">© 2025–2027 Jay Spudvilas. Built in Australia.</span>
-            <a href="https://creativecommons.org/licenses/by/4.0/" class="footer-license" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">
-                <span>CC BY 4.0</span>
-            </a>
-        </div>
-        <div class="footer-disclaimer-group">
-            <p class="footer-disclaimer"><strong>Notice:</strong> This is a diagnostic tool. It is not a substitute for professional assessment or legal advice. Scores reflect user-entered assessments.</p>
-            <p class="footer-disclaimer">GlassCase® is a <a href="https://search.ipaustralia.gov.au/trademarks/search/view/2622499" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">registered trade mark<span class="visually-hidden">: the GlassCase record on IP Australia</span></a> of Jayden Spudvilas-Powell.</p>
-        </div>
-    </div>
+<footer class="page-notice" role="group" aria-label="Notice for this page">
+<div class="page-notice__inner">
+<p><strong>Notice:</strong> This is a diagnostic tool. It is not a substitute for professional assessment or legal advice. Scores reflect user-entered assessments.</p>
+</div>
 </footer>
+<div id="shared-footer"></div>
 
 <script>
 // ═══════════════════════════════════════════
@@ -2895,6 +2891,6 @@ switchTab('scorer');
  </script>
 
 <script src="/js/main.js?v=20261202-links1"></script>
-<script src="/js/components.js?v=20261229-cookie-settings"></script>
+<script src="/js/components.js?v=20270101-family"></script>
 </body>
 </html>

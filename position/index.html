@@ -146,7 +146,7 @@
 <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css?v=20261130b">
 <script>(function(){var d=document.documentElement,g=function(k){try{return localStorage.getItem(k)}catch(e){return null}},t=g('glasscase-theme');if(t==='light'||(t!=='dark'&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches))d.setAttribute('data-theme','light');if(g('glasscase-reading')==='relaxed')d.setAttribute('data-reading','relaxed')})()</script>
-<link rel="stylesheet" href="/css/style.css?v=20261222-backup">
+<link rel="stylesheet" href="/css/style.css?v=20270101-family">
 <link rel="stylesheet" href="/css/new-tab.css?v=3" media="screen">
 <style>
   :root {
@@ -957,9 +957,9 @@
   /* Keywords: one quiet row under a heavy rule */
   :root .keyword-strip {
     display: flex;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;  /* five words in a row only just fit a 320px screen, and did not on every machine: the last may now drop to a second line instead of pushing the page wider */
     justify-content: space-between;
-    gap: 0 14px;
+    gap: 2px 6px;
     width: 100%;
     max-width: 520px;
     margin: 30px 0 0;
@@ -983,7 +983,7 @@
   :root .pdf-btn {
     display: inline-flex;
     align-items: center;
-    min-height: 42px;
+    min-height: 44px;
     padding: 8px 22px;
     border: 2px solid var(--heavy);
     border-radius: 999px;
@@ -1710,20 +1710,14 @@
   <span id="new-tab-note" hidden>Opens in a new tab.</span>
 </main>
 
-<footer>
-  <div id="shared-footer"></div>
-  <div class="footer-bottom">
-    <div class="footer-legal-row">
-      <span class="footer-copyright">© 2025–2027 Jay Spudvilas. Built in Australia.</span>
-    </div>
-    <div class="footer-disclaimer-group">
-      <p class="footer-disclaimer">Information only, not legal advice. GlassCase® is a <a href="https://search.ipaustralia.gov.au/trademarks/search/view/2622499" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note" title="Opens in a new tab.">registered trade mark<span class="visually-hidden">: the GlassCase record on IP Australia</span></a> of Jayden Spudvilas-Powell.</p>
-      <p class="footer-disclaimer"><a href="https://lightkey.org">LightKey</a> · Public accessibility initiative</p>
-    </div>
-  </div>
+<footer class="page-notice" role="group" aria-label="Notice and licence for this page">
+<div class="page-notice__inner">
+<p><a href="https://lightkey.org">LightKey</a> · Public accessibility initiative</p>
+</div>
 </footer>
+<div id="shared-footer"></div>
 
 <script src="/js/main.js?v=20261202-links1"></script>
-<script src="/js/components.js?v=20261229-cookie-settings"></script>
+<script src="/js/components.js?v=20270101-family"></script>
 </body>
 </html>
