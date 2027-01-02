@@ -293,6 +293,13 @@
   "explanatory": {
    "class": "E",
    "why": "An ordinary describing word, used in the licence table for diagrams that explain something"
+  },
+  "redacted": {
+   "class": "B",
+   "entry": "g-redaction",
+   "also": [
+    "redacting"
+   ]
   }
  },
  "names": [
@@ -371,14 +378,6 @@
    "class": "B",
    "entry": "g-warranty"
   },
-  "aggregate reports": {
-   "class": "A",
-   "near": "add everyone’s visits together"
-  },
-  "re-identify": {
-   "class": "A",
-   "near": "work out who a visitor is"
-  },
   "de-identify": {
    "class": "A",
    "near": "remove the details that show it is about you"
@@ -430,21 +429,9 @@
    "class": "B",
    "entry": "g-page-address"
   },
-  "browser history": {
-   "class": "B",
-   "entry": "g-browser-history"
-  },
   "referrer": {
    "class": "B",
    "entry": "g-referrer"
-  },
-  "session storage": {
-   "class": "B",
-   "entry": "g-session-storage"
-  },
-  "self-hosted": {
-   "class": "B",
-   "entry": "g-self-hosted"
   },
   "express": {
    "class": "A",
@@ -467,9 +454,40 @@
     "/legal"
    ]
   },
-  "different property": {
-   "class": "A",
-   "near": "each separate collection of data"
+  "track you across sites": {
+   "class": "B",
+   "entry": "g-cross-site-tracking"
+  },
+  "which site you came from": {
+   "class": "B",
+   "entry": "g-referrer"
+  },
+  "vs": {
+   "class": "B",
+   "entry": "g-v"
+  },
+  "exempt": {
+   "class": "B",
+   "entry": "g-exemption-foi"
+  },
+  "statute": {
+   "class": "B",
+   "entry": "g-statutory",
+   "also": [
+    "statutes"
+   ]
+  },
+  "serve": {
+   "class": "B",
+   "entry": "g-server",
+   "also": [
+    "served",
+    "serves"
+   ]
+  },
+  "corrected": {
+   "class": "B",
+   "entry": "g-correction"
   }
  },
  "senses": {
