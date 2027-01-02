@@ -1,0 +1,174 @@
+{
+ "about": "What a reader might type into the glossary search, and the entry that must come first. Kept by hand and apart from vocabulary.json, which supplies the search words: a test built only from that file cannot notice a word it lacks. Read by scripts/page-text.js and reported by scripts/check-vocabulary.py. q is typed into the real search box. first is the id that must lead. also lists ids that must show too. page is one page that uses the words (phrase, if the words on the page differ from q); the check fails if the page stops using them. variant marks a form no page uses. none means the search must find nothing. Started on 2 January 2027 from an outside review's 86 searches.",
+ "cases": [
+  {
+   "q": "mandatory consideration",
+   "first": "g-mandatory-and-discretionary-considerations",
+   "page": "/articles/admin-decisions-fail"
+  },
+  {
+   "q": "mandatory considerations",
+   "first": "g-mandatory-and-discretionary-considerations",
+   "page": "/position/"
+  },
+  {
+   "q": "discretionary considerations",
+   "first": "g-mandatory-and-discretionary-considerations",
+   "page": "/articles/admin-decisions-fail"
+  },
+  {
+   "q": "irrelevant consideration",
+   "first": "g-irrelevant-consideration",
+   "page": "/consideration-matrix"
+  },
+  {
+   "q": "redacted",
+   "first": "g-redaction",
+   "page": "/redaction-taxonomy"
+  },
+  {
+   "q": "redacting",
+   "first": "g-redaction",
+   "page": "/redaction-taxonomy"
+  },
+  {
+   "q": "redaction taxonomy",
+   "first": "g-taxonomy",
+   "also": [
+    "g-redaction"
+   ],
+   "page": "/"
+  },
+  {
+   "q": "statutory interpretation",
+   "first": "g-statutory-interpretation",
+   "page": "/redaction-taxonomy"
+  },
+  {
+   "q": "statutory construction",
+   "first": "g-statutory-interpretation",
+   "page": "/consideration-matrix"
+  },
+  {
+   "q": "request",
+   "first": "g-foi-request",
+   "also": [
+    "g-request"
+   ],
+   "page": "/",
+   "why": "a reader who met an FOI request must not get only the web meaning"
+  },
+  {
+   "q": "FOI request",
+   "first": "g-foi-request",
+   "page": "/"
+  },
+  {
+   "q": "FOI requests",
+   "first": "g-foi-request",
+   "page": "/stress-mapper-methodology"
+  },
+  {
+   "q": "freedom of information request",
+   "first": "g-foi-request",
+   "page": "/"
+  },
+  {
+   "q": "deemed refusal.",
+   "first": "g-deemed-refusal",
+   "page": "/commentary/edition-1-deemed-refusals",
+   "phrase": "deemed refusal"
+  },
+  {
+   "q": "grounds of review",
+   "first": "g-ground-of-review",
+   "page": "/consideration-matrix"
+  },
+  {
+   "q": "statutes",
+   "first": "g-statutory",
+   "page": "/articles/admin-decisions-fail"
+  },
+  {
+   "q": "judgment",
+   "first": "g-judgment",
+   "page": "/consideration-matrix"
+  },
+  {
+   "q": "working days",
+   "first": "g-working-days",
+   "page": "/submissions"
+  },
+  {
+   "q": "calendar days",
+   "first": "g-working-days",
+   "page": "/commentary/edition-1-deemed-refusals"
+  },
+  {
+   "q": "jurisdiction",
+   "first": "g-jurisdiction",
+   "also": [
+    "g-jurisdiction-place"
+   ],
+   "page": "/redaction-taxonomy"
+  },
+  {
+   "q": "review rights",
+   "first": "g-review-rights",
+   "page": "/commentary/edition-2-reasons-decisions"
+  },
+  {
+   "q": "IP",
+   "first": "g-ip-address",
+   "page": "/articles/admin-decisions-fail"
+  },
+  {
+   "q": "Act",
+   "first": "g-act",
+   "also": [
+    "g-act-territory"
+   ],
+   "page": "/"
+  },
+  {
+   "q": "ACT",
+   "first": "g-act-territory",
+   "also": [
+    "g-act"
+   ],
+   "variant": true
+  },
+  {
+   "q": "Cookie",
+   "first": "g-cookie",
+   "also": [
+    "g-consent-cookies"
+   ],
+   "page": "/legal"
+  },
+  {
+   "q": "CC BY 4.0",
+   "first": "g-cc-by-4-0",
+   "page": "/legal"
+  },
+  {
+   "q": "et al.",
+   "first": "g-et-al",
+   "variant": true
+  },
+  {
+   "q": "VCAT",
+   "first": "g-vcat",
+   "variant": true
+  },
+  {
+   "q": "the Act",
+   "first": "g-act",
+   "variant": true
+  },
+  {
+   "q": "qqzzxx",
+   "none": true
+  }
+ ]
+}
