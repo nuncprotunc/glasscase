@@ -488,6 +488,58 @@
   "corrected": {
    "class": "B",
    "entry": "g-correction"
+  },
+  "request": {
+   "class": "B",
+   "entry": [
+    "g-foi-request",
+    "g-request"
+   ],
+   "also": [
+    "requests"
+   ]
+  },
+  "freedom of information request": {
+   "class": "B",
+   "entry": "g-foi-request",
+   "also": [
+    "freedom of information requests"
+   ]
+  },
+  "mandatory consideration": {
+   "class": "B",
+   "entry": "g-mandatory-and-discretionary-considerations",
+   "also": [
+    "mandatory considerations"
+   ]
+  },
+  "jurisdiction": {
+   "class": "B",
+   "entry": [
+    "g-jurisdiction",
+    "g-jurisdiction-place"
+   ],
+   "also": [
+    "jurisdictions"
+   ]
+  },
+  "statutory construction": {
+   "class": "B",
+   "entry": "g-statutory-interpretation"
+  },
+  "calendar days": {
+   "class": "B",
+   "entry": "g-working-days",
+   "also": [
+    "calendar day"
+   ]
+  },
+  "redaction taxonomy": {
+   "class": "B",
+   "entry": [
+    "g-taxonomy",
+    "g-redaction"
+   ]
   }
  },
  "senses": {
